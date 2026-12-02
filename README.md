@@ -1,5 +1,7 @@
 # CA1 Demi-fond – N'EPS numérique
 
+Version 5.5 (2 décembre 2026) : modèles de course (Préparer → Courses & périodes), contenus d'enseignement « Je + verbe + pour + enjeu » pour chaque pilier (Cycle & piliers), affiches A4 à plastifier et texte pour le cahier de texte pour chaque séance (Séquence).
+
 Version 5.4.1 (2 décembre 2026) : « Leçon du jour », écran « À propos » (touchez le numéro de version), code personnel demandé au premier accès avec le pavé numérique, date de la dernière sauvegarde et rappel. Fenêtres et pavé du code corrigés pour les anciens iPad.
 
 PWA de suivi du demi-fond en EPS : chrono, saisie des plots, contrats d'allure, VMA, observations (marche, arrêt, changement de rythme), synthèse, classements et fiches PDF.

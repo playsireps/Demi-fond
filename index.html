@@ -840,7 +840,7 @@ body.lay-cards .panel>h3{padding:8px 12px;border-radius:10px;background:var(--la
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT · Romain CHAUVIRE · Quentin DELISLE"><span class="fn">Emilie </span><b>BIDAULT</b> · <span class="fn">Romain </span><b>CHAUVIRE</b> · <span class="fn">Quentin </span><b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 5.4.1 · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 5.5 · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -13324,9 +13324,29 @@ const PIL_CRIT = {
     bras: ["Coudes à 90°", "Bras d'avant en arrière, sans croiser devant", "Bras qui relancent dans les accélérations"],
     regard: ["Regard 10 à 15 m devant", "Tête dans l'axe du corps", "Visage et mâchoire relâchés"]
 };
+/* Contenus d'enseignement : « Je + verbe d'action + pour + enjeu » (exemples modifiables) */
+const PIL_CONT = {
+    resp: ["Je cale ma respiration sur mes foulées pour retarder l'essoufflement"],
+    att: ["Je garde le buste droit et les épaules relâchées pour courir sans gaspiller d'énergie"],
+    fou: ["Je pose le pied sous mon corps pour courir plus légèrement"],
+    allure: ["Je pars à l'allure de mon contrat pour tenir jusqu'au bout", "J'utilise les plots comme repères pour réguler mon allure"],
+    projet: ["Je choisis un contrat adapté à ma VMA pour réussir mon projet", "J'analyse mes ressentis pour ajuster mon contrat suivant"],
+    engag: ["Je maintiens mon effort jusqu'à la fin de la période pour aller au bout de mon projet"],
+    echauf: ["Je m'échauffe progressivement pour préparer mon cœur et mes muscles à l'effort"],
+    roles: ["Je relève les plots avec précision pour donner un retour fiable au coureur"],
+    bras: ["J'utilise mes bras d'avant en arrière pour garder mon rythme"],
+    regard: ["Je regarde loin devant moi pour garder une posture équilibrée"]
+};
+const CONT_RE = /^(je\s+|j['’]\s*)\S+.*\spour\s+\S/i;
+function contWarnHtml(p) {
+    const bad = (p.cont || []).filter(l => !CONT_RE.test(l));
+    if (!(p.cont || []).length)
+        return `<span class="hint">Aucun contenu pour l'instant. Touchez « Exemples » pour partir d'une proposition.</span>`;
+    return bad.length ? `<span class="chip warn">À reformuler (Je + verbe + pour + enjeu) : ${bad.map(esc).join(" · ")}</span>` : `<span class="chip good">✓ ${(p.cont || []).length} contenu(s) bien formulé(s)</span>`;
+}
 function defaultCycle() {
     return { name: "Cycle demi-fond", nbSeances: 8, when: "course", levels: DEFAULT_LEVELS.slice(),
-        piliers: DEFAULT_PILIERS.map(([id, ico, name, on, desc]) => ({ id, ico, name, on, desc: desc.slice(), crit: (PIL_CRIT[id] || []).slice() })) };
+        piliers: DEFAULT_PILIERS.map(([id, ico, name, on, desc]) => ({ id, ico, name, on, desc: desc.slice(), crit: (PIL_CRIT[id] || []).slice(), cont: (PIL_CONT[id] || []).slice() })) };
 }
 const todayKey = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const dateFr = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }); };
@@ -14945,6 +14965,8 @@ function renderCycle() {
         <div class="row"><button class="btn small ghost" data-action="pilMove" data-id="${p.id}" data-d="-1" ${i ? "" : "disabled"} aria-label="Monter">▲</button><button class="btn small ghost" data-action="pilMove" data-id="${p.id}" data-d="1" ${i < cy.piliers.length - 1 ? "" : "disabled"} aria-label="Descendre">▼</button><button class="btn small ghost danger" data-action="pilDel" data-id="${p.id}">Supprimer</button></div>
       </div>
       <label class="f" style="margin-top:6px">👀 Critères observables (un par ligne)<textarea rows="2" data-pil="${p.id}" data-k="crit">${esc((p.crit || []).join("\n"))}</textarea></label>
+      <label class="f" style="margin-top:6px">📘 Contenus d'enseignement (un par ligne : Je + verbe d'action + pour + enjeu)<textarea rows="2" data-pil="${p.id}" data-k="cont" placeholder="Je … pour …">${esc((p.cont || []).join("\n"))}</textarea></label>
+      <div class="row" style="margin-top:4px"><span id="contWarn-${p.id}">${contWarnHtml(p)}</span>${PIL_CONT[p.id] ? `<button class="btn small ghost" data-action="pilContEx" data-id="${p.id}">＋ Exemples</button>` : ""}</div>
       <div class="pil-desc">${[0, 1, 2, 3].map(j => `<label class="f" style="--lc:${LEVEL_COLS[j]}"><span><b class="lv lv${j + 1} sm">${j + 1}</b> ${esc(cy.levels[j])}</span><textarea rows="2" data-pil="${p.id}" data-k="d" data-i="${j}">${esc(p.desc[j] || "")}</textarea></label>`).join("")}</div>
     </div>`).join("")}</div>
   </section>`;
@@ -16647,10 +16669,131 @@ function renderProg() {
     <div class="prog-chips">${on.map(pl => `<button class="pg-chip pil ${p.pil.includes(pl.id) ? "on" : ""}" data-action="pgPil" data-i="${i}" data-v="${pl.id}">${esc(pl.ico || "")} ${esc(pl.name)}</button>`).join("")}</div>
     <label class="f" style="margin-top:6px">Remarques (organisation, matériel, rôles…)<textarea rows="2" data-pg="note" data-i="${i}">${esc(p.note || "")}</textarea></label>
     ${p.items.length ? `<div class="row" style="margin-top:6px"><span class="hint">Ouvrir :</span>${p.items.map(id => `<button class="btn small" data-action="pgGo" data-v="${id}">▶ ${esc(progLabel(id).split(" · ")[0])}</button>`).join("")}</div>` : ""}
+    <div class="row" style="margin-top:6px"><button class="btn small orange" data-action="pgPoster" data-i="${i}" ${p.items.length ? "" : "disabled"}>🖼 Affiches A4 à plastifier (PDF)</button><button class="btn small" data-action="pgCahier" data-i="${i}">📋 Texte pour le cahier de texte</button></div>
     ${matosHtml(p, i)}
   </section>`).join("")}`;
 }
 const noEmo = t => String(t || "").replace(/[^\u0000-\u00FF\u2013\u2014\u2019\u201C\u201D\u2026\u20AC\u0152\u0153]/g, "").replace(/\s+/g, " ").trim();
+/* Consignes courtes affichées sur les affiches pour les tests et les jeux */
+const ITEM_HOW = {
+    "test:cooper": ["Cours le plus loin possible en 6 minutes.", "Garde une allure régulière du début à la fin.", "Au signal de fin, arrête-toi et reste à ta place."],
+    "test:vameval": ["Sois au plot à chaque bip.", "La vitesse augmente à chaque palier.", "Le test s'arrête quand tu n'arrives plus au plot au signal."],
+    "test:leger": ["Fais des allers-retours de 20 m au rythme des bips.", "Touche la ligne à chaque bip.", "Le test s'arrête quand tu n'atteins plus la ligne au bip."],
+    "test:gacon": ["Cours 45 secondes, récupère 15 secondes.", "À chaque palier, la distance augmente de 6,25 m.", "Le test s'arrête quand tu n'atteins plus ton plot."],
+    "auto": ["Remplis ta grille sur la tablette.", "Sois honnête : compare-toi à ce qui est attendu.", "Note un conseil pour la prochaine course."],
+    "eval": ["Cours selon ton projet.", "Les observateurs relèvent tes plots ou tes temps.", "Remplis ensuite ta grille d'évaluation."]
+};
+function itemHow(id) {
+    if (ITEM_HOW[id])
+        return ITEM_HOW[id];
+    if (/^(frac|loups|kart|aventuriers|model:)/.test(id))
+        return ["Jeu par équipes : suis la fiche du jeu.", "Écoute les annonces de la tablette.", "Respecte ton allure et les règles du jeu."];
+    return [];
+}
+function courseWork(c) {
+    const L = [], per = c.periods || [];
+    if (c.type === "dist")
+        per.forEach((q, j) => L.push(`Fraction ${j + 1} : ${q.dist} m`));
+    else
+        per.forEach((q, j) => L.push(`Période ${j + 1} : ${noEmo(durLabel(q.dur))}`));
+    const r = noEmo(restLbl(c)).replace(/^\s*·\s*/, "");
+    if (r && per.length > 1)
+        L.push("Récupération : " + (/^récup\s*=\s*temps/i.test(r) ? "égale à ton temps de course" : r.replace(/^récup\.?\s*/i, "").replace(/= course/g, "égale au temps de course")));
+    return L;
+}
+function buildPosterPdf(i) {
+    const plan = cyclePlan(), p = plan[i], k = cls(), doc = new PDFDoc(), M = 16, CW = 178, BOTTOM = 276;
+    doc.addJpeg("Logo", Uint8Array.from(atob(LOGO_B64), ch => ch.charCodeAt(0)), 440, 440);
+    const dateTxt = p.date ? p.date.split("-").reverse().join("/") : "";
+    const pils = p.pil.map(id => CY().piliers.find(q => q.id === id)).filter(Boolean);
+    const conts = [].concat(...pils.map(q => q.cont || []));
+    const head = (title, sub) => {
+        doc.addPage();
+        doc.fill(PC.lane).rect(0, 0, 210, 40, "F");
+        doc.fill(PC.orange).rect(0, 40, 210, 2.4, "F");
+        doc.fill("#ffffff").rrect(M - 1, 5, 30, 30, 6, "F");
+        doc.image("Logo", M + 0.5, 6.5, 27, 27);
+        doc.text(title, M + 34, 20, { size: 30, bold: true, color: "#ffffff", max: 144 });
+        doc.text(sub, M + 34, 31, { size: 14, color: "#dbe9fb", max: 144 });
+        return 58;
+    };
+    const lines = (y, arr, size, bold, color) => {
+        const lh = size * 0.46;
+        arr.forEach(t => doc.wrap(t, CW - 10, size, bold).forEach((w, j) => {
+            if (y > BOTTOM) {
+                doc.addPage();
+                y = 24;
+            }
+            doc.text(w, M + (j ? 10 : 2), y, { size, bold: !!bold, color });
+            y += lh;
+        }));
+        return y;
+    };
+    const block = (y, label, arr, size, bold) => {
+        if (y > BOTTOM - 30) {
+            doc.addPage();
+            y = 24;
+        }
+        doc.fill(PC.orange).rect(M, y - 6, 3, 8, "F");
+        doc.text(label, M + 6, y, { size: 20, bold: true, color: PC.lane });
+        return lines(y + size * 0.5 + 4, arr, size, bold) + 8;
+    };
+    /* Page 1 : déroulé de la séance */
+    let y = head(`Séance ${i + 1}`, `${k.name}${dateTxt ? " · " + dateTxt : ""} · CA1 Demi-fond`);
+    if (p.title)
+        y = lines(y, [noEmo(p.title)], 26, true, PC.ink) + 8;
+    y = block(y, "Au programme", p.items.map((id, j) => `${j + 1}. ${noEmo(progLabel(id))}`), 24, true);
+    if (conts.length)
+        y = block(y, "Ce que j'apprends", conts.map(t => "• " + noEmo(t)), 20, false);
+    else if (pils.length)
+        y = block(y, "Piliers travaillés", pils.map(q => "• " + noEmo(q.name)), 20, false);
+    /* Une fiche par exercice */
+    p.items.forEach((id, j) => {
+        const c = id.startsWith("course:") ? S.settings.courses.find(x => "course:" + x.id === id) : null;
+        let yy = head(`${j + 1}. ${noEmo(c ? c.name : progLabel(id).split(" · ")[0])}`, c ? noEmo(courseSummary(c)) : (noEmo(progLabel(id).split(" · ")[1] || "") || `Séance ${i + 1}`));
+        const work = c ? courseWork(c) : itemHow(id);
+        if (work.length)
+            yy = block(yy, "Le travail à faire", work, 32, true);
+        if (c)
+            yy = block(yy, "Mon repère", ["Je respecte mon contrat (plots ou temps) noté sur la tablette."], 22, false);
+        if (conts.length)
+            yy = block(yy, "Ce que j'apprends", conts.map(t => "• " + noEmo(t)), 20, false);
+    });
+    const N = doc.pages.length;
+    doc.pages.forEach((c, n) => { doc.c = c; doc.stroke(PC.orange).lw(0.6).line(M, 284, 194, 284); doc.text(`N'EPS numérique · CA1 Demi-fond · ${k.name} · séance ${i + 1}`, M, 290, { size: 9, color: PC.muted }); doc.text(`${n + 1} / ${N}`, 194, 290, { size: 9, color: PC.muted, align: "right" }); });
+    return doc.blob(`Affiches séance ${i + 1}`);
+}
+function cahierText(i) {
+    const plan = cyclePlan(), p = plan[i], nx = plan[i + 1];
+    const d = x => x ? x.split("-").reverse().join("/") : "";
+    const items = x => x.items.map(id => noEmo(progLabel(id))).join(" ; ");
+    const pils = x => x.pil.map(id => CY().piliers.find(q => q.id === id)).filter(Boolean);
+    const out = [];
+    out.push(`EPS · Demi-fond · Séance ${i + 1}${p.date ? " du " + d(p.date) : ""}${p.title ? " : " + p.title : ""}`);
+    if (p.items.length)
+        out.push("Au programme : " + items(p) + ".");
+    const P = pils(p);
+    if (P.length)
+        out.push("Piliers travaillés : " + P.map(q => q.name).join(", ") + ".");
+    const C = [].concat(...P.map(q => q.cont || []));
+    if (C.length)
+        out.push("Ce que j'apprends :\n" + C.map(t => "- " + t).join("\n"));
+    if (nx) {
+        out.push("");
+        out.push(`Prochaine séance : séance ${i + 2}${nx.date ? " du " + d(nx.date) : ""}${nx.title ? ", " + nx.title : ""}.`);
+        if (nx.items.length)
+            out.push("Au programme : " + items(nx) + ".");
+    }
+    out.push("");
+    out.push("À prévoir : tenue de sport, chaussures de course lacées, gourde.");
+    return out.join("\n");
+}
+function showCahier(i) {
+    modal(`<h2>📋 Texte pour le cahier de texte · Séance ${i + 1}</h2>
+    <p class="hint">Texte construit d'après la séquence, les piliers et leurs contenus d'enseignement. Vous pouvez le modifier avant de le copier.</p>
+    <textarea id="copyArea" style="min-height:240px">${esc(cahierText(i))}</textarea>
+    <div class="row" style="justify-content:flex-end"><button class="btn" data-action="modalClose">Fermer</button><button class="btn primary" data-action="copyArea">Copier</button></div>`);
+}
 function buildCyclePdf() {
     const plan = cyclePlan(), k = cls(), doc = new PDFDoc(), M = 14, CW = 182, BOTTOM = 280;
     doc.addJpeg("Logo", Uint8Array.from(atob(LOGO_B64), ch => ch.charCodeAt(0)), 440, 440);
@@ -19387,8 +19530,20 @@ function renderSeance() {
   </section>
 `
     };
-    blocks.courses = gameModelsPanel(locked) + blocks.courses;
+    blocks.courses = gameModelsPanel(locked) + blocks.courses + courseModelsPanel(locked);
     $("#main").innerHTML = sectHeader() + (blocks[ui.sub] || blocks.piste);
+}
+/* Modèles de course : enregistrer une course pour la réutiliser (autre classe, autre cycle) */
+const CM = () => (S.settings.courseModels = S.settings.courseModels || []);
+function courseModelsPanel(locked) {
+    const L = CM();
+    return `  <section class="panel">
+    <div class="row between"><h2>📁 Modèles de course</h2><button class="btn small primary" data-action="cmSave">💾 Enregistrer « ${esc(course().name)} » comme modèle</button></div>
+    <p class="hint">Un modèle garde tous les réglages de la course : périodes ou fractions, récupération, départs, soucoupes, pénalités et projet de l'élève. Il sert à recréer la course en un geste.</p>
+    ${L.length ? `<div class="tablewrap"><table><thead><tr><th>Modèle</th><th>Format</th><th></th></tr></thead><tbody>
+      ${L.map(m => `<tr><td><b>${esc(m.name)}</b></td><td>${esc(courseSummary(m.course))}</td><td class="r" style="white-space:nowrap"><button class="btn small lane" data-action="cmUse" data-id="${m.id}" ${locked ? "disabled" : ""}>＋ Créer la course</button> <button class="btn small ghost danger" data-action="cmDel" data-id="${m.id}" aria-label="Supprimer le modèle">🗑</button></td></tr>`).join("")}
+    </tbody></table></div>` : `<p class="hint">Aucun modèle pour l'instant.</p>`}
+  </section>`;
 }
 function trackInfoChip() {
     const st = S.settings, L = st.trackLen, d = st.plotDist, n = L / d;
@@ -20073,6 +20228,7 @@ function archive() {
     cs.slice().reverse().forEach(c => withCourse(c.id, () => {
         const snap = JSON.parse(JSON.stringify(S.settings));
         delete snap.courses;
+        delete snap.courseModels;
         snap.periods = JSON.parse(JSON.stringify(c.periods));
         snap.rest = c.rest;
         snap.type = c.type || "time";
@@ -22550,7 +22706,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "5.4.1", date: "2 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "5.5", date: "2 décembre 2026" };
 function showAbout() {
     modal(`<h2>ⓘ À propos</h2>
     <p><b>${esc(APP_INFO.name)}</b><br>Version ${esc(APP_INFO.version)} · ${esc(APP_INFO.date)}</p>
@@ -25328,6 +25484,66 @@ document.addEventListener("click", e => {
             toast("✓ Course créée : " + m.name);
             break;
         }
+        case "cmSave": {
+            const c = course();
+            promptBox("Enregistrer comme modèle", "Nom du modèle", c.name, v => {
+                v = v.trim();
+                if (!v)
+                    return;
+                const m = JSON.parse(JSON.stringify(c));
+                delete m.id;
+                delete m.bac;
+                delete m.game;
+                CM().push({ id: uid(), name: v, course: m });
+                persist();
+                render();
+                toast("✓ Modèle « " + v + " » enregistré");
+            });
+            break;
+        }
+        case "cmUse": {
+            const m = CM().find(x => x.id === el.dataset.id);
+            if (!m)
+                break;
+            const n = JSON.parse(JSON.stringify(m.course));
+            n.id = uid();
+            let name = m.name, k = 2;
+            while (S.settings.courses.some(c => c.name === name))
+                name = m.name + " (" + (k++) + ")";
+            n.name = name;
+            S.settings.courses.push(n);
+            S.currentCourseId = n.id;
+            persist();
+            render();
+            toast("« " + name + " » créée à partir du modèle.");
+            break;
+        }
+        case "cmDel": {
+            const m = CM().find(x => x.id === el.dataset.id);
+            if (!m)
+                break;
+            confirmBox("Supprimer le modèle", "Supprimer le modèle « " + m.name + " » ? Les courses déjà créées sont conservées.", "Supprimer", () => { S.settings.courseModels = CM().filter(x => x.id !== m.id); persist(); render(); });
+            break;
+        }
+        case "pilContEx": {
+            const p = CY().piliers.find(x => x.id === el.dataset.id);
+            if (!p)
+                break;
+            p.cont = p.cont || [];
+            (PIL_CONT[p.id] || []).forEach(t => { if (!p.cont.includes(t))
+                p.cont.push(t); });
+            persist();
+            render();
+            break;
+        }
+        case "pgPoster": {
+            const i = +el.dataset.i;
+            download(`affiches_S${i + 1}_${cls().name.replace(/\W+/g, "-")}.pdf`, buildPosterPdf(i));
+            break;
+        }
+        case "pgCahier":
+            showCahier(+el.dataset.i);
+            break;
         case "courseAdd": {
             const c = course();
             const n = { id: uid(), name: "Course " + (S.settings.courses.length + 1), periods: c.periods.map(p => (Object.assign({}, p))), rest: c.rest };
@@ -26098,6 +26314,12 @@ document.addEventListener("change", e => {
         }
         if (d.k === "crit")
             p.crit = t.value.split("\n").map(x => x.trim()).filter(Boolean);
+        else if (d.k === "cont") {
+            p.cont = t.value.split("\n").map(x => x.trim()).filter(Boolean);
+            const w = $("#contWarn-" + p.id);
+            if (w)
+                w.innerHTML = contWarnHtml(p);
+        }
         else if (d.k === "d")
             p.desc[+d.i] = t.value.trim();
         else if (d.k === "name")
