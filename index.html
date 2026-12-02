@@ -595,6 +595,7 @@ body.minus .st-half{color:var(--bad)}
 .st-side>button{-webkit-flex:1 1 0;flex:1 1 0;margin:0 0 3px!important;min-height:0}
 .st-side .st-souc{grid-column:auto!important;margin:0 0 3px!important;padding:1px 4px}
 .st-lap{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;border:2px solid var(--navy);background:var(--lane-soft);color:var(--navy);border-radius:10px;padding:1px 5px;line-height:1}
+.st-plot{border-color:var(--good);background:var(--good-soft);color:var(--good)}
 .st-lap b{font-size:15px}.st-lap span{font-size:10px;font-weight:800}body.minus .st-lap{border-color:var(--bad);background:#FEE2E2;color:var(--bad)}
 .st-side .st-souc span{font-size:11px}.st-side .st-souc b{font-size:12px}
 .st-tools button{min-height:22px;font-size:11px;padding:0 2px}.st-tools{padding:1px 3px!important}
@@ -789,11 +790,38 @@ body.animer .dk-leg2,body.animer .dk-legend,body.animer .dk-cap{display:none}
 .dk-tools{padding:4px 6px!important}.dk-tools .btn,.dk-tools .seg button{min-height:34px!important;font-size:14px!important;padding:3px 9px!important}.dk-tools .row{margin:0}
 body.animer .stile .st-main,body.animer #main .seg button,body.animer #main .btn{min-height:56px}
 body.animer #main .seg button,body.animer #main .btn{font-size:18px}
-/* Fort contraste : fond blanc, texte noir, bordures épaisses */
-body.hc{--bg:#FFFFFF;--surface-2:#FFFFFF;--ink:#000000;--muted:#1F1F1F;--line:#000000;--lane:#003C80;--navy:#002A5C;background:#fff;color:#000}
-body.hc .panel,body.hc .card,body.hc .stile,body.hc .btn,body.hc input,body.hc select,body.hc textarea,body.hc .seg button{border-color:#000!important;border-width:3px}
+/* ===== Apparence « Clair et sportif » (piste A, v6.0) : bordures fines, plus d'air, tailles homogènes ===== */
+:root{--bg:#F4F8FC;--line:#D3DDEA;--ink:#0B2545;--muted:#4F5B70}
+#topbar{border-bottom-width:4px}
+h2{font-size:21px;font-weight:800}h3{font-weight:800}
+.panel,.card{border-width:1.5px;border-radius:14px;box-shadow:0 1px 2px rgba(11,37,69,.06)}
+.card.strong{border-color:var(--navy)}
+.btn{border-width:1.5px;border-radius:10px;min-height:46px;font-size:16px}
+.seg{border-width:1.5px;border-radius:10px}.seg button{border-left-width:1.5px}
+.tab{border-width:1.5px;border-radius:10px;min-height:44px;font-size:15px}
+input[type=text],input[type=number],input[type=search],input[type=password],select,textarea{border-width:1.5px;border-color:#9FB0C6;border-radius:10px}
+input:focus,textarea:focus,select:focus{outline-width:3px}
+.class-chip{border-width:1.5px;border-radius:12px;min-height:48px;font-size:17px}
+.pm-btn{border-width:1.5px;border-color:var(--line);border-radius:16px;box-shadow:0 1px 3px rgba(11,37,69,.08)}
+.home-btn{border-radius:16px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.home-lesson,.ep-lesson,.ep-step,.ep-case,.animer-head{border-width:1.5px}
+.ep-lesson,.ep-step,.animer-head{border-color:var(--line)}
+.modal{border-width:2px;border-radius:16px}.modal-x{border-width:1.5px}
+.dock{border-width:1.5px;border-color:var(--line);box-shadow:0 4px 16px rgba(11,37,69,.10)}
+.stile{border-width:2px;border-left-width:8px;border-radius:12px}
+.help-btn{border-width:1.5px}
+/* ===== Fort contraste « Terrain » (piste B) : noir, blanc, jaune, bordures épaisses ===== */
+body.hc{--bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#FFFFFF;--ink:#000000;--muted:#1F1F1F;--line:#000000;--lane:#000000;--navy:#000000;--blue:#000000;--orange:#FFC400;--accent:#FFC400;--lane-soft:#FFF4C2;--good:#146C2E;--warn:#8A4B00;--bad:#B00020;background:#fff;color:#000}
+body.hc #topbar{background:#000;border-bottom:6px solid #FFC400}
+body.hc .panel,body.hc .card,body.hc .stile,body.hc .btn,body.hc input,body.hc select,body.hc textarea,body.hc .seg,body.hc .tab,body.hc .pm-btn,body.hc .class-chip,body.hc .dock,body.hc .modal,body.hc .ep-lesson,body.hc .ep-step,body.hc .ep-case,body.hc .animer-head,body.hc .home-lesson{border-color:#000!important;border-width:3px;box-shadow:none}
+body.hc .stile{border-left-width:10px}
+body.hc .seg button{border-color:#000!important;border-left-width:3px}
+body.hc .btn.primary,body.hc .btn.lane,body.hc .tab.on,body.hc .seg button[aria-pressed="true"],body.hc .ep-case.on{background:#000!important;color:#fff!important}
+body.hc .btn.orange,body.hc .pm-btn .step,body.hc .ep-n{background:#FFC400!important;color:#000!important;border-color:#000}
+body.hc .st-count,body.hc .time{font-weight:900}
 body.hc .hint,body.hc small,body.hc .st-sub{color:#000!important;font-weight:700}
 body.hc .chip{border-width:2px;color:#000!important}
+body.hc .home-btn{border:3px solid #000}
 .ep-bar{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;margin:6px 0}.ep-bar span{background:var(--lane-soft);color:var(--ink);border:2px solid var(--navy);border-radius:999px;padding:4px 14px;margin:0 4px;font-weight:900}
 .ep-lesson{background:var(--surface);border:3px solid var(--navy);border-radius:18px;padding:12px 16px;width:100%;max-width:900px;box-sizing:border-box;text-align:left}
 .ep-lesson .big{font-size:22px;font-weight:900;color:var(--lane)}.ep-lesson ol{margin:6px 0 6px 24px;padding:0}.ep-lesson li{font-size:18px;font-weight:800;color:var(--ink);margin:3px 0}
@@ -891,7 +919,7 @@ body.lay-cards .panel>h3{padding:8px 12px;border-radius:10px;background:var(--la
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT · Romain CHAUVIRE · Quentin DELISLE">E. <b>BIDAULT</b> · R. <b>CHAUVIRE</b> · Q. <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 5.9 · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 6.0 · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -14457,7 +14485,7 @@ function trackPeriod() {
     return 0;
 }
 /* Compteurs affichés sur les tuiles : tours (selon la piste), plots, soucoupes — au choix de l'enseignant */
-const CNT = () => Object.assign({ tours: true, plots: true, souc: true, lapBtn: true, per: false, pens: true }, S.settings.cntShow || {});
+const CNT = () => Object.assign({ tours: true, plots: true, souc: false, lapBtn: true, plotBtn: true, per: false, pens: true }, S.settings.cntShow || {});
 const lapPlots = () => { const L = S.settings.trackLen || 200, d = S.settings.plotDist || 50; return Math.round(L / d * 2) / 2; };
 const soucShow = c => souOn(c) && CNT().souc;
 /* Piste : les périodes enchaînées sans récupération se cumulent (réglage de la course : auto, toujours, jamais) */
@@ -14498,7 +14526,7 @@ function cntModal() {
     const o = CNT(), ck = (k, l) => `<label class="ck"><input type="checkbox" data-cnt="${k}" ${o[k] ? "checked" : ""}> ${l}</label>`;
     modal(`<h2>👁 Compteurs affichés</h2><p class="hint">Choisissez ce qui apparaît sur les tuiles et dans la liste de la leçon du jour, pour chaque élève.</p>
     <h3>Compteurs</h3><div class="ck-list" style="flex-direction:column">${ck("tours", `🔁 Tours (piste de ${S.settings.trackLen || 200} m${S.settings.trackMode === "couloir" ? ", couloir" : ""})`)}${ck("plots", `📍 Plots (un tous les ${S.settings.plotDist} m)`)}</div>
-    <h3>Boutons de la tuile</h3><div class="ck-list" style="flex-direction:column">${ck("lapBtn", `➕ Bouton « +1 tour » (${fp(lapPlots())} plots)`)}${souOn() ? ck("souc", "🥏 Bouton soucoupe (+½ plot)") : ""}${penOn() ? ck("pens", "⚠️ Pénalités (marche, arrêt, rythme)") : ""}${ck("per", "Plots des autres périodes sous la tuile")}</div>
+    <h3>Boutons de la tuile</h3><div class="ck-list" style="flex-direction:column">${ck("lapBtn", `➕ Bouton « +1 tour » (${fp(lapPlots())} plots)`)}${ck("plotBtn", "➕ Bouton « +1 plot » (toucher la tuile ajoute aussi un plot)")}${souOn() ? ck("souc", "🥏 Bouton « +½ soucoupe » (en option)") : ""}${penOn() ? ck("pens", "⚠️ Pénalités (marche, arrêt, rythme)") : ""}${ck("per", "Plots des autres périodes sous la tuile")}</div>
     <p class="hint">Les tours tiennent compte des périodes enchaînées sans récupération (réglage « Position sur la piste » de la course).</p>
     <div class="row" style="justify-content:flex-end"><button class="btn primary" data-action="modalClose">Fermer</button></div>`);
 }
@@ -20122,6 +20150,7 @@ function inRunPhase() { if (isDist())
     return false; const c = race().chrono; if (c.status !== "running" && c.status !== "paused")
     return false; const L = locate(elapsed()); return !!(L.seg && L.seg.type === "run"); }
 function entryPeriod() { const n = P().length; return (ui.entryP != null && ui.entryP < n) ? ui.entryP : activePeriod(); }
+function plotBtn(sid, p) { return `<button class="st-lap st-plot" data-action="cell" data-sid="${sid}" data-p="${p}" aria-label="${ui.minus ? "Retirer" : "Ajouter"} un plot"><b>${ui.minus ? "−" : "+"}1</b><span>plot</span></button>`; }
 function lapBtn(sid, p) { return `<button class="st-lap" data-action="lapAdd" data-sid="${sid}" data-p="${p}" aria-label="${ui.minus ? "Retirer" : "Ajouter"} un tour"><b>${ui.minus ? "−" : "+"}1</b><span>tour</span></button>`; }
 function soucBtn(sid, p, inRow) { return `<button class="st-souc${inRow ? " in-row" : ""}" data-action="half" data-sid="${sid}" data-p="${p}" title="Soucoupe : demi-distance" aria-label="${ui.minus ? "Retirer" : "Ajouter"} une soucoupe (demi-distance)"><span>🥏</span><b>${ui.minus ? "−" : "+"}½</b></button>`; }
 function flagBtns(sid, p, small) {
@@ -20175,7 +20204,7 @@ function tileHtml(s, p) {
     const cnt = countsOf(s.id), e = evalCurrent(s), sc = S.settings.scoring, d = S.settings.plotDist, c = race().chrono, ap = activePeriod();
     const pp = e.perP[p], col = cellStatus(s, e, p), lap = cntSub(s.id, p, true);
     const live = p === ap && inRunPhase();
-    const side = (CNT().lapBtn ? lapBtn(s.id, p) : "") + (soucShow() ? soucBtn(s.id, p) : "");
+    const side = (CNT().lapBtn ? lapBtn(s.id, p) : "") + (CNT().plotBtn ? plotBtn(s.id, p) : "") + (soucShow() ? soucBtn(s.id, p) : "");
     return `<div class="stile ${col}${live && !col ? " live" : ""}${side ? " has-souc" : ""}" id="tile-${s.id}" style="--tc:${teamColor(s.equipe)}">
     ${side ? `<div class="st-side">${side}</div>` : ""}
     <button class="st-main" data-action="cell" data-sid="${s.id}" data-p="${p}" title="${esc(s.prenom + " " + s.nom)}${s.equipe ? " · " + esc(s.equipe) : ""}" aria-label="${esc(s.prenom)} ${esc(s.nom)}, période ${p + 1} : ${fp(cnt[p])} plots. Ajouter un plot">
@@ -23055,7 +23084,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "5.9", date: "2 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "6.0", date: "2 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
