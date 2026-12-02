@@ -1,5 +1,7 @@
 # CA1 Demi-fond – N'EPS numérique
 
+Version 5.8 (2 décembre 2026) : nouveau menu enseignant (1 Élèves et projets, 2 Contexte d'enseignement, 3 Piliers & maîtrise, 4 Leçon du jour, puis Tests VMA, Jeux, Résultats et bilans, Tablettes élèves), forme du jour en bouton dans les contrats, « même % partout », bouton « +1 tour » sur les tuiles et options d'affichage corrigées, outils du mode Animer réduits sous la piste, temps des tests affiché sur le chrono, piste du demi-Cooper d'après les tours et les plots, croix de fermeture sur toutes les fenêtres, partage d'une classe avec un collègue (fusion dans les deux sens), panneau chrono réductible, tutoriel d'installation à la première ouverture (et dans Aide).
+
 Version 5.7 (2 décembre 2026) : accueil élève en trois temps (avant, pendant, après la course), « Ce que j'apprends aujourd'hui » avec les contenus d'enseignement des piliers de la séance et lecture à voix haute, contenus rappelés dans les grilles d'auto et de co-évaluation, bouton Aa de lecture facilitée. Les contenus partent vers les tablettes élèves avec le QR de la séance.
 
 Version 5.6.1 (2 décembre 2026) : mode Animer revu (seule la course en cours, tuiles sur tout l'écran, +1 / −1 et périodes sous la piste), piste affichée seulement en mode Animer côté enseignant, initiales des prénoms dans la signature, bouton « À propos » dans le menu enseignant, réglages d'affichage corrigés.
@@ -45,7 +47,7 @@ Conseils de lecture : QR à 30–40 cm, luminosité de l'écran au maximum. Les 
 En secours : « 📷 Photo du QR » (appareil photo de la tablette), ou « 📤 Partager en fichier » (AirDrop, Partage à proximité) puis « 📂 Importer un fichier ».
 
 ## Parcours enseignant
-L'espace enseignant est organisé en 8 étapes :
+L'espace enseignant est organisé en 8 étapes (avant la version 5.8 ; voir l'en-tête pour la nouvelle organisation) :
 1. **Préparer le cycle** : piste en anneau ou couloir aller-retour, classes et élèves (import CSV / Pronote, équipes équilibrées), piste et plots (longueur, espacement, soucoupes, emplacement du départ), courses et périodes, barème et pénalités, signaux sonores.
 2. **Projet de course** : tests VMA (demi-Cooper, VAMEVAL, « Bats tes perfs »), forme du jour (−10 %), VMA, contrats des élèves (choisis en % de VMA ou en plots, ou imposés), calculateur d'allure, table % VMA.
 3. **Tablettes élèves** : QR de la séance (classe ou équipe), récupération des saisies.

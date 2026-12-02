@@ -591,6 +591,14 @@ tr.zr-inf td{background:#F3E9E9}
 body.minus .st-half{color:var(--bad)}
 .fl.on{background:var(--bad);border-color:var(--bad);color:#fff}
 .flk{display:inline-block;border:2px solid var(--navy);color:var(--navy);font-weight:900;border-radius:4px;padding:0 4px;margin:0 3px 0 6px;font-size:11px}
+.st-side{grid-column:2!important;grid-row:1;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;margin:3px 3px 0 0;min-width:0}
+.st-side>button{-webkit-flex:1 1 0;flex:1 1 0;margin:0 0 3px!important;min-height:0}
+.st-side .st-souc{grid-column:auto!important;margin:0 0 3px!important;padding:1px 4px}
+.st-lap{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;border:2px solid var(--navy);background:var(--lane-soft);color:var(--navy);border-radius:10px;padding:1px 5px;line-height:1}
+.st-lap b{font-size:15px}.st-lap span{font-size:10px;font-weight:800}body.minus .st-lap{border-color:var(--bad);background:#FEE2E2;color:var(--bad)}
+.st-side .st-souc span{font-size:11px}.st-side .st-souc b{font-size:12px}
+.st-tools button{min-height:22px;font-size:11px;padding:0 2px}.st-tools{padding:1px 3px!important}
+.st-per[hidden]{display:none!important}
 .st-per{display:flex;gap:2px;justify-content:center;align-items:center;padding:0 3px 3px;flex-wrap:nowrap;overflow:hidden}
 .pchip{font-size:11px;font-weight:900;border-radius:5px;padding:0 4px;background:#fff;border:2px solid var(--line)}
 .pchip.cur{outline:2px solid var(--ink);outline-offset:-1px}
@@ -759,6 +767,10 @@ details summary{cursor:pointer;font-weight:600}
 .modal-bg{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(10,22,51,.6);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;z-index:200;padding:12px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .modal{background:#fff;border:4px solid var(--navy);border-radius:18px;padding:18px;max-width:640px;width:100%;display:grid;grid-gap:12px;gap:12px;max-height:90vh;max-height:calc(100% - 8px);overflow:auto;-webkit-overflow-scrolling:touch;margin:auto;-webkit-flex-shrink:0;flex-shrink:0}
 .modal.pin-modal{max-width:420px}
+.inst-ol{margin:4px 0 4px 22px;padding:0}.inst-ol li{font-size:17px;line-height:1.45;margin:6px 0}
+.modal-bg{cursor:pointer}.modal{cursor:auto;position:relative}
+.modal-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:3px solid var(--navy);background:#fff;color:var(--navy);font-size:20px;font-weight:900;line-height:1;z-index:2;cursor:pointer}
+.modal>h2:first-of-type{padding-right:48px}
 .help-btn{border:2px solid var(--line);background:var(--surface);color:var(--lane);border-radius:999px;font-size:13px;font-weight:800;padding:2px 10px;margin:4px 0;cursor:pointer}
 p.hint.hint-fold{display:none}p.hint.hint-fold.open{display:block}
 .ck-ul{list-style:none;margin:0;padding:0}.ck-li{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}.ck-li>*{margin-right:8px}
@@ -767,7 +779,12 @@ body.animer #signature,body.animer #app-version,body.animer #main .sect-head,bod
 .animer-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;-webkit-flex-wrap:wrap;flex-wrap:wrap;background:var(--surface);border:3px solid var(--navy);border-radius:16px;padding:8px 12px;margin-bottom:8px}
 .animer-head .ah-t{font-size:20px;color:var(--ink);margin-right:10px}.animer-head .btn{min-height:48px!important;font-size:16px!important}
 .dk-tools{padding:8px 10px}.dk-tools .row{-webkit-flex-wrap:wrap;flex-wrap:wrap}.no-flexgap .dk-tools .row>*{margin:3px}
-body.is-prof:not(.animer) .dk-track,body.is-prof:not(.animer) .dk-toggle{display:none}
+body.is-prof:not(.show-track) .dk-track{display:none}
+body:not(.v-course) .dock.min .watch,body:not(.v-course) .dock.min .timeline,body:not(.v-course) .dock.min .dk-course,body:not(.v-course) .dock.min .ctrls,body:not(.v-course) .dock.min .sub,body:not(.v-course) .dock.min .dk-tools{display:none}
+body:not(.v-course) .dock.min .dk-chrono .time{font-size:26px}body:not(.v-course) .dock.min{padding:4px 8px}
+@media (min-width:900px){body:not(.v-course) .dock.min{width:auto;min-width:170px}body.dock-mini.has-dock main{margin-right:0}}
+body.animer .dk-leg2,body.animer .dk-legend,body.animer .dk-cap{display:none}
+.dk-tools{padding:4px 6px!important}.dk-tools .btn,.dk-tools .seg button{min-height:34px!important;font-size:14px!important;padding:3px 9px!important}.dk-tools .row{margin:0}
 body.animer .stile .st-main,body.animer #main .seg button,body.animer #main .btn{min-height:56px}
 body.animer #main .seg button,body.animer #main .btn{font-size:18px}
 /* Fort contraste : fond blanc, texte noir, bordures épaisses */
@@ -865,7 +882,7 @@ body.lay-cards .panel>h3{padding:8px 12px;border-radius:10px;background:var(--la
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT · Romain CHAUVIRE · Quentin DELISLE">E. <b>BIDAULT</b> · R. <b>CHAUVIRE</b> · Q. <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 5.7 · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 5.8 · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -14431,7 +14448,9 @@ function trackPeriod() {
     return 0;
 }
 /* Compteurs affichés sur les tuiles : tours (selon la piste), plots, soucoupes — au choix de l'enseignant */
-const CNT = () => Object.assign({ tours: true, plots: true, souc: true }, S.settings.cntShow || {});
+const CNT = () => Object.assign({ tours: true, plots: true, souc: true, lapBtn: true, per: false, pens: true }, S.settings.cntShow || {});
+const lapPlots = () => { const L = S.settings.trackLen || 200, d = S.settings.plotDist || 50; return Math.round(L / d * 2) / 2; };
+const soucShow = c => souOn(c) && CNT().souc;
 /* Piste : les périodes enchaînées sans récupération se cumulent (réglage de la course : auto, toujours, jamais) */
 function cumStart(c, p) { c = c || course(); const m = c.trkCum || "auto"; if (m === "off")
     return p; let j = p; while (j > 0 && (m === "on" || (!(c.periods[j - 1] || {}).restRun && !(restAt(c, j - 1) > 0))))
@@ -14464,10 +14483,13 @@ function cntSub(sid, p, short) {
         parts.push(o.souc ? "🥏" : "½");
     return parts.join(" + ");
 }
+function cntRefresh() { if (ui.view === "course")
+    renderCourse(); }
 function cntModal() {
     const o = CNT(), ck = (k, l) => `<label class="ck"><input type="checkbox" data-cnt="${k}" ${o[k] ? "checked" : ""}> ${l}</label>`;
     modal(`<h2>👁 Compteurs affichés</h2><p class="hint">Choisissez ce qui apparaît sur les tuiles et dans la liste de la leçon du jour, pour chaque élève.</p>
-    <div class="ck-list" style="flex-direction:column">${ck("tours", `🔁 Tours (piste de ${S.settings.trackLen || 200} m${S.settings.trackMode === "couloir" ? ", couloir" : ""})`)}${ck("plots", `📍 Plots (un tous les ${S.settings.plotDist} m)`)}${ck("souc", "🥏 Soucoupes séparées des plots (sinon « ½ »)")}</div>
+    <h3>Compteurs</h3><div class="ck-list" style="flex-direction:column">${ck("tours", `🔁 Tours (piste de ${S.settings.trackLen || 200} m${S.settings.trackMode === "couloir" ? ", couloir" : ""})`)}${ck("plots", `📍 Plots (un tous les ${S.settings.plotDist} m)`)}</div>
+    <h3>Boutons de la tuile</h3><div class="ck-list" style="flex-direction:column">${ck("lapBtn", `➕ Bouton « +1 tour » (${fp(lapPlots())} plots)`)}${souOn() ? ck("souc", "🥏 Bouton soucoupe (+½ plot)") : ""}${penOn() ? ck("pens", "⚠️ Pénalités (marche, arrêt, rythme)") : ""}${ck("per", "Plots des autres périodes sous la tuile")}</div>
     <p class="hint">Les tours tiennent compte des périodes enchaînées sans récupération (réglage « Position sur la piste » de la course).</p>
     <div class="row" style="justify-content:flex-end"><button class="btn primary" data-action="modalClose">Fermer</button></div>`);
 }
@@ -14492,7 +14514,25 @@ function periodMarkers(p) {
         return { m: n * d, label: initials(s), color: teamColor(s.equipe), title: `${s.prenom} ${s.nom}${s.equipe ? " (" + s.equipe + ")" : ""} : ${fp(n)} plots${lapText(n * d) ? " = " + lapText(n * d) : ""}` };
     }).filter(Boolean);
 }
+/* Demi-Cooper : position de chaque élève d'après ses tours et ses plots */
+function coopDockHtml() {
+    const t = curTest(false), L = coopLap(), mk = [];
+    if (t)
+        Object.keys(t.res || {}).forEach(sid => {
+            const r = t.res[sid], s = cls().students.find(x => x.id === sid), tp = r && !r.ab ? coopTP(t, r) : null;
+            if (!s || !tp || !tp.d)
+                return;
+            const tr = Math.floor((tp.d + 1e-6) / L), rest = tp.d - tr * L;
+            mk.push({ m: tp.d, label: initials(s), color: teamColor(s.equipe), title: `${s.prenom} ${s.nom} : ${tr} tour${tr > 1 ? "s" : ""} + ${Math.round(rest)} m = ${Math.round(tp.d)} m` });
+        });
+    const best = mk.reduce((a, x) => Math.max(a, x.m), 0);
+    return `<div class="dk-pchips"><span class="dk-lbl">Piste · demi-Cooper</span></div>
+    ${trackSvg({ markers: mk, compact: true })}
+    <div class="dk-cap">${mk.length ? `${mk.length} élève${mk.length > 1 ? "s" : ""} placé${mk.length > 1 ? "s" : ""} d'après les tours et les plots · le plus loin : ${Math.floor(best / L)} tour${Math.floor(best / L) > 1 ? "s" : ""} + ${Math.round(best % L)} m` : "Comptez les tours et les plots : chaque élève apparaît sur la piste."}</div>`;
+}
 function dockTrackHtml() {
+    if (ui.view === "vma" && (ui.tProto || "cooper") === "cooper")
+        return coopDockHtml();
     if (isDist())
         return distDockHtml();
     const p = trackPeriod(), c = race().chrono, mk = periodMarkers(p);
@@ -14509,7 +14549,7 @@ function dockTrackHtml() {
 function updateDockTrack() { const t = $("#dkTrack"); if (t)
     t.innerHTML = dockTrackHtml(); }
 /* Sur tablette en portrait et téléphone, le panneau chrono + piste est réduit hors de la leçon du jour pour laisser la place aux réglages */
-const autoDockMin = () => innerWidth < 900 && ui.view !== "course";
+const autoDockMin = () => (innerWidth < 900 && ui.view !== "course") || (isProf() && ui.view === "echange");
 const dockIsMin = () => ui.dockMin || (autoDockMin() && !ui.dockOpen);
 function renderDock() { ui.dockCtx = true; try {
     return renderDock_();
@@ -14530,6 +14570,7 @@ function renderDock_() {
                         : `<button class="btn" data-action="chrono" data-a="reset">Remettre à zéro</button>${isProf() ? `<button class="btn lane" data-action="pilFromCourse">🧭 Piliers</button>` : ""}`;
     const dMin = dockIsMin();
     d.className = "dock" + (dMin ? " min" : "");
+    document.body.classList.toggle("dock-mini", dMin && ui.view !== "course");
     d.innerHTML = `
     <div class="dk-chrono" aria-live="polite">
       ${stopwatchSvg()}
@@ -14547,6 +14588,9 @@ function renderDock_() {
     if (ui.animer)
         animerTools();
     updateChronoDisplay();
+    { const rt = runningTest();
+        if (rt)
+            dockTestShow(rt[0], rt[1]); }
     document.documentElement.style.setProperty("--dh", d.offsetHeight + "px");
 }
 /* ---------- Rendu ---------- */
@@ -14560,6 +14604,19 @@ const SECT = {
     echange: { ico: "📲", t: "Tablettes élèves", tabs: [["qr", "📲 QR de la séance"], ["recup", "📥 Récupérer les saisies"]] },
     bilans: { ico: "📊", t: "Résultats et bilans", tabs: [["synthese", "📊 Synthèse de la course"], ["seance", "🏆 Toutes les courses"], ["historique", "🗂 Historique"], ["export", "📄 Fiches PDF, export & code"]] }
 };
+/* Sections du menu enseignant (v5.8) : un onglet peut ouvrir un autre écran (3e élément = vue) */
+SECT.s1 = { ico: "👥", t: "Élèves et projets", tabs: [["eleves", "👥 Classes & élèves", "prep"], ["contrats", "🎯 Contrats des élèves", "projet"], ["eleve", "🧒 Projet de l'élève", "projet"], ["calcul", "🧮 Calculateur d'allure", "projet"], ["table", "📈 Table % VMA", "projet"]] };
+SECT.s2 = { ico: "🏟", t: "Contexte d'enseignement", tabs: [["piste", "🏟 Piste & plots", "prep"], ["courses", "⏱ Courses & périodes", "prep"], ["points", "🏅 Barème & pénalités", "prep"], ["sons", "🔔 Signaux sonores", "prep"], ["prog", "🗓️ Séquence", "prep"]] };
+SECT.s3 = { ico: "🧭", t: "Piliers & maîtrise", tabs: [["cycle", "⚙️ Paramétrage du cycle", "prep"]].concat(SECT.piliers.tabs.map(t => [t[0], t[1], "piliers"])) };
+function sectOf(view, sub) {
+    if (view === "prep")
+        return sub === "eleves" ? "s1" : sub === "cycle" ? "s3" : "s2";
+    if (view === "projet")
+        return "s1";
+    if (view === "piliers")
+        return "s3";
+    return view;
+}
 /* Rôle de la tablette (modèle N'EPS) : enseignant (code) ou élève (scanner la séance, saisir, envoyer) */
 const isProf = () => S.role === "prof";
 const isEleve = () => S.role === "eleve";
@@ -14606,6 +14663,9 @@ function renderTop() {
     const T = { home: ["Demi-fond · CA1", isEleve() ? "Accueil élève" : "Mode enseignant"], menu: ["Espace enseignant", `${c.name} · ${courseSummary(c)}`], prep: ["Préparer le cycle", ""],
         projet: ["Projet de course", c.name], vma: ["Tests VMA", cls().name], exos: ["Jeux", dateFr(exDay())], evaluation: ["Évaluation de fin de cycle", ((_a = S.settings.cycle) === null || _a === void 0 ? void 0 : _a.name) || ""], piliers: ["Piliers & maîtrise", ((_c = S.settings.cycle) === null || _c === void 0 ? void 0 : _c.name) || ""], course: [`Leçon du jour · ${c.name}`, courseSummary(c)], bilans: ["Résultats et bilans", ""], echange: ["Tablettes élèves", ""],
         projetEl: ["Mon projet de course", course().name], evalgrid: ["Grille d'évaluation", (S.evalPend && S.evalPend.label) || ""], send: ["Envoyer mes saisies", "QR code à scanner par l'enseignant"], receive: ["Scanner la séance", "QR affiché par l'enseignant"] }[ui.view] || ["Demi-fond · CA1", ""];
+    { const SK = sectOf(ui.view, ui.sub);
+        if (/^s[123]$/.test(SK))
+            T[0] = SECT[SK].t; }
     $("#tb-main").textContent = T[0];
     $("#tb-sub").textContent = "🏫 " + cls().name + (isEleve() && Array.isArray(S.tabletSel) ? " · 🏃 " + S.tabletSel.length + " coureur(s)" : "") + (T[1] ? " · " + T[1] : "");
     $("#tbNav").innerHTML = !S.role ? ""
@@ -14631,18 +14691,18 @@ function teamChip() {
     return selLocked() ? `<span class="class-chip" title="La course a commencé : sélection verrouillée">🔒 ${S.tabletSel.length} coureur(s)</span>` : `<button class="class-chip" data-action="pickTeam">🏃 ${S.tabletSel.length} coureur(s) · changer</button>`;
 }
 function sectHeader() {
-    const P_ = SECT[ui.view];
+    const SK = sectOf(ui.view, ui.sub), P_ = SECT[SK] || SECT[ui.view];
     if (!P_)
         return "";
-    const showCourse = P_.course || (ui.view === "prep" && ui.sub === "courses") || (ui.view === "bilans" && ui.sub === "synthese");
+    const showCourse = ui.view === "projet" || (ui.view !== "prep" && ui.view !== "piliers" && P_.course) || (ui.view === "prep" && ui.sub === "courses") || (ui.view === "bilans" && ui.sub === "synthese");
     if (ui.view === "course")
         return `<div class="card strong compact sect-head inline">
       ${backBtn()}${isEleve() ? teamChip() + evalPendBtn() + pjBtn() : classPicker() + partChip()}${courseBar(false)}</div>${partPanel()}`;
-    const tabs = tabsFor(ui.view);
+    const tabs = /^s[123]$/.test(SK) ? P_.tabs : tabsFor(ui.view);
     return `<div class="btn-row">${backBtn()}</div>
     <div class="card strong compact sect-head"><h2>${P_.ico} ${P_.t}</h2>${isEleve() ? `<div class="class-chips left"><span class="class-chip on">🏫 ${esc(cls().name)}</span>${teamChip()}</div>` : classPicker()}
       ${showCourse ? `<h3>${ui.view === "prep" ? "Courses de la séance" : "Course"}</h3>${courseBar(ui.view === "prep")}` : ""}</div>
-    ${tabs.length ? `<div class="tabs" role="tablist">${tabs.map(([k, l]) => { const on = ui.sub === k || (k === "saisie" && ui.view === "piliers" && ["grille", "fiches"].includes(ui.sub)); return `<button class="tab ${on ? "on" : ""}" role="tab" aria-selected="${on}" data-action="go" data-view="${ui.view}" data-sub="${k}">${l}</button>`; }).join("")}</div>` : ""}
+    ${tabs.length ? `<div class="tabs" role="tablist">${tabs.map(([k, l, tv]) => { const vv = tv || ui.view, on = vv === ui.view && (ui.sub === k || (k === "saisie" && ui.view === "piliers" && ["grille", "fiches"].includes(ui.sub)) || (k === "contrats" && ui.view === "projet" && !ui.sub)); return `<button class="tab ${on ? "on" : ""}" role="tab" aria-selected="${on}" data-action="go" data-view="${vv}" data-sub="${k}">${l}</button>`; }).join("")}</div>` : ""}
     ${ui.view === "piliers" && ["saisie", "grille", "fiches"].includes(ui.sub) ? `<div class="seg wrap ev-sub" role="group" aria-label="Évaluation de fin de cycle">${[["saisie", "✍️ Évaluer les élèves"], ["grille", "📝 Grille d'évaluation"], ["fiches", "📄 Fiches familles"]].map(([k, l]) => `<button data-action="go" data-view="piliers" data-sub="${k}" aria-pressed="${ui.sub === k}">${l}</button>`).join("")}</div>` : ""}`;
 }
 function homeCard() {
@@ -14718,7 +14778,8 @@ function renderHomeEleve() {
         $("#main").innerHTML = `<div class="home">
     <img class="home-logo" src="${LOGO_SRC}" alt="N'EPS numérique – CA1 Demi-fond">
     <div class="home-lesson"><div class="big">Aucune séance</div><div style="font-weight:800">Scanne le QR de la séance affiché par ton enseignant.</div></div>
-    <div class="home-grid"><button class="home-btn scan" data-action="go" data-view="receive"><span class="ico">📷</span>Scanner la séance</button></div></div>`;
+    <div class="home-grid"><button class="home-btn scan" data-action="go" data-view="receive"><span class="ico">📷</span>Scanner la séance</button></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn small" data-action="about">ⓘ Aide · installer l'application</button></div></div>`;
         return;
     }
     const P_ = elevePiliers(), ev = today && EVC().mode !== "none";
@@ -14740,6 +14801,7 @@ function renderHomeEleve() {
     ${step("1", "Avant la course", avant)}
     ${step("2", "Pendant la course", pendant)}
     ${step("3", "Après la course", apres)}
+    <div class="btn-row" style="justify-content:center"><button class="btn small" data-action="about">ⓘ Aide · installer l'application</button></div>
   </div>`;
 }
 function appQRCard() {
@@ -14764,9 +14826,9 @@ function renderMenu() {
     const k = cls(), c = course(), done = S.settings.courses.filter(x => hasData(k, x.id)).length;
     $("#main").innerHTML = `<div class="card strong compact center"><div><b style="font-size:20px">🏫 ${esc(k.name)}</b> · ${esc(c.name)} · ${courseSummary(c)} · ${runners().length}/${k.students.length} coureur(s) · ${done} course(s) saisie(s)</div></div>
     <div class="pmenu">
-      <button class="pm-btn" data-action="go" data-view="prep"><span class="step">1</span><span class="ico">🛠</span>Préparer le cycle<small>Classes · piste ou couloir · courses · sons · piliers · séquence</small></button>
-      <button class="pm-btn ${lastSeance() ? "hot" : ""}" data-action="go" data-view="piliers"><span class="step">2</span><span class="ico">🧭</span>Piliers & maîtrise${lastSeance() ? ` <span class="chip warn">Dernière séance</span>` : ""}<small>Positionner · auto & co-évaluation · suivi · évaluation de fin de cycle · fiches familles</small></button>
-      <button class="pm-btn" data-action="go" data-view="projet"><span class="step">3</span><span class="ico">🎯</span>Projet de course<small>Forme du jour · contrats · projet de l'élève · calculateur d'allure · table % VMA</small></button>
+      <button class="pm-btn" data-action="go" data-view="prep" data-sub="eleves"><span class="step">1</span><span class="ico">👥</span>Élèves et projets<small>Classes & élèves · contrats et forme du jour · projet de l'élève · calculateur · table % VMA</small></button>
+      <button class="pm-btn" data-action="go" data-view="prep" data-sub="piste"><span class="step">2</span><span class="ico">🏟</span>Contexte d'enseignement<small>Piste & plots · courses & périodes · barème & pénalités · signaux sonores · séquence</small></button>
+      <button class="pm-btn ${lastSeance() ? "hot" : ""}" data-action="go" data-view="piliers"><span class="step">3</span><span class="ico">🧭</span>Piliers & maîtrise${lastSeance() ? ` <span class="chip warn">Dernière séance</span>` : ""}<small>Paramétrage du cycle · positionner · auto & co-évaluation · suivi · évaluation de fin de cycle</small></button>
       <button class="pm-btn" data-action="go" data-view="course"><span class="step">4</span><span class="ico">🏃</span>Leçon du jour<small>Chrono · saisie des plots · marche, arrêt, rythme</small></button>
       <button class="pm-btn" data-action="go" data-view="vma"><span class="step">5</span><span class="ico">⚡</span>Tests VMA<small>Demi-Cooper · VAMEVAL · Luc Léger · Gacon 45/15</small></button>
       <button class="pm-btn" data-action="go" data-view="exos"><span class="step">6</span><span class="ico">🎲</span>Jeux<small>Zombie Frac' · Gare aux loups · Run Express · Kart'Endurance</small></button>
@@ -14775,7 +14837,7 @@ function renderMenu() {
     </div>
     <div class="btn-row" style="justify-content:center"><button class="btn small" data-action="classNew">＋ Nouvelle classe</button><button class="btn small" data-action="lockProf">🔒 Verrouiller</button></div>
     ${appQRCard()}
-    <div class="btn-row" style="justify-content:center"><button class="btn small" data-action="about">ⓘ À propos · auteurs, version, affichage</button></div>`;
+    <div class="btn-row" style="justify-content:center"><button class="btn small" data-action="about">ⓘ Aide et À propos · installation, affichage, auteurs</button></div>`;
 }
 /* Jeux programmés dans la séquence à la date du jour → ajoutés automatiquement à la leçon du jour */
 function todayPlan() { const plan = CY().plan || []; return plan.find(p => p.date === todayKey()) || null; }
@@ -14984,6 +15046,8 @@ function foldHints() {
 function animerSync() {
     const on = !!ui.animer && ui.view === "course" && isProf();
     document.body.classList.toggle("animer", on);
+    document.body.classList.toggle("show-track", on || (ui.view === "vma" && (ui.tProto || "cooper") === "cooper"));
+    document.body.classList.toggle("v-course", ui.view === "course");
     document.body.classList.toggle("is-prof", isProf());
     if (on) {
         const u = $('#main [data-action="undo"]');
@@ -15764,6 +15828,8 @@ setInterval(() => {
                 sndWhistle(0, 0.5);
         }
         T.k = st.k;
+        if (key.indexOf("test-") === 0)
+            dockTestShow(key, st);
         const c = Math.ceil(st.left);
         if (!T.quiet && c !== T.c && c <= 3 && c > 0)
             sndTick();
@@ -15785,6 +15851,21 @@ setInterval(() => {
         }
     });
 }, 150);
+const TEST_LBL = { "test-cooper": "Demi-Cooper", "test-vameval": "VAMEVAL", "test-leger": "Luc Léger", "test-gacon": "Gacon 45/15" };
+function dockTestShow(key, st) {
+    const tEl = $("#chTime");
+    if (!tEl)
+        return;
+    tEl.textContent = mmss(st.left);
+    const ph = $("#chPhase"), dc = $("#dock .dk-course"), sb = $("#chSub");
+    if (ph)
+        ph.textContent = st.name;
+    if (dc)
+        dc.textContent = "Test · " + (TEST_LBL[key] || "VMA");
+    if (sb)
+        sb.textContent = "Temps total " + mmss(st.el);
+}
+function runningTest() { const k = Object.keys(XT).find(x => x.indexOf("test-") === 0 && XT[x].run && XT[x].phases); return k ? [k, xtState(XT[k])] : null; }
 function xtAction(key, a) {
     const T = xt(key);
     if (a === "go") {
@@ -19985,7 +20066,7 @@ function renderVma() {
                 const info = tgt != null
                     ? `<b>${fp(tgt)} plot${tgt > 1 ? "s" : ""}</b>${pct != null ? ` · ${Math.round(pct)} %` : ""}${tgt > 0 ? ` · 1 plot / ${fmt(p.dur / tgt, 1)} s` : ""}`
                     : "VMA manquante";
-                return `<td>${input}<div class="hint">${info}</div>${i === 0 && P().length > 1 && !imposed() && unitPl ? `<button class="btn small ghost" data-action="tplSame" data-sid="${s.id}" title="Même nombre de plots pour toutes les périodes">⇉ même nombre partout</button>` : ""}</td>`;
+                return `<td>${input}<div class="hint">${info}</div>${i === 0 && P().length > 1 && !imposed() && !unitPl ? `<button class="btn small ghost" data-action="tgSame" data-sid="${s.id}" title="Même % de VMA pour toutes les périodes">⇉ même % partout</button>` : ""}${i === 0 && P().length > 1 && !imposed() && unitPl ? `<button class="btn small ghost" data-action="tplSame" data-sid="${s.id}" title="Même nombre de plots pour toutes les périodes">⇉ même nombre partout</button>` : ""}</td>`;
             }).join("");
             return `<tr class="${s.runs === false ? "hint" : ""}"><td><strong>${esc(s.prenom)} ${esc(s.nom)}</strong>${s.equipe ? `<br><span class="chip">${esc(s.equipe)}</span>` : ""}</td>
           <td><input type="number" id="v2-${s.id}" data-field="vma" data-sid="${s.id}" value="${(_a = s.vma) !== null && _a !== void 0 ? _a : ""}" step="0.5" min="5" max="25" style="width:68px" aria-label="VMA ${esc(s.prenom)}"></td>${cells}
@@ -20021,7 +20102,7 @@ function renderVma() {
   </section>
 `
     };
-    $("#main").innerHTML = sectHeader() + ((ui.sub || "contrats") === "contrats" ? formePanel() : "") + (blocks[ui.sub] || blocks.contrats);
+    $("#main").innerHTML = sectHeader() + ((ui.sub || "contrats") === "contrats" ? `<div class="row" style="margin-bottom:8px"><button class="btn" data-action="formeOpen" title="Élèves en petite forme aujourd'hui : cibles à −10 % de VMA">😓 Forme du jour${formeList().length ? ` · <b>${formeList().length}</b> élève(s)` : ""}</button></div>` : "") + (blocks[ui.sub] || blocks.contrats);
 }
 /* Course */
 /* Vrai pendant qu'une période est réellement courue (pas en récupération) */
@@ -20029,6 +20110,7 @@ function inRunPhase() { if (isDist())
     return false; const c = race().chrono; if (c.status !== "running" && c.status !== "paused")
     return false; const L = locate(elapsed()); return !!(L.seg && L.seg.type === "run"); }
 function entryPeriod() { const n = P().length; return (ui.entryP != null && ui.entryP < n) ? ui.entryP : activePeriod(); }
+function lapBtn(sid, p) { return `<button class="st-lap" data-action="lapAdd" data-sid="${sid}" data-p="${p}" aria-label="${ui.minus ? "Retirer" : "Ajouter"} un tour"><b>${ui.minus ? "−" : "+"}1</b><span>tour</span></button>`; }
 function soucBtn(sid, p, inRow) { return `<button class="st-souc${inRow ? " in-row" : ""}" data-action="half" data-sid="${sid}" data-p="${p}" title="Soucoupe : demi-distance" aria-label="${ui.minus ? "Retirer" : "Ajouter"} une soucoupe (demi-distance)"><span>🥏</span><b>${ui.minus ? "−" : "+"}½</b></button>`; }
 function flagBtns(sid, p, small) {
     if (!penOn())
@@ -20081,15 +20163,16 @@ function tileHtml(s, p) {
     const cnt = countsOf(s.id), e = evalCurrent(s), sc = S.settings.scoring, d = S.settings.plotDist, c = race().chrono, ap = activePeriod();
     const pp = e.perP[p], col = cellStatus(s, e, p), lap = cntSub(s.id, p, true);
     const live = p === ap && inRunPhase();
-    return `<div class="stile ${col}${live && !col ? " live" : ""}${souOn() ? " has-souc" : ""}" id="tile-${s.id}" style="--tc:${teamColor(s.equipe)}">
-    ${souOn() ? soucBtn(s.id, p) : ""}
+    const side = (CNT().lapBtn ? lapBtn(s.id, p) : "") + (soucShow() ? soucBtn(s.id, p) : "");
+    return `<div class="stile ${col}${live && !col ? " live" : ""}${side ? " has-souc" : ""}" id="tile-${s.id}" style="--tc:${teamColor(s.equipe)}">
+    ${side ? `<div class="st-side">${side}</div>` : ""}
     <button class="st-main" data-action="cell" data-sid="${s.id}" data-p="${p}" title="${esc(s.prenom + " " + s.nom)}${s.equipe ? " · " + esc(s.equipe) : ""}" aria-label="${esc(s.prenom)} ${esc(s.nom)}, période ${p + 1} : ${fp(cnt[p])} plots. Ajouter un plot">
       <span class="st-name">${esc(s.prenom)}${s.nom ? " " + esc(s.nom[0]) + "." : ""}</span>
       <span class="st-count">${cntBig(cnt[p] || 0)}</span>
       <span class="st-sub">${pp.t != null && sc.contrat ? `contrat ${fp(pp.t)}` : ""}${lap ? `${pp.t != null && sc.contrat ? " · " : ""}${lap}` : ""}</span>
     </button>
-    ${penOn() ? `<div class="st-tools">${flagBtns(s.id, p)}</div>` : ""}
-    <div class="st-per">${P().map((x, i) => { const st = cellStatus(s, e, i); return `<span class="pchip ${st}${i === p ? " cur" : ""}" title="P${i + 1}">${fp(cnt[i])}</span>`; }).join("")}<span class="st-pts">${fmt(e.points, e.points % 1 ? 1 : 0)} pts${e.pen ? ` <em>−${fmt(e.pen, e.pen % 1 ? 1 : 0)}</em>` : ""}</span></div>
+    ${penOn() && CNT().pens ? `<div class="st-tools">${flagBtns(s.id, p)}</div>` : ""}
+    <div class="st-per" ${CNT().per ? "" : "hidden"}>${P().map((x, i) => { const st = cellStatus(s, e, i); return `<span class="pchip ${st}${i === p ? " cur" : ""}" title="P${i + 1}">${fp(cnt[i])}</span>`; }).join("")}<span class="st-pts">${fmt(e.points, e.points % 1 ? 1 : 0)} pts${e.pen ? ` <em>−${fmt(e.pen, e.pen % 1 ? 1 : 0)}</em>` : ""}</span></div>
   </div>`;
 }
 function fitTiles() {
@@ -20140,7 +20223,7 @@ function rowHtml(s, ap) {
         const cls2 = ["cell", i === ap && c.status !== "done" && !col ? "active" : "", col].join(" ");
         const lap = cntSub(s.id, i);
         return `<td class="p"><div class="pcell"><button class="${cls2}" id="cell-${s.id}-${i}" data-action="cell" data-sid="${s.id}" data-p="${i}" aria-label="${esc(s.prenom)} période ${i + 1} : ${fp(cnt[i])} plots. Ajouter un plot"><span class="c">${cntBig(cnt[i] || 0)}</span>${lap ? `<span class="lap">${lap}</span>` : ""}${pp.t != null && sc.contrat ? `<span class="t">contrat ${fp(pp.t)}</span>` : ""}</button>
-        ${souOn() ? soucBtn(s.id, i, true) : ""}${penOn() ? `<div class="st-tools">${flagBtns(s.id, i)}</div>` : ""}</div></td>`;
+        ${soucShow() ? soucBtn(s.id, i, true) : ""}${penOn() && CNT().pens ? `<div class="st-tools">${flagBtns(s.id, i)}</div>` : ""}</div></td>`;
     }).join("")}
     <td class="r"><span class="total">${fp(e.total)}<small>${e.meters} m</small>${lapText(e.meters, true) ? `<small>${lapText(e.meters, true)}</small>` : ""}</span></td>
     <td class="r"><span class="total">${fmt(e.points, e.points % 1 ? 1 : 0)}<small>pts${e.pen ? ` (−${fmt(e.pen, e.pen % 1 ? 1 : 0)})` : ""}</small></span></td></tr>`;
@@ -20428,6 +20511,75 @@ function backupInfo() {
     return days >= 7 ? `<span class="chip warn">Dernière sauvegarde : ${esc(d)} (il y a ${days} jours)</span>` : `<span class="chip good">Dernière sauvegarde : ${esc(d)}</span>`;
 }
 function backupDue() { return S.history.length > 0 && (!S.lastBackup || Date.now() - S.lastBackup >= 7 * 864e5); }
+/* Fusion des données d'un collègue : les saisies locales sont gardées, les données manquantes sont ajoutées */
+function deepFill(a, b) {
+    Object.keys(b).forEach(key => {
+        const va = a[key], vb = b[key];
+        if (va === undefined || va === null || va === "")
+            a[key] = JSON.parse(JSON.stringify(vb));
+        else if (Array.isArray(va) && Array.isArray(vb)) {
+            if (vb.length && vb.every(x => x && typeof x === "object" && !Array.isArray(x) && x.id))
+                vb.forEach(x => { const y = va.find(z => z && z.id === x.id); if (y)
+                    deepFill(y, x);
+                else
+                    va.push(JSON.parse(JSON.stringify(x))); });
+            else if (vb.every(x => typeof x === "string"))
+                vb.forEach(x => { if (va.indexOf(x) < 0)
+                    va.push(x); });
+            else
+                vb.forEach((x, i) => { if ((va[i] == null || va[i] === 0) && x != null)
+                    va[i] = JSON.parse(JSON.stringify(x));
+                else if (va[i] && x && typeof va[i] === "object" && typeof x === "object")
+                    deepFill(va[i], x); });
+        }
+        else if (va && vb && typeof va === "object" && typeof vb === "object" && !Array.isArray(va) && !Array.isArray(vb))
+            deepFill(va, vb);
+    });
+    return a;
+}
+function mergeShare(o) {
+    const norm = x => String(x || "").trim().toLowerCase();
+    const map = {};
+    (o.courses || []).forEach(rc => { const lc = S.settings.courses.find(c => c.id === rc.id) || S.settings.courses.find(c => norm(c.name) === norm(rc.name) && courseSummary(c) === courseSummary(rc));
+        if (lc)
+            map[rc.id] = lc.id;
+        else
+            S.settings.courses.push(JSON.parse(JSON.stringify(rc))); });
+    (o.piliers || []).forEach(rp => { if (!CY().piliers.some(q => q.id === rp.id))
+        CY().piliers.push(JSON.parse(JSON.stringify(rp))); });
+    let lk = S.classes.find(k => k.id === o.cls.id) || S.classes.find(k => norm(k.name) === norm(o.cls.name));
+    let added = 0;
+    if (lk) {
+        map[o.cls.id] = lk.id;
+        (o.cls.students || []).forEach(rs => { const ls = lk.students.find(x => x.id === rs.id) || lk.students.find(x => norm(x.nom) === norm(rs.nom) && norm(x.prenom) === norm(rs.prenom));
+            if (ls)
+                map[rs.id] = ls.id;
+            else
+                added++; });
+    }
+    let txt = JSON.stringify({ cls: o.cls, hist: o.hist || [] });
+    Object.keys(map).forEach(k => { if (map[k] !== k)
+        txt = txt.split('"' + k + '"').join('"' + map[k] + '"'); });
+    const R = JSON.parse(txt);
+    if (!lk) {
+        S.classes.push(R.cls);
+        added = (R.cls.students || []).length;
+        lk = R.cls;
+    }
+    else {
+        delete R.cls.id;
+        delete R.cls.name;
+        deepFill(lk, R.cls);
+    }
+    let hist = 0;
+    R.hist.forEach(h => { if (!S.history.some(x => x.id === h.id)) {
+        h.classId = lk.id;
+        S.history.push(h);
+        hist++;
+    } });
+    S.history.sort((x, y) => new Date(y.date) - new Date(x.date));
+    return { added, hist };
+}
 /* Historique */
 function renderExport() {
     const k = cls(), cs = S.settings.courses.filter(c => hasData(k, c.id));
@@ -20449,6 +20601,11 @@ function renderExport() {
     <p class="hint">Le code protège l'espace enseignant (0000 par défaut). Cette tablette est actuellement une <b>tablette enseignant</b>.</p>
     <div class="row" style="align-items:flex-end"><label class="f" for="newPin">Nouveau code (4 chiffres)<input type="password" inputmode="numeric" maxlength="4" id="newPin" style="max-width:160px" autocomplete="off"></label><button class="btn lane" data-action="setPin">Changer le code</button></div>
     <div class="btn-row"><button class="btn" data-action="toEleve">🧒 Passer en tablette élève</button><button class="btn" data-action="lockProf">🔒 Verrouiller l'espace enseignant</button></div>
+  </section>
+  <section class="card">
+    <h2>🤝 Partager avec un collègue (co-animation)</h2>
+    <p class="hint">Pour une classe en co-animation ou partagée : chacun envoie sa classe à l'autre, qui fusionne le fichier reçu. Les saisies déjà présentes sont gardées, seules les données manquantes sont ajoutées. Faites l'échange dans les deux sens pour que chacun ait toutes les données.</p>
+    <div class="btn-row"><button class="btn lane" data-action="shareOut">📤 Envoyer « ${esc(cls().name)} » à un collègue</button><label class="btn" for="shareFile">📂 Fusionner le fichier d'un collègue…</label><input type="file" id="shareFile" accept=".json,application/json" hidden></div>
   </section>
   <section class="card">
     <h2>💾 Sauvegarde & restauration</h2>
@@ -22886,7 +23043,39 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "5.7", date: "2 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "5.8", date: "2 décembre 2026" };
+/* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
+const isInstalled = () => { try {
+    return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
+}
+catch (e) {
+    return false;
+} };
+function showInstall(tab) {
+    const ua = navigator.userAgent || "", def = /iPad|iPhone|iPod|Macintosh/.test(ua) && "ontouchend" in document ? "ios" : /Android/i.test(ua) ? "android" : "pc";
+    const t = tab || ui.instTab || def;
+    ui.instTab = t;
+    const steps = {
+        ios: ["Ouvrez l'application dans <b>Safari</b>.", "Touchez le bouton <b>Partager</b> (carré avec une flèche vers le haut).", "Choisissez <b>« Sur l'écran d'accueil »</b>, puis <b>Ajouter</b>.", "Ouvrez ensuite l'application depuis son icône : elle fonctionne même sans connexion."],
+        android: ["Ouvrez l'application dans <b>Chrome</b>.", "Touchez le menu <b>⋮</b> en haut à droite.", "Choisissez <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.", "Ouvrez ensuite l'application depuis son icône : elle fonctionne même sans connexion."],
+        pc: ["Ouvrez l'application dans <b>Chrome</b> ou <b>Edge</b>.", "Cliquez sur l'icône <b>Installer</b> à droite de la barre d'adresse (écran avec une flèche ou ⊕).", "Sinon : menu <b>⋮</b> → <b>« Installer Demi-fond »</b> (ou « Applications » → « Installer ce site »).", "L'application s'ouvre dans sa propre fenêtre et fonctionne même sans connexion."]
+    }[t];
+    modal(`<h2>📲 Installer l'application</h2>
+    <p class="hint">Une fois installée, l'application s'ouvre comme une vraie application et fonctionne sans connexion. Les données restent sur l'appareil.</p>
+    <div class="seg wrap" role="group" aria-label="Appareil"><button data-action="instTab" data-v="ios" aria-pressed="${t === "ios"}">iPad · iPhone</button><button data-action="instTab" data-v="android" aria-pressed="${t === "android"}">Android</button><button data-action="instTab" data-v="pc" aria-pressed="${t === "pc"}">Ordinateur</button></div>
+    <ol class="inst-ol">${steps.map(x => `<li>${x}</li>`).join("")}</ol>
+    ${installEvt ? `<div class="btn-row"><button class="btn orange" data-action="install">📲 Installer maintenant</button></div>` : ""}
+    <div class="row" style="justify-content:flex-end"><button class="btn primary" data-action="instClose">J'ai compris</button></div>`, "inst-modal");
+}
+function maybeInstallTuto() {
+    if (S.installSeen || isInstalled() || !/^https?:/.test(location.protocol) || window.claude)
+        return;
+    setTimeout(() => { if (!$("#modalRoot .modal")) {
+        S.installSeen = true;
+        persist();
+        showInstall();
+    } }, 800);
+}
 function showAbout() {
     modal(`<h2 class="about-h">ⓘ À propos</h2>
     <p><b>${esc(APP_INFO.name)}</b><br>Version ${esc(APP_INFO.version)} · ${esc(APP_INFO.date)}</p>
@@ -22900,13 +23089,15 @@ function showAbout() {
     </ul>
     <h3>Données</h3>
     <p class="hint">Les données restent sur cette tablette et s'échangent par QR code. Dernière sauvegarde : <b>${S.lastBackup ? esc(new Date(S.lastBackup).toLocaleDateString("fr-FR")) : "aucune"}</b>.</p>
+    <h3>Aide</h3>
+    <div class="row"><button class="btn small" data-action="instOpen">📲 Installer l'application sur un smartphone, une tablette ou un ordinateur</button></div>
     <h3>Affichage</h3>
     <div class="row"><button class="btn small ${S.showHelp ? "primary" : ""}" data-action="helpAll" aria-pressed="${!!S.showHelp}">ⓘ Aides : ${S.showHelp ? "affichées en entier" : "repliées"}</button><button class="btn small ${S.hc ? "primary" : ""}" data-action="hcToggle" aria-pressed="${!!S.hc}">◐ Fort contraste : ${S.hc ? "activé" : "désactivé"}</button><button class="btn small ${S.easy ? "primary" : ""}" data-action="easyToggle" aria-pressed="${!!S.easy}">Aa Lecture facilitée : ${S.easy ? "activée" : "désactivée"}</button></div>
     <div class="row" style="justify-content:flex-end"><button class="btn primary" data-action="modalClose">Fermer</button></div>`);
 }
 /* ---------- Modales ---------- */
 function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3800); }
-function modal(html, cl) { $("#modalRoot").innerHTML = `<div class="modal-bg" data-action="modalBg"><div class="modal ${cl || ""}" role="dialog" aria-modal="true">${html}</div></div>`; const f = $("#modalRoot input,#modalRoot textarea,#modalRoot button.primary"); if (f)
+function modal(html, cl) { const x = /pin-modal/.test(cl || "") ? "" : `<button type="button" class="modal-x" data-action="modalClose" aria-label="Fermer">✕</button>`; $("#modalRoot").innerHTML = `<div class="modal-bg" data-action="modalBg"><div class="modal ${cl || ""}" role="dialog" aria-modal="true">${x}${html}</div></div>`; const f = $("#modalRoot input,#modalRoot textarea,#modalRoot button.primary"); if (f)
     f.focus(); }
 function closeModal() { $("#modalRoot").innerHTML = ""; }
 let modalCb = null;
@@ -23908,8 +24099,24 @@ document.addEventListener("click", e => {
             render();
             break;
         }
+        case "formeOpen":
+            modal(formePanel() + `<div class="row" style="justify-content:flex-end"><button class="btn primary" data-action="modalClose">Fermer</button></div>`, "forme-modal");
+            break;
+        case "tgSame": {
+            const sid = el.dataset.sid, T_ = race().targets, cur = T_[sid] && T_[sid][0] != null && T_[sid][0] !== "" ? +T_[sid][0] : P()[0].pct;
+            T_[sid] = P().map(() => cur);
+            if (race().plotTargets && race().plotTargets[sid])
+                delete race().plotTargets[sid];
+            persist();
+            renderVma();
+            toast(`${cur} % de VMA pour toutes les périodes.`);
+            break;
+        }
         case "formeT":
             toggleForme(el.dataset.sid);
+            if ($("#modalRoot .forme-modal")) {
+                modal(formePanel() + `<div class="row" style="justify-content:flex-end"><button class="btn primary" data-action="modalClose">Fermer</button></div>`, "forme-modal");
+            }
             {
                 const sy = scrollY;
                 render();
@@ -25130,6 +25337,9 @@ document.addEventListener("click", e => {
         case "half":
             addPlot(sid, +el.dataset.p, ui.minus ? -0.5 : 0.5);
             break;
+        case "lapAdd":
+            addPlot(sid, +el.dataset.p, (ui.minus ? -1 : 1) * lapPlots());
+            break;
         case "flag":
             toggleFlag(sid, +el.dataset.p, el.dataset.f);
             persist();
@@ -25666,6 +25876,17 @@ document.addEventListener("click", e => {
             toast("✓ Course créée : " + m.name);
             break;
         }
+        case "instOpen":
+            showInstall();
+            break;
+        case "instTab":
+            showInstall(el.dataset.v);
+            break;
+        case "instClose":
+            S.installSeen = true;
+            persist();
+            closeModal();
+            break;
         case "readLearn":
             readAloud("Ce que j'apprends aujourd'hui. " + elevePiliers().map(q => q.name + ". " + q.cont.join(". ")).join(". "));
             break;
@@ -25858,6 +26079,11 @@ document.addEventListener("click", e => {
             download(`demi-fond_${x.className.replace(/\W+/g, "-")}_${new Date(x.date).toISOString().slice(0, 10)}.csv`, toCsv(rows));
             break;
         }
+        case "shareOut": {
+            const k = cls(), pack = { kind: "neps-partage", app: "demi-fond", v: 1, at: Date.now(), cls: JSON.parse(JSON.stringify(k)), hist: S.history.filter(h => h.classId === k.id), courses: JSON.parse(JSON.stringify(S.settings.courses)), piliers: JSON.parse(JSON.stringify(CY().piliers)) };
+            download(`partage_${k.name.replace(/\W+/g, "-")}_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(pack));
+            break;
+        }
         case "exportJson":
             S.lastBackup = Date.now();
             persist();
@@ -25943,6 +26169,18 @@ document.addEventListener("change", e => {
     }
     if (t.id === "pktFile" && t.files[0]) {
         importPacketFile(t.files[0]);
+        t.value = "";
+        return;
+    }
+    if (t.id === "shareFile" && t.files && t.files[0]) {
+        const r = new FileReader();
+        r.onload = () => { let o = null; try {
+            o = JSON.parse(r.result);
+        }
+        catch (e) { } if (!o || o.kind !== "neps-partage" || !o.cls)
+            return toast("Ce fichier n'est pas un partage de classe de l'application Demi-fond.");
+        confirmBox("Fusionner les données d'un collègue", `Classe « ${o.cls.name} » (${(o.cls.students || []).length} élèves), envoyée le ${new Date(o.at).toLocaleDateString("fr-FR")}. Vos saisies sont gardées ; seules les données manquantes sont ajoutées.`, "Fusionner", () => { const R_ = mergeShare(o); persist(); render(); toast(`✓ Fusion faite : ${R_.added} élève(s) ajouté(s), ${R_.hist} séance(s) ajoutée(s) à l'historique.`); }); };
+        r.readAsText(t.files[0]);
         t.value = "";
         return;
     }
@@ -27058,6 +27296,10 @@ catch (e) { } document.removeEventListener("click", once); });
 load();
 $("#tbLogo").src = LOGO_SRC;
 render();
+try {
+    maybeInstallTuto();
+}
+catch (e) { }
 
 </script>
 </body>
