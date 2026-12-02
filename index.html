@@ -772,7 +772,7 @@ details summary{cursor:pointer;font-weight:600}
 .upd-bar>*{margin-right:8px}.upd-bar span{color:var(--ink);font-weight:700}
 .inst-ol{margin:4px 0 4px 22px;padding:0}.inst-ol li{font-size:17px;line-height:1.45;margin:6px 0}
 .modal-bg{cursor:pointer}.modal{cursor:auto;position:relative}
-.modal-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:3px solid var(--navy);background:#fff;color:var(--navy);font-size:20px;font-weight:900;line-height:1;z-index:2;cursor:pointer}
+.modal-x{position:absolute;top:6px;right:6px;width:48px;height:48px;border:0!important;background:transparent;color:var(--navy);font-size:28px;font-weight:700;line-height:48px;text-align:center;padding:0;z-index:2;cursor:pointer}
 .modal>h2:first-of-type{padding-right:48px}
 .help-btn{border:2px solid var(--line);background:var(--surface);color:var(--lane);border-radius:999px;font-size:13px;font-weight:800;padding:2px 10px;margin:4px 0;cursor:pointer}
 p.hint.hint-fold{display:none}p.hint.hint-fold.open{display:block}
@@ -780,6 +780,10 @@ p.hint.hint-fold{display:none}p.hint.hint-fold.open{display:block}
 #animerExit{position:fixed;left:10px;bottom:calc(8px + var(--safe-b));z-index:60;min-height:52px;font-size:17px;background:var(--surface);border:3px solid var(--navy)}
 body.animer #signature,body.animer #app-version,body.animer #main .sect-head,body.animer #main .part-panel,body.animer #main .animer-hide,body.animer #main .proj-p,body.animer #main .help-btn,body.animer #tbNav .btn:not(.hc-btn){display:none!important}
 .animer-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;-webkit-flex-wrap:wrap;flex-wrap:wrap;background:var(--surface);border:3px solid var(--navy);border-radius:16px;padding:8px 12px;margin-bottom:8px}
+.animer-head .ah-b{display:-webkit-flex;display:flex}.animer-head .ah-b .btn{margin-left:8px}
+body.animer #topbar{display:none}body.animer main{padding-top:8px}
+@media (min-width:900px){body.animer .dock{width:262px;top:8px;max-height:calc(100% - 16px)}body.animer.has-dock main{margin-right:280px}}
+body.animer .stile .st-name{font-size:clamp(12px,calc(var(--th,110px)*.12),17px)}
 .animer-head .ah-t{font-size:20px;color:var(--ink);margin-right:10px}.animer-head .btn{min-height:48px!important;font-size:16px!important}
 .dk-tools{padding:8px 10px}.dk-tools .row{-webkit-flex-wrap:wrap;flex-wrap:wrap}.no-flexgap .dk-tools .row>*{margin:3px}
 body.is-prof:not(.show-track) .dk-track{display:none}
@@ -919,7 +923,7 @@ body.lay-cards .panel>h3{padding:8px 12px;border-radius:10px;background:var(--la
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT · Romain CHAUVIRE · Quentin DELISLE">E. <b>BIDAULT</b> · R. <b>CHAUVIRE</b> · Q. <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 6.0 · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 6.0.1 · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -15094,9 +15098,10 @@ function animerSync() {
         if (u && u.closest(".panel"))
             u.closest(".panel").classList.add("animer-hide");
         if (!$("#animerHead"))
-            $("#main").insertAdjacentHTML("afterbegin", `<div id="animerHead" class="animer-head"><div class="ah-t"><b>${esc(course().name)}</b> <span>· ${esc(courseSummary(course()))}</span></div><button class="btn" data-action="animerOff">✕ Quitter le mode Animer</button></div>`);
+            $("#main").insertAdjacentHTML("afterbegin", `<div id="animerHead" class="animer-head"><div class="ah-t"><b>${esc(course().name)}</b> <span>· ${esc(courseSummary(course()))}</span></div><div class="ah-b"><button class="btn hc-btn" data-action="hcToggle" aria-pressed="${!!S.hc}" title="Fort contraste">◐</button><button class="btn" data-action="animerOff">✕ Quitter le mode Animer</button></div></div>`);
         animerTools();
     }
+    document.documentElement.style.setProperty("--hh", ($("#topbar") ? $("#topbar").offsetHeight : 0) + "px");
     if (on && $("#tiles"))
         fitTiles();
     if (ui.view === "course" && isProf() && !on) {
@@ -20231,7 +20236,7 @@ function fitTiles() {
     }
     const top = box.getBoundingClientRect().top + window.scrollY; // position dans la page, indépendante du défilement
     const W = box.clientWidth;
-    const dockH = window.innerWidth < 900 ? (($("#dock") || {}).offsetHeight || 0) + 16 : 40; // 40 px : pastilles Version / signature
+    const dockH = window.innerWidth < 900 ? (($("#dock") || {}).offsetHeight || 0) + 16 : (ui.animer ? 12 : 40); // 40 px : pastilles Version / signature
     const H = Math.max(220, window.innerHeight - top - dockH - 10);
     const gap = 6;
     let best = null;
@@ -20244,7 +20249,7 @@ function fitTiles() {
         if (!best || score > best.score)
             best = { cols, rows, w, h, score };
     }
-    const h = Math.max(74, Math.min(best.h, 190));
+    const h = Math.max(74, Math.min(best.h, ui.animer ? 270 : 190));
     box.style.gridTemplateColumns = `repeat(${best.cols}, minmax(0,1fr))`;
     box.style.gridAutoRows = Math.floor(h) + "px";
     box.style.setProperty("--th", Math.floor(h) + "px");
@@ -23084,7 +23089,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "6.0", date: "2 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "6.0.1", date: "2 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));

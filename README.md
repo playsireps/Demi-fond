@@ -1,5 +1,7 @@
 # CA1 Demi-fond – N'EPS numérique
 
+Version 6.0.1 (2 décembre 2026) : en mode Animer, la barre du haut s'efface et le panneau chrono s'affine pour agrandir les tuiles ; croix de fermeture des fenêtres sans rond.
+
 Version 6.0 (2 décembre 2026) : nouvelle apparence « Clair et sportif » (bordures fines, plus d'air, tailles homogènes) ; le bouton ◐ passe en fort contraste « Terrain » (noir, blanc, jaune, bordures épaisses) ; tuiles avec une colonne +1 tour, +1 plot et +½ soucoupe (en option, réglable dans 👁 Compteurs) au-dessus des pénalités.
 
 Version 5.9 (2 décembre 2026) : l'application signale une nouvelle version et propose de l'installer (bandeau, et « Rechercher une mise à jour » dans Aide). Accueil élève : déroulé complet de la leçon du jour avec les piliers ciblés, cases Avant, Pendant et Après qui s'ouvrent au toucher.
