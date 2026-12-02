@@ -1,5 +1,9 @@
 # CA1 Demi-fond – N'EPS numérique
 
+Version 5.9 (2 décembre 2026) : l'application signale une nouvelle version et propose de l'installer (bandeau, et « Rechercher une mise à jour » dans Aide). Accueil élève : déroulé complet de la leçon du jour avec les piliers ciblés, cases Avant, Pendant et Après qui s'ouvrent au toucher.
+
+**Publier une mise à jour** : déposez tous les fichiers du dossier, y compris `version.json`. Le numéro inscrit dans `version.json` doit être celui de la nouvelle version : c'est lui que les tablettes comparent à leur version installée.
+
 Version 5.8 (2 décembre 2026) : nouveau menu enseignant (1 Élèves et projets, 2 Contexte d'enseignement, 3 Piliers & maîtrise, 4 Leçon du jour, puis Tests VMA, Jeux, Résultats et bilans, Tablettes élèves), forme du jour en bouton dans les contrats, « même % partout », bouton « +1 tour » sur les tuiles et options d'affichage corrigées, outils du mode Animer réduits sous la piste, temps des tests affiché sur le chrono, piste du demi-Cooper d'après les tours et les plots, croix de fermeture sur toutes les fenêtres, partage d'une classe avec un collègue (fusion dans les deux sens), panneau chrono réductible, tutoriel d'installation à la première ouverture (et dans Aide).
 
 Version 5.7 (2 décembre 2026) : accueil élève en trois temps (avant, pendant, après la course), « Ce que j'apprends aujourd'hui » avec les contenus d'enseignement des piliers de la séance et lecture à voix haute, contenus rappelés dans les grilles d'auto et de co-évaluation, bouton Aa de lecture facilitée. Les contenus partent vers les tablettes élèves avec le QR de la séance.

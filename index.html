@@ -767,6 +767,8 @@ details summary{cursor:pointer;font-weight:600}
 .modal-bg{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(10,22,51,.6);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;z-index:200;padding:12px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .modal{background:#fff;border:4px solid var(--navy);border-radius:18px;padding:18px;max-width:640px;width:100%;display:grid;grid-gap:12px;gap:12px;max-height:90vh;max-height:calc(100% - 8px);overflow:auto;-webkit-overflow-scrolling:touch;margin:auto;-webkit-flex-shrink:0;flex-shrink:0}
 .modal.pin-modal{max-width:420px}
+.upd-bar{position:fixed;left:50%;top:calc(var(--hh,70px) + 8px);-webkit-transform:translateX(-50%);transform:translateX(-50%);z-index:150;background:#fff;border:3px solid var(--orange);border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 8px 24px rgba(0,46,110,.25);display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;max-width:94vw}
+.upd-bar>*{margin-right:8px}.upd-bar span{color:var(--ink);font-weight:700}
 .inst-ol{margin:4px 0 4px 22px;padding:0}.inst-ol li{font-size:17px;line-height:1.45;margin:6px 0}
 .modal-bg{cursor:pointer}.modal{cursor:auto;position:relative}
 .modal-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:3px solid var(--navy);background:#fff;color:var(--navy);font-size:20px;font-weight:900;line-height:1;z-index:2;cursor:pointer}
@@ -793,6 +795,13 @@ body.hc .panel,body.hc .card,body.hc .stile,body.hc .btn,body.hc input,body.hc s
 body.hc .hint,body.hc small,body.hc .st-sub{color:#000!important;font-weight:700}
 body.hc .chip{border-width:2px;color:#000!important}
 .ep-bar{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;margin:6px 0}.ep-bar span{background:var(--lane-soft);color:var(--ink);border:2px solid var(--navy);border-radius:999px;padding:4px 14px;margin:0 4px;font-weight:900}
+.ep-lesson{background:var(--surface);border:3px solid var(--navy);border-radius:18px;padding:12px 16px;width:100%;max-width:900px;box-sizing:border-box;text-align:left}
+.ep-lesson .big{font-size:22px;font-weight:900;color:var(--lane)}.ep-lesson ol{margin:6px 0 6px 24px;padding:0}.ep-lesson li{font-size:18px;font-weight:800;color:var(--ink);margin:3px 0}
+.ep-pils .chip{margin:2px}
+.ep-cases{display:-webkit-flex;display:flex;width:100%;max-width:900px;margin:10px 0 0}
+.ep-case{-webkit-flex:1 1 0;flex:1 1 0;margin:0 5px;min-height:110px;border:3px solid var(--navy);border-radius:18px;background:var(--surface);color:var(--navy);display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;cursor:pointer}
+.ep-case b{font-size:21px}.ep-case small{font-size:13px;font-weight:700;color:var(--muted)}.ep-case .ep-ico{font-size:28px;line-height:1.2}.ep-case .ep-n{margin:0 0 4px}
+.ep-case.on{background:var(--lane);color:#fff;border-color:var(--lane)}.ep-case.on small{color:#dbe9fb}
 .ep-step{background:var(--surface);border:3px solid var(--navy);border-radius:18px;padding:12px 14px;margin:10px 0;text-align:left;width:100%;max-width:900px;box-sizing:border-box}
 .ep-h{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:8px}.ep-h h2{margin:0;font-size:21px}
 .ep-n{width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;font-size:19px;display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin-right:10px;-webkit-flex-shrink:0;flex-shrink:0}
@@ -882,7 +891,7 @@ body.lay-cards .panel>h3{padding:8px 12px;border-radius:10px;background:var(--la
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT · Romain CHAUVIRE · Quentin DELISLE">E. <b>BIDAULT</b> · R. <b>CHAUVIRE</b> · Q. <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 5.8 · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 5.9 · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -14783,7 +14792,12 @@ function renderHomeEleve() {
         return;
     }
     const P_ = elevePiliers(), ev = today && EVC().mode !== "none";
-    const step = (n, t, body, cl) => `<section class="ep-step ${cl || ""}"><div class="ep-h"><span class="ep-n">${n}</span><h2>${t}</h2></div>${body}</section>`;
+    const open = ui.epOpen || "";
+    const pl = S.seance.plan, items = pl && pl.it && pl.it.length ? pl.it : S.settings.courses.map(c => c.name + " · " + courseSummary(c));
+    const pilAll = (S.seance.pil && S.seance.pil.length ? S.seance.pil.map(id => CY().piliers.find(q => q.id === id)).filter(Boolean) : pilOn());
+    const lesson = `<div class="ep-lesson"><div class="big">📋 Leçon du jour${pl && pl.t ? " · " + esc(pl.t) : ""}</div>
+      <ol>${items.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+      ${pilAll.length ? `<div class="ep-pils"><b>🎯 Piliers ciblés :</b> ${pilAll.map(q => `<span class="chip">${esc(q.ico || "")} ${esc(q.name)}</span>`).join(" ")}</div>` : ""}</div>`;
     const avant = `${pjBtn() ? `<div class="btn-row">${pjBtn()}</div>` : ""}
       ${P_.length ? `<div class="ep-learn"><div class="row between"><b>🎯 Ce que j'apprends aujourd'hui</b><button class="btn small" data-action="readLearn">🔊 Écouter</button></div>
         ${P_.map(q => `<div class="ep-pil"><span class="ep-pn">${esc(q.ico || "")} ${esc(q.name)}</span><ul>${q.cont.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")}</div>`
@@ -14794,13 +14808,11 @@ function renderHomeEleve() {
         <button class="home-btn send" data-action="go" data-view="send"><span class="ico">📤</span>Envoyer mes saisies</button>
         <button class="home-btn scan" data-action="go" data-view="bilans" data-sub="synthese"><span class="ico">📊</span>Résultats</button></div>`;
     $("#main").innerHTML = `<div class="home">
-    <div class="class-chips"><span class="class-chip on">🏫 ${esc(k.name)}</span>${teamChip()}</div>${homeCard()}
+    <div class="class-chips"><span class="class-chip on">🏫 ${esc(k.name)}</span>${teamChip()}</div>${lesson}
     <div class="muted center" style="font-size:14px;font-weight:700">${S.seance.from === "local" ? "Séance du" : "Séance scannée le"} ${new Date(S.seance.at).toLocaleDateString("fr-FR")} à ${new Date(S.seance.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} · <button class="btn small ghost" data-action="go" data-view="receive">📷 Scanner une autre séance</button></div>
     ${today ? "" : `<div class="home-lesson"><div class="big">🔒 Saisie fermée</div><div style="font-weight:800">Cette séance n'est pas celle d'aujourd'hui : on ne peut plus saisir ni observer. Scanne le QR de la séance du jour.</div></div>`}
-    <div class="ep-bar"><span>① Avant</span><span>② Pendant</span><span>③ Après</span></div>
-    ${step("1", "Avant la course", avant)}
-    ${step("2", "Pendant la course", pendant)}
-    ${step("3", "Après la course", apres)}
+    <div class="ep-cases">${[["avant", "1", "Avant", "🎯"], ["pendant", "2", "Pendant", "🏃"], ["apres", "3", "Après", "📝"]].map(([k, n, t, ico]) => `<button class="ep-case ${open === k ? "on" : ""}" data-action="epOpen" data-v="${k}" aria-expanded="${open === k}"><span class="ep-n">${n}</span><span class="ep-ico">${ico}</span><b>${t}</b><small>${open === k ? "▴ refermer" : "▾ ouvrir"}</small></button>`).join("")}</div>
+    ${open ? `<section class="ep-step"><div class="ep-h"><h2>${{ avant: "1 · Avant la course", pendant: "2 · Pendant la course", apres: "3 · Après la course" }[open]}</h2></div>${{ avant, pendant, apres }[open]}</section>` : ""}
     <div class="btn-row" style="justify-content:center"><button class="btn small" data-action="about">ⓘ Aide · installer l'application</button></div>
   </div>`;
 }
@@ -22658,7 +22670,7 @@ function seancePacket(team) {
             courses: st.courses.map(c => (Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({ id: c.id, n: c.name, ty: c.type || "time", sm: c.start || null, p: c.periods.map(p => [c.type === "dist" ? p.dist : p.dur, p.pct, p.restRun ? -1 : (p.rest != null && p.rest !== "" ? +p.rest : null)]), r: c.rest || 0 }, (c.bac ? { bac: c.bac === true ? 1 : c.bac } : {})), (c.est ? { est: 1 } : {})), (c.strat ? { stg: 1 } : {})), (c.souc != null ? { so: c.souc ? 1 : 0 } : {})), (c.pens != null ? { pe: c.pens ? 1 : 0 } : {})))),
             estP: Object.fromEntries(st.courses.map(c => [c.id, (raceFor(k, c.id).est || {})]).filter(x => Object.keys(x[1]).length)),
             bac: Object.fromEntries(st.courses.filter(c => c.bac && bacC1(c).id === c.id).map(c => [c.id, (raceFor(k, c.id).bac || {})])),
-            tol: [st.scoring.tolOk, st.scoring.tolNear], pil: pilOn().map(p => [p.id, p.name, p.ico || "", p.desc || [], p.cont || []]), sp: (cyclePlan().find(q => q.date === todayKey()) || {}).pil || null, snd: SND(), ev: EVC(), pj: PJ(), om: obsMap() },
+            tol: [st.scoring.tolOk, st.scoring.tolNear], pil: pilOn().map(p => [p.id, p.name, p.ico || "", p.desc || [], p.cont || []]), sp: (cyclePlan().find(q => q.date === todayKey()) || {}).pil || null, sd: (() => { const q = cyclePlan().find(x => x.date === todayKey()); return q ? { t: q.title || "", it: q.items.map(id => noEmo(progLabel(id))) } : null; })(), snd: SND(), ev: EVC(), pj: PJ(), om: obsMap() },
         tg };
 }
 function applySeance(p) {
@@ -22715,7 +22727,7 @@ function applySeance(p) {
     }
     S.currentClassId = k.id;
     S.currentCourseId = st.courses.some(c => c.id === p.cur) ? p.cur : st.courses[0].id;
-    S.seance = { at: p.at, classId: k.id, from: p.from, pil: (s_ && Array.isArray(s_.sp)) ? s_.sp : null };
+    S.seance = { at: p.at, classId: k.id, from: p.from, pil: (s_ && Array.isArray(s_.sp)) ? s_.sp : null, plan: (s_ && s_.sd) || null };
     S.tabletTeam = p.team || null;
     S.tabletSel = null;
     ui.pickRun = false;
@@ -23043,7 +23055,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "5.8", date: "2 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "5.9", date: "2 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
@@ -23090,6 +23102,7 @@ function showAbout() {
     <h3>Données</h3>
     <p class="hint">Les données restent sur cette tablette et s'échangent par QR code. Dernière sauvegarde : <b>${S.lastBackup ? esc(new Date(S.lastBackup).toLocaleDateString("fr-FR")) : "aucune"}</b>.</p>
     <h3>Aide</h3>
+    <div class="row"><button class="btn small" data-action="updCheck">🔄 Rechercher une mise à jour</button></div>
     <div class="row"><button class="btn small" data-action="instOpen">📲 Installer l'application sur un smartphone, une tablette ou un ordinateur</button></div>
     <h3>Affichage</h3>
     <div class="row"><button class="btn small ${S.showHelp ? "primary" : ""}" data-action="helpAll" aria-pressed="${!!S.showHelp}">ⓘ Aides : ${S.showHelp ? "affichées en entier" : "repliées"}</button><button class="btn small ${S.hc ? "primary" : ""}" data-action="hcToggle" aria-pressed="${!!S.hc}">◐ Fort contraste : ${S.hc ? "activé" : "désactivé"}</button><button class="btn small ${S.easy ? "primary" : ""}" data-action="easyToggle" aria-pressed="${!!S.easy}">Aa Lecture facilitée : ${S.easy ? "activée" : "désactivée"}</button></div>
@@ -25887,6 +25900,10 @@ document.addEventListener("click", e => {
             persist();
             closeModal();
             break;
+        case "epOpen":
+            ui.epOpen = ui.epOpen === el.dataset.v ? "" : el.dataset.v;
+            render();
+            break;
         case "readLearn":
             readAloud("Ce que j'apprends aujourd'hui. " + elevePiliers().map(q => q.name + ". " + q.cont.join(". ")).join(". "));
             break;
@@ -27266,6 +27283,85 @@ window.addEventListener("visibilitychange", () => { if (document.visibilityState
     keepAwake(true);
 } });
 /* ---------- Application installable (PWA) ---------- */
+/* Mise à jour : l'application compare sa version à celle du fichier version.json en ligne et propose d'installer la nouvelle */
+let updVer = null;
+function checkUpdate(manual) {
+    if (!/^https?:$/.test(location.protocol) || window.claude || !window.fetch) {
+        if (manual)
+            toast("La recherche de mise à jour demande l'application installée depuis son adresse en ligne.");
+        return;
+    }
+    if (!navigator.onLine && manual)
+        return toast("Pas de connexion : impossible de rechercher une mise à jour.");
+    fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(o => {
+        const v = o && o.version;
+        if (v && v !== APP_INFO.version && verNum(v) > verNum(APP_INFO.version)) {
+            updVer = v;
+            showUpdBar(o);
+            if (manual)
+                showUpdate(o);
+        }
+        else if (manual)
+            toast(`✓ L'application est à jour (version ${APP_INFO.version}).`);
+    }).catch(() => { if (manual)
+        toast("Impossible de joindre le site de l'application. Réessayez avec une connexion."); });
+}
+function verNum(v) { return String(v).split(".").map(Number).reduce((a, n, i) => a + (n || 0) * Math.pow(1000, 3 - i), 0); }
+function showUpdBar(o) {
+    let b = $("#updBar");
+    if (!b) {
+        document.body.insertAdjacentHTML("beforeend", `<div id="updBar" class="upd-bar" role="status"></div>`);
+        b = $("#updBar");
+    }
+    b.innerHTML = `<span>🔄 Nouvelle version <b>${esc(o.version)}</b> disponible</span><button class="btn small orange" data-action="updShow">Voir et installer</button><button class="btn small ghost" data-action="updLater" aria-label="Plus tard">✕</button>`;
+    b._o = o;
+}
+function showUpdate(o) {
+    o = o || ($("#updBar") && $("#updBar")._o) || { version: updVer };
+    const running = isProf() && race().chrono.status === "running";
+    modal(`<h2>🔄 Mise à jour disponible</h2>
+    <p>Version installée : <b>${esc(APP_INFO.version)}</b> · nouvelle version : <b>${esc(o.version || "")}</b>${o.date ? " (" + esc(o.date) + ")" : ""}</p>
+    ${o.notes ? `<p class="hint">${esc(o.notes)}</p>` : ""}
+    <p class="hint">Vos classes, élèves, courses et résultats restent sur la tablette : la mise à jour ne remplace que l'application. Gardez la connexion pendant quelques secondes.</p>
+    ${running ? `<p class="chip warn">Un chrono tourne : installez la mise à jour après la course.</p>` : ""}
+    <div class="row" style="justify-content:flex-end"><button class="btn" data-action="modalClose">Plus tard</button><button class="btn primary" data-action="updGo" ${running ? "disabled" : ""}>Installer la mise à jour</button></div>`);
+}
+function installUpdate() {
+    persist();
+    toast("Installation de la mise à jour…");
+    const done = () => { location.replace(location.pathname.replace(/index\.html$/, "") + "?v=" + encodeURIComponent(updVer || Date.now())); };
+    const clear = () => (window.caches && caches.keys ? caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))) : Promise.resolve());
+    try {
+        const sw = navigator.serviceWorker;
+        (sw && sw.getRegistrations ? sw.getRegistrations().then(rs => Promise.all(rs.map(r => r.update().catch(() => { })))) : Promise.resolve())
+            .then(clear).then(done, done);
+    }
+    catch (e) {
+        done();
+    }
+    setTimeout(done, 4000);
+}
+document.addEventListener("click", e => {
+    const el = e.target.closest && e.target.closest("[data-action]");
+    if (!el)
+        return;
+    const a = el.getAttribute("data-action");
+    if (a === "updShow")
+        showUpdate();
+    else if (a === "updLater") {
+        const b = $("#updBar");
+        if (b)
+            b.parentNode.removeChild(b);
+    }
+    else if (a === "updGo")
+        installUpdate();
+    else if (a === "updCheck")
+        checkUpdate(true);
+});
+setTimeout(() => checkUpdate(false), 2500);
+document.addEventListener("visibilitychange", () => { if (!document.hidden)
+    checkUpdate(false); });
+setInterval(() => checkUpdate(false), 30 * 60 * 1000);
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => { }); });
 }
