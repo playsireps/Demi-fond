@@ -1,5 +1,9 @@
 # CA1 Demi-fond – N'EPS numérique
 
+Version 5.7 (2 décembre 2026) : accueil élève en trois temps (avant, pendant, après la course), « Ce que j'apprends aujourd'hui » avec les contenus d'enseignement des piliers de la séance et lecture à voix haute, contenus rappelés dans les grilles d'auto et de co-évaluation, bouton Aa de lecture facilitée. Les contenus partent vers les tablettes élèves avec le QR de la séance.
+
+Version 5.6.1 (2 décembre 2026) : mode Animer revu (seule la course en cours, tuiles sur tout l'écran, +1 / −1 et périodes sous la piste), piste affichée seulement en mode Animer côté enseignant, initiales des prénoms dans la signature, bouton « À propos » dans le menu enseignant, réglages d'affichage corrigés.
+
 Version 5.6 (2 décembre 2026) : mode Animer dans la Leçon du jour (vérification avant de commencer, écran sans réglages), bouton ◐ fort contraste, longues aides repliées derrière « ⓘ Aide » (option dans « À propos »), affiches A4 avec les contenus rangés par pilier, texte du cahier de texte à rubriques au choix.
 
 Version 5.5 (2 décembre 2026) : modèles de course (Préparer → Courses & périodes), contenus d'enseignement « Je + verbe + pour + enjeu » pour chaque pilier (Cycle & piliers), affiches A4 à plastifier et texte pour le cahier de texte pour chaque séance (Séquence).
@@ -51,7 +55,7 @@ L'espace enseignant est organisé en 8 étapes :
 7. **Résultats et bilans** : synthèse par course, toutes les courses, historique, fiches PDF (A4), CSV, sauvegarde et restauration, code enseignant.
 8. **Évaluation de fin de cycle** : grille personnalisable, note de chaque élève, appréciation proposée et modifiable, fiches A4 recto-verso pour les familles.
 
-Le panneau chrono et piste reste visible sur tous les écrans. La flèche ▾ le réduit.
+Le panneau chrono reste visible sur tous les écrans. Côté enseignant, la piste s'affiche en mode Animer (Leçon du jour → 🎯 Animer).
 
 ## Deux types de course
 - **⏱ Durée fixe** (on compte les plots) : par exemple 6 min, ou 3 × 3 min avec récupération. Le contrat se compte en plots.

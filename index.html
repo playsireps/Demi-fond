@@ -763,7 +763,11 @@ details summary{cursor:pointer;font-weight:600}
 p.hint.hint-fold{display:none}p.hint.hint-fold.open{display:block}
 .ck-ul{list-style:none;margin:0;padding:0}.ck-li{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}.ck-li>*{margin-right:8px}
 #animerExit{position:fixed;left:10px;bottom:calc(8px + var(--safe-b));z-index:60;min-height:52px;font-size:17px;background:var(--surface);border:3px solid var(--navy)}
-body.animer #signature,body.animer #app-version,body.animer .tb2,body.animer .sect-head .class-chips,body.animer #main .btn.danger,body.animer #main .proj-p,body.animer #main .help-btn{display:none!important}
+body.animer #signature,body.animer #app-version,body.animer #main .sect-head,body.animer #main .part-panel,body.animer #main .animer-hide,body.animer #main .proj-p,body.animer #main .help-btn,body.animer #tbNav .btn:not(.hc-btn){display:none!important}
+.animer-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;-webkit-flex-wrap:wrap;flex-wrap:wrap;background:var(--surface);border:3px solid var(--navy);border-radius:16px;padding:8px 12px;margin-bottom:8px}
+.animer-head .ah-t{font-size:20px;color:var(--ink);margin-right:10px}.animer-head .btn{min-height:48px!important;font-size:16px!important}
+.dk-tools{padding:8px 10px}.dk-tools .row{-webkit-flex-wrap:wrap;flex-wrap:wrap}.no-flexgap .dk-tools .row>*{margin:3px}
+body.is-prof:not(.animer) .dk-track,body.is-prof:not(.animer) .dk-toggle{display:none}
 body.animer .stile .st-main,body.animer #main .seg button,body.animer #main .btn{min-height:56px}
 body.animer #main .seg button,body.animer #main .btn{font-size:18px}
 /* Fort contraste : fond blanc, texte noir, bordures épaisses */
@@ -771,6 +775,14 @@ body.hc{--bg:#FFFFFF;--surface-2:#FFFFFF;--ink:#000000;--muted:#1F1F1F;--line:#0
 body.hc .panel,body.hc .card,body.hc .stile,body.hc .btn,body.hc input,body.hc select,body.hc textarea,body.hc .seg button{border-color:#000!important;border-width:3px}
 body.hc .hint,body.hc small,body.hc .st-sub{color:#000!important;font-weight:700}
 body.hc .chip{border-width:2px;color:#000!important}
+.ep-bar{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;margin:6px 0}.ep-bar span{background:var(--lane-soft);color:var(--ink);border:2px solid var(--navy);border-radius:999px;padding:4px 14px;margin:0 4px;font-weight:900}
+.ep-step{background:var(--surface);border:3px solid var(--navy);border-radius:18px;padding:12px 14px;margin:10px 0;text-align:left;width:100%;max-width:900px;box-sizing:border-box}
+.ep-h{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:8px}.ep-h h2{margin:0;font-size:21px}
+.ep-n{width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;font-size:19px;display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin-right:10px;-webkit-flex-shrink:0;flex-shrink:0}
+.ep-learn{background:var(--lane-soft);border-radius:14px;padding:10px 12px}.ep-pil{margin-top:6px}.ep-pn{font-weight:900;color:var(--lane)}.ep-pil ul{margin:2px 0 0 20px;padding:0}.ep-pil li{font-size:17px;font-weight:700;color:var(--ink);line-height:1.4}
+.ep-step .home-grid{margin:0}.home-grid.row3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:600px){.home-grid.row3{grid-template-columns:1fr}}
+.pil-cont{margin:2px 0 4px;font-size:15px;font-weight:800;color:var(--lane)}
+body.easy #main{font-size:112%}body.easy #main p,body.easy #main li,body.easy .hint,body.easy .lvd span,body.easy .pil-crit,body.easy .pil-cont{line-height:1.6;letter-spacing:.03em;word-spacing:.1em}body.easy .hint{font-size:16px}body.easy .ep-pil li{font-size:20px}body.easy .lvd span{font-size:16px}
 .hc-btn{min-width:44px;font-size:20px;line-height:1}.hc-btn[aria-pressed="true"]{background:#000;color:#fff}
 @media (max-height:640px){.modal.pin-modal{padding:10px;grid-gap:6px;gap:6px}.modal.pin-modal h2{font-size:18px;margin:0}.pin-modal .pin-pad button{height:46px;font-size:22px}.pin-modal .pin-dots{margin:2px 0}}
 [hidden]{display:none!important}
@@ -852,8 +864,8 @@ body.lay-cards .panel>h3{padding:8px 12px;border-radius:10px;background:var(--la
 <aside id="dock" class="dock" aria-label="Chrono et piste"></aside>
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
-<div id="signature" title="Emilie BIDAULT · Romain CHAUVIRE · Quentin DELISLE"><span class="fn">Emilie </span><b>BIDAULT</b> · <span class="fn">Romain </span><b>CHAUVIRE</b> · <span class="fn">Quentin </span><b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 5.6 · ⓘ</div>
+<div id="signature" title="Emilie BIDAULT · Romain CHAUVIRE · Quentin DELISLE">E. <b>BIDAULT</b> · R. <b>CHAUVIRE</b> · Q. <b>DELISLE</b></div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 5.7 · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -13351,7 +13363,10 @@ const PIL_CONT = {
     regard: ["Je regarde loin devant moi pour garder une posture équilibrée"]
 };
 const CONT_RE = /^(je\s+|j['’]\s*)\S+.*\spour\s+\S/i;
+const CONT_WARN = false; /* alerte « À reformuler » : masquée pour l'instant */
 function contWarnHtml(p) {
+    if (!CONT_WARN)
+        return "";
     const bad = (p.cont || []).filter(l => !CONT_RE.test(l));
     if (!(p.cont || []).length)
         return `<span class="hint">Aucun contenu pour l'instant. Touchez « Exemples » pour partir d'une proposition.</span>`;
@@ -14528,7 +14543,9 @@ function renderDock_() {
       <div class="timeline" id="chTl">${segs.map(sg => `<span class="${sg.type}" style="flex:${sg.dur}"><b style="width:0"></b></span>`).join("")}</div>
       <div class="ctrls">${ctrl}</div>
     </div>
-    <div class="dk-track" id="dkTrack">${dockTrackHtml()}</div>`;
+    <div class="dk-track" id="dkTrack">${dockTrackHtml()}</div>${ui.animer && ui.view === "course" && isProf() ? `<div class="dk-tools" id="dkTools"></div>` : ""}`;
+    if (ui.animer)
+        animerTools();
     updateChronoDisplay();
     document.documentElement.style.setProperty("--dh", d.offsetHeight + "px");
 }
@@ -14598,8 +14615,9 @@ function renderTop() {
                     : ui.view === "menu" ? `<button class="btn small" data-action="go" data-view="home">⌂ Accueil</button><button class="btn small" data-action="lockProf" title="Verrouiller l'espace enseignant">🔒</button>`
                         : `<button class="btn small" data-action="go" data-view="menu">☰ Menu</button>`;
     document.body.classList.toggle("hc", !!S.hc);
+    document.body.classList.toggle("easy", !!S.easy);
     if (S.role)
-        $("#tbNav").insertAdjacentHTML("afterbegin", `<button class="btn small hc-btn" data-action="hcToggle" aria-pressed="${!!S.hc}" title="Fort contraste (plein soleil, piscine)">◐</button>`);
+        $("#tbNav").insertAdjacentHTML("afterbegin", `${isEleve() ? `<button class="btn small hc-btn" data-action="easyToggle" aria-pressed="${!!S.easy}" title="Lecture facilitée">Aa</button>` : ""}<button class="btn small hc-btn" data-action="hcToggle" aria-pressed="${!!S.hc}" title="Fort contraste (plein soleil, piscine)">◐</button>`);
 }
 function classPicker() {
     return `<div class="class-chips left">${S.classes.map(k => `<button class="class-chip ${k.id === S.currentClassId ? "on" : ""}" data-action="classOpen" data-id="${k.id}">🏫 ${esc(k.name)}</button>`).join("")}</div>`;
@@ -14671,22 +14689,57 @@ function renderHome() {
     <div class="home-sync"><button class="btn orange" data-action="go" data-view="echange" data-sub="qr">📲 QR de la séance</button><button class="btn orange" data-action="go" data-view="echange" data-sub="recup">📥 Récupérer les saisies</button><button class="btn" data-action="pdf">📄 Fiches PDF</button></div>
   </div>`;
 }
+/* Contenus d'enseignement montrés à l'élève : piliers de la séance du jour, sinon piliers observés */
+function elevePiliers() {
+    const ids = S.seance && S.seance.pil;
+    const L = ids && ids.length ? ids.map(id => CY().piliers.find(q => q.id === id)).filter(Boolean) : pilOn();
+    return L.filter(q => (q.cont || []).length);
+}
+function readAloud(txt) {
+    if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined")
+        return toast("La lecture à voix haute n'est pas disponible sur cette tablette.");
+    try {
+        if (typeof pickVoice === "function")
+            pickVoice();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = (typeof frVoice !== "undefined" && frVoice) ? frVoice.lang : "fr-FR";
+        if (typeof frVoice !== "undefined" && frVoice)
+            u.voice = frVoice;
+        u.rate = 0.95;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(u);
+    }
+    catch (e) { }
+}
 function renderHomeEleve() {
     const has = !!(S.seance && S.seance.classId === cls().id), today = has && seanceToday();
-    const k = cls(), c = course();
-    $("#main").innerHTML = `<div class="home">
+    const k = cls();
+    if (!has) {
+        $("#main").innerHTML = `<div class="home">
     <img class="home-logo" src="${LOGO_SRC}" alt="N'EPS numérique – CA1 Demi-fond">
-    ${has ? `<div class="class-chips"><span class="class-chip on">🏫 ${esc(k.name)}</span>${teamChip()}</div>${homeCard()}
-      <div class="muted center" style="font-size:14px;font-weight:700">${S.seance.from === "local" ? "Séance du" : "Séance scannée le"} ${new Date(S.seance.at).toLocaleDateString("fr-FR")} à ${new Date(S.seance.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</div>
-      ${today ? "" : `<div class="home-lesson"><div class="big">🔒 Saisie fermée</div><div style="font-weight:800">Cette séance n'est pas celle d'aujourd'hui : on ne peut plus saisir ni observer. Scanne le QR de la séance du jour.</div></div>`}`
-        : `<div class="home-lesson"><div class="big">Aucune séance</div><div style="font-weight:800">Scanne le QR de la séance affiché par ton enseignant.</div></div>`}
-    <div class="home-grid row4">
-      <button class="home-btn scan" data-action="go" data-view="receive"><span class="ico">📷</span>Scanner la séance</button>
-      <button class="home-btn saisie" data-action="go" data-view="course" ${today ? "" : "disabled"}><span class="ico">🏃</span>Saisir</button>
-      <button class="home-btn stats" data-action="go" data-view="bilans" data-sub="synthese" ${has ? "" : "disabled"}><span class="ico">📊</span>Résultats</button>
-      <button class="home-btn send" data-action="go" data-view="send" ${has ? "" : "disabled"}><span class="ico">📤</span>Envoyer mes saisies</button>
-    </div>
-    <div class="btn-row" style="justify-content:center">${today && EVC().mode !== "none" ? `<button class="btn orange" data-action="evOpen">📝 Grille ${EVC().mode === "co" ? "de co-évaluation" : EVC().mode === "both" ? "d'auto / co-évaluation" : "d'auto-évaluation"}${S.evalPend ? " · " + esc(S.evalPend.label) : ""}</button>` : ""}</div>
+    <div class="home-lesson"><div class="big">Aucune séance</div><div style="font-weight:800">Scanne le QR de la séance affiché par ton enseignant.</div></div>
+    <div class="home-grid"><button class="home-btn scan" data-action="go" data-view="receive"><span class="ico">📷</span>Scanner la séance</button></div></div>`;
+        return;
+    }
+    const P_ = elevePiliers(), ev = today && EVC().mode !== "none";
+    const step = (n, t, body, cl) => `<section class="ep-step ${cl || ""}"><div class="ep-h"><span class="ep-n">${n}</span><h2>${t}</h2></div>${body}</section>`;
+    const avant = `${pjBtn() ? `<div class="btn-row">${pjBtn()}</div>` : ""}
+      ${P_.length ? `<div class="ep-learn"><div class="row between"><b>🎯 Ce que j'apprends aujourd'hui</b><button class="btn small" data-action="readLearn">🔊 Écouter</button></div>
+        ${P_.map(q => `<div class="ep-pil"><span class="ep-pn">${esc(q.ico || "")} ${esc(q.name)}</span><ul>${q.cont.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")}</div>`
+        : `<p class="hint">Écoute les consignes de ton enseignant.</p>`}`;
+    const pendant = `<div class="home-grid"><button class="home-btn saisie" data-action="go" data-view="course" ${today ? "" : "disabled"}><span class="ico">🏃</span>Saisir la course</button></div>`;
+    const apres = `<div class="home-grid row3">
+        ${ev ? `<button class="home-btn stats ${S.evalPend ? "ev-pend" : ""}" data-action="evOpen"><span class="ico">📝</span>${EVC().mode === "co" ? "J'évalue un camarade" : EVC().mode === "both" ? "Je m'évalue · j'évalue" : "Je m'évalue"}</button>` : ""}
+        <button class="home-btn send" data-action="go" data-view="send"><span class="ico">📤</span>Envoyer mes saisies</button>
+        <button class="home-btn scan" data-action="go" data-view="bilans" data-sub="synthese"><span class="ico">📊</span>Résultats</button></div>`;
+    $("#main").innerHTML = `<div class="home">
+    <div class="class-chips"><span class="class-chip on">🏫 ${esc(k.name)}</span>${teamChip()}</div>${homeCard()}
+    <div class="muted center" style="font-size:14px;font-weight:700">${S.seance.from === "local" ? "Séance du" : "Séance scannée le"} ${new Date(S.seance.at).toLocaleDateString("fr-FR")} à ${new Date(S.seance.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} · <button class="btn small ghost" data-action="go" data-view="receive">📷 Scanner une autre séance</button></div>
+    ${today ? "" : `<div class="home-lesson"><div class="big">🔒 Saisie fermée</div><div style="font-weight:800">Cette séance n'est pas celle d'aujourd'hui : on ne peut plus saisir ni observer. Scanne le QR de la séance du jour.</div></div>`}
+    <div class="ep-bar"><span>① Avant</span><span>② Pendant</span><span>③ Après</span></div>
+    ${step("1", "Avant la course", avant)}
+    ${step("2", "Pendant la course", pendant)}
+    ${step("3", "Après la course", apres)}
   </div>`;
 }
 function appQRCard() {
@@ -14721,7 +14774,8 @@ function renderMenu() {
       <button class="pm-btn" data-action="go" data-view="echange" data-sub="qr"><span class="step">8</span><span class="ico">📲</span>Tablettes élèves<small>QR de la séance (classe ou équipe) · récupérer les saisies</small></button>
     </div>
     <div class="btn-row" style="justify-content:center"><button class="btn small" data-action="classNew">＋ Nouvelle classe</button><button class="btn small" data-action="lockProf">🔒 Verrouiller</button></div>
-    ${appQRCard()}`;
+    ${appQRCard()}
+    <div class="btn-row" style="justify-content:center"><button class="btn small" data-action="about">ⓘ À propos · auteurs, version, affichage</button></div>`;
 }
 /* Jeux programmés dans la séquence à la date du jour → ajoutés automatiquement à la leçon du jour */
 function todayPlan() { const plan = CY().plan || []; return plan.find(p => p.date === todayKey()) || null; }
@@ -14930,12 +14984,15 @@ function foldHints() {
 function animerSync() {
     const on = !!ui.animer && ui.view === "course" && isProf();
     document.body.classList.toggle("animer", on);
-    let x = $("#animerExit");
-    if (on && !x) {
-        document.body.insertAdjacentHTML("beforeend", `<button id="animerExit" class="btn" data-action="animerOff">✕ Quitter le mode Animer</button>`);
+    document.body.classList.toggle("is-prof", isProf());
+    if (on) {
+        const u = $('#main [data-action="undo"]');
+        if (u && u.closest(".panel"))
+            u.closest(".panel").classList.add("animer-hide");
+        if (!$("#animerHead"))
+            $("#main").insertAdjacentHTML("afterbegin", `<div id="animerHead" class="animer-head"><div class="ah-t"><b>${esc(course().name)}</b> <span>· ${esc(courseSummary(course()))}</span></div><button class="btn" data-action="animerOff">✕ Quitter le mode Animer</button></div>`);
+        animerTools();
     }
-    else if (!on && x)
-        x.parentNode.removeChild(x);
     if (on && $("#tiles"))
         fitTiles();
     if (ui.view === "course" && isProf() && !on) {
@@ -14943,6 +15000,23 @@ function animerSync() {
         if (r && !$("#animerBtn"))
             r.insertAdjacentHTML("afterbegin", `<button id="animerBtn" class="btn orange" data-action="animerCheck">🎯 Animer</button>`);
     }
+}
+/* Certains écrans se redessinent sans passer par render() : on resynchronise le mode Animer à chaque changement de #main */
+(function () { let busy = false; const m = document.getElementById("main"); if (!m || !window.MutationObserver)
+    return; new MutationObserver(() => { if (busy || !ui.animer)
+    return; busy = true; try {
+    animerSync();
+}
+finally {
+    busy = false;
+} }).observe(m, { childList: true }); })();
+/* Outils de saisie (+1 / −1, Annuler, périodes) recopiés sous la piste en mode Animer */
+function animerTools() {
+    const t = $("#dkTools"), u = $('#main [data-action="undo"]');
+    if (!t || !u)
+        return;
+    t.innerHTML = "";
+    t.appendChild(u.parentNode.cloneNode(true));
 }
 function animerCheck() {
     const k = cls(), c = course(), R = runners(), st = S.settings;
@@ -15032,7 +15106,7 @@ function renderCycle() {
         <div class="row"><button class="btn small ghost" data-action="pilMove" data-id="${p.id}" data-d="-1" ${i ? "" : "disabled"} aria-label="Monter">▲</button><button class="btn small ghost" data-action="pilMove" data-id="${p.id}" data-d="1" ${i < cy.piliers.length - 1 ? "" : "disabled"} aria-label="Descendre">▼</button><button class="btn small ghost danger" data-action="pilDel" data-id="${p.id}">Supprimer</button></div>
       </div>
       <label class="f" style="margin-top:6px">👀 Critères observables (un par ligne)<textarea rows="2" data-pil="${p.id}" data-k="crit">${esc((p.crit || []).join("\n"))}</textarea></label>
-      <label class="f" style="margin-top:6px">📘 Contenus d'enseignement (un par ligne)<textarea rows="2" data-pil="${p.id}" data-k="cont">${esc((p.cont || []).join("\n"))}</textarea></label>
+      <label class="f" style="margin-top:6px">📘 Contenus d'enseignement (un par ligne)<textarea rows="2" data-pil="${p.id}" data-k="cont" placeholder="Je + verbe d'action + pour + enjeu">${esc((p.cont || []).join("\n"))}</textarea></label>
       <div class="row" style="margin-top:4px"><span id="contWarn-${p.id}">${contWarnHtml(p)}</span>${PIL_CONT[p.id] ? `<button class="btn small ghost" data-action="pilContEx" data-id="${p.id}">＋ Exemples</button>` : ""}</div>
       <div class="pil-desc">${[0, 1, 2, 3].map(j => `<label class="f" style="--lc:${LEVEL_COLS[j]}"><span><b class="lv lv${j + 1} sm">${j + 1}</b> ${esc(cy.levels[j])}</span><textarea rows="2" data-pil="${p.id}" data-k="d" data-i="${j}">${esc(p.desc[j] || "")}</textarea></label>`).join("")}</div>
     </div>`).join("")}</div>
@@ -17389,7 +17463,7 @@ function renderObserve() {
   ${run ? `<section class="panel"><h2>3. ${esc(run.prenom)} ${esc(run.nom)} ${cur && cur.by && cur.by !== by.id ? `<span class="chip warn">déjà observé par ${esc((list.find(x => x.id === cur.by) || {}).prenom || "?")} : ta saisie remplacera la sienne</span>` : ""}</h2>
     ${P_.map(p => {
         const v = cur && cur.by === by.id ? (cur.deg || {})[p.id] : null;
-        return `<div class="ob-pil"><h3>${esc(p.ico || "")} ${esc(p.name)}</h3>${(p.crit || []).length ? `<p class="pil-crit">👀 ${p.crit.map(esc).join(" · ")}</p>` : ""}
+        return `<div class="ob-pil"><h3>${esc(p.ico || "")} ${esc(p.name)}</h3>${(p.cont || []).length ? `<p class="pil-cont">🎯 ${p.cont.map(esc).join(" · ")}</p>` : ""}${(p.crit || []).length ? `<p class="pil-crit">👀 ${p.crit.map(esc).join(" · ")}</p>` : ""}
       <div class="lv-desc">${[1, 2, 3, 4].map(d => `<button class="lvd ev-d" style="--lc:${LEVEL_COLS[d - 1]}" data-action="obsSet" data-p="${p.id}" data-v="${d}" aria-pressed="${v === d}"><b><span class="lv lv${d} sm">${d}</span> ${esc(lvlName(d))}</b><span>${esc(p.desc[d - 1] || "")}</span></button>`).join("")}</div></div>`;
     }).join("")}
     <p class="hint">${cur && cur.by === by.id && Object.keys(cur.deg || {}).length ? "✓ Observation enregistrée sur cette tablette." : "Touchez un degré pour chaque pilier."}${isEleve() ? " Pense à envoyer tes saisies à l'enseignant (📤 Envoyer mes saisies)." : ""}</p></section>` : ""}`;
@@ -17884,7 +17958,7 @@ function evalPendBtn() { return isEleve() && S.evalPend && seanceToday() && EVC(
 function evGrid(P_, cur, act) {
     return P_.map(p => {
         const v = (cur || {})[p.id];
-        return `<div class="ob-pil"><h3>${esc(p.ico || "")} ${esc(p.name)}</h3>${(p.crit || []).length ? `<p class="pil-crit">👀 ${p.crit.map(esc).join(" · ")}</p>` : ""}
+        return `<div class="ob-pil"><h3>${esc(p.ico || "")} ${esc(p.name)}</h3>${(p.cont || []).length ? `<p class="pil-cont">🎯 ${p.cont.map(esc).join(" · ")}</p>` : ""}${(p.crit || []).length ? `<p class="pil-crit">👀 ${p.crit.map(esc).join(" · ")}</p>` : ""}
     <div class="lv-desc">${[1, 2, 3, 4].map(d => `<button class="lvd ev-d" style="--lc:${LEVEL_COLS[d - 1]}" data-action="${act}" data-p="${p.id}" data-v="${d}" aria-pressed="${v === d}"><b><span class="lv lv${d} sm">${d}</span> ${esc(lvlName(d))}</b><span>${esc((p.desc || [])[d - 1] || "")}</span></button>`).join("")}</div></div>`;
     }).join("");
 }
@@ -22427,7 +22501,7 @@ function seancePacket(team) {
             courses: st.courses.map(c => (Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({ id: c.id, n: c.name, ty: c.type || "time", sm: c.start || null, p: c.periods.map(p => [c.type === "dist" ? p.dist : p.dur, p.pct, p.restRun ? -1 : (p.rest != null && p.rest !== "" ? +p.rest : null)]), r: c.rest || 0 }, (c.bac ? { bac: c.bac === true ? 1 : c.bac } : {})), (c.est ? { est: 1 } : {})), (c.strat ? { stg: 1 } : {})), (c.souc != null ? { so: c.souc ? 1 : 0 } : {})), (c.pens != null ? { pe: c.pens ? 1 : 0 } : {})))),
             estP: Object.fromEntries(st.courses.map(c => [c.id, (raceFor(k, c.id).est || {})]).filter(x => Object.keys(x[1]).length)),
             bac: Object.fromEntries(st.courses.filter(c => c.bac && bacC1(c).id === c.id).map(c => [c.id, (raceFor(k, c.id).bac || {})])),
-            tol: [st.scoring.tolOk, st.scoring.tolNear], pil: pilOn().map(p => [p.id, p.name, p.ico || "", p.desc || []]), snd: SND(), ev: EVC(), pj: PJ(), om: obsMap() },
+            tol: [st.scoring.tolOk, st.scoring.tolNear], pil: pilOn().map(p => [p.id, p.name, p.ico || "", p.desc || [], p.cont || []]), sp: (cyclePlan().find(q => q.date === todayKey()) || {}).pil || null, snd: SND(), ev: EVC(), pj: PJ(), om: obsMap() },
         tg };
 }
 function applySeance(p) {
@@ -22475,15 +22549,16 @@ function applySeance(p) {
     if (s_.pil) {
         const cy = CY();
         cy.piliers.forEach(x => x.on = false);
-        s_.pil.forEach(([id, name, ico, desc]) => { let x = cy.piliers.find(q => q.id === id); if (!x) {
+        s_.pil.forEach(([id, name, ico, desc, cont]) => { let x = cy.piliers.find(q => q.id === id); if (!x) {
             x = { id, name, ico, on: true, desc: ["", "", "", ""], crit: [] };
             cy.piliers.push(x);
         } x.on = true; x.name = name; x.ico = ico; if (desc && desc.some(Boolean))
-            x.desc = desc.slice(0, 4); });
+            x.desc = desc.slice(0, 4); if (Array.isArray(cont))
+            x.cont = cont.slice(); });
     }
     S.currentClassId = k.id;
     S.currentCourseId = st.courses.some(c => c.id === p.cur) ? p.cur : st.courses[0].id;
-    S.seance = { at: p.at, classId: k.id, from: p.from };
+    S.seance = { at: p.at, classId: k.id, from: p.from, pil: (s_ && Array.isArray(s_.sp)) ? s_.sp : null };
     S.tabletTeam = p.team || null;
     S.tabletSel = null;
     ui.pickRun = false;
@@ -22811,9 +22886,9 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "5.6", date: "2 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "5.7", date: "2 décembre 2026" };
 function showAbout() {
-    modal(`<h2>ⓘ À propos</h2>
+    modal(`<h2 class="about-h">ⓘ À propos</h2>
     <p><b>${esc(APP_INFO.name)}</b><br>Version ${esc(APP_INFO.version)} · ${esc(APP_INFO.date)}</p>
     <h3>Auteurs</h3><p>Emilie BIDAULT · Romain CHAUVIRE · Quentin DELISLE</p>
     <h3>Repères utilisés</h3>
@@ -22826,7 +22901,7 @@ function showAbout() {
     <h3>Données</h3>
     <p class="hint">Les données restent sur cette tablette et s'échangent par QR code. Dernière sauvegarde : <b>${S.lastBackup ? esc(new Date(S.lastBackup).toLocaleDateString("fr-FR")) : "aucune"}</b>.</p>
     <h3>Affichage</h3>
-    <div class="row"><button class="btn small" data-action="helpAll">${S.showHelp ? "Replier les longues aides" : "Afficher toutes les aides en entier"}</button><button class="btn small" data-action="hcToggle">◐ Fort contraste : ${S.hc ? "activé" : "désactivé"}</button></div>
+    <div class="row"><button class="btn small ${S.showHelp ? "primary" : ""}" data-action="helpAll" aria-pressed="${!!S.showHelp}">ⓘ Aides : ${S.showHelp ? "affichées en entier" : "repliées"}</button><button class="btn small ${S.hc ? "primary" : ""}" data-action="hcToggle" aria-pressed="${!!S.hc}">◐ Fort contraste : ${S.hc ? "activé" : "désactivé"}</button><button class="btn small ${S.easy ? "primary" : ""}" data-action="easyToggle" aria-pressed="${!!S.easy}">Aa Lecture facilitée : ${S.easy ? "activée" : "désactivée"}</button></div>
     <div class="row" style="justify-content:flex-end"><button class="btn primary" data-action="modalClose">Fermer</button></div>`);
 }
 /* ---------- Modales ---------- */
@@ -25591,10 +25666,24 @@ document.addEventListener("click", e => {
             toast("✓ Course créée : " + m.name);
             break;
         }
+        case "readLearn":
+            readAloud("Ce que j'apprends aujourd'hui. " + elevePiliers().map(q => q.name + ". " + q.cont.join(". ")).join(". "));
+            break;
+        case "easyToggle":
+            S.easy = !S.easy;
+            persist();
+            renderTop();
+            if ($("#modalRoot .about-h"))
+                showAbout();
+            if (ui.tab === "course" || ui.view === "course")
+                fitTiles();
+            break;
         case "hcToggle":
             S.hc = !S.hc;
             persist();
             renderTop();
+            if ($("#modalRoot .about-h"))
+                showAbout();
             break;
         case "animerCheck":
             animerCheck();
@@ -25611,8 +25700,12 @@ document.addEventListener("click", e => {
         case "helpAll":
             S.showHelp = !S.showHelp;
             persist();
-            closeModal();
             render();
+            if (S.showHelp) {
+                document.querySelectorAll(".help-btn").forEach(x => x.parentNode.removeChild(x));
+                document.querySelectorAll("p.hint-fold").forEach(x => x.classList.remove("hint-fold", "open"));
+            }
+            showAbout();
             break;
         case "cmSave": {
             const c = course();
