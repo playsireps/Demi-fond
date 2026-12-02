@@ -759,6 +759,19 @@ details summary{cursor:pointer;font-weight:600}
 .modal-bg{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(10,22,51,.6);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;z-index:200;padding:12px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .modal{background:#fff;border:4px solid var(--navy);border-radius:18px;padding:18px;max-width:640px;width:100%;display:grid;grid-gap:12px;gap:12px;max-height:90vh;max-height:calc(100% - 8px);overflow:auto;-webkit-overflow-scrolling:touch;margin:auto;-webkit-flex-shrink:0;flex-shrink:0}
 .modal.pin-modal{max-width:420px}
+.help-btn{border:2px solid var(--line);background:var(--surface);color:var(--lane);border-radius:999px;font-size:13px;font-weight:800;padding:2px 10px;margin:4px 0;cursor:pointer}
+p.hint.hint-fold{display:none}p.hint.hint-fold.open{display:block}
+.ck-ul{list-style:none;margin:0;padding:0}.ck-li{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}.ck-li>*{margin-right:8px}
+#animerExit{position:fixed;left:10px;bottom:calc(8px + var(--safe-b));z-index:60;min-height:52px;font-size:17px;background:var(--surface);border:3px solid var(--navy)}
+body.animer #signature,body.animer #app-version,body.animer .tb2,body.animer .sect-head .class-chips,body.animer #main .btn.danger,body.animer #main .proj-p,body.animer #main .help-btn{display:none!important}
+body.animer .stile .st-main,body.animer #main .seg button,body.animer #main .btn{min-height:56px}
+body.animer #main .seg button,body.animer #main .btn{font-size:18px}
+/* Fort contraste : fond blanc, texte noir, bordures épaisses */
+body.hc{--bg:#FFFFFF;--surface-2:#FFFFFF;--ink:#000000;--muted:#1F1F1F;--line:#000000;--lane:#003C80;--navy:#002A5C;background:#fff;color:#000}
+body.hc .panel,body.hc .card,body.hc .stile,body.hc .btn,body.hc input,body.hc select,body.hc textarea,body.hc .seg button{border-color:#000!important;border-width:3px}
+body.hc .hint,body.hc small,body.hc .st-sub{color:#000!important;font-weight:700}
+body.hc .chip{border-width:2px;color:#000!important}
+.hc-btn{min-width:44px;font-size:20px;line-height:1}.hc-btn[aria-pressed="true"]{background:#000;color:#fff}
 @media (max-height:640px){.modal.pin-modal{padding:10px;grid-gap:6px;gap:6px}.modal.pin-modal h2{font-size:18px;margin:0}.pin-modal .pin-pad button{height:46px;font-size:22px}.pin-modal .pin-dots{margin:2px 0}}
 [hidden]{display:none!important}
 
@@ -840,7 +853,7 @@ body.lay-cards .panel>h3{padding:8px 12px;border-radius:10px;background:var(--la
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT · Romain CHAUVIRE · Quentin DELISLE"><span class="fn">Emilie </span><b>BIDAULT</b> · <span class="fn">Romain </span><b>CHAUVIRE</b> · <span class="fn">Quentin </span><b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 5.5 · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 5.6 · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -13342,7 +13355,7 @@ function contWarnHtml(p) {
     const bad = (p.cont || []).filter(l => !CONT_RE.test(l));
     if (!(p.cont || []).length)
         return `<span class="hint">Aucun contenu pour l'instant. Touchez « Exemples » pour partir d'une proposition.</span>`;
-    return bad.length ? `<span class="chip warn">À reformuler (Je + verbe + pour + enjeu) : ${bad.map(esc).join(" · ")}</span>` : `<span class="chip good">✓ ${(p.cont || []).length} contenu(s) bien formulé(s)</span>`;
+    return bad.length ? `<span class="chip warn">À reformuler : ${bad.map(esc).join(" · ")}</span>` : `<span class="chip good">✓ ${(p.cont || []).length} contenu(s) bien formulé(s)</span>`;
 }
 function defaultCycle() {
     return { name: "Cycle demi-fond", nbSeances: 8, when: "course", levels: DEFAULT_LEVELS.slice(),
@@ -14584,6 +14597,9 @@ function renderTop() {
                 : ui.view === "home" ? `<button class="btn small" data-action="go" data-view="menu">☰ Menu</button>`
                     : ui.view === "menu" ? `<button class="btn small" data-action="go" data-view="home">⌂ Accueil</button><button class="btn small" data-action="lockProf" title="Verrouiller l'espace enseignant">🔒</button>`
                         : `<button class="btn small" data-action="go" data-view="menu">☰ Menu</button>`;
+    document.body.classList.toggle("hc", !!S.hc);
+    if (S.role)
+        $("#tbNav").insertAdjacentHTML("afterbegin", `<button class="btn small hc-btn" data-action="hcToggle" aria-pressed="${!!S.hc}" title="Fort contraste (plein soleil, piscine)">◐</button>`);
 }
 function classPicker() {
     return `<div class="class-chips left">${S.classes.map(k => `<button class="class-chip ${k.id === S.currentClassId ? "on" : ""}" data-action="classOpen" data-id="${k.id}">🏫 ${esc(k.name)}</button>`).join("")}</div>`;
@@ -14890,6 +14906,57 @@ function render() {
     else if (v === "bilans")
         ({ synthese: renderSynthese, seance: renderSynthese, historique: renderHistorique, export: renderExport }[ui.sub] || renderSynthese)();
     updateSaveState();
+    foldHints();
+    animerSync();
+}
+/* Les longues aides de l'espace enseignant se replient derrière un bouton « ⓘ Aide » */
+function foldHints() {
+    if (!isProf() || S.showHelp || ui.view === "course")
+        return;
+    document.querySelectorAll("#main p.hint").forEach(h => {
+        if (h.classList.contains("hint-fold") || (h.textContent || "").length < 110)
+            return;
+        h.classList.add("hint-fold");
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "help-btn";
+        b.textContent = "ⓘ Aide";
+        b.setAttribute("aria-expanded", "false");
+        b.onclick = () => { const o = h.classList.toggle("open"); b.setAttribute("aria-expanded", String(o)); b.textContent = o ? "ⓘ Masquer l'aide" : "ⓘ Aide"; };
+        h.parentNode.insertBefore(b, h);
+    });
+}
+/* Mode Animer : la leçon du jour en plein écran, sans réglages */
+function animerSync() {
+    const on = !!ui.animer && ui.view === "course" && isProf();
+    document.body.classList.toggle("animer", on);
+    let x = $("#animerExit");
+    if (on && !x) {
+        document.body.insertAdjacentHTML("beforeend", `<button id="animerExit" class="btn" data-action="animerOff">✕ Quitter le mode Animer</button>`);
+    }
+    else if (!on && x)
+        x.parentNode.removeChild(x);
+    if (on && $("#tiles"))
+        fitTiles();
+    if (ui.view === "course" && isProf() && !on) {
+        const r = $("#main .panel.tight .row");
+        if (r && !$("#animerBtn"))
+            r.insertAdjacentHTML("afterbegin", `<button id="animerBtn" class="btn orange" data-action="animerCheck">🎯 Animer</button>`);
+    }
+}
+function animerCheck() {
+    const k = cls(), c = course(), R = runners(), st = S.settings;
+    const line = (ok, t, act) => `<li class="ck-li"><span class="chip ${ok ? "good" : "warn"}">${ok ? "✓" : "!"}</span> <span>${t}</span>${act || ""}</li>`;
+    modal(`<h2>🎯 Prêt pour la leçon ?</h2>
+    <ul class="ck-ul">
+      ${line(!!k, `Classe : <b>${esc(k.name)}</b>`)}
+      ${line(R.length > 0, `Coureurs : <b>${R.length}</b>`, R.length ? "" : ` <button class="btn small" data-action="go" data-view="prep" data-sub="eleves">Choisir</button>`)}
+      ${line(!!c, `Course : <b>${esc(c.name)}</b> · ${esc(courseSummary(c))}`)}
+      ${line(!!st.beep, st.beep ? "Signaux sonores activés" : "Signaux sonores désactivés", st.beep ? ` <button class="btn small" data-action="testSnd" data-v="period">▶ Tester le son</button>` : "")}
+      ${line(true, "Tablettes élèves : QR de la séance", ` <button class="btn small" data-action="go" data-view="echange" data-sub="qr">📲 Afficher</button>`)}
+    </ul>
+    <p class="hint">En mode Animer, seuls le chrono, les tuiles et les boutons de saisie restent à l'écran. Les réglages reviennent quand vous quittez ce mode.</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn" data-action="modalClose">Pas maintenant</button><button class="btn primary" data-action="animerOn">🎯 Commencer en mode Animer</button></div>`);
 }
 /* =====================================================================
    Cycle : piliers et positionnement des élèves sur 4 degrés de maîtrise
@@ -14965,7 +15032,7 @@ function renderCycle() {
         <div class="row"><button class="btn small ghost" data-action="pilMove" data-id="${p.id}" data-d="-1" ${i ? "" : "disabled"} aria-label="Monter">▲</button><button class="btn small ghost" data-action="pilMove" data-id="${p.id}" data-d="1" ${i < cy.piliers.length - 1 ? "" : "disabled"} aria-label="Descendre">▼</button><button class="btn small ghost danger" data-action="pilDel" data-id="${p.id}">Supprimer</button></div>
       </div>
       <label class="f" style="margin-top:6px">👀 Critères observables (un par ligne)<textarea rows="2" data-pil="${p.id}" data-k="crit">${esc((p.crit || []).join("\n"))}</textarea></label>
-      <label class="f" style="margin-top:6px">📘 Contenus d'enseignement (un par ligne : Je + verbe d'action + pour + enjeu)<textarea rows="2" data-pil="${p.id}" data-k="cont" placeholder="Je … pour …">${esc((p.cont || []).join("\n"))}</textarea></label>
+      <label class="f" style="margin-top:6px">📘 Contenus d'enseignement (un par ligne)<textarea rows="2" data-pil="${p.id}" data-k="cont">${esc((p.cont || []).join("\n"))}</textarea></label>
       <div class="row" style="margin-top:4px"><span id="contWarn-${p.id}">${contWarnHtml(p)}</span>${PIL_CONT[p.id] ? `<button class="btn small ghost" data-action="pilContEx" data-id="${p.id}">＋ Exemples</button>` : ""}</div>
       <div class="pil-desc">${[0, 1, 2, 3].map(j => `<label class="f" style="--lc:${LEVEL_COLS[j]}"><span><b class="lv lv${j + 1} sm">${j + 1}</b> ${esc(cy.levels[j])}</span><textarea rows="2" data-pil="${p.id}" data-k="d" data-i="${j}">${esc(p.desc[j] || "")}</textarea></label>`).join("")}</div>
     </div>`).join("")}</div>
@@ -16729,6 +16796,20 @@ function buildPosterPdf(i) {
         }));
         return y;
     };
+    const contBlock = (y, size) => {
+        if (y > BOTTOM - 30) {
+            doc.addPage();
+            y = 24;
+        }
+        doc.fill(PC.orange).rect(M, y - 6, 3, 8, "F");
+        doc.text("Ce que j'apprends", M + 6, y, { size: 20, bold: true, color: PC.lane });
+        y += size * 0.5 + 4;
+        pils.filter(q => (q.cont || []).length).forEach(q => {
+            y = lines(y + 2, ["Pilier : " + noEmo(q.name)], size, true, PC.ink);
+            y = lines(y, q.cont.map(t => "• " + noEmo(t)), size, false) + 3;
+        });
+        return y + 6;
+    };
     const block = (y, label, arr, size, bold) => {
         if (y > BOTTOM - 30) {
             doc.addPage();
@@ -16744,7 +16825,7 @@ function buildPosterPdf(i) {
         y = lines(y, [noEmo(p.title)], 26, true, PC.ink) + 8;
     y = block(y, "Au programme", p.items.map((id, j) => `${j + 1}. ${noEmo(progLabel(id))}`), 24, true);
     if (conts.length)
-        y = block(y, "Ce que j'apprends", conts.map(t => "• " + noEmo(t)), 20, false);
+        y = contBlock(y, 20);
     else if (pils.length)
         y = block(y, "Piliers travaillés", pils.map(q => "• " + noEmo(q.name)), 20, false);
     /* Une fiche par exercice */
@@ -16757,42 +16838,66 @@ function buildPosterPdf(i) {
         if (c)
             yy = block(yy, "Mon repère", ["Je respecte mon contrat (plots ou temps) noté sur la tablette."], 22, false);
         if (conts.length)
-            yy = block(yy, "Ce que j'apprends", conts.map(t => "• " + noEmo(t)), 20, false);
+            yy = contBlock(yy, 20);
     });
     const N = doc.pages.length;
     doc.pages.forEach((c, n) => { doc.c = c; doc.stroke(PC.orange).lw(0.6).line(M, 284, 194, 284); doc.text(`N'EPS numérique · CA1 Demi-fond · ${k.name} · séance ${i + 1}`, M, 290, { size: 9, color: PC.muted }); doc.text(`${n + 1} / ${N}`, 194, 290, { size: 9, color: PC.muted, align: "right" }); });
     return doc.blob(`Affiches séance ${i + 1}`);
 }
+/* Cahier de texte : l'enseignant coche les rubriques à afficher ; les choix sont gardés */
+const CAHIER_PARTS = [["prog", "Programme de la séance"], ["pil", "Piliers travaillés"], ["cont", "Ce que l'élève apprend"], ["next", "Prochaine séance"], ["prevoir", "À prévoir"], ["libre", "Message libre"]];
+function cahierOpts() {
+    const o = S.settings.cahier = S.settings.cahier || {};
+    if (!o.on)
+        o.on = { prog: true, pil: true, cont: true, next: true, prevoir: true, libre: true };
+    if (o.prevoir == null)
+        o.prevoir = "tenue de sport, chaussures de course lacées, gourde.";
+    if (o.libre == null)
+        o.libre = "";
+    return o;
+}
 function cahierText(i) {
-    const plan = cyclePlan(), p = plan[i], nx = plan[i + 1];
+    const plan = cyclePlan(), p = plan[i], nx = plan[i + 1], o = cahierOpts(), on = o.on;
     const d = x => x ? x.split("-").reverse().join("/") : "";
     const items = x => x.items.map(id => noEmo(progLabel(id))).join(" ; ");
     const pils = x => x.pil.map(id => CY().piliers.find(q => q.id === id)).filter(Boolean);
-    const out = [];
-    out.push(`EPS · Demi-fond · Séance ${i + 1}${p.date ? " du " + d(p.date) : ""}${p.title ? " : " + p.title : ""}`);
-    if (p.items.length)
+    const out = [`EPS · Demi-fond · Séance ${i + 1}${p.date ? " du " + d(p.date) : ""}${p.title ? " : " + p.title : ""}`];
+    if (on.prog && p.items.length)
         out.push("Au programme : " + items(p) + ".");
     const P = pils(p);
-    if (P.length)
+    if (on.pil && P.length)
         out.push("Piliers travaillés : " + P.map(q => q.name).join(", ") + ".");
-    const C = [].concat(...P.map(q => q.cont || []));
-    if (C.length)
-        out.push("Ce que j'apprends :\n" + C.map(t => "- " + t).join("\n"));
-    if (nx) {
+    if (on.cont && P.some(q => (q.cont || []).length))
+        out.push("Ce que j'apprends :\n" + P.filter(q => (q.cont || []).length).map(q => q.name + " :\n" + q.cont.map(t => "- " + t).join("\n")).join("\n"));
+    if (on.next && nx) {
         out.push("");
         out.push(`Prochaine séance : séance ${i + 2}${nx.date ? " du " + d(nx.date) : ""}${nx.title ? ", " + nx.title : ""}.`);
         if (nx.items.length)
             out.push("Au programme : " + items(nx) + ".");
     }
-    out.push("");
-    out.push("À prévoir : tenue de sport, chaussures de course lacées, gourde.");
+    if (on.prevoir && o.prevoir.trim()) {
+        out.push("");
+        out.push("À prévoir : " + o.prevoir.trim());
+    }
+    if (on.libre && o.libre.trim()) {
+        out.push("");
+        out.push(o.libre.trim());
+    }
     return out.join("\n");
 }
 function showCahier(i) {
+    const o = cahierOpts();
     modal(`<h2>📋 Texte pour le cahier de texte · Séance ${i + 1}</h2>
-    <p class="hint">Texte construit d'après la séquence, les piliers et leurs contenus d'enseignement. Vous pouvez le modifier avant de le copier.</p>
-    <textarea id="copyArea" style="min-height:240px">${esc(cahierText(i))}</textarea>
+    <p class="hint">Cochez les rubriques à afficher. Vos choix sont gardés pour les autres séances.</p>
+    <div class="row" id="cahParts">${CAHIER_PARTS.map(([k, l]) => `<label class="row" style="gap:6px;margin-right:10px"><input type="checkbox" data-cah="${k}" ${o.on[k] ? "checked" : ""}> ${esc(l)}</label>`).join("")}</div>
+    <label class="f">À prévoir<input id="cahPrevoir" value="${esc(o.prevoir)}"></label>
+    <label class="f">Message libre<textarea id="cahLibre" rows="2">${esc(o.libre)}</textarea></label>
+    <textarea id="copyArea" style="min-height:200px">${esc(cahierText(i))}</textarea>
     <div class="row" style="justify-content:flex-end"><button class="btn" data-action="modalClose">Fermer</button><button class="btn primary" data-action="copyArea">Copier</button></div>`);
+    const root = $("#modalRoot"), upd = () => { $("#copyArea").value = cahierText(i); persist(); };
+    root.querySelectorAll("[data-cah]").forEach(cb => cb.onchange = () => { o.on[cb.getAttribute("data-cah")] = cb.checked; upd(); });
+    $("#cahPrevoir").oninput = e => { o.prevoir = e.target.value; upd(); };
+    $("#cahLibre").oninput = e => { o.libre = e.target.value; upd(); };
 }
 function buildCyclePdf() {
     const plan = cyclePlan(), k = cls(), doc = new PDFDoc(), M = 14, CW = 182, BOTTOM = 280;
@@ -22706,7 +22811,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "5.5", date: "2 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "5.6", date: "2 décembre 2026" };
 function showAbout() {
     modal(`<h2>ⓘ À propos</h2>
     <p><b>${esc(APP_INFO.name)}</b><br>Version ${esc(APP_INFO.version)} · ${esc(APP_INFO.date)}</p>
@@ -22720,6 +22825,8 @@ function showAbout() {
     </ul>
     <h3>Données</h3>
     <p class="hint">Les données restent sur cette tablette et s'échangent par QR code. Dernière sauvegarde : <b>${S.lastBackup ? esc(new Date(S.lastBackup).toLocaleDateString("fr-FR")) : "aucune"}</b>.</p>
+    <h3>Affichage</h3>
+    <div class="row"><button class="btn small" data-action="helpAll">${S.showHelp ? "Replier les longues aides" : "Afficher toutes les aides en entier"}</button><button class="btn small" data-action="hcToggle">◐ Fort contraste : ${S.hc ? "activé" : "désactivé"}</button></div>
     <div class="row" style="justify-content:flex-end"><button class="btn primary" data-action="modalClose">Fermer</button></div>`);
 }
 /* ---------- Modales ---------- */
@@ -25484,6 +25591,29 @@ document.addEventListener("click", e => {
             toast("✓ Course créée : " + m.name);
             break;
         }
+        case "hcToggle":
+            S.hc = !S.hc;
+            persist();
+            renderTop();
+            break;
+        case "animerCheck":
+            animerCheck();
+            break;
+        case "animerOn":
+            closeModal();
+            ui.animer = true;
+            render();
+            break;
+        case "animerOff":
+            ui.animer = false;
+            render();
+            break;
+        case "helpAll":
+            S.showHelp = !S.showHelp;
+            persist();
+            closeModal();
+            render();
+            break;
         case "cmSave": {
             const c = course();
             promptBox("Enregistrer comme modèle", "Nom du modèle", c.name, v => {

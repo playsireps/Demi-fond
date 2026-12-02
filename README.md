@@ -1,5 +1,7 @@
 # CA1 Demi-fond – N'EPS numérique
 
+Version 5.6 (2 décembre 2026) : mode Animer dans la Leçon du jour (vérification avant de commencer, écran sans réglages), bouton ◐ fort contraste, longues aides repliées derrière « ⓘ Aide » (option dans « À propos »), affiches A4 avec les contenus rangés par pilier, texte du cahier de texte à rubriques au choix.
+
 Version 5.5 (2 décembre 2026) : modèles de course (Préparer → Courses & périodes), contenus d'enseignement « Je + verbe + pour + enjeu » pour chaque pilier (Cycle & piliers), affiches A4 à plastifier et texte pour le cahier de texte pour chaque séance (Séquence).
 
 Version 5.4.1 (2 décembre 2026) : « Leçon du jour », écran « À propos » (touchez le numéro de version), code personnel demandé au premier accès avec le pavé numérique, date de la dernière sauvegarde et rappel. Fenêtres et pavé du code corrigés pour les anciens iPad.
