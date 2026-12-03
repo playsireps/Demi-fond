@@ -1,5 +1,20 @@
 # CA1 Demi-fond – N'EPS numérique
 
+Version 6.4.0 (3 décembre 2026) :
+- Classes & élèves : boutons « Tous » et « Aucun » pour choisir les élèves qui courent.
+- Contrats des élèves : colonne « Référence » (plots ou % de VMA pour toutes les séries, icône ⇉), détail par série sur demande (« ✎ Détailler »), total en fin de ligne ; quand une VMA change, recalcul des plots proposé (↻).
+- Menu enseignant sans numéros ; nouveau groupe « Partager avec les élèves » : Tablettes élèves et Outils pour les élèves (calculateur d'allure, table % VMA), consultables sur les tablettes élèves sans pouvoir les modifier.
+- Le schéma de la piste ou du couloir reste visible en permanence, pour l'enseignant et pour l'élève.
+
+Version 6.3.0 (3 décembre 2026) :
+- « Série » remplace « période » partout ; le projet de l'élève ne se règle plus dans la course (Élèves et projets → Projet de l'élève).
+- Mode Animer figé : pas de zoom ni de défilement de la page, seules les tuiles et la liste réagissent.
+- Tests VMA en paysage : en-tête allégé, chrono collé en haut, réglages repliés une fois le test lancé.
+- Passage de balise : signal sonore réglable dans chaque course au temps ; observation ⏩ en avance / ⏪ en retard sous chaque tuile, pénalité obligatoire aux points réglables (Barème & pénalités).
+- Course en aller-retours : même temps pour tous, distance de couloir par groupe, répartition automatique d'après la VMA.
+- Carnet de l'élève (Élèves et projets → Carnet de l'élève) : FC de repos et d'échauffement, FCE de Karvonen, FCE visée par course, saisie par série (balise, FC), réussite en couleur selon des seuils réglables, grilles de ressentis, analyse et justification, bilan de fin de leçon ; moment du bilan et niveau d'aide réglables ; carnets reçus avec les saisies.
+- Vieilles tablettes : « Mode photo » sous les QR (un QR à la fois, plus gros, moins de QR), lecture de plusieurs photos d'un coup, décompression intégrée.
+
 Version 6.2.1 : le numéro de version et la signature ne passent plus sur le contenu (place réservée en bas de page). Publication officielle sur https://playsireps.github.io/Demi-fond/.
 
 Version 6.2.0 : extension du design Sport Performance au parcours élève et aux composants partagés. Mode Terrain conservé.
