@@ -600,6 +600,13 @@ body.minus .st-half{color:var(--bad)}
 .st-side .st-souc{grid-column:auto!important;margin:0 0 3px!important;padding:1px 4px}
 .st-lap{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;border:2px solid var(--navy);background:var(--lane-soft);color:var(--navy);border-radius:10px;padding:1px 5px;line-height:1}
 .fl.bal{min-width:34px}
+.in-side{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;margin:2px 0}.in-side .st-lap{display:-webkit-inline-flex;display:inline-flex;width:46px;height:34px;margin:0 3px}
+.dep-chips{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:6px 0}.dep-chip{border:2px solid var(--tc,#0062C4);border-left-width:8px;background:#fff;border-radius:12px;padding:6px 12px;margin:0 6px 6px 0;font-weight:800;min-height:44px;color:var(--ink);touch-action:none}.dep-chip.on{background:var(--lane);color:#fff}.dep-chip b{margin-left:4px;background:var(--lane-soft);color:var(--ink);border-radius:8px;padding:0 6px}
+.dep-trk{width:100%;max-width:640px;margin:0 auto}.dep-trk svg,#printArea .pa-trk svg{width:100%;height:auto;display:block}.dep-trk .trk-plot[data-plot]{cursor:pointer;fill:#fff;stroke:var(--orange);stroke-width:3}.dep-trk .trk-plot[data-plot]:hover{fill:#FFE7C2}
+.dep-ghost{position:fixed;z-index:300;-webkit-transform:translate(-50%,-120%);transform:translate(-50%,-120%);background:var(--lane);color:#fff;border-radius:12px;padding:6px 12px;font-weight:800;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.lg{list-style:none;margin:0;padding:0}.lg li{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}.lg-i{min-width:90px;display:inline-block;margin-right:10px;font-size:16px}.lg-i .st-lap{display:inline-flex;width:44px;height:36px}.lg-c{display:inline-block;width:48px;height:24px;border-radius:6px;border:1px solid var(--line)}
+#printArea{display:none}
+@media print{body.printing>*:not(#printArea){display:none!important}body.printing #printArea{display:block!important;padding:10mm}#printArea h1{font-size:20pt;margin:0 0 4mm}#printArea .pa-trk{max-width:170mm;margin:4mm auto}#printArea table{width:100%;border-collapse:collapse;font-size:11pt}#printArea td,#printArea th{border:1px solid #999;padding:2mm}}
 .run-all{display:-webkit-flex;display:flex;margin-top:4px}.run-all .btn{min-height:30px;padding:2px 8px;font-size:12px;margin-right:4px}
 .ct-sum{max-width:280px;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center}.ct-s{background:var(--lane-soft);border-radius:8px;padding:3px 8px;margin:0 6px 4px 0;font-size:14px}.ct-s b{font-size:16px}
 .ct-icon{font-size:18px;min-width:40px}.ct-det td{background:#F7FBFF}.ct-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));grid-gap:8px;gap:8px}.ct-l{display:block;margin-bottom:4px}.ct-c{border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}
@@ -819,6 +826,49 @@ body.animer .dk-leg2,body.animer .dk-legend,body.animer .dk-cap{display:none}
 .dk-tools{padding:4px 6px!important}.dk-tools .btn,.dk-tools .seg button{min-height:34px!important;font-size:14px!important;padding:3px 9px!important}.dk-tools .row{margin:0}
 body.animer .stile .st-main,body.animer #main .seg button,body.animer #main .btn{min-height:56px}
 body.animer #main .seg button,body.animer #main .btn{font-size:18px}
+
+/* ===== v7.0 · Direction artistique « BD sportive » de l'espace élève (sous body:not(.hc)) ===== */
+.bd-home,.bd-page{width:100%;max-width:1100px;margin:0 auto;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.bd-illu,.bd-hero-illu,.bd-band-illu{display:block;overflow:hidden}.bd-illu img,.bd-hero-illu img,.bd-band-illu img{display:block;width:100%;height:100%;object-fit:cover}
+.bd-hero{position:relative;border:4px solid #07346D;border-radius:6px;overflow:hidden;min-height:220px;background:#E6F4FD;margin-bottom:16px;box-shadow:8px 8px 0 #07346D}
+.bd-hero-illu{position:absolute;top:0;right:0;bottom:0;left:0}
+.bd-hero-txt{position:relative;max-width:62%;padding:18px 22px;margin:18px;background:#fff;border:3px solid #07346D;-webkit-transform:skewX(-6deg);transform:skewX(-6deg);box-shadow:6px 6px 0 #00A5ED}
+.bd-hero-txt>*{-webkit-transform:skewX(6deg);transform:skewX(6deg)}
+.bd-kicker{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#0062C4}
+.bd-title{margin:4px 0 0;font-size:28px;line-height:1.1;font-weight:900;font-style:italic;text-transform:uppercase;color:#07346D;letter-spacing:-.01em}
+.bd-title span{color:#287B18}.bd-title em{color:#F59A1B;font-style:italic}
+.bd-grid{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;grid-gap:16px;gap:16px}
+.bd-card{position:relative;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:flex-start;align-items:flex-start;text-align:left;padding:0 0 16px;border:4px solid #07346D;border-radius:4px;background:#fff;overflow:hidden;cursor:pointer;color:#07346D;box-shadow:7px 7px 0 #07346D;-webkit-transition:-webkit-transform .12s;transition:transform .12s}
+.bd-card:active{-webkit-transform:translate(3px,3px);transform:translate(3px,3px);box-shadow:4px 4px 0 #07346D}
+.bd-card .bd-illu{width:100%;height:170px;border-bottom:4px solid #07346D;margin-bottom:10px}
+.bd-eps{grid-row:1 / span 2;-webkit-clip-path:polygon(0 0,100% 0,100% 96%,0 100%);clip-path:polygon(0 0,100% 0,100% 96%,0 100%)}.bd-eps .bd-illu{height:300px}
+.bd-perso .bd-illu,.bd-outils .bd-illu{height:120px}.bd-perso .bd-illu img,.bd-outils .bd-illu img{object-position:center 22%}.bd-hero-illu img{object-position:right 30%}
+.bd-tag{display:inline-block;margin:0 14px 6px;padding:4px 12px;font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:#0062C4;-webkit-transform:skewX(-10deg);transform:skewX(-10deg)}
+.bd-perso .bd-tag{background:#287B18}.bd-outils .bd-tag{background:#F59A1B;color:#07346D}
+.bd-h{margin:0 16px;font-size:24px;font-weight:900;font-style:italic;line-height:1.1}
+.bd-sub{margin:6px 16px 0;font-size:16px;font-weight:700;color:#0062C4}.bd-perso .bd-sub{color:#287B18}.bd-outils .bd-sub{color:#9A5A00}
+.bd-list{margin:8px 16px 0;font-size:14px;font-weight:700;color:#4F5B70}
+.bd-eps{background:repeating-linear-gradient(-12deg,transparent 0 22px,rgba(0,165,237,.07) 22px 24px),#fff}
+.bd-perso{background:repeating-linear-gradient(-12deg,transparent 0 22px,rgba(40,123,24,.07) 22px 24px),#fff}
+.bd-outils{background:repeating-linear-gradient(-12deg,transparent 0 22px,rgba(245,154,27,.1) 22px 24px),#fff}
+.bd-band{position:relative;display:-webkit-flex;display:flex;-webkit-align-items:stretch;align-items:stretch;border:4px solid #07346D;border-radius:4px;overflow:hidden;margin:6px 0 16px;box-shadow:7px 7px 0 #07346D;background:#fff}
+.bd-band-illu{width:42%;min-height:170px;border-right:4px solid #07346D}
+.bd-band-txt{-webkit-flex:1;flex:1;padding:14px 18px}.bd-band-txt p{margin:6px 0 0;font-weight:700;color:#4F5B70}
+.bd-perso-page .bd-band{box-shadow:7px 7px 0 #287B18}.bd-outils-page .bd-band{box-shadow:7px 7px 0 #F59A1B}
+.bd-perso-page .bd-tag{background:#287B18}.bd-outils-page .bd-tag{background:#F59A1B;color:#07346D}
+.bd-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-gap:12px;gap:12px;margin-bottom:16px}
+.bd-item{position:relative;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:flex-start;align-items:flex-start;text-align:left;min-height:84px;padding:12px 14px;border:3px solid #07346D;border-radius:4px;background:#fff;color:#07346D;box-shadow:5px 5px 0 #00A5ED;cursor:pointer}
+.bd-perso-page .bd-item{box-shadow:5px 5px 0 #287B18}.bd-outils-page .bd-item{box-shadow:5px 5px 0 #F59A1B}
+.bd-item.soon{opacity:.6;cursor:default;box-shadow:none;border-style:dashed}
+.bd-ih{font-size:19px;font-weight:900;font-style:italic}.bd-is{font-size:14px;font-weight:700;color:#4F5B70;margin-top:4px}
+.bd-soon{position:absolute;top:8px;right:8px;font-size:11px;font-weight:900;text-transform:uppercase;background:#E3E8EF;color:#4F5B70;padding:2px 8px;border-radius:999px}
+.bd-privacy{margin-top:4px}
+@media (max-width:700px){.bd-grid{grid-template-columns:1fr}.bd-eps{grid-row:auto}.bd-eps .bd-illu{height:190px}.bd-hero-txt{max-width:none;margin:120px 10px 12px}.bd-title{font-size:23px}.bd-band{-webkit-flex-direction:column;flex-direction:column}.bd-band-illu{width:100%;height:150px;min-height:0;border-right:0;border-bottom:4px solid #07346D}}
+/* Mode Terrain : sobre et contrasté, sans effets BD */
+body.hc .bd-hero,body.hc .bd-card,body.hc .bd-band,body.hc .bd-item{box-shadow:none!important;-webkit-clip-path:none!important;clip-path:none!important;background:#fff!important;border:3px solid #000!important}
+body.hc .bd-hero-txt{-webkit-transform:none;transform:none;box-shadow:none;border-color:#000}body.hc .bd-hero-txt>*{-webkit-transform:none;transform:none}
+body.hc .bd-illu,body.hc .bd-hero-illu,body.hc .bd-band-illu{display:none}body.hc .bd-hero{min-height:0}
+body.hc .bd-tag{background:#000!important;color:#fff!important;-webkit-transform:none;transform:none}body.hc .bd-title,body.hc .bd-title span,body.hc .bd-title em,body.hc .bd-h,body.hc .bd-sub{color:#000!important}
 /* ===== Apparence « Clair et sportif » (piste A, v6.0) : bordures fines, plus d'air, tailles homogènes ===== */
 :root{--bg:#F4F8FC;--line:#D3DDEA;--ink:#0B2545;--muted:#4F5B70}
 #topbar{border-bottom-width:4px}
@@ -1032,7 +1082,7 @@ body:not(.hc) .home-btn:focus-visible,body:not(.hc) .ep-case:focus-visible{outli
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT · Romain CHAUVIRE · Quentin DELISLE">E. <b>BIDAULT</b> · R. <b>CHAUVIRE</b> · Q. <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 6.4.0 · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 7.0.0 · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -14689,13 +14739,110 @@ function courseLegendHtml() {
     ${sc.contrat ? `<span><i style="border-color:var(--good);background:var(--good-soft)"></i>Contrat atteint</span><span><i style="border-color:var(--warn);background:var(--warn-soft)"></i>À 1 plot</span><span><i style="border-color:var(--bad);background:var(--bad-soft)"></i>Plus d'1 plot</span>` : ""}
     ${penOn() ? `<span>⚠️ ${PENS().filter(x => x.on !== false).map(x => `<b class="flk">${esc(x.l)}</b>${esc(x.t)}${sc.pen ? ` (−${x.v})` : ""}`).join(" ")}</span>` : ""}`;
 }
+/* Plot de départ de chaque élève : commun, par équipe ou par élève (Piste & plots → Départs et balises) */
+function depCfg(k) { k = k || cls(); const D = k.dep = k.dep || {}; D.mode = D.mode || "commun"; D.eq = D.eq || {}; D.st = D.st || {}; return D; }
+function depOf(s_) { const D = depCfg(); if (!s_ || D.mode === "commun")
+    return 0; if (D.mode === "equipe")
+    return +D.eq[s_.equipe || ""] || 0; return D.st[s_.id] != null ? +D.st[s_.id] : (+D.eq[s_.equipe || ""] || 0); }
+function teamsList() { const T = []; cls().students.forEach(s_ => { const e = s_.equipe || ""; if (T.indexOf(e) < 0)
+    T.push(e); }); return T; }
+function baliseInfo(s_, c) {
+    c = c || course();
+    const t = +c.balT || 60, d = S.settings.plotDist, L = S.settings.trackLen;
+    const pct = (typeof targetPct === "function" ? targetPct(s_.id, 0) : null) || (P()[0] && P()[0].pct) || 80;
+    if (!s_.vma)
+        return null;
+    const m = s_.vma * pct / 100 / 3.6 * t, per = Math.round(m / d * 2) / 2, start = depOf(s_);
+    const at = ((((start * d + m) % L) + L) % L) / d;
+    return { t, pct, per, start, at: Math.round(at * 2) / 2, m: Math.round(m) };
+}
+function depMarkers() {
+    const D = depCfg();
+    if (D.mode === "equipe")
+        return teamsList().map(e => ({ m: (+D.eq[e] || 0) * S.settings.plotDist, label: (e || "?").slice(0, 2), color: teamColor(e), title: (e || "Sans équipe") + " : plot " + (+D.eq[e] || 0) }));
+    return runners().map(s_ => ({ m: depOf(s_) * S.settings.plotDist, label: initials(s_), color: teamColor(s_.equipe), title: `${s_.prenom} ${s_.nom} : plot ${depOf(s_)}` }));
+}
+function depTableHtml() {
+    const D = depCfg(), c = course(), bt = +c.balT || 60;
+    const rows = D.mode === "equipe" ? teamsList().map(e => { const M = runners().filter(x => (x.equipe || "") === e && x.vma); const v = M.length ? M.reduce((a, x) => a + x.vma, 0) / M.length : null; const fake = { id: "_", vma: v, equipe: e }; const b = v ? baliseInfo(fake, c) : null; return `<tr><td><span class="chip" style="border-color:${teamColor(e)}">${esc(e || "Sans équipe")}</span></td><td class="r">${+D.eq[e] || 0}</td><td class="r">${v ? fmt(Math.round(v * 10) / 10) : "–"}</td><td class="r">${b ? "+" + fp(b.per) + " plots (" + b.m + " m)" : "–"}</td><td class="r"><b>${b ? "plot " + fp(b.at) : "–"}</b></td></tr>`; })
+        : runners().map(s_ => { const b = baliseInfo(s_, c); return `<tr><td>${esc(s_.prenom)} ${esc(s_.nom)}${s_.equipe ? ` <span class="chip">${esc(s_.equipe)}</span>` : ""}</td><td class="r">${depOf(s_)}</td><td class="r">${s_.vma ? fmt(s_.vma) : "–"}</td><td class="r">${b ? "+" + fp(b.per) + " plots (" + b.m + " m, " + b.pct + " %)" : "VMA ?"}</td><td class="r"><b>${b ? "plot " + fp(b.at) : "–"}</b></td></tr>`; });
+    return `<div class="tablewrap"><table><thead><tr><th>${D.mode === "equipe" ? "Équipe" : "Élève"}</th><th class="r">Plot de départ</th><th class="r">VMA${D.mode === "equipe" ? " moyenne" : ""}</th><th class="r">Toutes les ${bt} s</th><th class="r">1re balise</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>
+    <p class="hint">Balise calculée d'après la VMA et le % de VMA de la série 1 de « ${esc(c.name)} »${+c.balT ? "" : " (aucun signal réglé dans la course : calcul sur 60 s)"} : c'est le plot où l'élève doit se trouver au premier signal, puis il avance du même nombre de plots à chaque signal.</p>`;
+}
+function depPanelHtml() {
+    const D = depCfg(), sel = ui.depSel;
+    const keys = D.mode === "equipe" ? teamsList().map(e => ({ k: "e:" + e, l: e || "Sans équipe", c: teamColor(e), v: +D.eq[e] || 0 })) : D.mode === "eleve" ? runners().map(s_ => ({ k: "s:" + s_.id, l: s_.prenom + " " + (s_.nom || "")[0] + ".", c: teamColor(s_.equipe), v: depOf(s_) })) : [];
+    return `  <section class="panel dep-panel">
+    <div class="row between"><h2>🏁 Départs et balises</h2><div class="row"><button class="btn small" data-action="depPrint">🖨 Imprimer le schéma</button></div></div>
+    <div class="seg" role="group" aria-label="Plot de départ">${[["commun", "Départ commun"], ["equipe", "Par équipe"], ["eleve", "Par élève"]].map(([v, l]) => `<button data-action="depMode" data-v="${v}" aria-pressed="${D.mode === v}">${l}</button>`).join("")}</div>
+    ${D.mode === "commun" ? `<p class="hint">Tous les élèves partent du même plot (ligne de départ de la piste).</p>` : `<p class="hint">Faites glisser ${D.mode === "equipe" ? "une équipe" : "un élève"} sur un plot de la piste, ou touchez-le puis touchez le plot.</p>
+    <div class="dep-chips">${keys.map(x => `<button class="dep-chip ${sel === x.k ? "on" : ""}" data-action="depSel" data-k="${esc(x.k)}" data-dep="${esc(x.k)}" style="--tc:${x.c}">${esc(x.l)} <b>${x.v}</b></button>`).join("")}<button class="btn small ghost" data-action="depReset">↺ Tous au plot 0</button></div>`}
+    <div class="dep-trk">${trackSvg({ markers: depMarkers(), pick: D.mode !== "commun" })}</div>
+    ${depTableHtml()}
+  </section>
+`;
+}
+function depAssign(key, plot) {
+    const D = depCfg();
+    if (!key)
+        return;
+    if (key.indexOf("e:") === 0)
+        D.eq[key.slice(2)] = plot;
+    else if (key.indexOf("s:") === 0)
+        D.st[key.slice(2)] = plot;
+    persist();
+    render();
+}
+/* Glisser-déposer au doigt (vieux iPad compris) : un élève ou une équipe vers un plot */
+(function () {
+    let drag = null;
+    const pt = e => e.touches && e.touches[0] ? e.touches[0] : (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0] : e);
+    const start = e => { const c = e.target.closest && e.target.closest("[data-dep]"); if (!c)
+        return; const p0 = pt(e); drag = { k: c.getAttribute("data-dep"), x: p0.clientX, y: p0.clientY, g: null, lab: c.textContent }; };
+    const move = e => { if (!drag)
+        return; const p1 = pt(e); if (!drag.g && Math.hypot(p1.clientX - drag.x, p1.clientY - drag.y) < 8)
+        return; if (!drag.g) {
+        drag.g = document.createElement("div");
+        drag.g.className = "dep-ghost";
+        drag.g.textContent = drag.lab;
+        document.body.appendChild(drag.g);
+    } drag.g.style.left = p1.clientX + "px"; drag.g.style.top = p1.clientY + "px"; if (e.cancelable)
+        e.preventDefault(); };
+    const end = e => { if (!drag)
+        return; const d = drag; drag = null; if (!d.g)
+        return; d.g.parentNode.removeChild(d.g); const p2 = pt(e); const t = document.elementFromPoint(p2.clientX, p2.clientY); const pl = t && t.closest ? t.closest("[data-plot]") : null; if (pl) {
+        ui.depSel = null;
+        depAssign(d.k, +pl.getAttribute("data-plot"));
+    } window._depDragged = Date.now(); };
+    document.addEventListener("touchstart", start, { passive: true });
+    document.addEventListener("touchmove", move, { passive: false });
+    document.addEventListener("touchend", end);
+    document.addEventListener("mousedown", start);
+    document.addEventListener("mousemove", move);
+    document.addEventListener("mouseup", end);
+})();
+function depPrint() {
+    const k = cls(), D = depCfg(), c = course();
+    let pa = $("#printArea");
+    if (!pa) {
+        document.body.insertAdjacentHTML("beforeend", `<div id="printArea"></div>`);
+        pa = $("#printArea");
+    }
+    pa.innerHTML = `<h1>Départs et balises · ${esc(k.name)}</h1><p>${esc(c.name)} · ${esc(courseSummary(c))} · piste ${S.settings.trackLen} m, un plot tous les ${S.settings.plotDist} m · ${new Date().toLocaleDateString("fr-FR")}</p>
+    <div class="pa-trk">${trackSvg({ markers: depMarkers() })}</div>${depTableHtml()}`;
+    document.body.classList.add("printing");
+    setTimeout(() => { try {
+        window.print();
+    }
+    catch (e) { } setTimeout(() => document.body.classList.remove("printing"), 500); }, 150);
+}
 function periodMarkers(p) {
     const d = S.settings.plotDist;
     return runners().map(s => {
-        const n = cumPlots(s.id, p);
-        if (!n)
+        const n = cumPlots(s.id, p), o = depOf(s);
+        if (!n && !o)
             return null;
-        return { m: n * d, label: initials(s), color: teamColor(s.equipe), title: `${s.prenom} ${s.nom}${s.equipe ? " (" + s.equipe + ")" : ""} : ${fp(n)} plots${lapText(n * d) ? " = " + lapText(n * d) : ""}` };
+        return { m: (n + o) * d, label: initials(s), color: teamColor(s.equipe), title: `${s.prenom} ${s.nom}${s.equipe ? " (" + s.equipe + ")" : ""} : ${fp(n)} plots${lapText(n * d) ? " = " + lapText(n * d) : ""}` };
     }).filter(Boolean);
 }
 /* Demi-Cooper : position de chaque élève d'après ses tours et ses plots */
@@ -14707,7 +14854,7 @@ function coopDockHtml() {
             if (!s || !tp || !tp.d)
                 return;
             const tr = Math.floor((tp.d + 1e-6) / L), rest = tp.d - tr * L;
-            mk.push({ m: tp.d, label: initials(s), color: teamColor(s.equipe), title: `${s.prenom} ${s.nom} : ${tr} tour${tr > 1 ? "s" : ""} + ${Math.round(rest)} m = ${Math.round(tp.d)} m` });
+            mk.push({ m: tp.d + depOf(s) * S.settings.plotDist, label: initials(s), color: teamColor(s.equipe), title: `${s.prenom} ${s.nom} : ${tr} tour${tr > 1 ? "s" : ""} + ${Math.round(rest)} m = ${Math.round(tp.d)} m` });
         });
     const best = mk.reduce((a, x) => Math.max(a, x.m), 0);
     return `<div class="dk-pchips"><span class="dk-lbl">Piste · demi-Cooper</span></div>
@@ -14807,7 +14954,7 @@ function sectOf(view, sub) {
 /* Rôle de la tablette (modèle N'EPS) : enseignant (code) ou élève (scanner la séance, saisir, envoyer) */
 const isProf = () => S.role === "prof";
 const isEleve = () => S.role === "eleve";
-const ELEVE_VIEWS = ["home", "course", "bilans", "send", "receive", "observer", "evalgrid", "projetEl", "carnet", "outilsEl"];
+const ELEVE_VIEWS = ["home", "course", "bilans", "send", "receive", "observer", "evalgrid", "projetEl", "carnet", "outilsEl", "eps", "perso", "boite"];
 /* Ancien nom d'onglet, encore utilisé par quelques rafraîchissements */
 function syncTab() {
     const v = ui.view, sub = ui.sub;
@@ -14869,7 +15016,7 @@ function renderTop() {
 function classPicker() {
     return `<div class="class-chips left">${S.classes.map(k => `<button class="class-chip ${k.id === S.currentClassId ? "on" : ""}" data-action="classOpen" data-id="${k.id}">🏫 ${esc(k.name)}</button>`).join("")}</div>`;
 }
-function backBtn() { return isEleve() ? `<button class="btn small" data-action="go" data-view="home">⌂ Accueil</button>` : `<button class="btn small" data-action="go" data-view="menu">← Menu enseignant</button>`; }
+function backBtn() { return isEleve() ? (ui.view === "outilsEl" ? `<button class="btn small" data-action="go" data-view="boite">← Ma boîte à outils</button>` : `<button class="btn small" data-action="go" data-view="eps">← En EPS</button>`) : `<button class="btn small" data-action="go" data-view="menu">← Menu enseignant</button>`; }
 function teamChip() {
     if (!isEleve())
         return "";
@@ -14958,7 +15105,7 @@ function readAloud(txt) {
     }
     catch (e) { }
 }
-function renderHomeEleve() {
+function renderEpsEleve() {
     const has = !!(S.seance && S.seance.classId === cls().id), today = has && seanceToday();
     const k = cls();
     if (!has) {
@@ -15172,7 +15319,7 @@ function render() {
         if (!ELEVE_VIEWS.includes(v))
             v = ui.view = "home";
     }
-    const dockOn = !!S.role && v !== "home";
+    const dockOn = !!S.role && v !== "home" && !(isEleve() && ["perso", "boite"].indexOf(v) >= 0);
     document.body.classList.toggle("has-dock", dockOn);
     $("#dock").hidden = !dockOn;
     if (isProf() && ui.unlocked)
@@ -15212,6 +15359,12 @@ function render() {
         renderCarnet();
     else if (v === "outilsEl")
         renderOutilsEl();
+    else if (v === "eps")
+        renderEpsEleve();
+    else if (v === "perso")
+        renderPersoHub();
+    else if (v === "boite")
+        renderBoiteHub();
     else if (v === "carnetcfg")
         renderCarnetCfg();
     else if (v === "exos")
@@ -15249,7 +15402,7 @@ function foldHints() {
 }
 /* Mode Animer : la leçon du jour en plein écran, sans réglages */
 function animerSync() {
-    const on = !!ui.animer && ui.view === "course" && isProf();
+    const on = !!ui.animer && ui.view === "course" && (isProf() || isEleve());
     document.body.classList.toggle("animer", on);
     document.body.classList.toggle("show-track", on || (ui.view === "vma" && (ui.tProto || "cooper") === "cooper"));
     document.body.classList.toggle("v-course", ui.view === "course");
@@ -15261,16 +15414,16 @@ function animerSync() {
         if (u && u.closest(".panel"))
             u.closest(".panel").classList.add("animer-hide");
         if (!$("#animerHead"))
-            $("#main").insertAdjacentHTML("afterbegin", `<div id="animerHead" class="animer-head"><div class="ah-t"><b>${esc(course().name)}</b> <span>· ${esc(courseSummary(course()))}</span></div><div class="ah-b"><button class="btn hc-btn" data-action="hcToggle" aria-pressed="${!!S.hc}" title="Fort contraste">◐</button><button class="btn" data-action="animerOff">✕ Quitter le mode Animer</button></div></div>`);
+            $("#main").insertAdjacentHTML("afterbegin", `<div id="animerHead" class="animer-head"><div class="ah-t"><b>${esc(course().name)}</b> <span>· ${esc(courseSummary(course()))}</span></div><div class="ah-b"><button class="btn" data-action="legend" title="Légende des icônes">ⓘ</button><button class="btn hc-btn" data-action="hcToggle" aria-pressed="${!!S.hc}" title="Fort contraste">◐</button><button class="btn" data-action="animerOff">✕ Quitter le mode Animer</button></div></div>`);
         animerTools();
     }
     document.documentElement.style.setProperty("--hh", ($("#topbar") ? $("#topbar").offsetHeight : 0) + "px");
     if (on && $("#tiles"))
         fitTiles();
-    if (ui.view === "course" && isProf() && !on) {
-        const r = $("#main .panel.tight .row");
+    if (ui.view === "course" && (isProf() || isEleve()) && !on) {
+        const r = $("#main .panel.tight .row") || $("#main .panel .row");
         if (r && !$("#animerBtn"))
-            r.insertAdjacentHTML("afterbegin", `<button id="animerBtn" class="btn orange" data-action="animerCheck">🎯 Animer</button>`);
+            r.insertAdjacentHTML("afterbegin", `<button id="animerBtn" class="btn orange" data-action="${isProf() ? "animerCheck" : "animerOn"}">🎯 ${isProf() ? "Animer" : "Plein écran"}</button><button id="legendBtn" class="btn small ghost" data-action="legend" title="Légende des icônes">ⓘ Légende</button>`);
     }
 }
 /* Certains écrans se redessinent sans passer par render() : on resynchronise le mode Animer à chaque changement de #main */
@@ -15306,6 +15459,29 @@ function animerTools() {
         return;
     t.innerHTML = "";
     t.appendChild(u.parentNode.cloneNode(true));
+}
+function showLegend() {
+    const it = (ico, t) => `<li><span class="lg-i">${ico}</span><span>${t}</span></li>`;
+    modal(`<h2>ⓘ Légende</h2>
+    <h3>Sur chaque tuile et dans la liste</h3><ul class="lg">
+      ${it("<b>11</b>", "Nombre de plots de la série en cours (toucher la tuile = +1 plot)")}
+      ${it('<span class="st-lap"><b>+1</b><span>tour</span></span>', `Ajoute un tour (${fp(lapPlots())} plots)`)}
+      ${it('<span class="st-lap st-plot"><b>+1</b><span>plot</span></span>', "Ajoute un plot")}
+      ${souOn() ? it("🥏 +½", "Ajoute une soucoupe (demi-plot)") : ""}
+      ${balOn() ? it("⏩", "Arrivé en avance au passage de la balise (pénalité)") + it("⏪", "Arrivé en retard au passage de la balise (pénalité)") : ""}
+      ${penOn() ? PENS().filter(x => x.on !== false).map(x => it(esc(x.l || x.k), esc(x.t || "Pénalité") + " (pénalité)")).join("") : ""}
+      ${it("↔ 85 m", "Distance du couloir du groupe (aller-retours)")}
+      ${it("contrat 10½", "Nombre de plots prévu pour la série")}
+    </ul>
+    <h3>Couleurs</h3><ul class="lg">
+      ${it('<span class="lg-c" style="background:#DCEBFA"></span>', "Série en cours")}
+      ${it('<span class="lg-c" style="background:var(--good-soft)"></span>', "Contrat réussi")}
+      ${it('<span class="lg-c" style="background:var(--warn-soft)"></span>', "Contrat presque réussi")}
+      ${it('<span class="lg-c" style="background:var(--bad-soft)"></span>', "Contrat non réussi")}
+      ${it('<span class="lg-c" style="border-left:8px solid #E53935;background:#fff"></span>', "Bord gauche : couleur de l'équipe")}
+    </ul>
+    <h3>Boutons</h3><ul class="lg">${it("+1 / −1", "Mode ajout ou correction")}${it("Annuler", "Annule la dernière saisie")}${it("S1 S2 S3", "Série dans laquelle on saisit")}${it("◐", "Fort contraste")}</ul>
+    <div class="row" style="justify-content:flex-end"><button class="btn primary" data-action="modalClose">Fermer</button></div>`);
 }
 function animerCheck() {
     const k = cls(), c = course(), R = runners(), st = S.settings;
@@ -15428,6 +15604,8 @@ function renderCarnet() {
     $("#main").innerHTML = `<div class="btn-row">${backBtn()}</div>
   <section class="panel"><h2>📓 Mon carnet d'entraînement</h2>${pick}
     ${o.fc ? `<div class="cn-row"><b>❤️ Mes fréquences cardiaques</b>
+      <label class="cn-n">Ma VMA (km/h)<input type="number" inputmode="decimal" step="0.5" data-cn="vma" value="${D.vma != null ? esc(D.vma) : (s_.vma || "")}"></label>
+      <label class="cn-n">Date de naissance<input type="date" data-cn="naiss" value="${D.naiss != null ? esc(D.naiss) : (s_.naiss || "")}" style="width:170px;font-size:17px"></label>
       <label class="cn-n">FC de repos<input type="number" inputmode="numeric" data-cn="fcr" value="${D.fcr != null ? esc(D.fcr) : (s_.fcr || "")}" placeholder="ex. 65"></label>
       <label class="cn-n">FC après l'échauffement<input type="number" inputmode="numeric" data-cn="fcw" value="${D.fcw != null ? esc(D.fcw) : ""}"></label>
       <label class="cn-n">FC max${fcMaxOf(s_) ? ` <small>(calculée : ${fcMaxOf(s_)})</small>` : ""}<input type="number" inputmode="numeric" data-cn="fcm" value="${D.fcm != null ? esc(D.fcm) : (s_.fcm || fcMaxOf(s_) || "")}" placeholder="208 − 0,7 × âge"></label>
@@ -15446,6 +15624,113 @@ function renderCarnet() {
     const pk = $("#cnPick");
     if (pk)
         pk.onchange = () => { S.cnSid = pk.value || null; persist(); renderCarnet(); };
+}
+
+/* =====================================================================
+   v7.0 · Espace élève en trois entrées : En EPS · Mon entraînement · Ma boîte à outils
+   « J'apprends en EPS, je m'entraîne pour moi, je bouge pour la vie. »
+   ===================================================================== */
+/* Données personnelles : stockage SÉPARÉ des données scolaires (autre clé), jamais dans les QR,
+   les sauvegardes de classe ni le partage avec un collègue. Rien n'est transmis à l'enseignant. */
+const PERSO_KEY = "demifond-eps-perso";
+const PERSO_V = 1;
+function persoMigrate(o) {
+    if (!o || typeof o !== "object")
+        o = {};
+    if (!o.v)
+        o.v = PERSO_V;
+    if (!o.created)
+        o.created = Date.now();
+    if (!Array.isArray(o.carnet))
+        o.carnet = [];
+    if (!o.prefs || typeof o.prefs !== "object")
+        o.prefs = {};
+    return o;
+}
+let PERSO = null;
+function perso() {
+    if (PERSO)
+        return PERSO;
+    let o = null;
+    try {
+        o = JSON.parse(localStorage.getItem(PERSO_KEY) || "null");
+    }
+    catch (e) {
+        o = null;
+    }
+    return (PERSO = persoMigrate(o));
+}
+function persoSave() { try {
+    localStorage.setItem(PERSO_KEY, JSON.stringify(perso()));
+}
+catch (e) {
+    toast("Impossible d'enregistrer sur cet appareil (mémoire pleine ?).");
+} }
+/* Illustration : WebP pour les appareils récents, JPEG pour les anciens iPad (avant iOS 14) */
+function illu(name, alt, cl) { return `<picture class="${cl || "bd-illu"}"><source type="image/webp" srcset="img/${name}.webp"><img src="img/${name}.jpg" alt="${esc(alt || "")}" loading="lazy"></picture>`; }
+function hubBack(to, label) { return `<div class="btn-row"><button class="btn small" data-action="go" data-view="${to}">← ${label}</button></div>`; }
+function renderHomeEleve() {
+    const has = !!(S.seance && S.seance.classId === cls().id), today = has && seanceToday();
+    const pl = has && S.seance.plan;
+    $("#main").innerHTML = `<div class="bd-home">
+    <header class="bd-hero">
+      ${illu("accueil-heros", "Des collégiens et lycéens qui courent ensemble, du stade vers le parc", "bd-hero-illu")}
+      <div class="bd-hero-txt"><div class="bd-kicker">N'EPS numérique · Demi-fond</div>
+        <h2 class="bd-title">J'apprends en EPS,<br><span>je m'entraîne pour moi,</span><br><em>je bouge pour la vie.</em></h2></div>
+    </header>
+    <div class="bd-grid">
+      <button class="bd-card bd-eps" data-action="go" data-view="eps">
+        ${illu("eps-piste", "La classe sur la piste d'athlétisme")}
+        <span class="bd-tag">En EPS</span>
+        <span class="bd-h">J'apprends avec ma classe</span>
+        <span class="bd-sub">${has ? (today ? `Leçon du jour${pl && pl.t ? " : " + esc(pl.t) : ""}` : "Séance d'un autre jour · scanne la nouvelle") : "Scanne la séance de ton enseignant"}</span>
+        <span class="bd-list">Leçon du jour · Avant · Pendant · Après</span>
+      </button>
+      <button class="bd-card bd-perso" data-action="go" data-view="perso">
+        ${illu("perso-parc", "Une sortie course dans un parc")}
+        <span class="bd-tag">Mon entraînement</span>
+        <span class="bd-h">Je cours pour moi</span>
+        <span class="bd-sub">Sans QR, sans compte, sans connexion</span>
+        <span class="bd-list">Préparer · s'échauffer · courir · récupérer</span>
+      </button>
+      <button class="bd-card bd-outils" data-action="go" data-view="boite">
+        ${illu("outils", "Un élève qui prépare sa séance")}
+        <span class="bd-tag">Ma boîte à outils</span>
+        <span class="bd-h">Je deviens autonome</span>
+        <span class="bd-sub">Calculateur d'allure · table % VMA</span>
+      </button>
+    </div>
+    <div class="btn-row" style="justify-content:center"><button class="btn small" data-action="about">ⓘ Aide · installer l'application</button></div>
+  </div>`;
+}
+/* Rubrique : une ligne de la page d'une entrée ; « bientôt » quand elle arrive dans une prochaine étape */
+function hubItem(o) {
+    const soon = !o.view;
+    return `<${soon ? "div" : "button"} class="bd-item${soon ? " soon" : ""}" ${soon ? `aria-disabled="true"` : `data-action="go" data-view="${o.view}"${o.sub ? ` data-sub="${o.sub}"` : ""}`}>
+      <span class="bd-ih">${esc(o.t)}</span><span class="bd-is">${esc(o.d)}</span>${soon ? `<span class="bd-soon">Bientôt</span>` : ""}</${soon ? "div" : "button"}>`;
+}
+function renderPersoHub() {
+    const P_ = perso(), n = P_.carnet.length;
+    $("#main").innerHTML = `${hubBack("home", "Accueil")}
+  <div class="bd-page bd-perso-page">
+    <header class="bd-band">${illu("perso-parc", "Une sortie course dans un parc", "bd-band-illu")}<div class="bd-band-txt"><span class="bd-tag">Mon entraînement</span><h2 class="bd-title">Je cours pour moi</h2><p>Pour toi seul : rien n'est envoyé à ton enseignant.</p></div></header>
+    <div class="bd-items">
+      ${[{ t: "Je prépare ma sortie", d: "Où, quand, avec qui, quoi emporter" }, { t: "Je choisis une séance", d: "Des séances adaptées à ce que tu as appris en EPS" }, { t: "Je m'échauffe", d: "Un échauffement guidé, minuté" }, { t: "Je pars courir", d: "Un écran simple et lisible pendant l'effort" }, { t: "Je récupère", d: "Retour au calme et étirements" }, { t: "Mon carnet de bord", d: n ? `${n} sortie(s) notée(s)` : "Tes sorties et tes sensations" }, { t: "Courir en famille", d: "Des activités à partager" }].map(hubItem).join("")}
+    </div>
+    <section class="panel bd-privacy"><h3>🔒 Mes données personnelles</h3>
+      <p class="hint">Elles restent sur ce téléphone, séparées des données de la classe. Elles ne partent ni dans les QR codes ni dans les sauvegardes de l'enseignant.</p>
+      <div class="btn-row"><button class="btn small" data-action="persoExport">💾 Sauvegarder mes données</button><label class="btn small">📂 Restaurer<input type="file" id="persoFile" accept=".json,application/json" hidden></label><button class="btn small ghost danger" data-action="persoWipe">Effacer mes données</button></div>
+    </section>
+  </div>`;
+}
+function renderBoiteHub() {
+    $("#main").innerHTML = `${hubBack("home", "Accueil")}
+  <div class="bd-page bd-outils-page">
+    <header class="bd-band">${illu("outils", "Un élève qui prépare sa séance", "bd-band-illu")}<div class="bd-band-txt"><span class="bd-tag">Ma boîte à outils</span><h2 class="bd-title">Je deviens autonome</h2><p>Les références sont celles de ton enseignant, les mêmes pour toute la classe.</p></div></header>
+    <div class="bd-items">
+      ${[{ t: "Calculateur d'allure", d: "Plots, temps et distance d'après ta VMA", view: "outilsEl", sub: "calcul" }, { t: "Table % VMA", d: "Le % de VMA que l'on peut tenir selon la durée", view: "outilsEl", sub: "table" }, { t: "Chronomètres et minuteurs", d: "" }, { t: "Signaux sonores", d: "" }, { t: "Constructeur de séances", d: "" }, { t: "Échelle de ressenti", d: "" }, { t: "Ressources et mini-BD", d: "" }, { t: "Quiz", d: "" }, { t: "Conseils de sécurité", d: "" }].map(hubItem).join("")}
+    </div>
+  </div>`;
 }
 /* Outils partagés aux élèves : calculateur d'allure et table % VMA, en lecture seule sur les tablettes */
 function renderOutilsEl() {
@@ -15479,7 +15764,7 @@ function renderCarnetCfg() {
     <p class="hint">Aide complète : une trame à compléter. Débuts de phrases : des boutons qui ajoutent une amorce. Sans aide : l'élève écrit seul. Réduisez l'aide au fil du cycle.</p>
   </section>
   <section class="panel"><h2>📥 Carnets reçus aujourd'hui</h2>
-    ${Object.keys(D).length ? `<div class="tablewrap"><table><thead><tr><th>Élève</th><th>FC repos</th><th>Balise</th><th>FCE</th><th>Thème</th><th></th></tr></thead><tbody>${R.filter(s_ => D[s_.id]).map(s_ => { const d = D[s_.id], sm = cnSummary(s_.id); return `<tr><td><b>${esc(s_.prenom)}</b> ${esc(s_.nom)}</td><td>${d.fcr || "–"}</td><td>${sm.bal[1] ? sm.bal[0] + " / " + sm.bal[1] : "–"}</td><td>${sm.fce[1] ? sm.fce[0] + " / " + sm.fce[1] : "–"}</td><td>${d.f && d.f.aime != null ? ["😀", "🙂", "😐", "🙁"][d.f.aime] : "–"}</td><td><button class="btn small" data-action="cnView" data-sid="${s_.id}">Lire</button></td></tr>`; }).join("")}</tbody></table></div>` : `<p class="hint">Aucun carnet reçu pour l'instant. Les carnets arrivent avec les saisies des tablettes élèves.</p>`}
+    ${Object.keys(D).length ? `<div class="tablewrap"><table><thead><tr><th>Élève</th><th>FC repos</th><th>Balise</th><th>FCE</th><th>Thème</th><th></th></tr></thead><tbody>${R.filter(s_ => D[s_.id]).map(s_ => { const d = D[s_.id], sm = cnSummary(s_.id); return `<tr><td><b>${esc(s_.prenom)}</b> ${esc(s_.nom)}</td><td>${d.fcr || "–"}</td><td>${sm.bal[1] ? sm.bal[0] + " / " + sm.bal[1] : "–"}</td><td>${sm.fce[1] ? sm.fce[0] + " / " + sm.fce[1] : "–"}</td><td>${d.f && d.f.aime != null ? ["😀", "🙂", "😐", "🙁"][d.f.aime] : "–"}</td><td><button class="btn small" data-action="cnView" data-sid="${s_.id}">Lire</button>${(d.vma && +d.vma !== +s_.vma) || (d.naiss && d.naiss !== s_.naiss) || (d.fcr && +d.fcr !== +s_.fcr) ? ` <button class="btn small orange" data-action="cnTake" data-sid="${s_.id}" title="Reprendre dans la fiche de l'élève les valeurs saisies sur sa tablette">↻ VMA ${d.vma || "–"} · FC ${d.fcr || "–"}${d.naiss ? " · né(e) " + esc(dateFr(d.naiss)) : ""}</button>` : ""}</td></tr>`; }).join("")}</tbody></table></div>` : `<p class="hint">Aucun carnet reçu pour l'instant. Les carnets arrivent avec les saisies des tablettes élèves.</p>`}
   </section>`;
 }
 function cnViewHtml(sid) {
@@ -20109,7 +20394,7 @@ function renderSeance() {
     const run = isDist() ? 0 : per.reduce((a, p) => a + p.dur, 0), tot = run + per.slice(0, -1).reduce((a, p, i) => a + restAt(course(), i), 0);
     const locked = race().chrono.status === "running" || race().chrono.status === "paused";
     const blocks = {
-        piste: `  <section class="panel">
+        piste: depPanelHtml() + `  <section class="panel">
     <div class="row between"><h2>Piste et plots</h2><span id="trackInfo">${trackInfoChip()}</span></div>
     <div class="seg wrap" role="group" aria-label="Type de piste" style="margin-bottom:8px"><button data-action="trackMode" data-v="ovale" aria-pressed="${st.trackMode !== "couloir"}">🏟 Piste (anneau)</button><button data-action="trackMode" data-v="couloir" aria-pressed="${st.trackMode === "couloir"}">↔️ Couloir en aller-retour (gymnase, cour)</button></div>
     ${st.trackMode !== "couloir" ? `<div class="opt-stack" style="margin:0 0 8px"><div><span class="opt-l">Sens de course sur la piste</span><div class="seg wrap" role="group" aria-label="Sens de course"><button data-action="trackDir" data-v="ccw" aria-pressed="${st.trackDir !== "cw"}">↺ Sens anti-horaire (par défaut)</button><button data-action="trackDir" data-v="cw" aria-pressed="${st.trackDir === "cw"}">↻ Sens horaire</button></div></div></div>` : ""}
@@ -20352,7 +20637,7 @@ function trackSvg(opts) {
         const off = st.startOffset || 0;
         for (let j = 0, a = 0; a < L - 1e-6; j++, a = j * d) {
             const [x, y] = g.at(a * k), n = (((a - off) % L) + L) % L / d, nl = Math.round(n * 10) / 10, nls = Number.isInteger(nl) ? String(nl) : fmt(nl);
-            plots += `<circle class="trk-plot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6"><title>Plot à ${fmt(a)} m du début du couloir · ${fmt(nl)} plot(s) après le départ</title></circle>`;
+            plots += `<circle class="trk-plot" ${opts.pick ? `data-action="depPlot" data-plot="${j}" r="11"` : `r="6"`} cx="${x.toFixed(1)}" cy="${y.toFixed(1)}"><title>Plot à ${fmt(a)} m du début du couloir · ${fmt(nl)} plot(s) après le départ</title></circle>`;
             if (nl > 0 && (!many || j % 2 === 0)) {
                 const [lx, ly] = outward(g, a * k, 22);
                 lbls += `<text class="trk-lbl" x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle">${nls}</text>`;
@@ -20366,7 +20651,7 @@ function trackSvg(opts) {
     else
         for (let i = 0, m = 0; m < L - 1e-6; i++, m = i * d) {
             const [x, y] = g.at(o + m * k);
-            plots += `<circle class="trk-plot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6"><title>Plot ${i} · ${m} m</title></circle>`;
+            plots += `<circle class="trk-plot" ${opts.pick ? `data-action="depPlot" data-plot="${i}" r="11"` : `r="6"`} cx="${x.toFixed(1)}" cy="${y.toFixed(1)}"><title>Plot ${i} · ${m} m</title></circle>`;
             if (i > 0 && (!many || i % 2 === 0)) {
                 const [lx, ly] = outward(g, o + m * k, 22);
                 lbls += `<text class="trk-lbl" x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle">${i}</text>`;
@@ -20643,7 +20928,7 @@ function tileHtml(s, p) {
     <button class="st-main" data-action="cell" data-sid="${s.id}" data-p="${p}" title="${esc(s.prenom + " " + s.nom)}${s.equipe ? " · " + esc(s.equipe) : ""}" aria-label="${esc(s.prenom)} ${esc(s.nom)}, série ${p + 1} : ${fp(cnt[p])} plots. Ajouter un plot">
       <span class="st-name">${esc(s.prenom)}${s.nom ? " " + esc(s.nom[0]) + "." : ""}</span>
       <span class="st-count">${cntBig(cnt[p] || 0)}</span>
-      <span class="st-sub">${arDist(s.id) ? `↔ ${arDist(s.id)} m · ` : ""}${pp.t != null && sc.contrat ? `contrat ${fp(pp.t)}` : ""}${lap ? `${pp.t != null && sc.contrat ? " · " : ""}${lap}` : ""}</span>
+      <span class="st-sub">${arDist(s.id) ? `↔ ${arDist(s.id)} m · ` : ""}${+course().balT > 0 && !course().ar && baliseInfo(s) ? `🎯 +${fp(baliseInfo(s).per)} · ` : ""}${pp.t != null && sc.contrat ? `contrat ${fp(pp.t)}` : ""}${lap ? `${pp.t != null && sc.contrat ? " · " : ""}${lap}` : ""}</span>
     </button>
     ${(penOn() && CNT().pens) || balOn() ? `<div class="st-tools">${penOn() && CNT().pens ? flagBtns(s.id, p) : ""}${balBtns(s.id, p)}</div>` : ""}
     <div class="st-per" ${CNT().per ? "" : "hidden"}>${P().map((x, i) => { const st = cellStatus(s, e, i); return `<span class="pchip ${st}${i === p ? " cur" : ""}" title="S${i + 1}">${fp(cnt[i])}</span>`; }).join("")}<span class="st-pts">${fmt(e.points, e.points % 1 ? 1 : 0)} pts${e.pen ? ` <em>−${fmt(e.pen, e.pen % 1 ? 1 : 0)}</em>` : ""}</span></div>
@@ -20697,7 +20982,7 @@ function rowHtml(s, ap) {
         const cls2 = ["cell", i === ap && c.status !== "done" && !col ? "active" : "", col].join(" ");
         const lap = cntSub(s.id, i);
         return `<td class="p"><div class="pcell"><button class="${cls2}" id="cell-${s.id}-${i}" data-action="cell" data-sid="${s.id}" data-p="${i}" aria-label="${esc(s.prenom)} série ${i + 1} : ${fp(cnt[i])} plots. Ajouter un plot"><span class="c">${cntBig(cnt[i] || 0)}</span>${lap ? `<span class="lap">${lap}</span>` : ""}${pp.t != null && sc.contrat ? `<span class="t">contrat ${fp(pp.t)}</span>` : ""}</button>
-        ${soucShow() ? soucBtn(s.id, i, true) : ""}${(penOn() && CNT().pens) || balOn() ? `<div class="st-tools">${penOn() && CNT().pens ? flagBtns(s.id, i) : ""}${balBtns(s.id, i)}</div>` : ""}</div></td>`;
+        <span class="in-side">${CNT().lapBtn ? lapBtn(s.id, i) : ""}${CNT().plotBtn ? plotBtn(s.id, i) : ""}</span>${soucShow() ? soucBtn(s.id, i, true) : ""}${(penOn() && CNT().pens) || balOn() ? `<div class="st-tools">${penOn() && CNT().pens ? flagBtns(s.id, i) : ""}${balBtns(s.id, i)}</div>` : ""}</div></td>`;
     }).join("")}
     <td class="r"><span class="total">${fp(e.total)}<small>${e.meters} m</small>${lapText(e.meters, true) ? `<small>${lapText(e.meters, true)}</small>` : ""}</span></td>
     <td class="r"><span class="total">${fmt(e.points, e.points % 1 ? 1 : 0)}<small>pts${e.pen ? ` (−${fmt(e.pen, e.pen % 1 ? 1 : 0)})` : ""}</small></span></td></tr>`;
@@ -23209,7 +23494,7 @@ function seancePacket(team) {
             courses: st.courses.map(c => (Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({ id: c.id, n: c.name, ty: c.type || "time", sm: c.start || null, p: c.periods.map(p => [c.type === "dist" ? p.dist : p.dur, p.pct, p.restRun ? -1 : (p.rest != null && p.rest !== "" ? +p.rest : null)]), r: c.rest || 0 }, (c.bac ? { bac: c.bac === true ? 1 : c.bac } : {})), (c.est ? { est: 1 } : {})), (c.strat ? { stg: 1 } : {})), (c.souc != null ? { so: c.souc ? 1 : 0 } : {})), (c.pens != null ? { pe: c.pens ? 1 : 0 } : {})))),
             estP: Object.fromEntries(st.courses.map(c => [c.id, (raceFor(k, c.id).est || {})]).filter(x => Object.keys(x[1]).length)),
             bac: Object.fromEntries(st.courses.filter(c => c.bac && bacC1(c).id === c.id).map(c => [c.id, (raceFor(k, c.id).bac || {})])),
-            pt: st.pctTable, cn: CN(), cx: Object.fromEntries(st.courses.filter(c => c.balT || c.ar || c.fceMin != null).map(c => [c.id, { balT: c.balT || 0, ar: !!c.ar, arG: c.ar ? arGroups(c) : null, arA: c.ar ? (c.arA || {}) : null, fceMin: c.fceMin != null ? c.fceMin : null, fceMax: c.fceMax != null ? c.fceMax : null }])), fc: Object.fromEntries(k.students.filter(s => s.fcr || fcMaxOf(s)).map(s => [s.id, [+s.fcr || 0, +s.fcm || fcMaxOf(s) || 0]])),
+            pt: st.pctTable, cn: CN(), cx: Object.fromEntries(st.courses.filter(c => c.balT || c.ar || c.fceMin != null).map(c => [c.id, { balT: c.balT || 0, ar: !!c.ar, arG: c.ar ? arGroups(c) : null, arA: c.ar ? (c.arA || {}) : null, fceMin: c.fceMin != null ? c.fceMin : null, fceMax: c.fceMax != null ? c.fceMax : null }])), fc: Object.fromEntries(k.students.filter(s => s.fcr || fcMaxOf(s) || s.naiss).map(s => [s.id, [+s.fcr || 0, +s.fcm || fcMaxOf(s) || 0, s.naiss || ""]])), dep: depCfg(k),
             tol: [st.scoring.tolOk, st.scoring.tolNear], pil: pilOn().map(p => [p.id, p.name, p.ico || "", p.desc || [], p.cont || []]), sp: (cyclePlan().find(q => q.date === todayKey()) || {}).pil || null, sd: (() => { const q = cyclePlan().find(x => x.date === todayKey()); return q ? { t: q.title || "", it: q.items.map(id => noEmo(progLabel(id))) } : null; })(), snd: SND(), ev: EVC(), pj: PJ(), om: obsMap() },
         tg };
 }
@@ -23273,6 +23558,8 @@ function applySeance(p) {
             Object.assign(c, s_.cx[id]); });
     if (s_ && s_.cn)
         S.settings.carnet = s_.cn;
+    if (s_ && s_.dep)
+        k.dep = s_.dep;
     if (s_ && Array.isArray(s_.pt) && s_.pt.length)
         S.settings.pctTable = s_.pt;
     if (s_ && s_.fc)
@@ -23281,6 +23568,8 @@ function applySeance(p) {
                 x.fcr = s_.fc[id][0];
             if (s_.fc[id][1])
                 x.fcm = s_.fc[id][1];
+            if (s_.fc[id][2])
+                x.naiss = s_.fc[id][2];
         } });
     S.tabletTeam = p.team || null;
     S.tabletSel = null;
@@ -23413,6 +23702,15 @@ function applyResults(p) {
             return; if (!D[sid] || (o.ts || 0) >= (D[sid].ts || 0)) {
             D[sid] = o;
             who.add(sid);
+            const st0 = k.students.find(s => s.id === sid);
+            if (st0) {
+                if (o.vma && !st0.vma)
+                    st0.vma = +o.vma;
+                if (o.naiss && !st0.naiss)
+                    st0.naiss = o.naiss;
+                if (o.fcr && !st0.fcr)
+                    st0.fcr = +o.fcr;
+            }
         } });
     }
     if (p.ae && p.ae.o) {
@@ -23545,7 +23843,8 @@ function renderReceive() {
     <div class="card strong center"><b style="font-size:20px">📷 Scanne le QR de la séance affiché par l'enseignant</b></div>
     <div id="scan-area"></div>
     <div class="btn-row" style="justify-content:center"><label class="btn">📂 Importer un fichier de séance (.json)<input type="file" id="pktFile" accept=".json,application/json" hidden></label></div>`;
-    startScan($("#scan-area"), ["S"], async (p) => { const k = applySeance(p); toast(`✓ Séance reçue : ${k.name}${S.tabletTeam ? " · 🎽 " + teamLabel(S.tabletTeam) : ""}`); setTimeout(() => go("home"), 50); return "done"; });
+    startScan($("#scan-area"), ["S"], async (p) => { const k = applySeance(p); setTimeout(() => { if (isEleve() && ui.view === "home")
+        go("eps"); }, 50); toast(`✓ Séance reçue : ${k.name}${S.tabletTeam ? " · 🎽 " + teamLabel(S.tabletTeam) : ""}`); setTimeout(() => go("home"), 50); return "done"; });
 }
 /* ---------- Code enseignant ---------- */
 function pinPad(onOk, title) {
@@ -23630,7 +23929,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "6.4.0", date: "3 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "7.0.0", date: "4 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
@@ -26543,6 +26842,21 @@ document.addEventListener("click", e => {
             persist();
             render();
             break;
+        case "cnTake": {
+            const d = cnStu(el.dataset.sid), x = cls().students.find(y => y.id === el.dataset.sid);
+            if (x) {
+                if (d.vma)
+                    x.vma = +d.vma;
+                if (d.naiss)
+                    x.naiss = d.naiss;
+                if (d.fcr)
+                    x.fcr = +d.fcr;
+            }
+            persist();
+            render();
+            toast("Fiche de l'élève mise à jour.");
+            break;
+        }
         case "cnView":
             modal(cnViewHtml(el.dataset.sid));
             break;
@@ -26568,6 +26882,47 @@ document.addEventListener("click", e => {
             toast(`Plots recalculés pour ${L.length} élève(s).`);
             break;
         }
+        case "persoExport":
+            download(`mes-donnees-personnelles_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(Object.assign({ kind: "neps-perso" }, perso())));
+            break;
+        case "persoWipe":
+            confirmBox("Effacer mes données personnelles", "Ton carnet de bord et tes réglages personnels seront effacés de ce téléphone. Les données de la classe ne changent pas.", "Effacer", () => { PERSO = persoMigrate(null); persoSave(); render(); toast("Données personnelles effacées."); });
+            break;
+        case "depMode":
+            depCfg().mode = el.dataset.v;
+            ui.depSel = null;
+            persist();
+            render();
+            break;
+        case "depSel":
+            if (window._depDragged && Date.now() - window._depDragged < 400)
+                break;
+            ui.depSel = ui.depSel === el.dataset.k ? null : el.dataset.k;
+            render();
+            break;
+        case "depPlot":
+            if (ui.depSel) {
+                const k_ = ui.depSel;
+                ui.depSel = null;
+                depAssign(k_, +el.dataset.plot);
+            }
+            else
+                toast("Touchez d'abord une équipe ou un élève.");
+            break;
+        case "depReset": {
+            const D = depCfg();
+            D.eq = {};
+            D.st = {};
+            persist();
+            render();
+            break;
+        }
+        case "depPrint":
+            depPrint();
+            break;
+        case "legend":
+            showLegend();
+            break;
         case "runsAll":
             cls().students.forEach(x => { x.runs = el.dataset.v === "1"; });
             persist();
@@ -26856,6 +27211,23 @@ document.addEventListener("change", e => {
         t.value = "";
         return;
     }
+    if (t.id === "persoFile" && t.files && t.files[0]) {
+        const r = new FileReader();
+        r.onload = () => { let o = null; try {
+            o = JSON.parse(r.result);
+        }
+        catch (e) { } if (!o || o.kind !== "neps-perso")
+            return toast("Ce fichier n'est pas une sauvegarde de données personnelles.");
+        delete o.kind;
+        const cur = perso();
+        PERSO = persoMigrate(Object.assign({}, cur, o, { carnet: (cur.carnet || []).concat((o.carnet || []).filter(x => !(cur.carnet || []).some(y => y && x && y.id === x.id))) }));
+        persoSave();
+        render();
+        toast("✓ Données personnelles restaurées."); };
+        r.readAsText(t.files[0]);
+        t.value = "";
+        return;
+    }
     if (t.id === "shareFile" && t.files && t.files[0]) {
         const r = new FileReader();
         r.onload = () => { let o = null; try {
@@ -27127,6 +27499,19 @@ document.addEventListener("change", e => {
     }
     if (d.cn && S.cnSid && ui.view === "carnet") {
         const D = cnStu(S.cnSid), isNum = t.type === "number";
+        if (d.cn === "naiss") {
+            D.naiss = t.value || null;
+            const s0 = cls().students.find(x => x.id === S.cnSid);
+            if (s0 && t.value && !D.fcm) {
+                const tmp = { naiss: t.value };
+                if (fcMaxOf(tmp))
+                    D.fcm = fcMaxOf(tmp);
+            }
+            D.ts = Date.now();
+            persist();
+            setTimeout(renderCarnet, 0);
+            return;
+        }
         cnSet(D, d.cn, isNum ? (t.value === "" ? null : parseNum(t.value)) : t.value);
         D.ts = Date.now();
         persist();

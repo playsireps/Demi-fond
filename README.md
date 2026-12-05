@@ -1,5 +1,20 @@
 # CA1 Demi-fond – N'EPS numérique
 
+Version 7.0.0 (4 décembre 2026) : « J'apprends en EPS, je m'entraîne pour moi, je bouge pour la vie »
+- Accueil élève en trois entrées illustrées : En EPS (leçon du jour, avant, pendant, après), Mon entraînement, Ma boîte à outils.
+- Après le scan d'une séance, l'élève arrive directement dans « En EPS ».
+- Données personnelles stockées à part (clé demifond-eps-perso) : jamais dans les QR, les sauvegardes de classe ni le partage avec un collègue. Sauvegarde, restauration et effacement propres à l'élève.
+- Direction artistique « BD sportive » (contours épais, lignes de vitesse, trame, titres italiques) ; le mode Terrain reste sobre et sans images.
+- Illustrations provisoires dans img/ (WebP + JPEG pour les anciens iPad), mises en cache hors connexion.
+- Les contenus de Mon entraînement et les nouveaux outils sont annoncés « Bientôt » : ils arrivent aux étapes suivantes.
+
+Version 6.5.0 (4 décembre 2026) :
+- Liste et tuiles : mêmes boutons (+1 tour, +1 plot, +½ soucoupe en option, balise, pénalités).
+- Légende des icônes et des couleurs (bouton « ⓘ Légende » dans la Leçon du jour et en mode Animer).
+- Mode plein écran (Animer) possible aussi sur les tablettes élèves.
+- Carnet de l'élève : VMA et date de naissance en plus de la FC de repos ; ces valeurs reviennent à l'enseignant (fiches vides complétées automatiquement, bouton ↻ pour reprendre les autres).
+- Piste & plots → Départs et balises : plot de départ commun, par équipe ou par élève, réglé par glisser-déposer ou en touchant l'équipe puis le plot ; positions sur la piste décalées en conséquence (aussi sur les tablettes élèves) ; plot de la balise calculé d'après la VMA ; impression du schéma et du tableau.
+
 Version 6.4.0 (3 décembre 2026) :
 - Classes & élèves : boutons « Tous » et « Aucun » pour choisir les élèves qui courent.
 - Contrats des élèves : colonne « Référence » (plots ou % de VMA pour toutes les séries, icône ⇉), détail par série sur demande (« ✎ Détailler »), total en fin de ligne ; quand une VMA change, recalcul des plots proposé (↻).
