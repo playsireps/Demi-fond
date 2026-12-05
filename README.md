@@ -1,67 +1,24 @@
-# CA1 Demi-fond – N'EPS numérique
+# Demi-fond – N'EPS numérique · version 8.0.0
 
-Version 7.1.0 (5 décembre 2026) : nouvel accueil élève en planche de BD
-- Bandeau illustré : N'EPS numérique, titre Demi-fond, bulle « À toi de jouer ! », signature « J'apprends en EPS, je bouge pour la vie. »
-- Deux grandes cases biseautées côte à côte : En EPS (bleu, ouvre le parcours EPS inchangé) et Mon entraînement (vert et orange, ouvre l'espace personnel).
-- Entrée secondaire Ma boîte à outils, en bandeau sous les cases.
-- Textes en HTML par-dessus les images ; cases empilées sur téléphone, côte à côte sur tablette portrait et paysage.
-- Mode Terrain : mêmes entrées, sans images ni effets.
+> « J'apprends en EPS, je m'entraîne pour moi, je bouge pour la vie. »
 
-Version 7.0.0 (4 décembre 2026) : « J'apprends en EPS, je m'entraîne pour moi, je bouge pour la vie »
-- Accueil élève en trois entrées illustrées : En EPS (leçon du jour, avant, pendant, après), Mon entraînement, Ma boîte à outils.
-- Après le scan d'une séance, l'élève arrive directement dans « En EPS ».
-- Données personnelles stockées à part (clé demifond-eps-perso) : jamais dans les QR, les sauvegardes de classe ni le partage avec un collègue. Sauvegarde, restauration et effacement propres à l'élève.
-- Direction artistique « BD sportive » (contours épais, lignes de vitesse, trame, titres italiques) ; le mode Terrain reste sobre et sans images.
-- Illustrations provisoires dans img/ (WebP + JPEG pour les anciens iPad), mises en cache hors connexion.
-- Les contenus de Mon entraînement et les nouveaux outils sont annoncés « Bientôt » : ils arrivent aux étapes suivantes.
+Application web installable (PWA), utilisable hors connexion, pour l'enseignement du demi-fond en EPS (CA1) et pour la pratique personnelle des élèves. Collège et lycée.
 
-Version 6.5.0 (4 décembre 2026) :
-- Liste et tuiles : mêmes boutons (+1 tour, +1 plot, +½ soucoupe en option, balise, pénalités).
-- Légende des icônes et des couleurs (bouton « ⓘ Légende » dans la Leçon du jour et en mode Animer).
-- Mode plein écran (Animer) possible aussi sur les tablettes élèves.
-- Carnet de l'élève : VMA et date de naissance en plus de la FC de repos ; ces valeurs reviennent à l'enseignant (fiches vides complétées automatiquement, bouton ↻ pour reprendre les autres).
-- Piste & plots → Départs et balises : plot de départ commun, par équipe ou par élève, réglé par glisser-déposer ou en touchant l'équipe puis le plot ; positions sur la piste décalées en conséquence (aussi sur les tablettes élèves) ; plot de la balise calculé d'après la VMA ; impression du schéma et du tableau.
+- **Mode enseignant** : classes, piste, courses et contrats, tests VMA, Leçon du jour avec chrono et mode Animer, jeux, observations et évaluations, QR codes vers les tablettes élèves, bilans et sauvegardes.
+- **Espace élève** : trois entrées — **En EPS** (Leçon du jour, Avant · Pendant · Après, Mon parcours EPS), **Mon entraînement** (préparer, choisir, s'échauffer, courir, récupérer, carnet, famille) et **Ma boîte à outils** (calculateurs, chronos, échelle de ressenti, mini-BD, quiz, cartes de compétences).
+- Les données de l'entraînement personnel restent sur l'appareil de l'élève, dans un stockage séparé, et ne sont jamais transmises à l'enseignant.
 
-Version 6.4.0 (3 décembre 2026) :
-- Classes & élèves : boutons « Tous » et « Aucun » pour choisir les élèves qui courent.
-- Contrats des élèves : colonne « Référence » (plots ou % de VMA pour toutes les séries, icône ⇉), détail par série sur demande (« ✎ Détailler »), total en fin de ligne ; quand une VMA change, recalcul des plots proposé (↻).
-- Menu enseignant sans numéros ; nouveau groupe « Partager avec les élèves » : Tablettes élèves et Outils pour les élèves (calculateur d'allure, table % VMA), consultables sur les tablettes élèves sans pouvoir les modifier.
-- Le schéma de la piste ou du couloir reste visible en permanence, pour l'enseignant et pour l'élève.
+## Documentation
 
-Version 6.3.0 (3 décembre 2026) :
-- « Série » remplace « période » partout ; le projet de l'élève ne se règle plus dans la course (Élèves et projets → Projet de l'élève).
-- Mode Animer figé : pas de zoom ni de défilement de la page, seules les tuiles et la liste réagissent.
-- Tests VMA en paysage : en-tête allégé, chrono collé en haut, réglages repliés une fois le test lancé.
-- Passage de balise : signal sonore réglable dans chaque course au temps ; observation ⏩ en avance / ⏪ en retard sous chaque tuile, pénalité obligatoire aux points réglables (Barème & pénalités).
-- Course en aller-retours : même temps pour tous, distance de couloir par groupe, répartition automatique d'après la VMA.
-- Carnet de l'élève (Élèves et projets → Carnet de l'élève) : FC de repos et d'échauffement, FCE de Karvonen, FCE visée par course, saisie par série (balise, FC), réussite en couleur selon des seuils réglables, grilles de ressentis, analyse et justification, bilan de fin de leçon ; moment du bilan et niveau d'aide réglables ; carnets reçus avec les saisies.
-- Vieilles tablettes : « Mode photo » sous les QR (un QR à la fois, plus gros, moins de QR), lecture de plusieurs photos d'un coup, décompression intégrée.
+| Document | Contenu |
+|---|---|
+| [docs/NOUVEAUTES.md](docs/NOUVEAUTES.md) | Les nouvelles fonctionnalités (versions 7.0 à 8.0) |
+| [docs/GUIDE-MISE-A-JOUR.md](docs/GUIDE-MISE-A-JOUR.md) | Publier la nouvelle version et mettre à jour les appareils |
+| [docs/GUIDE-SAUVEGARDE.md](docs/GUIDE-SAUVEGARDE.md) | Sauvegarder et restaurer les données de classe et les données personnelles |
+| [docs/RAPPORT-TESTS.md](docs/RAPPORT-TESTS.md) | Tests réalisés, résultats et limitations restantes |
+| [CHANGELOG.md](CHANGELOG.md) | Journal complet des modifications |
 
-Version 6.2.1 : le numéro de version et la signature ne passent plus sur le contenu (place réservée en bas de page). Publication officielle sur https://playsireps.github.io/Demi-fond/.
-
-Version 6.2.0 : extension du design Sport Performance au parcours élève et aux composants partagés. Mode Terrain conservé.
-
-Version 6.1.0 : Sport Performance. Refonte CSS sans modification des calculs ni du stockage.
-
-Version 6.0.1 (2 décembre 2026) : en mode Animer, la barre du haut s'efface et le panneau chrono s'affine pour agrandir les tuiles ; croix de fermeture des fenêtres sans rond.
-
-Version 6.0 (2 décembre 2026) : nouvelle apparence « Clair et sportif » (bordures fines, plus d'air, tailles homogènes) ; le bouton ◐ passe en fort contraste « Terrain » (noir, blanc, jaune, bordures épaisses) ; tuiles avec une colonne +1 tour, +1 plot et +½ soucoupe (en option, réglable dans 👁 Compteurs) au-dessus des pénalités.
-
-Version 5.9 (2 décembre 2026) : l'application signale une nouvelle version et propose de l'installer (bandeau, et « Rechercher une mise à jour » dans Aide). Accueil élève : déroulé complet de la leçon du jour avec les piliers ciblés, cases Avant, Pendant et Après qui s'ouvrent au toucher.
-
-**Publier une mise à jour** : déposez tous les fichiers du dossier, y compris `version.json`. Le numéro inscrit dans `version.json` doit être celui de la nouvelle version : c'est lui que les tablettes comparent à leur version installée.
-
-Version 5.8 (2 décembre 2026) : nouveau menu enseignant (1 Élèves et projets, 2 Contexte d'enseignement, 3 Piliers & maîtrise, 4 Leçon du jour, puis Tests VMA, Jeux, Résultats et bilans, Tablettes élèves), forme du jour en bouton dans les contrats, « même % partout », bouton « +1 tour » sur les tuiles et options d'affichage corrigées, outils du mode Animer réduits sous la piste, temps des tests affiché sur le chrono, piste du demi-Cooper d'après les tours et les plots, croix de fermeture sur toutes les fenêtres, partage d'une classe avec un collègue (fusion dans les deux sens), panneau chrono réductible, tutoriel d'installation à la première ouverture (et dans Aide).
-
-Version 5.7 (2 décembre 2026) : accueil élève en trois temps (avant, pendant, après la course), « Ce que j'apprends aujourd'hui » avec les contenus d'enseignement des piliers de la séance et lecture à voix haute, contenus rappelés dans les grilles d'auto et de co-évaluation, bouton Aa de lecture facilitée. Les contenus partent vers les tablettes élèves avec le QR de la séance.
-
-Version 5.6.1 (2 décembre 2026) : mode Animer revu (seule la course en cours, tuiles sur tout l'écran, +1 / −1 et périodes sous la piste), piste affichée seulement en mode Animer côté enseignant, initiales des prénoms dans la signature, bouton « À propos » dans le menu enseignant, réglages d'affichage corrigés.
-
-Version 5.6 (2 décembre 2026) : mode Animer dans la Leçon du jour (vérification avant de commencer, écran sans réglages), bouton ◐ fort contraste, longues aides repliées derrière « ⓘ Aide » (option dans « À propos »), affiches A4 avec les contenus rangés par pilier, texte du cahier de texte à rubriques au choix.
-
-Version 5.5 (2 décembre 2026) : modèles de course (Préparer → Courses & périodes), contenus d'enseignement « Je + verbe + pour + enjeu » pour chaque pilier (Cycle & piliers), affiches A4 à plastifier et texte pour le cahier de texte pour chaque séance (Séquence).
-
-Version 5.4.1 (2 décembre 2026) : « Leçon du jour », écran « À propos » (touchez le numéro de version), code personnel demandé au premier accès avec le pavé numérique, date de la dernière sauvegarde et rappel. Fenêtres et pavé du code corrigés pour les anciens iPad.
+Auteurs : Emilie BIDAULT, Romain CHAUVIRE et Quentin DELISLE.
 
 PWA de suivi du demi-fond en EPS : chrono, saisie des plots, contrats d'allure, VMA, observations (marche, arrêt, changement de rythme), synthèse, classements et fiches PDF.
 Emilie BIDAULT, Romain CHAUVIRE et Quentin DELISLE. Interface reprise du modèle N'EPS numérique (Biathlon 5 s).

@@ -1,9 +1,60 @@
 /* Service worker – CA1 Demi-fond – N'EPS numérique – Emilie BIDAULT, Romain CHAUVIRE et Quentin DELISLE
    L'application fonctionne hors connexion. */
-const VERSION = "demi-fond-v710";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest",
-  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/icon-180.png", "./lib/zxing-reader.js", "./lib/zxing_reader.wasm",
-  "./img/accueil-heros.webp", "./img/accueil-heros.jpg", "./img/eps-piste.webp", "./img/eps-piste.jpg", "./img/perso-parc.webp", "./img/perso-parc.jpg", "./img/outils.webp", "./img/outils.jpg"];
+const VERSION = "demi-fond-v800";
+const SHELL = [
+  "./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/icon-180.png", "./lib/zxing-reader.js", "./lib/zxing_reader.wasm",
+  /* Illustrations : WebP préchargées ; les JPEG de secours (iPad avant iOS 14) sont mis en cache au premier affichage */
+  "./img/accueil-heros.webp",
+  "./img/chap-apres.webp",
+  "./img/chap-avant.webp",
+  "./img/chap-parcours.webp",
+  "./img/chap-pendant.webp",
+  "./img/eps-piste.webp",
+  "./img/ex-acceleration.webp",
+  "./img/ex-chevilles.webp",
+  "./img/ex-coordination.webp",
+  "./img/ex-educatifs.webp",
+  "./img/ex-lente.webp",
+  "./img/ex-marche.webp",
+  "./img/ex-mobilite.webp",
+  "./img/ex-progressive.webp",
+  "./img/fa-balade.webp",
+  "./img/fa-conversation.webp",
+  "./img/fa-decouverte.webp",
+  "./img/fa-meneur.webp",
+  "./img/fa-objectif.webp",
+  "./img/fa-relais.webp",
+  "./img/fa-rythme.webp",
+  "./img/outils.webp",
+  "./img/perso-parc.webp",
+  "./img/r-carnet.webp",
+  "./img/r-choix.webp",
+  "./img/r-courir.webp",
+  "./img/r-echauf.webp",
+  "./img/r-famille.webp",
+  "./img/r-prep.webp",
+  "./img/r-recup.webp",
+  "./img/rc-calme.webp",
+  "./img/rc-entre.webp",
+  "./img/rc-hydra.webp",
+  "./img/rc-repos.webp",
+  "./img/rc-sensations.webp",
+  "./img/rc-sommeil.webp",
+  "./img/rpe-1.webp",
+  "./img/rpe-2.webp",
+  "./img/rpe-3.webp",
+  "./img/rpe-4.webp",
+  "./img/rpe-5.webp",
+  "./img/s-allures.webp",
+  "./img/s-coach.webp",
+  "./img/s-conversation.webp",
+  "./img/s-ensemble.webp",
+  "./img/s-metronome.webp",
+  "./img/s-pause.webp",
+  "./img/s-plaisir.webp",
+  "./img/s-premiers.webp",
+  "./img/secu.webp"
+];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

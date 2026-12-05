@@ -1,0 +1,142 @@
+# Journal des modifications · Demi-fond – N'EPS numérique
+
+Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
+
+Version 8.0.0 (5 décembre 2026) : version finale « J'apprends en EPS, je m'entraîne pour moi, je bouge pour la vie »
+- Passerelles EPS → pratique personnelle : 8 liens (contrat → préparer ma sortie, allure → Le métronome, intensité → défi conversation, observer → courir avec un proche, analyser → carnet de bord, échauffement → préparer seul mon échauffement, réguler → adapter à mes sensations, autonomie → construire une séance), chacun avec une mini-BD liée. Page « Mes passerelles », rappels dans En EPS, le chapitre Après et Mon entraînement.
+- L'enseignant peut joindre au QR de séance des suggestions facultatives (passerelles et mini-BD), dans Tablettes élèves → QR de la séance. Rien ne revient vers l'enseignant : la pratique personnelle n'est ni obligatoire, ni suivie, ni notée ; le carnet personnel n'est jamais transmis.
+- Harmonisation : code et styles des anciens écrans supprimés (3 fonctions, 48 sélecteurs CSS), nom accessible ajouté automatiquement aux champs des tableaux de saisie.
+- Allègement : illustrations des chapitres et des bandeaux réduites à leur taille d'affichage ; seules les images WebP sont préchargées pour le hors-connexion, les JPEG de secours des anciens iPad sont mis en cache au premier affichage (téléchargement à l'installation : environ 5,8 Mo au lieu de 7,6 Mo).
+- Campagne de tests complète : voir docs/RAPPORT-TESTS.md.
+
+Version 7.8.0 (5 décembre 2026) : ressources pédagogiques et gamification raisonnée
+- 11 mini-BD (cœur, essoufflement, départ trop rapide, courir plus longtemps, VMA, choix de l'allure, échauffement, récupération, effort trop important, sortie en sécurité, construire sa séance) : situation concrète, personnages récurrents (Léo, Inès, Maya, Sam, Mme Diallo), 4 cases, dialogues courts, explication, « À retenir », lecture audio. Textes en HTML, indépendants des images.
+- Quiz : 3 situations par thème (33 questions), réponses mélangées, explication pour chaque réponse choisie et rappel de la bonne réponse, réessai illimité ; connaissance vérifiée quand les 3 réponses sont justes.
+- Mes connaissances : mini-BD lues, connaissances vérifiées avec leur « À retenir ».
+- 10 cartes de compétences à collectionner, chacune liée à un apprentissage. Trois preuves distinctes : déclarée par l'élève, connaissance vérifiée par quiz, validée par l'enseignant (QR affiché dans Outils pour les élèves → Cartes de compétences, scanné par l'élève). Les traces du carnet sont de simples indices : aucune carte n'est attribuée automatiquement, ni selon les kilomètres ni selon la vitesse. Pas de classement, pas de série quotidienne.
+- Tout est enregistré dans les données personnelles (export, import et effacement compris).
+
+Version 7.7.1 (5 décembre 2026) : illustrations définitives de l'échelle de ressenti (même personnage, cinq niveaux d'effort).
+
+Version 7.7.0 (5 décembre 2026) : boîte à outils commune
+- Accessible depuis l'accueil élève, le parcours En EPS (accueil et chapitre Avant) et Mon entraînement ; retour vers l'espace d'origine. Navigation en quatre catégories.
+- Calculateurs : vitesse, allure, distance, durée (deux valeurs connues → les autres) ; % VMA et vitesse cible ; temps de passage aux 50, 100, 200, 400 m et au km ; repères selon la piste (plots, tours, distance), valeurs de la classe proposées. Saisie vérifiée : nombres, virgule, format min:s, zéro, négatif, valeurs incohérentes, valeurs improbables.
+- Transferts uniquement sur action de l'élève : ajout d'un bloc dans une séance personnelle ; estimation du projet de course EPS (avec confirmation, séance du jour, estimation demandée, course non commencée).
+- Outils de temps lancés dans le chronomètre personnel existant (pas de nouveau moteur) : minuteur, compte à rebours, programmateur d'intervalles (ouvrable dans le constructeur), générateur de signaux ; chronomètre simple avec temps intermédiaires sur la même base de temps.
+- Échelle de ressenti en 5 niveaux (respiration, parole, effort, usage), niveaux 1 à 3 conseillés en autonomie, lecture audio.
+- Ressources : échauffements, récupération, sécurité, lexique du coureur (20 mots, recherche), mini-BD et quiz annoncés « Bientôt ».
+- Calculateur et table % VMA de la classe inchangés, côté élève comme côté enseignant.
+- Illustrations provisoires de l'échelle : img/rpe-1 à rpe-5.
+
+Version 7.6.0 (5 décembre 2026) : carnet de bord personnel
+- Noter une sortie : date, type de séance, durée prévue et réalisée, distance si connue, contexte (seul, famille, amis), objectif, effort, plaisir, sensations, commentaire, intention pour la prochaine sortie. Récupération automatique des données du chronomètre personnel ; saisie manuelle d'une activité faite sans téléphone.
+- Historique chronologique : consulter, modifier, supprimer ; filtres par période, type de séance et contexte.
+- Tableau de bord (selon les filtres) : nombre de sorties, temps total, sorties partagées, sorties faites comme prévu, plaisir au fil des sorties, types de séances, temps par semaine, sensations au fil des sorties. Chaque graphique n'apparaît que si les données nécessaires existent ; message qui ne valorise pas le volume ni l'intensité.
+- Bilan personnel : ce que j'ai apprécié, appris, trouvé difficile, ce que je veux modifier, mon prochain objectif ; aides tirées du carnet ; bilans précédents conservés.
+- Mes données : stockage local séparé (clé demifond-eps-perso), export, import qui fusionne sans doublon, suppression d'une sortie ou d'un bilan, effacement complet en deux confirmations. Rien n'est transmis, pas de compte ni de géolocalisation.
+- Migration non destructive des sorties notées avec les versions 7.3 à 7.5.
+
+Version 7.5.1 (5 décembre 2026) : illustrations définitives des exercices d'échauffement, des fiches de récupération, de l'espace famille et de la check-list de sécurité.
+
+Version 7.5.0 (5 décembre 2026) : échauffement, récupération, mode famille, sécurité
+- Je m'échauffe : 8 exercices (marche active, mise en mouvement progressive, course lente, mobilité des chevilles, mobilité articulaire, éducatifs, coordination, augmentation progressive de l'allure) avec illustration, consigne, durée indicative, vigilance, intérêt pédagogique et lecture audio.
+- 4 échauffements guidés (express, complet, en famille, avant une séance variée) lancés dans le chrono ou insérés dans le constructeur ; chaque exercice peut aussi être ajouté à une séance.
+- Je récupère : 6 fiches (retour au calme, hydratation, écoute des sensations, repos, sommeil, entre deux séances), retour au calme guidé, encadré « Quand faut-il s'arrêter ? » (prévenir un adulte, 15 ou 112) présenté comme repères et non comme diagnostic.
+- Je cours en famille (7e rubrique) : 7 activités coopératives sans classement (tous au même rythme, meneur tournant, balade active, défi conversation, relais familial en lieu sécurisé, objectif commun, à la découverte) avec règle, durée réglable, organisation, sécurité, adaptations ; lancement au chrono ; carnet prérempli « en famille ».
+- Sécurité : check-list « Avant de partir » en 7 points, remise à zéro chaque jour, rappelée dans la préparation et avant de lancer le chrono.
+- Illustrations provisoires (recadrages) : img/ex-*, rc-*, fa-*, r-famille, secu.
+
+Version 7.4.0 (5 décembre 2026) : constructeur de séances et chronomètre personnel
+- Constructeur : blocs Marche, Marche active, Course tranquille, Course confortable, Variation d'allure maîtrisée, Récupération, Retour au calme, Bloc personnalisé. Chaque bloc : nom, durée ou distance (facultative ; distance seule = fin validée à la main), intensité ressentie, consigne, répétitions avec récupération, signal sonore.
+- Ajouter, modifier, monter/descendre, dupliquer, supprimer ; frise colorée et durée totale calculées en direct ; conseils pédagogiques (commencer et finir facile, peu de variations en autonomie).
+- Séances enregistrées, renommées, copiées, rouvertes ; toute séance de la bibliothèque peut être ouverte dans le constructeur.
+- Chronomètre personnel : écoulé, restant, phase actuelle et suivante, frise de progression, consigne d'intensité, démarrer, pause, reprise, phase suivante, arrêt anticipé. Signaux (bip, double, long), décompte 3-2-1, annonces vocales et vibrations réglables. Plein écran (avec repli sur iPhone) et contraste renforcé.
+- Temps calculé à partir d'horodatages (pas de dérive) ; état enregistré à la mise en arrière-plan et à la fermeture ; recalage au retour ; reprise possible après redémarrage de l'application. Aucune géolocalisation.
+- Fin de séance : résumé (durée réelle, phases faites, phases raccourcies) prêt pour le carnet de bord.
+- Chronomètre personnel totalement séparé des chronomètres scolaires (état et données distincts).
+
+Version 7.3.2 (5 décembre 2026) : illustrations définitives de Mon entraînement (6 rubriques, 8 séances), compressées pour le hors-connexion.
+
+Version 7.3.1 (5 décembre 2026) : illustrations définitives des chapitres En EPS (Avant, Pendant, Après, Mon parcours EPS), compressées pour le hors-connexion.
+
+Version 7.3.0 (5 décembre 2026) : espace Mon entraînement
+- Accueil illustré en six rubriques : Je prépare ma sortie, Je choisis une séance, Je m'échauffe, Je pars courir, Je récupère, Mon carnet de bord.
+- Assistant de préparation : avec qui, objectif, temps disponible, expérience, forme du jour, lieu, type de séance, repères d'intensité (sensations, ou VMA facultative). Proposition calculée par des règles explicites affichées (« Pourquoi cette séance ? »), sans service extérieur.
+- Sécurité : douleur ou malaise → pas de séance, conseil de prévenir un adulte ; très fatigué → pause active très douce ou report ; un peu fatigué → intensité très facile et durée réduite.
+- Bibliothèque de 8 séances (Courir pour le plaisir, Mes premiers pas, Le métronome, Je joue avec mes allures, Tous ensemble, Le défi conversation, Ma pause active, Je deviens mon propre coach) : intention, description, durée et niveau modulables, version très facile, phases, repères d'intensité, conseils, enregistrement.
+- Intensités faciles par défaut (marche, très facile, facile ; « modéré » seulement en séance variée, jamais pour un débutant ou en version facile).
+- Structure de séance réutilisable (phases → étapes minutées) lancée dans un lecteur de séance : grand minuteur, bips et vibration, annonce vocale facultative ; prête pour le futur chronomètre programmable.
+- Carnet de bord personnel (sans série ni classement). Tout reste dans les données personnelles du téléphone.
+- Vignettes provisoires recadrées dans les illustrations existantes (img/s-*.webp, img/r-*.webp + .jpg).
+
+Version 7.2.0 (5 décembre 2026) : refonte du parcours En EPS
+- Leçon du jour : programme, piliers travaillés, objectifs (descripteur visé de chaque pilier), contenus d'enseignement, consignes des courses, lecture à voix haute.
+- Trois chapitres illustrés. Avant · Je me prépare : objectifs, contenus, VMA et repères calculés par série (plots ou temps visés, vitesse, temps au plot et au tour), projet de course et contrat, stratégie, intention personnelle, échauffement, rôles.
+- Pendant · Je cours et j'observe : écran coureur (contrat, repères, critères de réussite) et écran observateur (partenaire, chrono et saisie existants, objectif / réalisé par série, distance, conseils tirés des relevés, critères des piliers et de la grille). Écrans sobres, contrastés, grandes commandes.
+- Après · Je fais mon bilan : résultat, contrat série par série, graphique prévu / stratégie / réalisé en % VMA, questionnaire (effort, plaisir, régularité, sensations), analyse calculée uniquement sur les données relevées, auto et co-évaluation, apprentissages, prochain objectif, envoi.
+- Le questionnaire et l'intention sont enregistrés dans le carnet de l'élève : ils partent avec les saisies (QR inchangé) et l'enseignant les voit dans le carnet reçu.
+- Mon parcours EPS : séances précédentes enregistrées sur la tablette (résultats archivés au scan d'une nouvelle séance, projets, carnets, auto-évaluations). Aucun historique inventé.
+- Images de chapitre provisoires recadrées dans les illustrations existantes (img/chap-*.webp et .jpg).
+
+Version 7.1.0 (5 décembre 2026) : nouvel accueil élève en planche de BD
+- Bandeau illustré : N'EPS numérique, titre Demi-fond, bulle « À toi de jouer ! », signature « J'apprends en EPS, je bouge pour la vie. »
+- Deux grandes cases biseautées côte à côte : En EPS (bleu, ouvre le parcours EPS inchangé) et Mon entraînement (vert et orange, ouvre l'espace personnel).
+- Entrée secondaire Ma boîte à outils, en bandeau sous les cases.
+- Textes en HTML par-dessus les images ; cases empilées sur téléphone, côte à côte sur tablette portrait et paysage.
+- Mode Terrain : mêmes entrées, sans images ni effets.
+
+Version 7.0.0 (4 décembre 2026) : « J'apprends en EPS, je m'entraîne pour moi, je bouge pour la vie »
+- Accueil élève en trois entrées illustrées : En EPS (leçon du jour, avant, pendant, après), Mon entraînement, Ma boîte à outils.
+- Après le scan d'une séance, l'élève arrive directement dans « En EPS ».
+- Données personnelles stockées à part (clé demifond-eps-perso) : jamais dans les QR, les sauvegardes de classe ni le partage avec un collègue. Sauvegarde, restauration et effacement propres à l'élève.
+- Direction artistique « BD sportive » (contours épais, lignes de vitesse, trame, titres italiques) ; le mode Terrain reste sobre et sans images.
+- Illustrations provisoires dans img/ (WebP + JPEG pour les anciens iPad), mises en cache hors connexion.
+- Les contenus de Mon entraînement et les nouveaux outils sont annoncés « Bientôt » : ils arrivent aux étapes suivantes.
+
+Version 6.5.0 (4 décembre 2026) :
+- Liste et tuiles : mêmes boutons (+1 tour, +1 plot, +½ soucoupe en option, balise, pénalités).
+- Légende des icônes et des couleurs (bouton « ⓘ Légende » dans la Leçon du jour et en mode Animer).
+- Mode plein écran (Animer) possible aussi sur les tablettes élèves.
+- Carnet de l'élève : VMA et date de naissance en plus de la FC de repos ; ces valeurs reviennent à l'enseignant (fiches vides complétées automatiquement, bouton ↻ pour reprendre les autres).
+- Piste & plots → Départs et balises : plot de départ commun, par équipe ou par élève, réglé par glisser-déposer ou en touchant l'équipe puis le plot ; positions sur la piste décalées en conséquence (aussi sur les tablettes élèves) ; plot de la balise calculé d'après la VMA ; impression du schéma et du tableau.
+
+Version 6.4.0 (3 décembre 2026) :
+- Classes & élèves : boutons « Tous » et « Aucun » pour choisir les élèves qui courent.
+- Contrats des élèves : colonne « Référence » (plots ou % de VMA pour toutes les séries, icône ⇉), détail par série sur demande (« ✎ Détailler »), total en fin de ligne ; quand une VMA change, recalcul des plots proposé (↻).
+- Menu enseignant sans numéros ; nouveau groupe « Partager avec les élèves » : Tablettes élèves et Outils pour les élèves (calculateur d'allure, table % VMA), consultables sur les tablettes élèves sans pouvoir les modifier.
+- Le schéma de la piste ou du couloir reste visible en permanence, pour l'enseignant et pour l'élève.
+
+Version 6.3.0 (3 décembre 2026) :
+- « Série » remplace « période » partout ; le projet de l'élève ne se règle plus dans la course (Élèves et projets → Projet de l'élève).
+- Mode Animer figé : pas de zoom ni de défilement de la page, seules les tuiles et la liste réagissent.
+- Tests VMA en paysage : en-tête allégé, chrono collé en haut, réglages repliés une fois le test lancé.
+- Passage de balise : signal sonore réglable dans chaque course au temps ; observation ⏩ en avance / ⏪ en retard sous chaque tuile, pénalité obligatoire aux points réglables (Barème & pénalités).
+- Course en aller-retours : même temps pour tous, distance de couloir par groupe, répartition automatique d'après la VMA.
+- Carnet de l'élève (Élèves et projets → Carnet de l'élève) : FC de repos et d'échauffement, FCE de Karvonen, FCE visée par course, saisie par série (balise, FC), réussite en couleur selon des seuils réglables, grilles de ressentis, analyse et justification, bilan de fin de leçon ; moment du bilan et niveau d'aide réglables ; carnets reçus avec les saisies.
+- Vieilles tablettes : « Mode photo » sous les QR (un QR à la fois, plus gros, moins de QR), lecture de plusieurs photos d'un coup, décompression intégrée.
+
+Version 6.2.1 : le numéro de version et la signature ne passent plus sur le contenu (place réservée en bas de page). Publication officielle sur https://playsireps.github.io/Demi-fond/.
+
+Version 6.2.0 : extension du design Sport Performance au parcours élève et aux composants partagés. Mode Terrain conservé.
+
+Version 6.1.0 : Sport Performance. Refonte CSS sans modification des calculs ni du stockage.
+
+Version 6.0.1 (2 décembre 2026) : en mode Animer, la barre du haut s'efface et le panneau chrono s'affine pour agrandir les tuiles ; croix de fermeture des fenêtres sans rond.
+
+Version 6.0 (2 décembre 2026) : nouvelle apparence « Clair et sportif » (bordures fines, plus d'air, tailles homogènes) ; le bouton ◐ passe en fort contraste « Terrain » (noir, blanc, jaune, bordures épaisses) ; tuiles avec une colonne +1 tour, +1 plot et +½ soucoupe (en option, réglable dans 👁 Compteurs) au-dessus des pénalités.
+
+Version 5.9 (2 décembre 2026) : l'application signale une nouvelle version et propose de l'installer (bandeau, et « Rechercher une mise à jour » dans Aide). Accueil élève : déroulé complet de la leçon du jour avec les piliers ciblés, cases Avant, Pendant et Après qui s'ouvrent au toucher.
+
+**Publier une mise à jour** : déposez tous les fichiers du dossier, y compris `version.json`. Le numéro inscrit dans `version.json` doit être celui de la nouvelle version : c'est lui que les tablettes comparent à leur version installée.
+
+Version 5.8 (2 décembre 2026) : nouveau menu enseignant (1 Élèves et projets, 2 Contexte d'enseignement, 3 Piliers & maîtrise, 4 Leçon du jour, puis Tests VMA, Jeux, Résultats et bilans, Tablettes élèves), forme du jour en bouton dans les contrats, « même % partout », bouton « +1 tour » sur les tuiles et options d'affichage corrigées, outils du mode Animer réduits sous la piste, temps des tests affiché sur le chrono, piste du demi-Cooper d'après les tours et les plots, croix de fermeture sur toutes les fenêtres, partage d'une classe avec un collègue (fusion dans les deux sens), panneau chrono réductible, tutoriel d'installation à la première ouverture (et dans Aide).
+
+Version 5.7 (2 décembre 2026) : accueil élève en trois temps (avant, pendant, après la course), « Ce que j'apprends aujourd'hui » avec les contenus d'enseignement des piliers de la séance et lecture à voix haute, contenus rappelés dans les grilles d'auto et de co-évaluation, bouton Aa de lecture facilitée. Les contenus partent vers les tablettes élèves avec le QR de la séance.
+
+Version 5.6.1 (2 décembre 2026) : mode Animer revu (seule la course en cours, tuiles sur tout l'écran, +1 / −1 et périodes sous la piste), piste affichée seulement en mode Animer côté enseignant, initiales des prénoms dans la signature, bouton « À propos » dans le menu enseignant, réglages d'affichage corrigés.
+
+Version 5.6 (2 décembre 2026) : mode Animer dans la Leçon du jour (vérification avant de commencer, écran sans réglages), bouton ◐ fort contraste, longues aides repliées derrière « ⓘ Aide » (option dans « À propos »), affiches A4 avec les contenus rangés par pilier, texte du cahier de texte à rubriques au choix.
+
+Version 5.5 (2 décembre 2026) : modèles de course (Préparer → Courses & périodes), contenus d'enseignement « Je + verbe + pour + enjeu » pour chaque pilier (Cycle & piliers), affiches A4 à plastifier et texte pour le cahier de texte pour chaque séance (Séquence).
+
+Version 5.4.1 (2 décembre 2026) : « Leçon du jour », écran « À propos » (touchez le numéro de version), code personnel demandé au premier accès avec le pavé numérique, date de la dernière sauvegarde et rappel. Fenêtres et pavé du code corrigés pour les anciens iPad.
