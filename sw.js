@@ -1,6 +1,6 @@
 /* Service worker – CA1 Demi-fond – N'EPS numérique – Emilie BIDAULT, Romain CHAUVIRE et Quentin DELISLE
    L'application fonctionne hors connexion. */
-const VERSION = "demi-fond-v700";
+const VERSION = "demi-fond-v710";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/icon-180.png", "./lib/zxing-reader.js", "./lib/zxing_reader.wasm",
   "./img/accueil-heros.webp", "./img/accueil-heros.jpg", "./img/eps-piste.webp", "./img/eps-piste.jpg", "./img/perso-parc.webp", "./img/perso-parc.jpg", "./img/outils.webp", "./img/outils.jpg"];

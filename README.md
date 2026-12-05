@@ -1,5 +1,12 @@
 # CA1 Demi-fond – N'EPS numérique
 
+Version 7.1.0 (5 décembre 2026) : nouvel accueil élève en planche de BD
+- Bandeau illustré : N'EPS numérique, titre Demi-fond, bulle « À toi de jouer ! », signature « J'apprends en EPS, je bouge pour la vie. »
+- Deux grandes cases biseautées côte à côte : En EPS (bleu, ouvre le parcours EPS inchangé) et Mon entraînement (vert et orange, ouvre l'espace personnel).
+- Entrée secondaire Ma boîte à outils, en bandeau sous les cases.
+- Textes en HTML par-dessus les images ; cases empilées sur téléphone, côte à côte sur tablette portrait et paysage.
+- Mode Terrain : mêmes entrées, sans images ni effets.
+
 Version 7.0.0 (4 décembre 2026) : « J'apprends en EPS, je m'entraîne pour moi, je bouge pour la vie »
 - Accueil élève en trois entrées illustrées : En EPS (leçon du jour, avant, pendant, après), Mon entraînement, Ma boîte à outils.
 - Après le scan d'une séance, l'élève arrive directement dans « En EPS ».

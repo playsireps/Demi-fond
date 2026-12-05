@@ -869,6 +869,77 @@ body.hc .bd-hero,body.hc .bd-card,body.hc .bd-band,body.hc .bd-item{box-shadow:n
 body.hc .bd-hero-txt{-webkit-transform:none;transform:none;box-shadow:none;border-color:#000}body.hc .bd-hero-txt>*{-webkit-transform:none;transform:none}
 body.hc .bd-illu,body.hc .bd-hero-illu,body.hc .bd-band-illu{display:none}body.hc .bd-hero{min-height:0}
 body.hc .bd-tag{background:#000!important;color:#fff!important;-webkit-transform:none;transform:none}body.hc .bd-title,body.hc .bd-title span,body.hc .bd-title em,body.hc .bd-h,body.hc .bd-sub{color:#000!important}
+
+/* ===== v7.1 · Accueil élève en planche de BD ===== */
+.bd2{width:100%;max-width:1100px;margin:0 auto;padding:2px 8px 6px 0}
+.bd2 picture{display:block;overflow:hidden}.bd2 picture img{display:block;width:100%;height:100%;object-fit:cover}
+.bd2-hero,.bd2-panel,.bd2-tools{position:relative;border:4px solid #07346D;background:#fff;color:#07346D;overflow:hidden}
+.bd2-planche{-webkit-filter:drop-shadow(6px 6px 0 #07346D);filter:drop-shadow(6px 6px 0 #07346D)}
+/* Bandeau */
+.bd2-hero{height:300px;margin-bottom:18px;box-shadow:8px 8px 0 #07346D;-webkit-clip-path:polygon(0 0,100% 0,100% 88%,0 100%);clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.bd2-hero-img{position:absolute;top:0;right:0;bottom:0;left:22%}.bd2-hero-img img{object-position:right 30%}
+.bd2-hero:before{content:"";position:absolute;top:0;bottom:0;left:0;width:58%;z-index:1;background:radial-gradient(circle,rgba(0,98,196,.18) 1.4px,transparent 1.6px) 0 0/9px 9px,linear-gradient(100deg,#fff 0,#fff 62%,rgba(255,255,255,0) 100%)}
+.bd2-hero-txt{position:absolute;z-index:2;top:22px;left:24px}
+.bd2-brand{display:inline-block;padding:4px 12px;font-size:14px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#07346D;-webkit-transform:skewX(-10deg);transform:skewX(-10deg)}
+.bd2-name{margin:8px 0 0;font-family:var(--display);font-size:76px;line-height:.9;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;color:#0062C4;text-shadow:4px 4px 0 #07346D,-2px -2px 0 #fff}
+.bd2-bubble{position:relative;display:inline-block;margin:16px 0 0 70px;padding:10px 20px;font-size:26px;font-weight:900;font-style:italic;color:#07346D;background:#fff;border:4px solid #07346D;border-radius:50%/60%;-webkit-transform:rotate(-4deg);transform:rotate(-4deg);box-shadow:4px 4px 0 #F59A1B}
+.bd2-bubble:after{content:"";position:absolute;right:-22px;bottom:2px;border:14px solid transparent;border-left:28px solid #07346D;-webkit-transform:rotate(20deg);transform:rotate(20deg)}
+.bd2-sign{position:absolute;z-index:2;left:0;bottom:30px;margin:0;padding:8px 18px 8px 24px;font-size:17px;font-weight:900;font-style:italic;color:#fff;background:#07346D;border:3px solid #fff;border-left:0;-webkit-transform:skewX(-8deg);transform:skewX(-8deg);-webkit-transform-origin:left;transform-origin:left}
+/* Les deux grandes cases */
+.bd2-strip{display:-webkit-flex;display:flex;margin-bottom:18px}
+.bd2-panel{-webkit-flex:1 1 0;flex:1 1 0;min-width:0;display:block;padding:0;text-align:left;cursor:pointer;min-height:420px;font:inherit}
+.bd2-eps{-webkit-flex-grow:1.2;flex-grow:1.2;margin-right:-14px;box-shadow:8px 8px 0 #00A5ED;-webkit-clip-path:polygon(0 0,100% 0,calc(100% - 30px) 100%,0 100%);clip-path:polygon(0 0,100% 0,calc(100% - 30px) 100%,0 100%)}
+.bd2-perso{margin-left:0;border-color:#1E5C12;-webkit-clip-path:polygon(30px 0,100% 0,100% 100%,0 100%);clip-path:polygon(30px 0,100% 0,100% 100%,0 100%)}
+.bd2-panel .bd2-img{position:absolute;top:0;right:0;bottom:0;left:0}
+.bd2-cap{position:absolute;z-index:2;left:0;right:0;bottom:0;display:block;padding:14px 18px 16px}
+.bd2-eps .bd2-cap{padding-right:46px;background:linear-gradient(180deg,rgba(7,52,109,0) 0,rgba(7,52,109,.88) 34%,#07346D 100%);padding-top:56px}
+.bd2-perso .bd2-cap{padding-left:46px;background:linear-gradient(180deg,rgba(30,92,18,0) 0,rgba(30,92,18,.88) 34%,#1E5C12 100%);padding-top:56px}
+.bd2-tag{display:inline-block;padding:4px 14px;font-size:17px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#fff;background:#0062C4;border:3px solid #fff;-webkit-transform:skewX(-10deg);transform:skewX(-10deg)}
+.bd2-perso .bd2-tag{background:#F59A1B;color:#07346D}
+.bd2-h{display:block;margin-top:8px;font-family:var(--display);font-size:30px;line-height:1.05;font-weight:900;font-style:italic;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.bd2-steps{display:block;margin-top:6px;font-size:18px;color:#fff}.bd2-steps b{font-weight:900;white-space:nowrap}.bd2-steps i{font-style:normal;margin:0 8px;color:#00A5ED}.bd2-perso .bd2-steps i{color:#F59A1B}
+.bd2-chip{display:inline-block;margin-top:10px;padding:5px 12px;font-size:14px;font-weight:800;color:#07346D;background:#fff;border-radius:999px}
+.bd2-chip.on{background:#00A5ED;color:#fff}.bd2-perso .bd2-chip{color:#1E5C12}
+.bd2-panel:active,.bd2-tools:active{-webkit-transform:translate(3px,3px);transform:translate(3px,3px)}
+.bd2-panel:focus-visible,.bd2-tools:focus-visible{outline:4px solid #F59A1B;outline-offset:3px}
+/* Entrée secondaire : la boîte à outils */
+.bd2-tools{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;width:100%;min-height:140px;padding:0;margin-bottom:14px;text-align:left;cursor:pointer;font:inherit;box-shadow:7px 7px 0 #F59A1B;background:repeating-linear-gradient(-12deg,transparent 0 22px,rgba(245,154,27,.12) 22px 24px),#fff;-webkit-clip-path:polygon(0 8px,100% 0,100% 100%,0 100%);clip-path:polygon(0 8px,100% 0,100% 100%,0 100%)}
+.bd2-tools-img{position:relative;-webkit-flex:0 0 34%;flex:0 0 34%;-webkit-align-self:stretch;align-self:stretch;min-height:140px;border-right:4px solid #07346D}.bd2 .bd2-tools-img img{position:absolute;top:0;left:0}.bd2-tools-img img{object-position:center 30%}
+.bd2-tools .bd2-cap{position:static;-webkit-flex:1;flex:1;padding:14px 18px}
+.bd2-tools .bd2-tag{background:#F59A1B;color:#07346D;border-color:#07346D}
+.bd2-tools .bd2-h{color:#07346D;font-size:24px;text-shadow:none}
+.bd2-more{display:block;margin-top:4px;font-size:15px;font-weight:800;color:#9A5A00}
+.bd2-go{-webkit-flex:0 0 auto;flex:0 0 auto;margin-right:18px;width:48px;height:48px;line-height:42px;text-align:center;font-size:36px;font-weight:900;color:#fff;background:#07346D;border-radius:50%}
+/* Tablette portrait */
+@media (max-width:900px){.bd2-name{font-size:60px}.bd2-hero{height:270px}.bd2-h{font-size:26px}.bd2-panel{min-height:400px}.bd2-steps{font-size:15px}.bd2-steps i{margin:0 5px}.bd2-tag{font-size:15px}.bd2-chip{font-size:13px}}
+/* Téléphone : cases empilées, biseaux alternés */
+@media (max-width:640px){
+ .bd2{padding-right:6px}
+ .bd2-hero{height:auto;min-height:330px}.bd2-hero-img{left:0;top:0;bottom:auto;height:200px}.bd2-hero:before{display:none}
+ .bd2-hero-img{height:180px}
+ .bd2-hero-txt{position:relative;top:auto;left:auto;margin-top:168px;padding:10px 14px 0;background:#fff;border-top:4px solid #07346D}
+ .bd2-brand{font-size:12px}.bd2-name{font-size:50px}.bd2-bubble{font-size:20px;margin:10px 0 0 10px;padding:8px 16px}.bd2-bubble:after{display:none}
+ .bd2-sign{position:relative;bottom:auto;display:inline-block;margin:12px 0 34px;font-size:15px}
+ .bd2-strip{-webkit-flex-direction:column;flex-direction:column}
+ .bd2-panel{min-height:330px;-webkit-flex:none;flex:none}
+ .bd2-eps{margin:0 0 -10px;-webkit-clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),0 100%);clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),0 100%)}
+ .bd2-perso{-webkit-clip-path:polygon(0 22px,100% 0,100% 100%,0 100%);clip-path:polygon(0 22px,100% 0,100% 100%,0 100%)}
+ .bd2-eps .bd2-cap{padding:48px 16px 36px}.bd2-perso .bd2-cap{padding:48px 16px 16px}
+ .bd2-h{font-size:25px}.bd2-steps{font-size:15px}.bd2-steps i{margin:0 5px}
+ .bd2-tools-img{-webkit-flex-basis:30%;flex-basis:30%;min-height:120px}.bd2-tools{min-height:120px}.bd2-tools .bd2-cap{padding:12px}.bd2-tools .bd2-tag{font-size:13px;padding:3px 9px}.bd2-tools .bd2-h{font-size:19px}.bd2-go{display:none}
+ .bd2-tag{font-size:15px}
+}
+/* Mode Terrain : sobre, contrasté, sans images ni effets */
+body.hc .bd2-planche{-webkit-filter:none;filter:none}body.hc .bd2-hero-txt{margin-top:0!important;border:0!important}
+body.hc .bd2 picture,body.hc .bd2-hero:before,body.hc .bd2-bubble:after{display:none}
+body.hc .bd2-hero,body.hc .bd2-panel,body.hc .bd2-tools{-webkit-clip-path:none!important;clip-path:none!important;box-shadow:none!important;background:#fff!important;border:3px solid #000!important;min-height:0!important;height:auto!important;margin:0 0 12px!important}
+body.hc .bd2-hero-txt,body.hc .bd2-sign,body.hc .bd2-cap{position:static!important;padding:12px 16px!important;background:none!important}
+body.hc .bd2-name,body.hc .bd2-h,body.hc .bd2-steps,body.hc .bd2-bubble,body.hc .bd2-more{color:#000!important;text-shadow:none!important}
+body.hc .bd2-sign{-webkit-transform:none;transform:none;color:#000;border:0;display:block;margin:0}
+body.hc .bd2-bubble{-webkit-transform:none;transform:none;box-shadow:none;border-color:#000;margin-left:0}
+body.hc .bd2-tag,body.hc .bd2-brand{background:#000!important;color:#fff!important;border-color:#000!important;-webkit-transform:none;transform:none}
+body.hc .bd2-chip{border:2px solid #000;color:#000!important;background:#fff!important}
+body.hc .bd2-steps i{color:#000!important}body.hc .bd2-go{background:#000}
 /* ===== Apparence « Clair et sportif » (piste A, v6.0) : bordures fines, plus d'air, tailles homogènes ===== */
 :root{--bg:#F4F8FC;--line:#D3DDEA;--ink:#0B2545;--muted:#4F5B70}
 #topbar{border-bottom-width:4px}
@@ -1082,7 +1153,7 @@ body:not(.hc) .home-btn:focus-visible,body:not(.hc) .ep-case:focus-visible{outli
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT · Romain CHAUVIRE · Quentin DELISLE">E. <b>BIDAULT</b> · R. <b>CHAUVIRE</b> · Q. <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 7.0.0 · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 7.1.0 · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -15670,35 +15741,50 @@ catch (e) {
 function illu(name, alt, cl) { return `<picture class="${cl || "bd-illu"}"><source type="image/webp" srcset="img/${name}.webp"><img src="img/${name}.jpg" alt="${esc(alt || "")}" loading="lazy"></picture>`; }
 function hubBack(to, label) { return `<div class="btn-row"><button class="btn small" data-action="go" data-view="${to}">← ${label}</button></div>`; }
 function renderHomeEleve() {
+    /* Accueil élève : une planche de BD. Les textes sont en HTML, indépendants des images. */
     const has = !!(S.seance && S.seance.classId === cls().id), today = has && seanceToday();
     const pl = has && S.seance.plan;
-    $("#main").innerHTML = `<div class="bd-home">
-    <header class="bd-hero">
-      ${illu("accueil-heros", "Des collégiens et lycéens qui courent ensemble, du stade vers le parc", "bd-hero-illu")}
-      <div class="bd-hero-txt"><div class="bd-kicker">N'EPS numérique · Demi-fond</div>
-        <h2 class="bd-title">J'apprends en EPS,<br><span>je m'entraîne pour moi,</span><br><em>je bouge pour la vie.</em></h2></div>
+    const lecon = has ? (today ? `Leçon du jour${pl && pl.t ? " · " + esc(pl.t) : ""}` : "Séance d'un autre jour · scanne la nouvelle") : "Pas encore de séance · scanne le QR de ton enseignant";
+    $("#main").innerHTML = `<div class="bd2">
+    <div class="bd2-planche">
+    <header class="bd2-hero">
+      ${illu("accueil-heros", "Des élèves qui courent ensemble, du stade vers le parc", "bd2-hero-img")}
+      <div class="bd2-hero-txt">
+        <div class="bd2-brand">N'EPS numérique</div>
+        <h2 class="bd2-name">Demi-fond</h2>
+        <p class="bd2-bubble">À toi de jouer&nbsp;!</p>
+      </div>
+      <p class="bd2-sign">J'apprends en EPS, je bouge pour la vie.</p>
     </header>
-    <div class="bd-grid">
-      <button class="bd-card bd-eps" data-action="go" data-view="eps">
-        ${illu("eps-piste", "La classe sur la piste d'athlétisme")}
-        <span class="bd-tag">En EPS</span>
-        <span class="bd-h">J'apprends avec ma classe</span>
-        <span class="bd-sub">${has ? (today ? `Leçon du jour${pl && pl.t ? " : " + esc(pl.t) : ""}` : "Séance d'un autre jour · scanne la nouvelle") : "Scanne la séance de ton enseignant"}</span>
-        <span class="bd-list">Leçon du jour · Avant · Pendant · Après</span>
+    <div class="bd2-strip">
+      <button class="bd2-panel bd2-eps" data-action="go" data-view="eps">
+        ${illu("eps-piste", "Des élèves en cours d'EPS sur la piste d'athlétisme", "bd2-img")}
+        <span class="bd2-cap">
+          <span class="bd2-tag">En EPS</span>
+          <span class="bd2-h">J'apprends avec ma classe.</span>
+          <span class="bd2-steps"><b>Avant</b><i>·</i><b>Pendant</b><i>·</i><b>Après</b></span>
+          <span class="bd2-chip${today ? " on" : ""}">${lecon}</span>
+        </span>
       </button>
-      <button class="bd-card bd-perso" data-action="go" data-view="perso">
-        ${illu("perso-parc", "Une sortie course dans un parc")}
-        <span class="bd-tag">Mon entraînement</span>
-        <span class="bd-h">Je cours pour moi</span>
-        <span class="bd-sub">Sans QR, sans compte, sans connexion</span>
-        <span class="bd-list">Préparer · s'échauffer · courir · récupérer</span>
+      <button class="bd2-panel bd2-perso" data-action="go" data-view="perso">
+        ${illu("perso-parc", "Des adolescents qui courent dans un parc, entre amis et en famille", "bd2-img")}
+        <span class="bd2-cap">
+          <span class="bd2-tag">Mon entraînement</span>
+          <span class="bd2-h">Je cours pour moi.</span>
+          <span class="bd2-steps"><b>Je choisis</b><i>·</i><b>Je pratique</b><i>·</i><b>Je progresse</b></span>
+          <span class="bd2-chip">Pour toi seul · rien n'est envoyé à ton enseignant</span>
+        </span>
       </button>
-      <button class="bd-card bd-outils" data-action="go" data-view="boite">
-        ${illu("outils", "Un élève qui prépare sa séance")}
-        <span class="bd-tag">Ma boîte à outils</span>
-        <span class="bd-h">Je deviens autonome</span>
-        <span class="bd-sub">Calculateur d'allure · table % VMA</span>
-      </button>
+    </div>
+    <button class="bd2-tools" data-action="go" data-view="boite">
+      ${illu("outils", "Un élève qui prépare sa séance avec ses outils", "bd2-tools-img")}
+      <span class="bd2-cap">
+        <span class="bd2-tag">Ma boîte à outils</span>
+        <span class="bd2-h">Calculer, chronométrer, comprendre.</span>
+        <span class="bd2-more">Calculateur d'allure · table % VMA</span>
+      </span>
+      <span class="bd2-go" aria-hidden="true">›</span>
+    </button>
     </div>
     <div class="btn-row" style="justify-content:center"><button class="btn small" data-action="about">ⓘ Aide · installer l'application</button></div>
   </div>`;
@@ -23929,7 +24015,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "7.0.0", date: "4 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "7.1.0", date: "4 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
