@@ -2,6 +2,12 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.0.1 (8 décembre 2026) : correctif R01 (fonction withCourse en double)
+- Correction d'un défaut introduit en 7.2 : deux fonctions portaient le même nom (withCourse). La seconde remplaçait la première ; les appels qui passaient l'identifiant d'une course revenaient silencieusement à la course 1.
+- Conséquences corrigées, quand une leçon comporte plusieurs courses : archivage dans l'historique (la 2e course et les suivantes recevaient les plots de la course 1), bilan multi-courses et export de synthèse, statistiques de cycle, calcul des décalages des départs différés et All finishers.
+- Les historiques déjà enregistrés ne sont pas recalculés automatiquement. Les données brutes des courses en cours restent intactes ; une leçon à plusieurs courses archivée avec la 8.0.0 peut être archivée de nouveau.
+- Aucune autre modification.
+
 Version 8.0.0 (5 décembre 2026) : version finale « J'apprends en EPS, je m'entraîne pour moi, je bouge pour la vie »
 - Passerelles EPS → pratique personnelle : 8 liens (contrat → préparer ma sortie, allure → Le métronome, intensité → défi conversation, observer → courir avec un proche, analyser → carnet de bord, échauffement → préparer seul mon échauffement, réguler → adapter à mes sensations, autonomie → construire une séance), chacun avec une mini-BD liée. Page « Mes passerelles », rappels dans En EPS, le chapitre Après et Mon entraînement.
 - L'enseignant peut joindre au QR de séance des suggestions facultatives (passerelles et mini-BD), dans Tablettes élèves → QR de la séance. Rien ne revient vers l'enseignant : la pratique personnelle n'est ni obligatoire, ni suivie, ni notée ; le carnet personnel n'est jamais transmis.

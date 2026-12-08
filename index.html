@@ -1484,7 +1484,7 @@ body:not(.hc) .home-btn:focus-visible,body:not(.hc) .ep-case:focus-visible{outli
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT · Romain CHAUVIRE · Quentin DELISLE">E. <b>BIDAULT</b> · R. <b>CHAUVIRE</b> · Q. <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.0.0 · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.0.1 · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -14239,8 +14239,8 @@ function restLbl(c) {
         return c.rest ? " · récup " + durLabel(c.rest) : "";
     return " · récup " + R.map((p, i) => p.restRun ? "= course" : durLabel(restAt(c, i))).join(" / ");
 }
-/* Exécute fn comme si la course cid était sélectionnée (lecture seule) */
-function withCourse(cid, fn) { const prev = S.currentCourseId; S.currentCourseId = cid; try {
+/* Exécute fn comme si la course cid était sélectionnée (lecture seule). R01 : accepte un id de course ou un objet course. */
+function withCourse(cid, fn) { if (cid && typeof cid === "object") cid = cid.id; const prev = S.currentCourseId; S.currentCourseId = cid; try {
     return fn();
 }
 finally {
@@ -16183,12 +16183,7 @@ function epsWho(label, key) {
         return `<div class="ep2-who"><p class="hint">Aucun coureur sur cette tablette. ${teamChip()}</p></div>`;
     return `<div class="ep2-who"><b>${label}</b><div class="ep2-names">${L.map(s => `<button class="ep2-name" data-action="epsMe" data-k="${key}" data-sid="${s.id}" aria-pressed="${!!me && me.id === s.id}" style="--tc:${teamColor(s.equipe)}">${esc(s.prenom)} ${esc((s.nom || "")[0] || "")}.</button>`).join("")}</div></div>`;
 }
-function withCourse(c, fn) { const o = S.currentCourseId; S.currentCourseId = c.id; try {
-    return fn();
-}
-finally {
-    S.currentCourseId = o;
-} }
+/* R01 : doublon withCourse(c, fn) supprimé — la version unique ci-dessus accepte un id ou un objet course */
 /* Repères d'une série : objectif, vitesse, temps de passage au plot et au tour */
 function epsRefs(s, c) {
     return withCourse(c, () => c.periods.map((p, i) => {
@@ -26314,7 +26309,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.0.0", date: "4 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.0.1", date: "8 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));

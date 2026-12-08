@@ -1,1 +1,1 @@
-{"version": "8.0.0", "date": "5 décembre 2026", "notes": "Version 8.0 : passerelles entre l'EPS et la pratique personnelle, suggestions facultatives de l'enseignant, harmonisation graphique, application allégée, tests complets."}
+{"version": "8.0.1", "date": "8 décembre 2026", "notes": "Version 8.0.1 : correctif important. Quand une leçon comporte plusieurs courses, la 2e course et les suivantes sont de nouveau archivées et calculées avec leurs propres données (correctif R01)."}
