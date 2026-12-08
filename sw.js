@@ -1,6 +1,6 @@
 /* Service worker – CA1 Demi-fond – N'EPS numérique – Emilie BIDAULT, Romain CHAUVIRE et Quentin DELISLE
    L'application fonctionne hors connexion. */
-const VERSION = "demi-fond-v801";
+const VERSION = "demi-fond-v802";
 const SHELL = [
   "./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/icon-180.png", "./lib/zxing-reader.js", "./lib/zxing_reader.wasm",
   /* Illustrations : WebP préchargées ; les JPEG de secours (iPad avant iOS 14) sont mis en cache au premier affichage */
@@ -57,7 +57,9 @@ const SHELL = [
 ];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: "reload" : chaque fichier est redemandé au serveur, jamais repris du cache HTTP du navigateur
+  // (sinon une image remplacée pourrait rester l'ancienne après la mise à jour). Option ignorée sans risque par les anciens navigateurs.
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -87,5 +89,7 @@ self.addEventListener("fetch", e => {
       .catch(() => caches.match("./index.html")));
     return;
   }
-  e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return r; })));
+  // Illustrations absentes du cache (JPEG de secours) : redemandées au serveur pour ne pas garder une ancienne version
+  const fresh = url.pathname.indexOf("/img/") >= 0 ? new Request(req, { cache: "reload" }) : req;
+  e.respondWith(caches.match(req).then(hit => hit || fetch(fresh).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return r; })));
 });

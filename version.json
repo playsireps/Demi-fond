@@ -1,1 +1,1 @@
-{"version": "8.0.1", "date": "8 décembre 2026", "notes": "Version 8.0.1 : correctif important. Quand une leçon comporte plusieurs courses, la 2e course et les suivantes sont de nouveau archivées et calculées avec leurs propres données (correctif R01)."}
+{"version": "8.0.2", "date": "8 décembre 2026", "notes": "Version 8.0.2 : nouvelles illustrations Gaming Performance (accueil, chapitres, piste, rubriques, récupération, séances). Contient aussi le correctif 8.0.1 (leçons à plusieurs courses)."}

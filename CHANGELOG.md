@@ -2,6 +2,13 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.0.2 (8 décembre 2026) : illustrations Gaming Performance
+- 19 illustrations remplacées (38 fichiers WebP et JPEG, mêmes noms et dimensions) : accueil, piste, chapitres Avant / Pendant / Après / Mon parcours, rubriques de Mon entraînement (préparer, s'échauffer, courir, carnet), récupération (hydratation, repos), mode famille (conversation, relais), séances (allures, coach, conversation, ensemble, pause).
+- Série v2 (cadrages refaits, élève en fauteuil sur Mon parcours). Petits logos évoquant une marque de sport effacés par retouche locale sur 11 images (maillots et débardeurs), conformément à la charte : aucune marque identifiable.
+- Images recompressées : 1,5 Mo au lieu de 2,0 Mo pour ces fichiers. Logo inchangé. Les 31 autres illustrations sont conservées.
+- Nouveau nom de cache : les tablettes récupèrent les nouvelles images à la mise à jour.
+- Service worker : à la mise à jour, les fichiers sont redemandés au serveur sans passer par le cache du navigateur. Sans cela, une image remplacée pouvait rester l'ancienne pendant une dizaine de minutes après la mise à jour.
+
 Version 8.0.1 (8 décembre 2026) : correctif R01 (fonction withCourse en double)
 - Correction d'un défaut introduit en 7.2 : deux fonctions portaient le même nom (withCourse). La seconde remplaçait la première ; les appels qui passaient l'identifiant d'une course revenaient silencieusement à la course 1.
 - Conséquences corrigées, quand une leçon comporte plusieurs courses : archivage dans l'historique (la 2e course et les suivantes recevaient les plots de la course 1), bilan multi-courses et export de synthèse, statistiques de cycle, calcul des décalages des départs différés et All finishers.
