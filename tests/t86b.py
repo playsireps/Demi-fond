@@ -5,7 +5,7 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path="/usr/bin/google-chrome"); pg=await b.new_page(viewport={"width":1024,"height":1366}); errs=[]
         pg.on("pageerror",lambda e:errs.append(str(e)))
-        await pg.goto("http://localhost:8786/index.html"); await pg.wait_for_timeout(1500)
+        await pg.goto("http://localhost:8787/index.html"); await pg.wait_for_timeout(1500)
         ids=await pg.evaluate("""(()=>{ window.__t=Date.now(); Date.now=()=>window.__t; closeModal(); S.role='prof'; ui.unlocked=true; S.settings.countdown=false; S.settings.plotDist=100; S.settings.gridView='tiles';
           S.settings.courses.push({id:'cX',name:'Saisie',type:'time',periods:[{dur:240,pct:85}],rest:0}); S.currentCourseId='cX';
           const L=cls().students; L.forEach((s,i)=>s.runs=i<3); L.slice(0,3).forEach(s=>s.vma=12); persist(); go('course'); return L.slice(0,3).map(s=>s.id);})()""")

@@ -1,6 +1,6 @@
 import asyncio, json, sys
 from playwright.async_api import async_playwright
-PORT=sys.argv[1] if len(sys.argv)>1 else "8786"
+PORT=sys.argv[1] if len(sys.argv)>1 else "8787"
 R={}
 A=[35]*6; B=[25,28,32,38,42,45]; C=[45,42,38,32,28,25]
 def cum(a):

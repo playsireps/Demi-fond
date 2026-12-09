@@ -19,7 +19,7 @@ La feuille de route officielle R01–R33 n'a pas été fournie. Elle n'est **pas
 | PED-04 Cockpit | ✅ partiel : indicateurs existants seulement | 8.1.0-alpha | non | à définir |
 | PED-01 Contrats | ✅ fait (accord du 9 décembre) | 8.2.0-alpha | oui (ajouts : att, cv, pinit, ctTol, ct en QR et en historique) | à rattacher (probablement R02+) |
 | PED-02 Chronométrage des passages | ✅ fait (accord du 9 décembre) | 8.3.0-alpha | oui (ajouts : race.ev, evRun, cmode, psg archivé) | à rattacher |
-| PED-03 Régularité | ⏸ dépend de PED-02 | — | non | idem |
+| PED-03 Régularité | ✅ fait (accord du 9 décembre) | 8.4.0-alpha | non (réglages reg et stratégie attendue facultative ; rg archivé) | à rattacher |
 | PED-05 Fiche individuelle | ⏸ | — | non | idem |
 | PED-06 Échanges | ⏸ | — | oui (champs QR optionnels) | idem |
 | UX-04 Bibliothèque | ⏸ | — | léger | idem |

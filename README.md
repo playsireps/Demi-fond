@@ -1,4 +1,4 @@
-# Demi-fond – N'EPS numérique · version 8.3.0-alpha (expérimentale)
+# Demi-fond – N'EPS numérique · version 8.4.2-alpha (expérimentale)
 
 > « J'apprends en EPS, je m'entraîne pour moi, je bouge pour la vie. »
 

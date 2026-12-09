@@ -2,6 +2,38 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.5.0-alpha (9 décembre 2026) : expérimentale · séquence, échauffement, présence
+- Séquence : séance ouverte sur les tablettes élèves sur plusieurs jours, avec un réglage par l'enseignant. « Avant » s'ouvre J − n jours (3 par défaut), « Pendant » le jour J et « Après » jusqu'à J + n jours (3 par défaut). Les saisies de l'élève sont rangées sous la date de la leçon. Le QR porte la séance du jour, sinon la prochaine dont l'Avant est ouvert, sinon la dernière dont l'Après est encore ouvert. Les anciens QR gardent le fonctionnement « jour du scan ».
+- Séquence : les contenus se choisissent par catégorie (Échauffement, Tests VMA, Jeux, Courses, Évaluation), puis par élément. « ⚙ Régler » ouvre le menu de la catégorie. Chaque contenu se retire avec ✕.
+- Séquence : les piliers affichés sont ceux retenus dans Piliers & maîtrise. On peut aussi les afficher tous, ou ouvrir le paramétrage pour en ajouter.
+- Séquence : la rangée « Ouvrir » est retirée. La séance du jour propose « ▶ Lancer la leçon du jour ».
+- Fiches PDF : elles s'affichent dans l'application, avec « ✕ Fermer » toujours visible (touche Échap sur ordinateur) et un bouton « Enregistrer ».
+- Élèves : colonne Présence (Présent, Absent, Inapte), avec le bilan du jour et « Tout le monde présent ». Un élève absent ou inapte ne court pas ; « Tous » ne le fait pas courir. Un inapte peut être responsable d'un ou de plusieurs groupes. La présence est transmise par le QR de séance.
+- Carnet de l'élève inapte : il apparaît sur la tablette, avec les cases choisies par l'enseignant dans Carnet & projet de l'élève : rôle tenu, suivi des élèves de ses groupes, observations, conseil donné, ce qu'il a appris, et s'il a aimé la leçon. Il est transmis avec les saisies et lisible par l'enseignant.
+- Courses & séries : trois types de course (⏱ Durée fixe, 📏 Distance fixe, 🎯 Passage de balise). Les réglages de balise et les boutons ⏩ ⏪ n'apparaissent que pour le type balise. Une ancienne course avec un signal réglé est reconnue comme course à balise. Passer de la durée fixe à la balise n'efface rien.
+- Courses & séries : les exemples de course et les modèles de jeux sont retirés (les jeux s'ajoutent depuis la Séquence). Les modèles de course s'affichent seulement s'il y en a ; sinon, la course du bac est proposée. « Enregistrer comme modèle » est conservé.
+- Nouveau menu Je prépare › 🔥 Échauffement. Il propose six suggestions, les échauffements de l'enseignant (exercices de la bibliothèque et exercices personnels, durées et ordre réglables) et deux modes : imposé à tous, ou au choix de l'élève parmi une présélection. L'échauffement apparaît dans le carnet de l'élève ; son choix est transmis à l'enseignant. Il est aussi une catégorie de la Séquence.
+- Les contrats : « Pilotage & attendus » et « Contrats des élèves » réunis dans un seul écran Contrats (attendus → pilotage des projets → objectifs par série et forme du jour), avec des raccourcis en haut. Aucune fonction retirée ; les anciennes adresses mènent à cet écran.
+
+Version 8.4.2-alpha (9 décembre 2026) : expérimentale · réglages déplacés
+- Table % VMA selon la durée : de nouveau réglable, en réglage avancé repliable dans Je prépare › Courses & séries. Elle propose le % de VMA par défaut des séries.
+- Projet de l'élève : il se règle désormais dans Mes élèves › 📓 Carnet & projet de l'élève, avec les autres éléments demandés aux élèves (projets reçus compris). L'onglet est retiré de Les contrats ; l'ancienne adresse y mène.
+
+Version 8.4.1-alpha (9 décembre 2026) : expérimentale · retrait de doublons
+- Retirés à la demande de l'enseignante : le « Calculateur de la classe » et la « Table % VMA », qui faisaient la même chose que les calculateurs de la boîte à outils.
+  - Côté élève : ils disparaissent de Ma boîte à outils ; dans « Avant », le bouton « Calculateur d'allure » ouvre le calculateur commun (% VMA et vitesse cible).
+  - Côté enseignant : ils disparaissent des onglets et de l'ancien menu ; l'univers Ressources propose les quatre calculateurs de la boîte à outils et la boîte à outils complète.
+  - Les anciennes adresses (outils de la classe, projet/calcul, projet/table) ouvrent les calculateurs communs.
+- Les valeurs de la table % VMA sont conservées : elles servent toujours à proposer le % de VMA par défaut à la création des séries. Elles ne sont plus modifiables à l'écran.
+
+Version 8.4.0-alpha (9 décembre 2026) : expérimentale · PED-03 régularité et stratégies
+- J'évalue › ⏱ Passages & régularité : tableau de la classe (segments, vitesse moyenne, coefficient de variation, amplitude, évolution début → fin, part des segments dans l'attendu, stratégie observée, mini-courbe).
+- Fiche de l'élève : graphique d'allure (attendu en bande ou en droite qui suit la stratégie attendue, projet en tirets, réalisé par segment), indicateurs détaillés (temps moyen, mini et maxi, amplitude, écart-type, CV, vitesse mini et maxi, écarts moyens au projet et à l'attendu, temps estimé dans l'attendu), comparaison de toutes les courses de la séance.
+- Distances inégales entre passages : allures normalisées (s / 100 m) et vitesses, jamais de comparaison de temps bruts.
+- Stratégies reconnues : allure régulière, accélération progressive, ralentissement progressif, départ rapide puis ralentissement, variations importantes. Seuils réglables par l'enseignant (stabilité 5 %, CV 6 % par défaut).
+- Attendus : stratégie attendue facultative (régulière, accélération progressive, départ rapide) par classe, groupe ou élève ; conformité indiquée ; affichée sur la tablette de l'élève.
+- Pilotage des contrats : colonne Régularité (CV et stratégie). Historique : stratégie et CV archivés avec chaque résultat.
+
 Version 8.3.0-alpha (9 décembre 2026) : expérimentale · PED-02 chronométrage des passages
 - Courses en temps : chaque appui Plot, Soucoupe ou Tour enregistre automatiquement un passage horodaté (temps depuis le départ de la série, distance, chrono général, heure). Aucune manipulation supplémentaire ; un appui prend environ 1 à 2 ms.
 - Courses à distance : les tours déjà horodatés (temps depuis le départ individuel, départs différés, vagues et All finishers compris) sont exploités de la même façon.

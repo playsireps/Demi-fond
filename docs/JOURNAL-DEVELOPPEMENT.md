@@ -8,8 +8,8 @@ Ce journal permet de reprendre le travail dans une nouvelle conversation.
   - 8.0.1 : correctif R01 ;
   - 8.0.2 : illustrations Gaming Performance v2, logos retouchés, service worker en `cache: "reload"`.
 - **Publié** le 9 décembre : 8.1.0-alpha, incrément A de la refonte enseignant (commit d68942f).
-- **Livré, non publié** : 8.2.0-alpha, PED-01 Contrats, autorisé par l'utilisatrice le 9 décembre (« Ok commence »).
-- **Livré, non publié** : 8.3.0-alpha, PED-02 Chronométrage, autorisé le 9 décembre (« Ok pour ped-02 »).
+- **Publié** le 9 décembre : 8.3.0-alpha (PED-01 + PED-02), commit ee8f375.
+- **Livré, non publié** : 8.4.2-alpha (8.4.1 + table % VMA réglable + projet de l'élève dans le carnet). Avant : 8.4.1-alpha. Elle contient PED-03 (autorisé le 9 décembre) et le retrait des doublons « Calculateur de la classe » et « Table % VMA », demandé par l'utilisatrice.
 
 ## Décisions prises
 
@@ -102,11 +102,63 @@ Ce journal permet de reprendre le travail dans une nouvelle conversation.
   - `psgArchCount` compte les passages chronométrés.
 - **Correctif PED-01** : `newRace` et `newSession` recopient `att`, `cv` et `pinit`.
 
+## PED-03 (8.4.0-alpha) : repères techniques
+
+### Calculs
+
+- **`regSegs(s)`** : segments mesurés de la course active, toutes séries. Chaque segment porte :
+  - les positions (d0, d1, t0, t1), la vitesse, le % de VMA et l'allure en s / 100 m ;
+  - x, position relative dans la série ;
+  - le projet `pj` et la référence attendue `A`, donnée par `attRef`.
+- **`regStats(s)`**, à partir de 2 segments :
+  - indicateurs : vitesse moyenne, `eq` (distances égales), temps moyen, mini et maxi, allure moyenne, amplitude, écart-type et CV (sur les allures) ;
+  - tendance : `chg`, pente de la droite d'ajustement vitesse ~ rang, en % de la vitesse moyenne ; `evo`, dernier tiers par rapport au premier ;
+  - stratégie : `lab` (reg, prog, deg, degR, var), `exp` (stratégie attendue), `conf` ;
+  - cible : part et temps dans l'attendu (`zP`, `zT`), part à l'allure du projet (`pP`), écarts moyens (`eAm`, `ePm`).
+- **Règle de classement** :
+
+| Condition | Stratégie |
+|---|---|
+| \|chg\| ≤ stab **et** CV ≤ cv | reg (régulière) |
+| chg ≥ stab | prog (accélération progressive) |
+| chg ≤ −stab | deg (ralentissement) ; degR si le 1er segment dépasse la vitesse moyenne de plus de 8 % |
+| sinon | var (variations importantes) |
+
+### Réglages et stratégie attendue
+
+- **`REG()`** : `S.settings.scoring.reg = { stab: 5, cv: 6 }`, réglable via `data-regk` (plafond 50).
+- **Stratégie attendue** : `att.{c|g|s}.str` (`reg`, `prog` ou `deg`), saisie par `select[data-k=str]`. `attStr(s)` la résout selon la priorité élève › groupe › classe.
+- **Référence évolutive** : `attRef` trace une droite de min à max (ou de valeur − 5 à valeur + 5 si l'attendu est une valeur unique).
+
+### Affichage et archive
+
+- **Affichage** : `regChart` (SVG), `regSpark`, `regIndHtml`. `renderPassages` affiche le tableau de la classe, la fiche de l'élève et la comparaison multi-courses (`withCourse`).
+- **Archive** : `results[].rg` est produit par `regSnap`. L'historique affiche la stratégie et le CV.
+
+## 8.4.1-alpha : retrait des doublons (demande de l'utilisatrice)
+
+- **Retirés** : `renderOutilsEl` (vue `outilsEl`), les blocs `calcul` et `table` de `renderVma`, les entrées correspondantes de la boîte à outils (`renderBoiteHub`) et les boutons de « Avant ».
+  - `go()` redirige `outilsEl`, `projet/calcul` et `projet/table` vers `tCalc` (onglet `base`, ou `vma` pour l'ancienne table).
+- **Ressources** (`UNI_REF.ressources`) : 4 entrées `tCalc` (`base`, `vma`, `pass`, `piste`) et `boite`.
+  - `tcBack()` gère le retour : vers Avant (`ui.tcFrom`), vers Ressources (enseignant), sinon vers la boîte à outils.
+- **Conservé** : `S.settings.pctTable` et `pctFor`, qui servent au % de VMA par défaut des séries (`setPeriods`, `pctForDist`), ainsi que le champ `pt` du QR de séance. La table n'est plus modifiable à l'écran.
+- **Actions disparues** (prévu) : `addPt`, `delPt`, `resetPt`, `calcAuto`, `outOpen`.
+
+## 8.4.2-alpha (demandes de l'utilisatrice)
+
+- **Table % VMA** : `pctTableHtml()`, un `<details>` repliable ajouté sous Je prépare › Courses & séries (`renderSeance`, sous-onglet `courses`).
+  - `addPt`, `delPt`, `resetPt` et le champ `data-pt` font `ui.ptOpen = true` puis `render()`.
+- **Projet de l'élève** : `renderPjProf` est devenu `pjProfHtml()` (deux sections), insérées dans `renderCarnetCfg` avant « Carnets reçus ».
+  - `renderPjProf()` affiche désormais le carnet. `go('projet','eleve')` mène à `carnetcfg/carnet`.
+  - L'onglet est retiré de `SECT.u3`, `SECT.projet`, `SECT.s1` et `UNI_REF.contrats`. Libellé : « 📓 Carnet & projet de l'élève ».
+- **Question ouverte** (à la date du 9 décembre) : fusionner « Pilotage & attendus » et « Contrats des élèves » ? Une proposition a été faite à l'utilisatrice ; elle n'est pas engagée.
+
 ## Outils
 
 - `/home/claude/tools/lot84.py` : patch de l'incrément A, appliqué sur le `index.html` de 8.0.2.
 - `/home/claude/tools/lot85.py` : patch PED-01, appliqué sur le `index.html` de 8.1.0-alpha.
 - `/home/claude/tools/lot86.py` : patch PED-02, appliqué sur le `index.html` de 8.2.0-alpha.
+- `/home/claude/tools/lot87.py` : patch PED-03, appliqué sur le `index.html` de 8.3.0-alpha.
 - Scripts de test dans `TESTS.zip` : `crawl2.py`, `tnav84.py`, `parcours.py`, `perf84.py`, `t84.py`, `t810sw.py`, R01.
 
 ## Prochaines étapes proposées
@@ -116,5 +168,25 @@ En attente d'accord, dans cet ordre :
 1. Retour de l'utilisatrice sur l'incrément A.
 2. ~~PED-01~~ fait en 8.2.0-alpha.
 3. ~~PED-02~~ fait en 8.3.0-alpha.
-4. **PED-03 Régularité, PED-05 Fiche élève, PED-06 Échanges.** Champs QR optionnels ; `v` inchangé.
+4. ~~PED-03~~ fait en 8.4.0-alpha. **PED-05 Fiche élève, PED-06 Échanges.** Champs QR optionnels ; `v` inchangé.
 5. **UX-04 Bibliothèque** et **UX-05 Graphisme**.
+
+
+## 8.5.0-alpha · 9 décembre 2026 · séquence, échauffement, présence
+
+Demande de l'enseignante : séance ouverte sur plusieurs jours, contenus et piliers paramétrables, lancement de la leçon du jour, fiches qui se ferment, absents et inaptes, type balise, retrait des exemples, menu Échauffement, fusion des écrans de contrats.
+
+Patchs reproductibles (dans `tests/`), appliqués dans l'ordre sur l'index.html de la 8.4.2-alpha :
+- `lot90.py` Séquence : `seanceDay`, `seanceWin`, `seanceAvant`, `seanceApres`, `seanceOpen`, `dayKey`, `CYW` (fenêtre `cy.win`, 3/3 par défaut), `qrLesson`. Le QR de séance porte `ld` et `win` (champs facultatifs : les anciennes tablettes les ignorent). Les saisies de leçon (carnet, projets, observations, auto-évaluation, QR des saisies) passent de `todayKey()` à `dayKey()`. Les données personnelles, les exports et les noms de fichiers restent sur la vraie date. Ajouts : `progContentsHtml` (PG_CATS), `progPilHtml`, visionneuse `pdfView` (dans `download` pour un Blob .pdf).
+- `lot91.py` Courses : `isBal` (champ `c.bal`, repli sur `balT > 0` ou `ar`), `balOn = isBal`, bouton de type « bal ». Les exemples de course et `gameModelsPanel` sont retirés de l'écran (les fonctions restent). Si aucun modèle n'existe, la course du bac est proposée.
+- `lot92.py` Présence : `s.stat` (abs/inap), `s.resp` (clés d'équipe), `setStat` (mémorise et restaure `runs`), `presenceHtml`, `respCell`, `cls.pr` dans le QR, `CN().inap` (cases du carnet inapte, transmises avec `cn`), `cnInapHtml`, données `cnStu(sid).i`.
+- `lot93.py` Échauffement : `S.settings.warm` {mode, imp, pick, list, ex}, `WU_SUGG`, `renderWarmProf`, `wuPacket` → `set.wu` → `S.settings.wuEl`, `cnWarmHtml`, choix `cnStu(sid).w`. Catégorie `warm:<id>` dans la Séquence.
+- `lot94.py` Contrats : `renderPilotage` affiche l'écran fusionné (`renderPilotageCore` + `renderVmaCore` sans en-tête), `renderVma` y renvoie pour l'enseignant. Un onglet unique « contrats » ; « pilotage » y est redirigé.
+- `lot95.py` Numéro de version.
+
+Tests : `t90` à `t94` (nouvelles fonctions, vrais clics, horloge décalée côté élève), `t850sw` (mise à jour depuis 8.4.2), suites existantes relancées et comparées à la 8.4.2 : voir `RAPPORT-TESTS-8.5.0-alpha.md`.
+
+Prochaines étapes proposées :
+1. Retour de l'enseignante sur la 8.5.0-alpha, puis test sur l'iPad mini 2 (fenêtre de séance, visionneuse PDF, carnet de l'inapte).
+2. Fiches PDF : ajouter l'échauffement et la présence (absents, inaptes, responsables).
+3. PED-05 Fiche élève, PED-06 Échanges (dont temps de passage saisis sur tablette).

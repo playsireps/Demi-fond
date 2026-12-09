@@ -59,3 +59,12 @@ L'application ne mesure plus seulement combien l'élève a couru, mais **comment
 
 - Indicateurs de régularité : temps moyen, écart-type, coefficient de variation, part des segments dans la cible, évolution début / fin.
 - Graphiques d'allure : attendue, choisie, réalisée, avec des références qui suivent une stratégie évolutive.
+
+## 8.4.0-alpha · PED-03 régularité et stratégies
+
+La **manière de courir** devient lisible et comparable à ce qui était attendu et prévu.
+
+- **Indicateurs de régularité** : temps moyen, amplitude, écart-type, coefficient de variation, évolution début / fin. Ils sont calculés uniquement sur des segments mesurés, et sur des allures normalisées quand les distances diffèrent.
+- **Stratégie observée**, nommée en mots simples, comparée à une **stratégie attendue** facultative. Une accélération progressive n'est pas un défaut si elle était attendue : l'application l'indique comme conforme.
+- **Graphique d'allure** : attendu, projet et réalisé sur un même repère. Les références suivent la stratégie attendue au lieu de rester horizontales.
+- **Aucun seuil universel** : les seuils de stabilité et de régularité sont réglés par l'enseignant ; aucune note n'est produite.

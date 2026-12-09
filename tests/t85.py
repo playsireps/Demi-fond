@@ -1,6 +1,6 @@
 import asyncio, json, sys
 from playwright.async_api import async_playwright
-PORT=sys.argv[1] if len(sys.argv)>1 else "8786"
+PORT=sys.argv[1] if len(sys.argv)>1 else "8787"
 R={}
 async def setv(pg, sel, val):
     await pg.fill(sel, str(val)); await pg.dispatch_event(sel, "change"); await pg.wait_for_timeout(150)

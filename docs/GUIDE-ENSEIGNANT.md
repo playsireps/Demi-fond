@@ -41,21 +41,37 @@ En bas de l'accueil, les cartes **Mes élèves, Je prépare, Les contrats, J'ani
 | Avant (8.0) | Maintenant |
 |---|---|
 | Élèves et projets › Classes & élèves | Mes élèves (bouton Élèves) |
-| Élèves et projets › Contrats / Projet de l'élève | Les contrats |
-| Élèves et projets › Carnet de l'élève | Mes élèves |
+| Élèves et projets › Contrats | Les contrats |
+| Élèves et projets › Projet de l'élève | Mes élèves › Carnet & projet de l'élève (depuis 8.4.2) |
+| Table % VMA | Je prépare › Courses & séries › « 📈 Table % VMA » (réglage avancé, depuis 8.4.2) |
+| Élèves et projets › Carnet de l'élève | Mes élèves › Carnet & projet de l'élève |
 | Contexte d'enseignement › Piste, Courses, Sons, Séquence | Je prépare (bouton Leçons) |
 | Contexte d'enseignement › Barème & pénalités | J'évalue · Compétences |
 | Piliers & maîtrise (et Paramétrage du cycle) | J'évalue · Compétences |
 | Résultats et bilans › Synthèse, Toutes les courses, Historique | J'évalue · Résultats (bouton Bilans) |
 | Résultats et bilans › Fiches PDF, export & code | Fiches PDF & tableaux : Je partage · Code, sauvegarde, partage collègue : ⚙ Paramètres |
 | Tablettes élèves, Cartes de compétences | Je partage |
-| Outils pour les élèves › Calculateur, Table % VMA | Ressources |
+| Outils pour les élèves › Calculateur, Table % VMA | Retirés en 8.4.1 (doublons) : Ressources propose les calculateurs de la boîte à outils |
 | Leçon du jour, Tests VMA, Jeux | J'anime (bouton Chrono pour la Leçon du jour) |
 | Menu enseignant | ⚙ Paramètres › Plan complet (ancien menu) |
 
 ## Ce qui n'a pas changé
 
 Les écrans eux-mêmes, les QR, les calculs, les données, l'espace élève et Mon entraînement sont identiques à la version 8.0.2.
+
+## Nouveautés 8.5.0-alpha
+
+**Séquence (Je prépare › 🗓️ Séquence).** Réglez l'ouverture sur les tablettes : « Avant » dès J − n jours, « Pendant » le jour J, « Après » jusqu'à J + n jours. Pour chaque séance, ajoutez les contenus par catégorie (＋ Échauffement, ＋ Tests VMA, ＋ Jeux, ＋ Courses, ＋ Évaluation), puis touchez l'élément voulu ; « ⚙ Régler » ouvre le menu correspondant. Les piliers proposés sont ceux retenus dans Piliers & maîtrise (« Afficher tous les piliers » pour les autres). Le jour de la séance, « ▶ Lancer la leçon du jour » ouvre la course.
+
+**Échauffement (Je prépare › 🔥 Échauffement).** Ajoutez une suggestion ou créez votre échauffement, réglez la durée et l'ordre des exercices, ajoutez vos propres exercices. En mode « Imposé à tous », l'échauffement de la séance (Séquence) ou celui marqué « Imposé » s'affiche dans le carnet des élèves. En mode « Au choix », l'élève choisit parmi ceux cochés « Proposé aux élèves ».
+
+**Présence (Mes élèves › Classes & élèves).** Colonne Présence : Présent, Absent ou Inapte. Pour un inapte, touchez les groupes dont il est responsable. Réglez les cases de son carnet dans Carnet & projet de l'élève › 🩹 Carnet de l'élève inapte. Pensez à « Tout le monde présent » au début de la leçon suivante.
+
+**Courses & séries.** Choisissez le type : Durée fixe, Distance fixe ou Passage de balise (signal régulier, aller-retours possibles). Les modèles enregistrés s'affichent quand il y en a.
+
+**Les contrats.** Un seul écran : attendus, tableau de pilotage des projets, puis objectifs par série de chaque élève et forme du jour.
+
+**Fiches PDF.** Elles s'ouvrent dans l'application : « ✕ Fermer » pour revenir, « Enregistrer » pour garder le fichier.
 
 ## Les contrats (8.2.0-alpha)
 
@@ -134,3 +150,23 @@ Aucun temps n'est jamais inventé. Comptez environ ± 0,3 s d'imprécision par a
 ### Courses à distance
 
 Le bouton ⏱ « tour » et l'arrivée étaient déjà horodatés. Les temps sont comptés depuis le **départ individuel** de l'élève (départs différés, vagues, All finishers), et non depuis le chrono général.
+
+## Régularité et stratégies (8.4.0-alpha)
+
+Ouvrez **J'évalue › ⏱ Passages & régularité**.
+
+- **Tableau de la classe** : pour chaque élève ayant au moins deux segments chronométrés, il donne :
+  - la vitesse moyenne ;
+  - le **coefficient de variation** (CV : plus il est faible, plus l'allure est régulière) ;
+  - l'amplitude (écart entre l'allure la plus lente et la plus rapide) ;
+  - l'évolution du début à la fin de la course ;
+  - la part des segments courus dans l'attendu ;
+  - la **stratégie observée** et une mini-courbe.
+- **Fiche d'un élève** : touchez son nom.
+  - Le **graphique d'allure** superpose l'attendu (bande verte, ou droite si une stratégie évolutive est attendue), le projet (tirets bleus) et le réalisé (traits orange, un par segment).
+  - Les indicateurs détaillés et la comparaison des courses de la séance suivent le graphique.
+- **Stratégies reconnues** : allure régulière, accélération progressive, ralentissement progressif, départ rapide puis ralentissement, variations importantes.
+- **Seuils** : réglez-les en haut du tableau (« stable si début → fin ≤ … % », « régulière si CV ≤ … % »). Ce ne sont pas des seuils de réussite.
+- **Stratégie attendue** : dans Les contrats › Pilotage & attendus, chaque attendu peut préciser une stratégie (régulière, accélération progressive, départ rapide). La conformité est indiquée (✓), et l'élève la voit sur sa tablette.
+- **Distances différentes entre passages** (soucoupes, tours) : l'application compare des allures en s / 100 m, jamais des temps bruts.
+- **Temps passé dans l'attendu** : c'est une estimation fondée sur les segments observés, pas une mesure continue.
