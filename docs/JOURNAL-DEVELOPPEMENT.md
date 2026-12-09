@@ -206,3 +206,14 @@ Prochaines étapes proposées :
 - `lot98.py` : `bandIllu()` (bandeau de 170 px, 140 px sur téléphone, 120 px dans la Présence). Les panneaux sont en grille : pas d'image flottante. Bandeaux dans renderWarmProf, cnWarmHtml, renderProg, presenceHtml, cnInapHtml, arOptsHtml (type balise) et renderPilotageCore. Textes de description (alt) mis à jour.
 - `lot99.py` : version, `sw.js` (6 nouvelles images WebP en précache).
 - Point d'attention iPad mini 2 : sous iOS 12, l'application affiche les JPEG, qui ne sont pas préchargés. Ils sont mis en cache au premier affichage avec Internet. À vérifier pendant VAL-01 (contrôle m2, mode avion) ; si besoin, préchargement des JPEG dans la 8.5.3.
+
+
+## 8.5.3-alpha · 9 décembre 2026 · illustrations « jeu vidéo »
+
+- Revue des 56 illustrations : 19 dans le style « jeu vidéo » (pack gaming v2), 33 en dessin animé 3D (v8.5), 4 en BD. Planche de référence et prompt fournis à l'enseignante.
+- Demi-fond_33_illustrations_1.zip : 28 images retenues. 5 écartées pour visages déformés ou image floue.
+- Demi-fond_9_corrections.zip : 8 images retenues. r-famille écartée (têtes coupées).
+- Deux images fournies ensuite : la piste avec les élèves (eps-piste, recadrée en 4:3, coin gauche à x = 170, l'élève en fauteuil reste visible) et la famille sur trois générations (r-famille, bandeau 720 × 210, haut du recadrage à y = 55 pour garder toutes les têtes).
+- `delogo85.py` et `delogo86.py` : 30 logos effacés au total (zones listées sur les vêtements et chaussures, reconstruction OpenCV), contrôle avant/après. Conversion inchangée (dimensions d'origine, JPEG 82 / WebP 80).
+- `lot100.py` : textes de description (outils ×2, perso-parc ×2, r-recup, r-famille), version, cache. eps-piste garde sa description d'origine (élèves en cours d'EPS sur la piste).
+- Tests : `t853sw.py` (mise à jour 8.5.2 → 8.5.3, données conservées, hors connexion OK) ; `shots92.py` (aucune image manquante, 0 erreur JS) ; `smoke.py` (79 écrans × 4 formats, 0 problème) ; `t84` identique.

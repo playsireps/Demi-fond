@@ -2,6 +2,14 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.5.3-alpha (9 décembre 2026) : expérimentale · illustrations « jeu vidéo »
+- Les 56 illustrations sont maintenant dans le style « jeu vidéo » de l'accueil et des chapitres (38 remplacées).
+  - Série du 9 décembre : 8 exercices d'échauffement, 5 footings, 3 récupérations, l'échelle d'effort (5), « Le métronome », « Avant de partir », « Je choisis une séance », et les bandeaux Séquence, Passage de balise, Contrats et carnet de l'inapte.
+  - Série « 9 corrections » : Présence, Échauffement, « Entre deux séances », « Courir pour le plaisir », « Mes premiers pas », la boîte à outils, l'espace personnel (parc) et « Je récupère ».
+  - Deux dernières images : la piste avec les élèves (parcours « En EPS », élève en fauteuil compris) et « Je cours en famille » (trois générations).
+- 30 petits logos de marque effacés sur 12 images (vestes, chaussures, shorts, maillots, dossier de fauteuil).
+- Textes de description (lecteurs d'écran) mis à jour pour la boîte à outils, le parc, « Je récupère » et « Je cours en famille ».
+
 Version 8.5.2-alpha (9 décembre 2026) : expérimentale · illustrations v8.5
 - 27 illustrations remplacées, dans le style de l'accueil et des chapitres : 8 exercices d'échauffement, 5 footings, 4 récupérations, les 5 images de l'échelle d'effort, 3 séances (sans texte dans l'image), « Avant de partir » et « Je choisis une séance ».
 - 6 nouvelles illustrations en bandeau : Échauffement (enseignant et carnet de l'élève), Séquence, Présence du jour, carnet de l'élève inapte, réglages du Passage de balise, Contrats.

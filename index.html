@@ -1600,7 +1600,7 @@ body.hc .rg-ind .it{background:#000;border-color:#fff}body.hc .rg-ind .l,body.hc
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT · Romain CHAUVIRE · Quentin DELISLE">E. <b>BIDAULT</b> · R. <b>CHAUVIRE</b> · Q. <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.5.2-alpha · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.5.3-alpha · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -16458,7 +16458,7 @@ function renderHomeEleve() {
         </span>
       </button>
       <button class="bd2-panel bd2-perso" data-action="go" data-view="perso">
-        ${illu("perso-parc", "Des adolescents qui courent dans un parc, entre amis et en famille", "bd2-img")}
+        ${illu("perso-parc", "Un adolescent qui court dans un parc, au bord de l'eau", "bd2-img")}
         <span class="bd2-cap">
           <span class="bd2-tag">Mon entraînement</span>
           <span class="bd2-h">Je cours pour moi.</span>
@@ -16468,7 +16468,7 @@ function renderHomeEleve() {
       </button>
     </div>
     <button class="bd2-tools" data-action="boxOpen" data-from="home">
-      ${illu("outils", "Un élève qui prépare sa séance avec ses outils", "bd2-tools-img")}
+      ${illu("outils", "Le matériel de course : plots, échelle de rythme, cerceaux, gourde et sifflet", "bd2-tools-img")}
       <span class="bd2-cap">
         <span class="bd2-tag">Ma boîte à outils</span>
         <span class="bd2-h">Calculer, chronométrer, comprendre.</span>
@@ -17041,7 +17041,7 @@ function renderPersoHub() {
         ["pFam", "7", "Je cours en famille", "Sept activités pour bouger ensemble, sans classement.", "r-famille"]];
     $("#main").innerHTML = `${hubBack("home", "Accueil")}
   <div class="bd-page bd-perso-page pp">
-    <header class="bd-band">${illu("perso-parc", "Une sortie course dans un parc", "bd-band-illu")}<div class="bd-band-txt"><span class="bd-tag">Mon entraînement</span><h2 class="bd-title">Je cours pour moi</h2><p>Sans QR, sans compte, sans connexion. Pour toi seul : rien n'est envoyé à ton enseignant.</p></div></header>
+    <header class="bd-band">${illu("perso-parc", "Un adolescent qui court dans un parc", "bd-band-illu")}<div class="bd-band-txt"><span class="bd-tag">Mon entraînement</span><h2 class="bd-title">Je cours pour moi</h2><p>Sans QR, sans compte, sans connexion. Pour toi seul : rien n'est envoyé à ton enseignant.</p></div></header>
     ${P_.run && P_.run.R && P_.run.R.at ? `<div class="pp-resume"><b>Une séance est en cours : ${esc(P_.run.plan.title)}</b><span>${mmss(pElapsed(P_.run.R))} écoulées${P_.run.R.t0 ? " (le chrono continue)" : " (en pause)"}</span><div class="btn-row"><button class="btn primary" data-action="pResume">▶ Reprendre</button><button class="btn small ghost" data-action="pAbandon">Abandonner</button></div></div>` : ""}
     <div class="pp-rub">${R.map(([v, n2, t, d, img]) => `<button class="pp-r pp-r${n2}" data-action="${v === "pRun" ? "pRunOpen" : "go"}" data-view="${v}">${illu(img, t, "pp-r-img").replace(' loading="lazy"', "")}<span class="pp-cap"><span class="pp-num">${n2}</span><span class="pp-h">${esc(t)}</span><span class="pp-s">${esc(d)}</span></span></button>`).join("")}</div>
     ${epsHas() ? passStrip("perso") : `<button class="tb-link ps-link" data-action="go" data-view="pPass"><b>Mes passerelles EPS → pour moi</b><span>Réutiliser ce que j'apprends en EPS (facultatif)</span></button>`}
@@ -17194,7 +17194,7 @@ function renderPEx() {
       <div class="btn-row pp-go"><button class="btn" data-action="pExAdd" data-id="${x.id}">＋ Ajouter à ma séance</button><button class="btn" data-action="go" data-view="pEchauf">Tous les exercices</button></div></div>`, "pEchauf");
 }
 function renderPRecup() {
-    $("#main").innerHTML = pPage("r-recup", "Des élèves qui récupèrent après la course", "5 · Je récupère", "Je récupère", "Revenir au calme, boire, se reposer et bien dormir : la récupération fait partie de l'entraînement.", `
+    $("#main").innerHTML = pPage("r-recup", "Des élèves qui s'étirent sur la piste après la course", "5 · Je récupère", "Je récupère", "Revenir au calme, boire, se reposer et bien dormir : la récupération fait partie de l'entraînement.", `
     <div class="btn-row pp-go"><button class="btn primary big" data-action="pStart" data-w="recup">▶ Retour au calme guidé (8 min)</button></div>
     <div class="pp-lib">${PREC.map(f => `<button class="pp-card" data-action="pOpenFiche" data-id="${f.id}">${illu(f.img, f.t, "pp-card-img")}<span class="pp-cc"><span class="pp-ct">${esc(f.t)}</span><span class="pp-ci">${esc(f.key)}</span></span></button>`).join("")}</div>
     ${stopBox()}`);
@@ -17208,7 +17208,7 @@ function renderPFiche() {
       ${stopBox()}</div>`, "pRecup");
 }
 function renderPFam() {
-    $("#main").innerHTML = pPage("r-famille", "Une famille qui court ensemble", "7 · Je cours en famille", "Courir ensemble", "Bouger ensemble, s'entraider, partager un bon moment. Ici, personne ne gagne et personne ne perd : on avance ensemble.", `
+    $("#main").innerHTML = pPage("r-famille", "Trois générations d'une même famille qui courent ensemble au bord d'un lac", "7 · Je cours en famille", "Courir ensemble", "Bouger ensemble, s'entraider, partager un bon moment. Ici, personne ne gagne et personne ne perd : on avance ensemble.", `
     <div class="pp-valeurs"><span>Coopération</span><span>Plaisir</span><span>Temps partagé</span><span>Aucun classement</span></div>
     <div class="btn-row pp-go"><button class="btn" data-action="pStart" data-wu="famille">▶ Échauffement en famille (8 min)</button>${secuLink()}</div>
     <div class="pp-lib">${PFAM.map(f => `<button class="pp-card" data-action="pOpenFam" data-id="${f.id}">${illu(f.img, f.t, "pp-card-img")}<span class="pp-cc"><span class="pp-ct">${esc(f.t)}</span><span class="pp-ci">${esc(f.rule)}</span><span class="pp-cd">${f.T[0]} à ${f.T[1]} min</span></span></button>`).join("")}</div>`);
@@ -17837,7 +17837,7 @@ function renderBoiteHub() {
     const cat = (t, sub, items, cl) => `<section class="tb-cat ${cl}"><h3><span>${t}</span><small>${sub}</small></h3><div class="tb-items">${items.map(o => o.soon ? `<div class="tb-it soon" aria-disabled="true"><b>${esc(o.t)}</b><small>${esc(o.d)}</small><span class="bd-soon">Bientôt</span></div>` : `<button class="tb-it" data-action="${o.a || "go"}" data-view="${o.v}"${o.sub ? ` data-sub="${o.sub}"` : ""}${o.k ? ` data-k="${o.k}"` : ""}><b>${esc(o.t)}</b><small>${esc(o.d)}</small></button>`).join("")}</div></section>`;
     $("#main").innerHTML = `${boxBack()}
   <div class="bd-page bd-outils-page tb">
-    <header class="bd-band">${illu("outils", "Un élève qui prépare sa séance", "bd-band-illu")}<div class="bd-band-txt"><span class="bd-tag">Ma boîte à outils</span><h2 class="bd-title">Je deviens autonome</h2><p>Les mêmes outils pour l'EPS et pour mon entraînement personnel.</p></div></header>
+    <header class="bd-band">${illu("outils", "Le matériel de course posé sur la piste", "bd-band-illu")}<div class="bd-band-txt"><span class="bd-tag">Ma boîte à outils</span><h2 class="bd-title">Je deviens autonome</h2><p>Les mêmes outils pour l'EPS et pour mon entraînement personnel.</p></div></header>
     ${cat("Calculateurs", "vitesse, allure, % VMA, passages", [{ t: "Vitesse, allure, distance, durée", d: "Deux valeurs connues → les autres", a: "tCalc", k: "base" }, { t: "% VMA et vitesse cible", d: "À quel pourcentage de ma VMA je cours", a: "tCalc", k: "vma" }, { t: "Temps de passage", d: "Aux 50, 100, 200, 400 m et au kilomètre", a: "tCalc", k: "pass" }, { t: "Repères sur la piste", d: "Plots, tours, distance selon la piste", a: "tCalc", k: "piste" }], "c1")}
     ${cat("Outils de temps", "chrono, minuteur, intervalles, signaux", [{ t: "Chronomètre simple", d: "Avec temps intermédiaires", v: "tSw" }, { t: "Minuteur et compte à rebours", d: "Avec décompte et signal de fin", a: "tTimeOpen", k: "min" }, { t: "Programmateur d'intervalles", d: "Effort et récupération répétés", a: "tTimeOpen", k: "int" }, { t: "Générateur de signaux", d: "Un signal sonore à intervalle régulier", a: "tTimeOpen", k: "sig" }, { t: "Constructeur de séances", d: "J'assemble mes blocs", v: "pBuilder" }, { t: "Chronomètre de séance", d: "Le lecteur de mes séances personnelles", a: "pRunOpen", v: "pRun" }], "c2")}
     ${cat("Échelle de ressenti", "de très facile à très difficile", [{ t: "Mon échelle de ressenti", d: "Respiration, parole, effort : 5 niveaux", v: "tRpe" }], "c3")}
@@ -27722,7 +27722,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.5.2-alpha", date: "9 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.5.3-alpha", date: "9 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
