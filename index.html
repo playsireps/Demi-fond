@@ -1544,7 +1544,10 @@ body.hc .psg-t tr.fx td,body.hc .psg-t tr.nt td{color:#fff}
    orange #F59A1B. Polices système : Avenir Next Condensed (iPad) ou équivalent condensé ; texte : police système.
    ===================================================================== */
 .ct-def-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.ct-def-g>div{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--surface-2)}
-.pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:8px}.pj-v{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--surface)}.pj-v.on{border-color:var(--good);background:var(--good-soft)}
+.file-hid{position:absolute!important;left:0;top:0;width:1px!important;height:1px!important;opacity:0;overflow:hidden;pointer-events:none}label.btn{position:relative}
+.pj-ser{display:flex;flex-direction:column;gap:4px;margin:4px 0}.pj-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pj-l{font-weight:800;min-width:72px;font-size:14px}.pj-in{display:flex;align-items:center;gap:3px}.pj-in input{width:68px;min-height:38px}.pj-in small,.pj-auto{color:var(--muted);font-size:12px}.pj-auto{font-style:italic}.pj-flash{outline:3px solid var(--good)}
+.ct-suivi{margin-top:12px;padding-top:10px;border-top:2px dashed var(--line)}
+.pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:8px;margin-top:8px}.pj-v{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--surface)}.pj-v.on{border-color:var(--good);background:var(--good-soft)}
 .ev-x{display:grid;grid-template-columns:1fr auto;gap:6px;margin:6px 0;padding:8px;border:2px dashed var(--line);border-radius:10px}.ev-x>input{grid-column:1}.ev-xd{grid-column:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}.ev-x>button{grid-column:2;grid-row:1}
 .pg-val{margin-top:8px;padding:8px 10px;border:2px dashed var(--line);border-radius:12px}.pg-val.on{border:2px solid var(--good);background:var(--good-soft)}
 .pg-from{margin:6px 0;border-color:var(--lane)}.succ-box{margin-top:10px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface-2)}
@@ -1684,7 +1687,7 @@ body.hc .rg-ind .it{background:#000;border-color:#fff}body.hc .rg-ind .l,body.hc
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT et Quentin DELISLE">Emilie <b>BIDAULT</b> · Quentin <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.7.3-alpha · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.7.6-alpha · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -17348,7 +17351,7 @@ function renderPersoHub() {
     <button class="pp-secb" data-action="go" data-view="pSecu">${illu("secu", "Un élève qui refait ses lacets, sa gourde à côté de lui", "pp-secb-img")}<span><b>Avant de partir</b><small>Parcours, adulte informé, météo, équipement, eau, circulation, sensations : ma check-list (${secuState().ok.length}/${PSEC.length}).</small></span></button>
     <section class="panel bd-privacy"><h3>🔒 Mes données personnelles</h3>
       <p class="hint">Elles restent sur ce téléphone, séparées des données de la classe. Elles ne partent ni dans les QR codes ni dans les sauvegardes de l'enseignant.</p>
-      <div class="btn-row"><button class="btn small" data-action="persoExport">💾 Sauvegarder mes données</button><label class="btn small">📂 Restaurer<input type="file" id="persoFile" accept=".json,application/json" hidden></label><button class="btn small ghost danger" data-action="persoWipe">Effacer mes données</button></div>
+      <div class="btn-row"><button class="btn small" data-action="persoExport">💾 Sauvegarder mes données</button><label class="btn small">📂 Restaurer<input type="file" class="file-hid" id="persoFile"></label><button class="btn small ghost danger" data-action="persoWipe">Effacer mes données</button></div>
     </section>
   </div>`;
 }
@@ -18099,7 +18102,7 @@ function pcData() {
     return `<section class="pp-note pc-data"><h3>🔒 Mes données personnelles</h3>
       <ul><li>Elles sont enregistrées <b>uniquement sur ce téléphone</b>, à part des données de la classe (${sz} Ko).</li><li>Rien n'est envoyé à ton enseignant : elles ne partent ni dans les QR codes ni dans les sauvegardes de classe.</li><li>Pas de compte, pas de suivi public, pas de géolocalisation. L'application fonctionne sans connexion.</li></ul>
       <p>${P_.carnet.length} sortie(s) · ${(P_.bilans || []).length} bilan(s) · ${(P_.mine || []).length} séance(s) enregistrée(s)</p>
-      <div class="btn-row"><button class="btn" data-action="persoExport">💾 Exporter mes données</button><label class="btn">📂 Importer une sauvegarde<input type="file" id="persoFile" accept=".json,application/json" hidden></label></div>
+      <div class="btn-row"><button class="btn" data-action="persoExport">💾 Exporter mes données</button><label class="btn">📂 Importer une sauvegarde<input type="file" class="file-hid" id="persoFile"></label></div>
       <p class="hint">L'export crée un fichier que tu peux garder ou copier sur un autre appareil. L'import ajoute les sorties, séances et bilans du fichier à ceux du téléphone, sans rien effacer.</p>
       <div class="btn-row"><button class="btn ghost danger" data-action="persoWipe">Effacer toutes mes données personnelles</button></div></section>`;
 }
@@ -19796,7 +19799,7 @@ function legSndModal() {
     modal(`<h2>🎵 Bande son du test Luc Léger</h2>
     <p>Par défaut, l'application émet elle-même les bips : <b>un bip à chaque navette de 20 m</b> et <b>trois bips aigus à chaque changement de palier</b> (+ l'annonce du palier si la voix est activée). Ces bips sont programmés à l'instant exact, même si le son de l'application est coupé dans les réglages.</p>
     <p>Vous pouvez aussi utiliser la <b>bande son officielle</b> (fichier audio MP3 ou M4A, par exemple celle du guide de passation Eduscol) : elle est gardée sur cette tablette et lancée en même temps que le chrono.</p>
-    <div class="row"><label class="btn" for="legFile">📂 Choisir le fichier audio…</label><input type="file" id="legFile" accept="audio/*,.mp3,.m4a,.wav,.aac" hidden>${LEG_SND.name ? `<span class="chip ok">✓ ${esc(LEG_SND.name)}</span><button class="btn small" data-action="legTest">▶ Écouter</button><button class="btn small ghost danger" data-action="legDel">Retirer</button>` : `<span class="hint">Aucun fichier.</span>`}</div>
+    <div class="row"><label class="btn" for="legFile">📂 Choisir le fichier audio…</label><input type="file" class="file-hid" id="legFile" accept="audio/*,.mp3,.m4a,.wav,.aac">${LEG_SND.name ? `<span class="chip ok">✓ ${esc(LEG_SND.name)}</span><button class="btn small" data-action="legTest">▶ Écouter</button><button class="btn small ghost danger" data-action="legDel">Retirer</button>` : `<span class="hint">Aucun fichier.</span>`}</div>
     ${LEG_SND.name ? `<div class="opt-stack"><label class="ck"><input type="checkbox" id="legUse" ${L.use !== false ? "checked" : ""}> Utiliser la bande son (les bips de l'application sont alors coupés)</label>
       <label class="f" style="max-width:360px"><span class="opt-l">Le test commence à … s de la bande son</span><input type="number" id="legOff" min="0" step="1" value="${+L.off || 0}"><small class="hint">Durée des explications enregistrées avant le premier bip : le chrono démarre après ce délai.</small></label></div>` : ""}
     <div class="row" style="justify-content:flex-end"><button class="btn primary" data-action="modalClose">Fermer</button></div>`);
@@ -20491,7 +20494,11 @@ function progItems() {
         ["aventuriers", "🚂 Run Express"], ["kart", "🏎️ Kart'Endurance"], ...GM().map(m => ["model:" + m.id, "🎲 " + m.name + " (leçon du jour)"]), ["auto", "📝 Auto-évaluation & observation"], ["eval", "🏅 Évaluation de fin de cycle"]];
 }
 const progLabel = id => (progItems().find(x => x[0] === id) || [id, id])[1];
-function defaultPlan(n) {
+/* Anciennes propositions (avant 8.7.4) : reconnues pour être retirées si l'enseignant ne les a pas modifiées */
+const OLD_PLAN = [["Test VMA et premier contrat", ["resp"]], ["Zombie Frac' (fractionné court) et jeu de relais", ["fou"]], ["Contrat de course et Gare aux loups", ["allure"]], ["Zombie Frac' (fractionné long) et jeu de relais", ["att"]], ["Kart'Endurance et auto-évaluation", ["resp", "att"]], ["Zombie Frac' (fractionné long) et Gare aux loups", ["allure", "fou"]], ["Bats tes perfs : nouveau test VMA", ["projet"]], ["Évaluation de fin de cycle", ["resp", "att", "fou", "allure", "projet"]]];
+function emptySeance() { return { title: "", date: "", items: [], pil: [], note: "" }; }
+function defaultPlan(n) { return Array.from({ length: n }, emptySeance); }
+function oldDefaultPlan(n) {
     const C = S.settings.courses, c = i => C[i] ? "course:" + C[i].id : "frac:court";
     const T = [["Test VMA et premier contrat", ["test:cooper", c(0)], ["resp"]],
         ["Zombie Frac' (fractionné court) et jeu de relais", ["frac:court", "aventuriers"], ["fou"]],
@@ -20507,8 +20514,19 @@ function cyclePlan() {
     const cy = CY(), n = cy.nbSeances || 8;
     if (!cy.plan)
         cy.plan = defaultPlan(n);
+    if (cy.planV !== 2) {
+        cy.planV = 2;
+        cy.plan.forEach((q, i) => { const o = OLD_PLAN[i], untouched = !q.date && !(q.note || "").trim() && !q.ok;
+            if (untouched && o && q.title === o[0] && JSON.stringify(q.pil || []) === JSON.stringify(o[1])) {
+                q.title = "";
+                q.items = [];
+                q.pil = [];
+            }
+            else if (untouched && q.title === "Séance " + (i + 1) && !(q.items || []).length && !(q.pil || []).length)
+                q.title = ""; });
+    }
     while (cy.plan.length < n)
-        cy.plan.push({ title: "Séance " + (cy.plan.length + 1), date: "", items: [], pil: [], note: "" });
+        cy.plan.push(emptySeance());
     if (cy.plan.length > n)
         cy.plan.length = n;
     cy.plan.forEach(p => { p.items = (p.items || []).map(x => x === "pelotons" ? "loups" : x === "obs" ? "auto" : x).filter(x => x !== "equipe"); });
@@ -20727,7 +20745,7 @@ function renderProg() {
     const plan = cyclePlan(), on = CY().piliers, items = progItems(), today = todayKey();
     $("#main").innerHTML = sectHeader() + `
   <section class="panel"><div class="row between"><h2>🗓️ Séquence · ${esc(CY().name)}</h2>
-    <div class="row"><button class="btn small" data-action="progReset">↺ Séquence par défaut</button><button class="btn orange" data-action="progPdf">📄 Fiche du cycle (PDF)</button><button class="btn" data-action="sheetsAll">📖 Toutes les fiches élèves (PDF)</button></div></div>
+    <div class="row"><button class="btn small" data-action="progReset">🗑 Vider la séquence</button><button class="btn orange" data-action="progPdf">📄 Fiche du cycle (PDF)</button><button class="btn" data-action="sheetsAll">📖 Toutes les fiches élèves (PDF)</button></div></div>
     ${bandIllu("seq-sequence", "L'enseignant et deux élèves devant le tableau des séances")}<p class="ck-sub">Pour chaque séance : date, titre, contenus et piliers travaillés.</p>
     <div class="row" style="gap:8px;align-items:flex-end"><label class="f" for="cyNb2">Nombre de séances de la séquence<input type="number" id="cyNb2" data-cy="nb" value="${CY().nbSeances || plan.length}" min="1" max="30" style="max-width:120px"></label><span class="hint">${plan.length} séance(s). Les séances passées sont rangées en bas de la page.</span></div>
     <div class="row" style="gap:8px;align-items:center;margin-top:6px"><b>Ouverture sur les tablettes élèves :</b>
@@ -20739,7 +20757,7 @@ function renderProg() {
     <div class="row between" style="align-items:flex-end">
       <div class="row" style="align-items:flex-end"><span class="prog-n">S${i + 1}</span>
         <label class="f">Date<input type="date" data-pg="date" data-i="${i}" value="${p.date || ""}" style="max-width:170px"></label>
-        <label class="f" style="min-width:300px;flex:1">Titre<input data-pg="title" data-i="${i}" value="${esc(p.title || "")}"></label></div>
+        <label class="f" style="min-width:300px;flex:1">Titre<input data-pg="title" data-i="${i}" value="${esc(p.title || "")}" placeholder="Titre de la séance ${i + 1}"></label></div>
       <span class="row" style="gap:6px">${p.ok ? `<span class="chip good">✓ Validée</span>` : ""}${p.date === today ? `<span class="chip good">Aujourd'hui</span>` : ""}</span></div>
     <div class="prog-sub">Contenus</div>
     ${progContentsHtml(p, i)}
@@ -22318,7 +22336,7 @@ function kBiblio() {
   <section class="panel">
     <div class="row between"><div class="seg wrap" role="group" aria-label="Famille" style="max-width:640px">${[["all", "Toutes"], ...Object.entries(KFAM).map(([k, v]) => [k, v.n])].map(([k, l]) => `<button data-action="kFam" data-v="${k}" aria-pressed="${f === k}">${l} <small>(${k === "all" ? KS().cards.length : KS().cards.filter(c => c.fam === k).length})</small></button>`).join("")}</div>
       <div class="row"><button class="btn primary" data-action="kNew">＋ Ajouter une carte</button><button class="btn" data-action="kPdfCards">🖨️ Cartes à découper (PDF)</button>
-        <button class="btn small" data-action="kExport">⬇️ Exporter (JSON)</button><label class="btn small" style="cursor:pointer">⬆️ Importer (JSON)<input type="file" id="kImport" accept=".json,application/json" hidden></label></div></div>
+        <button class="btn small" data-action="kExport">⬇️ Exporter (JSON)</button><label class="btn small" style="cursor:pointer">⬆️ Importer (JSON)<input type="file" class="file-hid" id="kImport"></label></div></div>
     <p class="hint">Touchez « ✎ » pour modifier une carte. Une carte désactivée reste dans les cartes mais n'entre plus dans les pioches.</p>
     <div class="gf-grid">${L.map(c => `<div class="kc-cell">${kFiche(c)}<div class="kc-tools">
       <button class="btn small" data-action="kEdit" data-id="${c.id}" aria-label="Modifier ${esc(c.name)}">✎</button><button class="btn small" data-action="kDup" data-id="${c.id}" aria-label="Dupliquer">⧉</button>
@@ -22343,7 +22361,7 @@ function kEditor() {
       <div><b>Icône</b> <span class="hint">choisissez un emoji ou importez une image libre de droits</span>
         <div class="k-emo">${KEMOJI.map(e => `<button class="${!c.img && c.ico === e ? "on" : ""}" data-action="kIco" data-v="${e}">${e}</button>`).join("")}</div>
         <div class="row"><label class="f">Autre emoji<input data-kf="ico" value="${esc(c.ico || "")}" maxlength="4" style="max-width:90px"></label>
-          <label class="btn small" style="cursor:pointer">🖼️ Importer une image<input type="file" id="kImg" accept="image/*" hidden></label>${c.img ? `<button class="btn small ghost" data-action="kImgDel">Retirer l'image</button>` : ""}</div></div>
+          <label class="btn small" style="cursor:pointer">🖼️ Importer une image<input type="file" class="file-hid" id="kImg" accept="image/*"></label>${c.img ? `<button class="btn small ghost" data-action="kImgDel">Retirer l'image</button>` : ""}</div></div>
     </div><div class="k-prev"><span class="hint">Aperçu en direct</span><div id="kPrev">${kFiche(c)}</div></div></div>
   </section>`;
 }
@@ -22865,7 +22883,7 @@ function lgCartes() {
     <div class="row" style="align-items:flex-end">${sel("type", LG_TYPES, "Type")}${sel("camp", LG_CAMPS, "Camp")}${sel("lvl", LG_LVL, "Niveau")}${sel("app", LG_APP, "Apprentissage")}${sel("cyc", LG_CYC, "Cycle")}
       <label class="f" style="flex:1">Rechercher<input data-lgf="q" value="${esc(f.q || "")}" placeholder="mot-clé…"></label></div>
     <div class="row" style="margin-top:8px"><button class="btn primary" data-action="lgNew">＋ Ajouter une carte</button><button class="btn" data-action="lgPdfCards">🖨️ Cartes à imprimer (PDF)</button>
-      <button class="btn small" data-action="lgExport">⬇️ Exporter tout (JSON)</button><label class="btn small" style="cursor:pointer">⬆️ Importer (JSON)<input type="file" id="lgImport" accept=".json,application/json" hidden></label>
+      <button class="btn small" data-action="lgExport">⬇️ Exporter tout (JSON)</button><label class="btn small" style="cursor:pointer">⬆️ Importer (JSON)<input type="file" class="file-hid" id="lgImport"></label>
       <button class="btn small ghost" data-action="lgRestore">🔁 Restaurer les cartes d'origine</button></div>
     <p class="hint">${L.length} carte(s). Touchez une carte pour la retourner (règle au verso). Les cartes d'origine peuvent être masquées puis restaurées.</p>
     <div class="gf-grid">${L.map(c => `<div class="kc-cell">${lgFiche(c)}<div class="kc-tools"><button class="btn small" data-action="lgEdit" data-id="${c.id}" aria-label="Modifier">✎</button><button class="btn small" data-action="lgDup" data-id="${c.id}" aria-label="Dupliquer">⧉</button>
@@ -22889,7 +22907,7 @@ function lgEditor() {
       <div class="row"><b>Cycle :</b> ${chk("cycles", LG_CYC)}</div>
       <label class="f">Variables (simplifier / complexifier)<input data-lg="vars" value="${esc(c.vars || "")}" placeholder="ex. tolérance ± 2 plots"></label>
       <div><b>Illustration</b><div class="k-emo">${["🐺", "🌕", "🐾", "🔴", "🤫", "🥈", "🔮", "🏹", "🧪", "👁️", "🔥", "🧛", "🗣️", "⭐", "👤", "⏱️", "🎩", "🐇", "🌙", "🌲", "🦉", "🕯️", "🗝️", "🛡️", "💀", "🌫️", "🔔", "🏡"].map(e => `<button class="${!c.img && c.ico === e ? "on" : ""}" data-action="lgIco" data-v="${e}">${e}</button>`).join("")}</div>
-        <div class="row"><label class="f">Autre emoji<input data-lg="ico" value="${esc(c.ico || "")}" maxlength="4" style="max-width:90px"></label><label class="btn small" style="cursor:pointer">🖼️ Importer une image<input type="file" id="lgImg" accept="image/*" hidden></label>${c.img ? `<button class="btn small ghost" data-action="lgImgDel">Retirer l'image</button>` : ""}</div></div>
+        <div class="row"><label class="f">Autre emoji<input data-lg="ico" value="${esc(c.ico || "")}" maxlength="4" style="max-width:90px"></label><label class="btn small" style="cursor:pointer">🖼️ Importer une image<input type="file" class="file-hid" id="lgImg" accept="image/*"></label>${c.img ? `<button class="btn small ghost" data-action="lgImgDel">Retirer l'image</button>` : ""}</div></div>
     </div><div class="k-prev"><span class="hint">Aperçu en direct (touchez pour voir le verso)</span><div id="lgPrev">${lgCardHtml(c)}</div></div></div></section>`;
 }
 function lgReadForm() {
@@ -23152,7 +23170,7 @@ function lgParams() {
       <label class="f">Tolérance (plots)<input type="number" id="lgTol" value="${(_a = G.tol) !== null && _a !== void 0 ? _a : 1}" min="0" max="3" style="max-width:80px"></label>
       <label class="row" style="gap:6px"><input type="checkbox" id="lgVoice" ${G.voice ? "checked" : ""}> Annonces vocales</label></div>
     <p class="hint">La longueur du circuit et l'écart entre plots sont ceux de l'application (Préparer le cycle → Piste & plots). Les sons passent par l'enceinte Bluetooth de la tablette si elle est connectée.</p>
-    <div class="row"><button class="btn" data-action="lgExport">⬇️ Exporter cartes, leçons, classe et résultats (JSON)</button><label class="btn" style="cursor:pointer">⬆️ Importer (JSON)<input type="file" id="lgImport" accept=".json,application/json" hidden></label>
+    <div class="row"><button class="btn" data-action="lgExport">⬇️ Exporter cartes, leçons, classe et résultats (JSON)</button><label class="btn" style="cursor:pointer">⬆️ Importer (JSON)<input type="file" class="file-hid" id="lgImport"></label>
       <button class="btn ghost danger" data-action="lgReset">♻️ Réinitialiser le jeu</button></div>
     <p class="hint">🔒 RGPD : rien n'est envoyé sur Internet ; saisissez seulement le prénom ou un pseudonyme des élèves.</p></section>`;
 }
@@ -23411,7 +23429,7 @@ function csvModal() {
     modal(`<h2>📄 Nouvelle classe à partir d'un CSV</h2>
     <label class="f" style="max-width:340px"><span class="opt-l">Nom de la nouvelle classe</span><input id="impName" value="${esc(ui.impName || "")}" placeholder="par exemple 2nde 3"></label>
     <p class="hint">Une ligne par élève. Colonnes reconnues par leur titre : <b>Nom</b>, <b>Prénom</b>, <b>Équipe</b>, <b>VMA</b> (dans n'importe quel ordre, séparateur « ; » ou « , »). Sans ligne de titre, l'ordre Nom ; Prénom ; Équipe ; VMA est utilisé. Un export Pronote fonctionne si la colonne contient « NOM Prénom ».</p>
-    <div class="row"><label class="btn" for="csvFile">Choisir un fichier…</label><input type="file" id="csvFile" accept=".csv,.txt,text/csv" hidden></div>
+    <div class="row"><label class="btn" for="csvFile">Choisir un fichier…</label><input type="file" class="file-hid" id="csvFile"></div>
     <textarea id="csvText" style="width:100%;min-height:120px" placeholder="Nom;Prénom;Équipe;VMA&#10;Martin;Léa;Rouge;12,5&#10;Bernard;Hugo;Bleu;14"></textarea>
     <p class="hint" id="impMsg"></p>
     <div class="row" style="justify-content:flex-end"><button class="btn" data-action="modalClose">Annuler</button><button class="btn primary" data-action="importCsv">Créer la classe</button></div>`);
@@ -24056,6 +24074,18 @@ function renderVma() {
 /* 8.7.2 · Valeurs du projet : celles choisies par l'élève, sinon celles proposées automatiquement (objectif de la série) */
 function ctAutoV(s) { return P().map((_, i) => { const q = ctProj(s, i); if (q)
     return q.v; const t = targetPct(s.id, i); return t != null && !isNaN(t) ? +t : null; }); }
+function pjCellsHtml(s, v) {
+    const dist = isDist(), r = race();
+    return `<div class="pj-ser">${P().map((p, i) => {
+        const pct = v[i], own = ctProj(s, i);
+        if (dist) {
+            const tt = ((r.timeTargets || {})[s.id] || [])[i], sec = tt > 0 ? tt : (s.vma && pct ? p.dist / (s.vma * pct / 100 / 3.6) : null);
+            return `<div class="pj-r"><span class="pj-l">F${i + 1} · ${p.dist} m</span><label class="pj-in"><input type="text" inputmode="numeric" data-pjp="${i}" data-u="t" data-sid="${s.id}" value="${sec ? mmss(sec) : ""}" placeholder="m:s" aria-label="Temps visé ${esc(s.prenom)} fraction ${i + 1}"><small>temps</small></label><span aria-hidden="true">⇄</span><label class="pj-in"><input type="number" inputmode="decimal" data-pjp="${i}" data-u="pct" data-sid="${s.id}" value="${pct != null ? Math.round(pct) : ""}" min="30" max="140" aria-label="% de VMA ${esc(s.prenom)} fraction ${i + 1}"><small>% VMA</small></label>${own ? "" : `<small class="pj-auto">auto</small>`}</div>`;
+        }
+        const pl = ownPlotTarget(s.id, i), plv = pl != null ? pl : (s.vma && pct != null ? roundPl(plotsIn(s.vma, pct, p.dur)) : null);
+        return `<div class="pj-r"><span class="pj-l">S${i + 1} · ${durLabel(p.dur)}</span><label class="pj-in"><input type="number" inputmode="decimal" data-pjp="${i}" data-u="pl" data-sid="${s.id}" value="${plv != null ? plv : ""}" min="0" step="${step()}" aria-label="Plots ${esc(s.prenom)} série ${i + 1}"><small>plots</small></label><span aria-hidden="true">⇄</span><label class="pj-in"><input type="number" inputmode="decimal" data-pjp="${i}" data-u="pct" data-sid="${s.id}" value="${pct != null ? Math.round(pct) : ""}" min="30" max="140" aria-label="% de VMA ${esc(s.prenom)} série ${i + 1}"><small>% VMA</small></label>${own ? "" : `<small class="pj-auto">auto</small>`}</div>`;
+    }).join("")}${s.vma ? `<small class="hint">VMA ${fmt(s.vma)} km/h</small>` : `<small class="chip warn">VMA manquante : % non calculable</small>`}</div>`;
+}
 function pjValHtml() {
     const c = course(), list = sortStudents(cls().students.filter(s => s.runs !== false), "nom");
     const det = `<button class="btn" data-action="pjDet" aria-expanded="${!!ui.pjDet}">${ui.pjDet ? "▴ Replier le détail" : "▾ Ouvrir le détail (série par série, plots, temps)"}</button>`;
@@ -24065,10 +24095,10 @@ function pjValHtml() {
     const R = list.map(s => { const r = ctRow(s); return { s, r, own: r.pS !== "manquant", v: ctAutoV(s), ok: !!(r.cv && r.cv.st === "valide") }; });
     const nOk = R.filter(x => x.ok).length, nOwn = R.filter(x => x.own).length;
     return `<section class="panel pj-val"><div class="row between"><h2>📝 Projet choisi par l'élève · ${esc(c.name)}</h2>${det}</div>
-    <p class="hint">Chaque élève choisit son projet (sur sa tablette ou avec vous). Tant qu'il ne l'a pas fait, la valeur affichée est <b>proposée automatiquement</b> : l'objectif de la série, d'après sa VMA. Validez chaque projet, ou tous d'un coup ; le détail sert seulement à modifier une valeur.</p>
+    <p class="hint">Chaque élève choisit son projet (sur sa tablette ou avec vous). Saisissez ${isDist() ? "le <b>temps visé</b>" : "le <b>nombre de plots</b>"} ou le <b>% de VMA</b> : l'autre valeur se calcule d'après la VMA de l'élève. « auto » = valeur proposée automatiquement (objectif de la série), tant que rien n'est saisi ; videz une case pour y revenir. Validez chaque projet, ou tous d'un coup.</p>
     <div class="row" style="gap:8px;align-items:center"><span class="chip">${nOwn} choisi(s) par l'élève</span><span class="chip">${R.length - nOwn} proposé(s) automatiquement</span><span class="chip ${nOk === R.length && R.length ? "good" : ""}">${nOk} / ${R.length} validé(s)</span>
       <button class="btn primary" data-action="ctValAll" data-scope="proj" ${nOk === R.length ? "disabled" : ""}>✓ Valider pour tous</button></div>
-    <div class="pj-grid">${R.map(x => `<div class="pj-v ${x.ok ? "on" : ""}"><b>${esc(x.s.prenom)} ${esc((x.s.nom || "")[0] || "")}.</b><span class="ct-v">${ctFmtL(x.ok && x.r.val ? x.r.val : x.v)}</span><span class="ct-src">${x.own ? "choisi par l'élève" : "proposé automatiquement"}${x.ok && x.r.val && ctFmtL(x.r.val) !== ctFmtL(x.v) ? " · modifié depuis la validation" : ""}</span>
+    <div class="pj-grid">${R.map(x => `<div class="pj-v ${x.ok ? "on" : ""}"><b>${esc(x.s.prenom)} ${esc((x.s.nom || "")[0] || "")}.</b>${pjCellsHtml(x.s, x.v)}<span class="ct-src">${x.own ? "choisi par l'élève" : "proposé automatiquement"}${x.ok && x.r.val ? " · validé : " + ctFmtL(x.r.val) : ""}${x.ok && x.r.val && ctFmtL(x.r.val) !== ctFmtL(x.v) ? " · modifié depuis la validation" : ""}</span>
       ${x.ok ? `<span class="row" style="gap:4px">${ctTag("ok", "✓ validé")}<button class="btn small ghost" data-action="ctClr" data-sid="${x.s.id}">Annuler</button></span>` : `<button class="btn small primary" data-action="ctValP" data-sid="${x.s.id}" ${x.v.some(v => v != null) ? "" : "disabled"}>✓ Valider</button>`}</div>`).join("") || `<p class="empty">Aucun élève partant.</p>`}</div></section>`;
 }
 function renderVmaCore() {
@@ -24840,7 +24870,7 @@ function renderPilotage() {
     const t0 = $("#ctAtt"), nav = document.createElement("nav");
     nav.className = "ct-nav row";
     nav.setAttribute("aria-label", "Aller à");
-    nav.innerHTML = `<a class="btn small ghost" href="#ctAtt">🎯 Attendus</a><a class="btn small ghost" href="#ctObj">📝 Projet choisi par l'élève</a><a class="btn small ghost" href="#ctPil">📋 Suivi individualisé</a>`;
+    nav.innerHTML = `<a class="btn small ghost" href="#ctAtt">🎯 Attendus</a><a class="btn small ghost" href="#ctPil">📋 Suivi individualisé</a><a class="btn small ghost" href="#ctObj">📝 Projet choisi par l'élève</a>`;
     if (t0)
         t0.parentNode.insertBefore(nav, t0);
 }
@@ -24894,17 +24924,15 @@ function renderPilotageCore() {
       ${attRow("🏫 Toute la classe", "c", "", A.c, P()[0] ? P()[0].pct : "")}
       ${teams.map(t => attRow("🎽 " + esc(t.label), "g", t.key, (A.g || {})[t.key], "")).join("")}</div>
     ${imposed() ? `<p class="ck-sub"><span class="chip warn">Contrat imposé</span> L'attendu s'applique à tous les élèves.</p>` : (() => { const nv = rows.filter(R => R.cv && R.cv.st === "valide").length; return `<div class="row ct-all" style="gap:8px;align-items:center"><button class="btn primary" data-action="ctValAll" data-scope="att" ${nv === rows.length ? "disabled" : ""}>✓ Valider pour toute la classe</button><span class="hint">${nv} / ${rows.length} validé(s). Chaque élève est validé avec son projet ; sans projet, avec l'attendu ci-dessus.</span></div>`; })()}
-    <p class="ck-sub">Attendus individualisés (un élève en particulier) : dans le suivi individualisé, bouton « ▾ Analyse ».</p>
-  </section>
-  ${!ui.ctPilOn ? `<section class="panel" id="ctPil"><div class="row between"><h2>📋 Suivi individualisé</h2><button class="btn" data-action="ctPilOn">📋 Ouvrir le tableau de pilotage</button></div>
-    <p class="hint">Pour suivre un élève en particulier : projet, attendu individualisé, validation ou ajustement, réalisé et régularité. Facultatif quand toute la classe est validée.</p></section>` : `
-  <section class="panel" id="ctPil">
-    <div class="row between"><h2>📋 Suivi individualisé</h2><button class="btn small ghost" data-action="ctPilOn">▴ Fermer</button><label class="row" style="gap:6px">Tolérance ± <input type="number" data-cttol="1" value="${tol}" min="0" max="20" step="0.5" style="width:70px" aria-label="Tolérance en points de % VMA"> points de % VMA</label></div>
+  ${!ui.ctPilOn ? `<div class="ct-suivi" id="ctPil"><div class="row between"><h3>📋 Suivi individualisé</h3><button class="btn" data-action="ctPilOn">📋 Ouvrir le suivi individualisé</button></div>
+    <p class="hint">Pour un élève en particulier : attendu individualisé, projet, validation ou ajustement, réalisé et régularité (bouton « ▾ Analyse »). Facultatif quand toute la classe est validée.</p></div></section>` : `
+  <div class="ct-suivi" id="ctPil">
+    <div class="row between"><h3>📋 Suivi individualisé</h3><button class="btn small ghost" data-action="ctPilOn">▴ Fermer</button><label class="row" style="gap:6px">Tolérance ± <input type="number" data-cttol="1" value="${tol}" min="0" max="20" step="0.5" style="width:70px" aria-label="Tolérance en points de % VMA"> points de % VMA</label></div>
     <p class="ck-sub">${imposed() ? "Mode « contrat imposé » : chaque élève court à l'attendu ; seul l'écart réalisé / attendu est calculé." : "Projet = contrat saisi (%, plots ou temps) ou stratégie de la tablette élève. Un écart n'est pas un échec : il peut correspondre à une adaptation voulue."} Les écarts sont des moyennes sur les séries, en points de % VMA ; dans la fourchette d'attendu, l'écart à l'attendu vaut 0.</p>
     <div class="row" role="group" aria-label="Filtrer" style="gap:6px">${CT_FILTERS.map(([k2, l]) => `<button class="btn small ${f === k2 ? "primary" : ""}" data-action="ctF" data-v="${k2}" aria-pressed="${f === k2}">${l} (${rows.filter(R => ctKeep(R, k2)).length})</button>`).join("")}</div>
     <div class="tablewrap"><table class="ct-pil"><thead><tr><th>Élève</th><th class="r">VMA</th><th>Attendu</th><th>Projet élève</th><th>Contrat validé</th><th>Réalisé</th><th>Régularité</th><th>Analyse</th></tr></thead>
     <tbody>${trs || `<tr><td colspan="8" class="empty">Aucun élève pour ce filtre.</td></tr>`}</tbody></table></div>
-  </section>`}`;
+  </div></section>`}`;
 }
 /* Tablette élève : ce que l'enseignant attend de moi (mes données seulement) */
 function ctEleveHtml(s) {
@@ -25646,10 +25674,10 @@ function renderParams() {
     <p class="hint">${S.classes.some(k => k.demo) ? "La classe démo est présente. Vous pouvez la retirer complètement." : "La classe démo a été retirée. Vous pouvez la remettre pour une présentation ou une formation."}</p>
     <div class="btn-row">${S.classes.some(k => k.demo) ? `<button class="btn danger" data-action="demoDel">🗑 Supprimer la classe démo</button>` : `<button class="btn" data-action="classDemo">＋ Remettre la classe démo</button>`}</div>
     <h3>💾 Sauvegardes</h3>
-    <div class="btn-row"><button class="btn lane" data-action="exportJson">💾 Exporter une sauvegarde</button><label class="btn" for="jsonFile">📂 Restaurer une sauvegarde…</label><input type="file" id="jsonFile" accept=".json,application/json" hidden></div>
+    <div class="btn-row"><button class="btn lane" data-action="exportJson">💾 Exporter une sauvegarde</button><label class="btn" for="jsonFile">📂 Restaurer une sauvegarde…</label><input type="file" class="file-hid" id="jsonFile"></div>
     <h3>🤝 Partager avec un collègue (co-animation)</h3>
     <p class="hint">Chacun envoie sa classe à l'autre, qui fusionne le fichier reçu. Les saisies déjà présentes sont gardées, seules les données manquantes sont ajoutées. Faites l'échange dans les deux sens.</p>
-    <div class="btn-row"><button class="btn lane" data-action="shareOut">📤 Envoyer « ${esc(cls().name)} » à un collègue</button><label class="btn" for="shareFile">📂 Fusionner le fichier d'un collègue…</label><input type="file" id="shareFile" accept=".json,application/json" hidden></div>
+    <div class="btn-row"><button class="btn lane" data-action="shareOut">📤 Envoyer « ${esc(cls().name)} » à un collègue</button><label class="btn" for="shareFile">📂 Fusionner le fichier d'un collègue…</label><input type="file" class="file-hid" id="shareFile"></div>
   </section>`,
         app: `<section class="card par-sec">
     <h2>📲 Application</h2>
@@ -27532,7 +27560,7 @@ async function startScan(container, expectType, onDone) {
     <div style="max-width:560px;margin:12px auto">
       <div class="scan-parts"></div>
       <p class="center" style="font-weight:900;font-size:20px" id="scan-msg">Démarrage de la caméra…</p>
-      <div class="btn-row" style="justify-content:center"><button class="btn" data-cam>🔄 Caméra</button><label class="btn orange">📷 Photo du QR<input type="file" accept="image/*" capture="environment" hidden class="scan-photo"></label><label class="btn">🖼 Choisir des photos<input type="file" accept="image/*" multiple hidden class="scan-photo"></label></div>
+      <div class="btn-row" style="justify-content:center"><button class="btn" data-cam>🔄 Caméra</button><label class="btn orange">📷 Photo du QR<input type="file" accept="image/*" capture="environment" class="file-hid scan-photo"></label><label class="btn">🖼 Choisir des photos<input type="file" accept="image/*" multiple class="file-hid scan-photo"></label></div>
       <p class="center hint" id="scan-diag" style="font-size:12px;margin:8px auto 0"></p></div>`;
     const video = container.querySelector("video"), msg = container.querySelector("#scan-msg"), partsEl = container.querySelector(".scan-parts");
     const me = scan = { stopped: false, parts: {}, id: null, n: 0, frame: 0 };
@@ -27599,7 +27627,23 @@ async function startScan(container, expectType, onDone) {
             }
         }
     };
-    const loadImg = f => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = fr.result; }; fr.onerror = rej; fr.readAsDataURL(f); });
+    const loadImg = f => new Promise((res, rej) => {
+        const viaReader = () => { const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("Image illisible (format non pris en charge)")); im.src = fr.result; }; fr.onerror = () => rej(new Error("Photo illisible")); fr.readAsDataURL(f); };
+        if (window.URL && URL.createObjectURL) {
+            const u = URL.createObjectURL(f), im = new Image();
+            im.onload = () => { res(im); setTimeout(() => { try {
+                URL.revokeObjectURL(u);
+            }
+            catch (e) { } }, 5000); };
+            im.onerror = () => { try {
+                URL.revokeObjectURL(u);
+            }
+            catch (e) { } viaReader(); };
+            im.src = u;
+        }
+        else
+            viaReader();
+    });
     const readPhoto = async (f) => {
         let src, w, h;
         if (window.createImageBitmap) {
@@ -27623,16 +27667,16 @@ async function startScan(container, expectType, onDone) {
             pcv.width = Math.round(w * k);
             pcv.height = Math.round(h * k);
             pctx.drawImage(src, 0, 0, pcv.width, pcv.height);
-            return decodeImageSource(pcv, pcv.width, pcv.height, document.createElement("canvas"), document.createElement("canvas").getContext("2d"), 0, true);
+            const wcv = document.createElement("canvas");
+            return decodeImageSource(pcv, pcv.width, pcv.height, wcv, wcv.getContext("2d"), 0, true);
         }
         return decodeImageSource(src, w, h, pcv, pctx, 0, true);
     };
     container.querySelectorAll(".scan-photo").forEach(inp => inp.addEventListener("change", async (e) => {
         const fs = Array.prototype.slice.call(e.target.files || []);
-        e.target.value = "";
         if (!fs.length)
             return;
-        let found = 0;
+        let found = 0, lastErr = "";
         for (let j = 0; j < fs.length; j++) {
             msg.textContent = fs.length > 1 ? `Lecture des photos… ${j + 1} / ${fs.length}` : "Lecture de la photo…";
             try {
@@ -27642,10 +27686,18 @@ async function startScan(container, expectType, onDone) {
                     await handle(r);
                 }
             }
-            catch (err) { }
+            catch (err) {
+                lastErr = (err && err.message) || "";
+                if (/QR|tablette|séance|saisies|Fichier/i.test(lastErr))
+                    toast("⚠️ " + lastErr);
+            }
         }
+        try {
+            e.target.value = "";
+        }
+        catch (er) { }
         if (!found)
-            msg.textContent = "⚠️ QR non trouvé sur la photo : recommencez en cadrant le QR bien net, en entier.";
+            msg.textContent = "⚠️ QR non trouvé sur la photo : recommencez en cadrant le QR bien net, en entier, sans reflet." + (lastErr ? " (" + lastErr + ")" : "");
     }));
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         msg.textContent = "⚠️ Caméra indisponible ici : utilisez 📷 Photo du QR.";
@@ -28043,9 +28095,18 @@ async function shareOrDownload(name, text) {
     }
     download(name, text);
 }
+/* 8.7.6 · Lecture de fichier texte : FileReader (File.text() n'existe pas avant iOS 14) ; si des caractères
+   sont illisibles (CSV enregistré par Excel en Windows-1252), relecture dans cet encodage. */
+function readFileText(file) {
+    const rd = enc => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result || "")); fr.onerror = () => rej(fr.error || new Error("Fichier illisible")); if (enc)
+        fr.readAsText(file, enc);
+    else
+        fr.readAsText(file); });
+    return rd().then(t => t.indexOf("\uFFFD") >= 0 ? rd("windows-1252").catch(() => t) : t).then(t => t.replace(/^\uFEFF/, ""));
+}
 async function importPacketFile(file) {
     try {
-        const o = JSON.parse(await file.text());
+        const o = JSON.parse(await readFileText(file));
         if (o.k === "R" && isProf()) {
             const r = applyResults(o);
             toast(`✓ ${r.n} élève(s) mis à jour (${r.k.name})`);
@@ -28079,7 +28140,7 @@ function renderEchange() {
     <div class="card strong"><h2>📥 Récupérer les saisies · ${esc(cls().name)}</h2>
       <div class="advice info">Sur chaque tablette élève : <b>📤 Envoyer mes saisies</b>, puis présentez le QR devant la caméra. La caméra reste allumée : scannez les tablettes l'une après l'autre.</div>
       <div id="scan-area"></div>
-      <div class="btn-row" style="justify-content:center"><label class="btn">📂 Importer un fichier de saisies (.json)<input type="file" id="pktFile" accept=".json,application/json" hidden></label></div></div>
+      <div class="btn-row" style="justify-content:center"><label class="btn">📂 Importer un fichier de saisies (.json)<input type="file" class="file-hid" id="pktFile"></label></div></div>
     <div class="card"><h2>Tablettes récupérées</h2><div id="recvList">${receivedListHtml()}</div></div>`;
         startScan($("#scan-area"), ["R"], async (p) => { const r = applyResults(p); toast(`✓ ${r.n} élève(s) mis à jour${r.changed ? ` · ${r.changed} saisie(s) remplacée(s)` : ""}`); const l = $("#recvList"); if (l)
             l.innerHTML = receivedListHtml(); updateDockTrack(); return "continue"; });
@@ -28136,7 +28197,7 @@ function renderReceive() {
     $("#main").innerHTML = `<div class="btn-row">${backBtn()}</div>
     <div class="card strong center"><b style="font-size:20px">📷 Scanne le QR de la séance affiché par l'enseignant</b></div>
     <div id="scan-area"></div>
-    <div class="btn-row" style="justify-content:center"><label class="btn">📂 Importer un fichier de séance (.json)<input type="file" id="pktFile" accept=".json,application/json" hidden></label></div>`;
+    <div class="btn-row" style="justify-content:center"><label class="btn">📂 Importer un fichier de séance (.json)<input type="file" class="file-hid" id="pktFile"></label></div>`;
     startScan($("#scan-area"), ["S"], async (p) => { const k = applySeance(p); setTimeout(() => { if (isEleve() && ui.view === "home")
         go("eps"); }, 50); toast(`✓ Séance reçue : ${k.name}${S.tabletTeam ? " · 🎽 " + teamLabel(S.tabletTeam) : ""}`); setTimeout(() => go("home"), 50); return "done"; });
 }
@@ -28223,7 +28284,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.7.3-alpha", date: "9 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.7.6-alpha", date: "9 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
@@ -29749,7 +29810,7 @@ document.addEventListener("click", e => {
             break;
         }
         case "progReset":
-            confirmBox("Séquence par défaut", "La séquence des séances sera remplacée par une proposition type.", "Remplacer", () => { CY().plan = defaultPlan(CY().nbSeances || 8); persist(); render(); });
+            confirmBox("Vider la séquence", "Dates, titres, contenus, piliers et remarques de toutes les séances seront effacés.", "Vider", () => { CY().plan = defaultPlan(CY().nbSeances || 8); CY().planV = 2; persist(); render(); });
             break;
         case "progPdf":
             download(`cycle_${cls().name.replace(/\W+/g, "-")}.pdf`, buildCyclePdf());
@@ -32865,9 +32926,9 @@ document.addEventListener("change", e => {
         return;
     }
     if (t.id === "csvFile" && t.files[0]) {
-        const r = new FileReader();
-        r.onload = () => { $("#csvText").value = r.result; doImport(r.result); };
-        r.readAsText(t.files[0]);
+        const f = t.files[0];
+        readFileText(f).then(txt => { t.value = ""; const ta = $("#csvText"); if (ta)
+            ta.value = txt; doImport(txt); }).catch(e => toast("⚠️ Fichier illisible : " + ((e && e.message) || "") + " Vous pouvez aussi coller le contenu du fichier dans la zone de texte."));
         return;
     }
     if (t.id === "pktFile" && t.files[0]) {
@@ -34024,6 +34085,55 @@ document.addEventListener("change", e => {
         CTS().ctTol = v == null || v < 0 ? 0 : Math.min(20, v);
         persist();
         renderPilotage();
+        return;
+    }
+    if (d.pjp != null && d.pjp !== "") {
+        const i = +d.pjp, sid = d.sid, r = race(), sv = cls().students.find(x => x.id === sid), n = P().length, blank = String(t.value).trim() === "";
+        if (!sv)
+            return;
+        ctTrace(sid);
+        const arr = (o, k) => { o[k] = o[k] || P().map(() => null); while (o[k].length < n)
+            o[k].push(null); return o[k]; };
+        r.targets = r.targets || {};
+        r.plotTargets = r.plotTargets || {};
+        r.timeTargets = r.timeTargets || {};
+        const A = arr(r.targets, sid), B = arr(r.plotTargets, sid), C = arr(r.timeTargets, sid);
+        A[i] = null;
+        B[i] = null;
+        C[i] = null;
+        if (!blank) {
+            if (d.u === "pct") {
+                const v = parseNum(t.value);
+                if (v != null && v >= 20 && v <= 150)
+                    A[i] = Math.round(v * 10) / 10;
+                else
+                    toast("% de VMA entre 20 et 150.");
+            }
+            else if (d.u === "pl") {
+                const v = parseNum(t.value);
+                if (v != null && v >= 0) {
+                    B[i] = roundPl(v);
+                    r.tgV = r.tgV || {};
+                    r.tgV[sid] = sv.vma;
+                }
+            }
+            else if (d.u === "t") {
+                const v = parseTime(t.value);
+                if (v > 0)
+                    C[i] = Math.round(v);
+                else
+                    toast("Temps au format m:s, par exemple 3:45.");
+            }
+        }
+        persist();
+        const sy = scrollY;
+        render();
+        scrollTo(0, sy);
+        const nx = document.querySelector(`[data-pjp="${i}"][data-u="${d.u === "pct" ? (isDist() ? "t" : "pl") : "pct"}"][data-sid="${sid}"]`);
+        if (nx) {
+            nx.classList.add("pj-flash");
+            setTimeout(() => nx.classList.remove("pj-flash"), 900);
+        }
         return;
     }
     if (d.tgt != null) {

@@ -2,6 +2,22 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.7.6-alpha (9 décembre 2026) : expérimentale · anciens iPad
+- Photos de QR (« 📷 Photo du QR », « 🖼 Choisir des photos ») : correction d'un défaut qui empêchait de lire toute photo de plus de 1 600 pixels (donc les photos de l'appareil) sur les tablettes sans lecteur de QR intégré, dont les iPad. Chargement de la photo moins gourmand en mémoire ; message plus précis en cas d'échec.
+- Fichiers (CSV de classe, sauvegarde, fichier de séance ou de saisies, fichier d'un collègue) :
+  - les sélecteurs de fichier ne sont plus masqués par « display:none » et n'imposent plus d'extension, deux points qui peuvent bloquer le choix d'un fichier sur iOS 12 ;
+  - lecture compatible iOS 12 (sans File.text(), qui n'existe qu'à partir d'iOS 14) ;
+  - CSV enregistré par Excel (Windows-1252) : les accents sont relus correctement.
+
+Version 8.7.5-alpha (9 décembre 2026) : expérimentale · projet en plots ou en % de VMA
+- Projet choisi par l'élève : pour chaque série, saisir le nombre de plots (course au temps) ou le temps visé (course sur distance), ou bien le % de VMA ; l'autre valeur est calculée d'après la VMA de l'élève. « auto » signale une valeur proposée automatiquement ; vider une case y revient.
+- Suivi individualisé rangé dans la partie « Attendus de l'enseignant » (bouton « 📋 Ouvrir le suivi individualisé »).
+
+Version 8.7.4-alpha (9 décembre 2026) : expérimentale · séquence vierge
+- La séquence ne propose plus ni titre ni contenu : chaque séance est vide (date, titre, contenus, piliers et remarques à remplir par l'enseignant). Le champ titre indique seulement « Titre de la séance n ».
+- Les anciennes propositions encore intactes (titre, piliers et contenus d'origine, sans date ni remarque) sont retirées à l'ouverture ; une séance modifiée ou datée est conservée telle quelle.
+- « ↺ Séquence par défaut » devient « 🗑 Vider la séquence » (avec confirmation).
+
 Version 8.7.3-alpha (9 décembre 2026) : expérimentale · évaluation et bilan réorganisés
 - Menus enseignant :
   - 👥 Mes élèves : Classes & élèves · Groupes & équipes · 👀 Observation (déplacée depuis Je prépare) · Carnet de l'élève.
