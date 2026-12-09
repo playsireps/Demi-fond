@@ -217,3 +217,17 @@ Prochaines étapes proposées :
 - `delogo85.py` et `delogo86.py` : 30 logos effacés au total (zones listées sur les vêtements et chaussures, reconstruction OpenCV), contrôle avant/après. Conversion inchangée (dimensions d'origine, JPEG 82 / WebP 80).
 - `lot100.py` : textes de description (outils ×2, perso-parc ×2, r-recup, r-famille), version, cache. eps-piste garde sa description d'origine (élèves en cours d'EPS sur la piste).
 - Tests : `t853sw.py` (mise à jour 8.5.2 → 8.5.3, données conservées, hors connexion OK) ; `shots92.py` (aucune image manquante, 0 erreur JS) ; `smoke.py` (79 écrans × 4 formats, 0 problème) ; `t84` identique.
+
+
+## 8.6.0-alpha · 9 décembre 2026 · accueil « Sport gaming », contrats dans « Je prépare »
+
+- Cahier des charges de l'enseignante : refonte graphique et ergonomique de l'accueil, sans changement de fonctionnement.
+- `lot101.py` :
+  - `renderHomeEleve` reprend le même contenu avec de nouvelles classes `.gx-*` : mêmes `data-action`, mêmes intitulés, mêmes images. Les accroches `bd2-bubble` et `bd2-sign` sont retirées.
+  - Styles isolés sous `.gx` (les anciennes règles `.bd2` restent, inutilisées).
+  - Grille : 1 colonne sous 560 px ; 2 colonnes de 560 à 759 px ; à partir de 760 px, « En EPS » sur deux rangées et les deux autres tuiles à droite.
+  - `clamp()` est précédé d'une valeur fixe pour iOS 12. Le contraste renforcé (`body.hc`) est géré.
+  - Auteurs : signature, À propos (avec le crédit historique de Romain CHAUVIRE), pied des PDF, métadonnée /Author.
+- `lot102.py` : `SECT.u2` gagne l'onglet `projet/contrats` ; `uniOf` et `sectOf` rattachent `projet` à « Je prépare » ; `UNI_REF.contrats` est retiré et la carte ajoutée à `UNI_REF.prepare` ; `renderUni('contrats')` mène à « Je prépare ».
+- `lot103.py` : version, auteurs dans `sw.js`, `manifest.webmanifest` et README.
+- Tests : voir `RAPPORT-TESTS-8.6.0-alpha.md`.

@@ -69,7 +69,7 @@ Les écrans eux-mêmes, les QR, les calculs, les données, l'espace élève et M
 
 **Courses & séries.** Choisissez le type : Durée fixe, Distance fixe ou Passage de balise (signal régulier, aller-retours possibles). Les modèles enregistrés s'affichent quand il y en a.
 
-**Les contrats.** Un seul écran : attendus, tableau de pilotage des projets, puis objectifs par série de chaque élève et forme du jour.
+**Les contrats (Je prépare › 🎯 Contrats, depuis la 8.6).** Un seul écran : attendus, tableau de pilotage des projets, puis objectifs par série de chaque élève et forme du jour.
 
 **Fiches PDF.** Elles s'ouvrent dans l'application : « ✕ Fermer » pour revenir, « Enregistrer » pour garder le fichier.
 

@@ -1,7 +1,7 @@
 {
   "name": "CA1 Demi-fond – N'EPS numérique",
   "short_name": "CA1 Demi-fond",
-  "description": "Demi-fond en EPS : chrono, saisie des plots, contrats d'allure, VMA, pénalités, synthèse et fiches PDF – Emilie BIDAULT, Romain CHAUVIRE et Quentin DELISLE",
+  "description": "Demi-fond en EPS : chrono, saisie des plots, contrats d'allure, VMA, pénalités, synthèse et fiches PDF – Emilie BIDAULT et Quentin DELISLE",
   "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",

@@ -2,6 +2,18 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.6.0-alpha (9 décembre 2026) : expérimentale · nouvel accueil, contrats dans « Je prépare »
+- Accueil élève redessiné dans l'esprit d'un menu de jeu vidéo sportif.
+  - Bandeau panoramique compact (environ 110 à 170 px de haut au lieu de 270 à 330) avec le seul titre « N'EPS numérique · Demi-fond ».
+  - Phrases d'accroche retirées (« À toi de jouer ! », « J'apprends en EPS, je bouge pour la vie. »).
+  - Trois tuiles de sélection en grille : « En EPS » en grand, « Mon entraînement », « Ma boîte à outils ». Illustration plein cadre, dégradé sombre sous le texte, liseré et accent de couleur propres à chaque rubrique, coins arrondis.
+  - Titres en police condensée du système (Avenir Next Condensed sur iPad), textes dans la police du système ; aucune police téléchargée.
+  - Survol et appui légers (200 ms), désactivés si l'appareil demande moins d'animations ; aucune animation permanente.
+  - Mêmes intitulés, mêmes liens, mêmes illustrations ; les rubriques apparaissent dès l'ouverture, sans défilement, sur tablette et ordinateur.
+  - Le bouton « Aide · installer l'application » ne passe plus sous la version et les auteurs.
+- Les contrats sont rangés dans « Je prépare » : onglet « 🎯 Contrats » après « Courses & séries », mis en évidence sous « Leçons ». L'univers séparé « Les contrats » est retiré ; les anciens liens mènent au même écran.
+- Auteurs affichés : Emilie BIDAULT et Quentin DELISLE (signature, À propos, fiches PDF, propriétés des PDF, manifeste, README). Le crédit historique « Version d'origine du module Demi-fond : Romain CHAUVIRE » est conservé dans « À propos » et le README.
+
 Version 8.5.3-alpha (9 décembre 2026) : expérimentale · illustrations « jeu vidéo »
 - Les 56 illustrations sont maintenant dans le style « jeu vidéo » de l'accueil et des chapitres (38 remplacées).
   - Série du 9 décembre : 8 exercices d'échauffement, 5 footings, 3 récupérations, l'échelle d'effort (5), « Le métronome », « Avant de partir », « Je choisis une séance », et les bandeaux Séquence, Passage de balise, Contrats et carnet de l'inapte.
