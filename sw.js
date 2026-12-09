@@ -1,6 +1,6 @@
 /* Service worker – CA1 Demi-fond – N'EPS numérique – Emilie BIDAULT, Romain CHAUVIRE et Quentin DELISLE
    L'application fonctionne hors connexion. */
-const VERSION = "demi-fond-v851a";
+const VERSION = "demi-fond-v852a";
 const SHELL = [
   "./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/icon-180.png", "./lib/zxing-reader.js", "./lib/zxing_reader.wasm",
   /* Illustrations : WebP préchargées ; les JPEG de secours (iPad avant iOS 14) sont mis en cache au premier affichage */
@@ -53,7 +53,13 @@ const SHELL = [
   "./img/s-pause.webp",
   "./img/s-plaisir.webp",
   "./img/s-premiers.webp",
-  "./img/secu.webp"
+  "./img/secu.webp",
+  "./img/w-echauffement.webp",
+  "./img/seq-sequence.webp",
+  "./img/pres-appel.webp",
+  "./img/inap-role.webp",
+  "./img/bal-balise.webp",
+  "./img/ct-contrat.webp"
 ];
 
 self.addEventListener("install", e => {

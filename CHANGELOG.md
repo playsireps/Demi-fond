@@ -2,6 +2,13 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.5.2-alpha (9 décembre 2026) : expérimentale · illustrations v8.5
+- 27 illustrations remplacées, dans le style de l'accueil et des chapitres : 8 exercices d'échauffement, 5 footings, 4 récupérations, les 5 images de l'échelle d'effort, 3 séances (sans texte dans l'image), « Avant de partir » et « Je choisis une séance ».
+- 6 nouvelles illustrations en bandeau : Échauffement (enseignant et carnet de l'élève), Séquence, Présence du jour, carnet de l'élève inapte, réglages du Passage de balise, Contrats.
+- Retouches avant intégration : une silhouette parasite effacée à l'arrière-plan de « Passage de balise » ; de fausses lettres effacées sur le tableau de « Séquence ».
+- Formats légers, comme les autres images : JPEG pour les anciens iPad, WebP pour les appareils récents. Dimensions inchangées pour les images remplacées. Les nouvelles images sont en cache pour le hors connexion.
+- Textes de description (lecteurs d'écran) mis à jour pour « Avant de partir » et « Je choisis une séance ».
+
 Version 8.5.1-alpha (9 décembre 2026) : expérimentale · VAL-01 validation sur iPad
 - Nouvel écran « 🩺 Vérifier cet appareil » : Paramètres › Application (enseignant), ou ⓘ À propos (toutes les tablettes, élève compris).
 - Vérifications automatiques, sur des données fictives : système et version d'iOS, installation sur l'écran d'accueil, date de l'appareil, enregistrement, hors connexion, fonctions du navigateur (caméra, son, lecteurs QR). S'y ajoutent la fabrication et la relecture de QR (compressés et « mode photo »), le calcul des jours de la fenêtre de séance (changements d'heure compris), la fabrication d'une fiche PDF, et la durée d'enregistrement et d'affichage des écrans.

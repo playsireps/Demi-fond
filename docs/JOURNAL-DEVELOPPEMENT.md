@@ -197,3 +197,12 @@ Prochaines étapes proposées :
 - `lot96.py` : vue `diag` (permise sur tablette élève), `valRun` (vérifications automatiques sur paquet fictif : `encodePacket` → `chunkQR` → `qrDataURL` → `decodeImageSource` → `decodePacket`), `valPdf`, `VAL_MAN` (16 contrôles), `valReport`. Réponses dans `localStorage["demifond-val01"]`, à part des données de la classe.
 - `lot97.py` : numéro de version.
 - Protocole : `docs/PROTOCOLE-VAL-01.md`. Les rapports reçus des iPad décideront des corrections de la 8.5.2.
+
+
+## 8.5.2-alpha · 9 décembre 2026 · illustrations v8.5
+
+- Source : demi-fond-illustrations-v8.5.zip (33 images fournies par l'enseignante, au double de la taille d'affichage). Contrôle image par image : aucun texte lisible ni logo de marque. Deux retouches locales (OpenCV, copie de zones voisines) : la silhouette d'animal dans `bal-balise`, les fausses lettres en haut du tableau de `seq-sequence`.
+- Conversion : recadrage centré au rapport cible, réduction Lanczos, JPEG qualité 82 progressif et WebP qualité 80. Les noms et dimensions des images remplacées sont inchangés. Nouvelles images en 640 × 420.
+- `lot98.py` : `bandIllu()` (bandeau de 170 px, 140 px sur téléphone, 120 px dans la Présence). Les panneaux sont en grille : pas d'image flottante. Bandeaux dans renderWarmProf, cnWarmHtml, renderProg, presenceHtml, cnInapHtml, arOptsHtml (type balise) et renderPilotageCore. Textes de description (alt) mis à jour.
+- `lot99.py` : version, `sw.js` (6 nouvelles images WebP en précache).
+- Point d'attention iPad mini 2 : sous iOS 12, l'application affiche les JPEG, qui ne sont pas préchargés. Ils sont mis en cache au premier affichage avec Internet. À vérifier pendant VAL-01 (contrôle m2, mode avion) ; si besoin, préchargement des JPEG dans la 8.5.3.

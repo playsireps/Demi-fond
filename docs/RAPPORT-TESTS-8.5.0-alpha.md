@@ -110,3 +110,10 @@ Testé dans Chrome sur ordinateur : la vérification sur iPad reste à faire ave
 - `t90` à `t94` : 0 erreur JS.
 - `smoke.py` : 79 écrans (diag compris) × 4 formats, 0 problème, 0 erreur JS.
 - `t851sw.py` : mise à jour de 8.5.0 vers 8.5.1 réussie ; données conservées ; application disponible hors connexion.
+
+
+## Ajout 8.5.2-alpha · illustrations
+- `shots92.py` (iPad 1024 × 1366 et téléphone 390 × 844) : les 6 bandeaux s'affichent (Séquence, Échauffement, Présence, Passage de balise, Contrats, carnet de l'inapte) ; aucune image manquante (aucune réponse 4xx sur /img/), aucune erreur JS. Contrôle visuel des captures.
+- `t84` : sortie identique. `t90` à `t94` et `t96` : 0 erreur JS.
+- `smoke.py` : 79 écrans × 4 formats, 0 problème, 0 image sans texte de description.
+- `t852sw.py` : mise à jour 8.5.1 → 8.5.2. Cache unique v852a ; image remplacée servie dans sa nouvelle version (ex-marche.webp 45 940 octets, identique au fichier publié) ; nouvelle image en cache ; données conservées ; hors connexion OK.

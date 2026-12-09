@@ -1536,6 +1536,10 @@ body.hc .ct-src{color:#fff}
 .psg-who{display:flex;flex-wrap:wrap;gap:6px}
 body.hc .psg-t tr.fx td,body.hc .psg-t tr.nt td{color:#fff}
 
+/* 8.5.2 · illustrations des écrans enseignant */
+.pg-illu{width:100%;height:170px;border-radius:14px;box-shadow:0 2px 8px rgba(8,38,87,.15);margin:2px 0 6px}
+.pg-illu img{object-position:50% 35%}
+@media (max-width:640px){.pg-illu{height:140px}}
 /* 8.5.1 · VAL-01 */
 .val-list{list-style:none;margin:10px 0 0;padding:0}
 .val-list li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
@@ -1551,7 +1555,8 @@ body.hc .psg-t tr.fx td,body.hc .psg-t tr.nt td{color:#fff}
 .wu-steps{margin:6px 0 6px 18px;padding:0}.wu-steps li{margin:4px 0}
 .wu-ex li{margin:3px 0}
 /* 8.5 · présence */
-.pres-box{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:#F7FAFE}
+.pres-box{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:#F7FAFE;overflow:hidden}
+.pres-box .pg-illu{height:120px}
 .stu-t select.stat-abs{background:#FDECEC;color:#9B1C1C;font-weight:700}
 .stu-t select.stat-inap{background:#FFF4E0;color:#8A4B00;font-weight:700}
 .resp-g{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;max-width:260px}
@@ -1595,7 +1600,7 @@ body.hc .rg-ind .it{background:#000;border-color:#fff}body.hc .rg-ind .l,body.hc
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT · Romain CHAUVIRE · Quentin DELISLE">E. <b>BIDAULT</b> · R. <b>CHAUVIRE</b> · Q. <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.5.1-alpha · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.5.2-alpha · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -16235,7 +16240,7 @@ const INAP_CASES = [["role", "🎽 Rôle tenu pendant la leçon"], ["grp", "👥
 const INAP_ROLES = ["Chronométreur", "Juge de balise", "Observateur", "Coach", "Responsable du matériel", "Aide à l'échauffement"];
 function presenceHtml() {
     const k = cls(), ab = k.students.filter(x => x.stat === "abs"), ia = k.students.filter(isInap), teams = classTeams();
-    return `<div class="pres-box"><div class="row between"><b>Présence du jour</b>${ab.length || ia.length ? `<button class="btn small ghost" data-action="statClear">Tout le monde présent</button>` : ""}</div>
+    return `<div class="pres-box">${bandIllu("pres-appel", "L'enseignant fait l'appel au bord de la piste")}<div class="row between"><b>Présence du jour</b>${ab.length || ia.length ? `<button class="btn small ghost" data-action="statClear">Tout le monde présent</button>` : ""}</div>
     <p class="ck-sub">${ab.length ? `🚫 Absent${ab.length > 1 ? "s" : ""} : <b>${ab.map(x => esc(x.prenom) + " " + esc((x.nom || "")[0] || "") + ".").join(", ")}</b>` : "Aucun absent."} · ${ia.length ? `🩹 Inapte${ia.length > 1 ? "s" : ""} : <b>${ia.map(x => esc(x.prenom) + " " + esc((x.nom || "")[0] || "") + "." + (respNames(x).length ? " (responsable : " + respNames(x).map(esc).join(", ") + ")" : "")).join(", ")}</b>` : "aucun inapte."}</p>
     ${ia.length && !teams.length ? `<p class="hint">Formez des équipes ou des groupes (plus bas) pour confier un ou plusieurs groupes à un élève inapte.</p>` : ""}
     <p class="hint">Un élève absent ou inapte ne court pas. Un élève inapte garde son carnet sur la tablette, avec les cases réglées dans « Carnet & projet de l'élève ».</p></div>`;
@@ -16319,7 +16324,7 @@ function cnSummary(sid) {
 function cnInapHtml(s_, D) {
     const o = CN(), C = o.inap || [], I = D.i = D.i || {}, has = k => C.includes(k), M = respMembers(s_);
     const txt = (path, val, lab) => `<label class="f">${lab}<textarea rows="3" data-cn="${path}">${esc(val || "")}</textarea></label>`;
-    return `<section class="panel cn-inap"><h2>🩹 Je suis inapte aujourd'hui</h2>
+    return `<section class="panel cn-inap"><h2>🩹 Je suis inapte aujourd'hui</h2>${bandIllu("inap-role", "Un élève au bord de la piste, chronomètre et planchette en main, conseille deux coureurs")}
     <p class="ck-sub">${respNames(s_).length ? `Tu es responsable de : <b>${respNames(s_).map(esc).join(", ")}</b>.` : "Ton enseignant te confie un rôle pendant la leçon."}</p>
     ${has("role") ? `<span class="opt-l">🎽 Rôle tenu pendant la leçon</span><div class="seg wrap" role="group">${INAP_ROLES.map((t, j) => `<button data-action="cnRess" data-path="i|role" data-v="${j}" aria-pressed="${I.role === j}">${esc(t)}</button>`).join("")}</div>` : ""}
     ${has("grp") ? (M.length ? `<h3>👥 Les élèves de mes groupes</h3>${M.map(x => `<label class="f">${esc(x.prenom)} ${esc(x.nom)}${x.equipe ? ` <small class="hint">${esc(x.equipe)}</small>` : ""}<textarea rows="2" data-cn="i|g|${x.id}" placeholder="Régularité, allure, attitude, conseils…">${esc((I.g || {})[x.id] || "")}</textarea></label>`).join("")}` : `<p class="hint">👥 Aucun groupe ne t'a été confié.</p>`) : ""}
@@ -16424,6 +16429,7 @@ catch (e) {
 } }
 /* Illustration : WebP pour les appareils récents, JPEG pour les anciens iPad (avant iOS 14) */
 function illu(name, alt, cl) { return `<picture class="${cl || "bd-illu"}"><source type="image/webp" srcset="img/${name}.webp"><img src="img/${name}.jpg" alt="${esc(alt || "")}" loading="lazy"></picture>`; }
+function bandIllu(name, alt) { return illu(name, alt, "bd-illu pg-illu"); }
 function hubBack(to, label) { return `<div class="btn-row"><button class="btn small" data-action="go" data-view="${to}">← ${label}</button></div>`; }
 function renderHomeEleve() {
     /* Accueil élève : une planche de BD. Les textes sont en HTML, indépendants des images. */
@@ -17040,7 +17046,7 @@ function renderPersoHub() {
     <div class="pp-rub">${R.map(([v, n2, t, d, img]) => `<button class="pp-r pp-r${n2}" data-action="${v === "pRun" ? "pRunOpen" : "go"}" data-view="${v}">${illu(img, t, "pp-r-img").replace(' loading="lazy"', "")}<span class="pp-cap"><span class="pp-num">${n2}</span><span class="pp-h">${esc(t)}</span><span class="pp-s">${esc(d)}</span></span></button>`).join("")}</div>
     ${epsHas() ? passStrip("perso") : `<button class="tb-link ps-link" data-action="go" data-view="pPass"><b>Mes passerelles EPS → pour moi</b><span>Réutiliser ce que j'apprends en EPS (facultatif)</span></button>`}
     <button class="tb-link tb-link-p" data-action="boxOpen" data-from="perso"><b>Ma boîte à outils</b><span>Calculateurs, minuteur, intervalles, signaux, échelle de ressenti, lexique</span></button>
-    <button class="pp-secb" data-action="go" data-view="pSecu">${illu("secu", "Un élève qui vérifie sa check-list avant de partir", "pp-secb-img")}<span><b>Avant de partir</b><small>Parcours, adulte informé, météo, équipement, eau, circulation, sensations : ma check-list (${secuState().ok.length}/${PSEC.length}).</small></span></button>
+    <button class="pp-secb" data-action="go" data-view="pSecu">${illu("secu", "Un élève qui refait ses lacets, sa gourde à côté de lui", "pp-secb-img")}<span><b>Avant de partir</b><small>Parcours, adulte informé, météo, équipement, eau, circulation, sensations : ma check-list (${secuState().ok.length}/${PSEC.length}).</small></span></button>
     <section class="panel bd-privacy"><h3>🔒 Mes données personnelles</h3>
       <p class="hint">Elles restent sur ce téléphone, séparées des données de la classe. Elles ne partent ni dans les QR codes ni dans les sauvegardes de l'enseignant.</p>
       <div class="btn-row"><button class="btn small" data-action="persoExport">💾 Sauvegarder mes données</button><label class="btn small">📂 Restaurer<input type="file" id="persoFile" accept=".json,application/json" hidden></label><button class="btn small ghost danger" data-action="persoWipe">Effacer mes données</button></div>
@@ -17076,7 +17082,7 @@ function renderPPrep() {
 /* ---------- 2 · Je choisis une séance ---------- */
 function renderPLib() {
     const P_ = perso(), mine = P_.mine || [];
-    $("#main").innerHTML = pPage("r-choix", "Des élèves qui choisissent leur séance", "2 · Je choisis une séance", "La bibliothèque", "Des séances faciles et confortables, à adapter à ton temps et à ta forme.", `
+    $("#main").innerHTML = pPage("r-choix", "Un élève devant plusieurs chemins de parc", "2 · Je choisis une séance", "La bibliothèque", "Des séances faciles et confortables, à adapter à ton temps et à ta forme.", `
     <div class="btn-row pp-go"><button class="btn primary big" data-action="pbNew">＋ Je construis ma séance</button></div>
     ${mine.length ? `<section class="pp-mine"><h3>Mes séances enregistrées</h3>${mine.map(m => { if (m.kind === "custom") { const t2 = pbTotals(pbSteps(m)); return `<div class="pp-mi"><button class="pp-mib" data-action="pbOpen" data-id="${m.id}"><b>${esc(m.name)}</b><small>Construite · ${mmss(t2.t)}${t2.m ? ` + ${t2.m} à distance` : ""}</small></button><button class="btn small ghost" data-action="pDel" data-id="${m.id}" aria-label="Supprimer">✕</button></div>`; } const se = pBuild(m); return `<div class="pp-mi"><button class="pp-mib" data-action="pOpen" data-id="${m.id}"><b>${esc(m.name || pTpl(m.tpl).t)}</b><small>${pDur(se)} min · ${esc(PLVL[se.lvl])}${se.easy ? " · très facile" : ""}</small></button><button class="btn small ghost" data-action="pDel" data-id="${m.id}" aria-label="Supprimer">✕</button></div>`; }).join("")}</section>` : ""}
     <div class="pp-lib">${PLIB.map(tp => `<button class="pp-card" data-action="pOpen" data-tpl="${tp.id}">${illu(tp.img, tp.t, "pp-card-img")}<span class="pp-cc"><span class="pp-ct">${esc(tp.t)}</span><span class="pp-ci">${esc(tp.intent)}</span><span class="pp-cd">${tp.T[0]} à ${tp.T[1]} min</span></span></button>`).join("")}</div>`);
@@ -17218,7 +17224,7 @@ function renderPFamA() {
 }
 function renderPSecu() {
     const st = secuState(), all = st.ok.length === PSEC.length;
-    $("#main").innerHTML = pPage("secu", "Un élève qui se prépare avant de sortir courir", "Sécurité", "Avant de partir", "Sept vérifications rapides avant chaque sortie.", `
+    $("#main").innerHTML = pPage("secu", "Un élève qui refait ses lacets avant de courir, sa gourde à côté de lui", "Sécurité", "Avant de partir", "Sept vérifications rapides avant chaque sortie.", `
     <section class="pp-secu">${PSEC.map(([k, t, d]) => `<button class="pp-ck" data-action="pSecCk" data-k="${k}" aria-pressed="${st.ok.indexOf(k) >= 0}"><span class="pp-box">${st.ok.indexOf(k) >= 0 ? "✓" : ""}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></button>`).join("")}</section>
     ${all ? `<div class="pp-ready">Tout est vérifié : bonne sortie !</div>` : `<p class="hint center">Coche chaque point quand c'est fait. La liste se remet à zéro chaque jour.</p>`}
     <div class="btn-row pp-go"><button class="btn primary big" data-action="go" data-view="pPrep">Je prépare ma séance</button><button class="btn big" data-action="pRunOpen" data-view="pRun">Je pars courir</button></div>`);
@@ -20320,10 +20326,10 @@ function cnWarmHtml(D) {
         return "";
     if (U.m === "impose") {
         const w = U.L[0];
-        return `<section class="panel"><h2>🔥 Mon échauffement</h2><p class="ck-sub">Échauffement de la leçon : <b>${esc(w.t)}</b> · ${Math.round(w.s.reduce((a, x) => a + x[2], 0) / 60)} min environ.</p>${wStepsHtml(w)}</section>`;
+        return `<section class="panel"><h2>🔥 Mon échauffement</h2>${bandIllu("w-echauffement", "La classe s'échauffe en cercle")}<p class="ck-sub">Échauffement de la leçon : <b>${esc(w.t)}</b> · ${Math.round(w.s.reduce((a, x) => a + x[2], 0) / 60)} min environ.</p>${wStepsHtml(w)}</section>`;
     }
     const me = U.L.find(w => w.id === D.w);
-    return `<section class="panel"><h2>🔥 Mon échauffement</h2><p class="ck-sub">Choisis ton échauffement parmi ceux proposés par ton enseignant.</p>
+    return `<section class="panel"><h2>🔥 Mon échauffement</h2>${bandIllu("w-echauffement", "La classe s'échauffe en cercle")}<p class="ck-sub">Choisis ton échauffement parmi ceux proposés par ton enseignant.</p>
     <div class="seg wrap" role="group">${U.L.map(w => `<button data-action="cnWarm" data-v="${esc(w.id)}" aria-pressed="${D.w === w.id}">${esc(w.t)} · ${Math.round(w.s.reduce((a, x) => a + x[2], 0) / 60)} min</button>`).join("")}</div>
     ${me ? wStepsHtml(me) : ""}</section>`;
 }
@@ -20334,7 +20340,7 @@ function renderWarmProf() {
       <span class="row" style="gap:6px"><span class="chip">${Math.round(wDur(w) / 60)} min</span>${o.mode === "impose" ? `<button class="btn small ${imp && imp.id === w.id ? "primary" : ""}" data-action="wImp" data-id="${w.id}">${imp && imp.id === w.id ? "✓ Imposé à tous" : "Imposer à tous"}</button>` : `<label class="ck"><input type="checkbox" data-wpick="${w.id}" ${!o.pick.length || o.pick.includes(w.id) ? "checked" : ""}> Proposé aux élèves</label>`}<button class="btn small ghost danger" data-action="wDel" data-id="${w.id}" aria-label="Supprimer">🗑</button></span></div>
       <ol class="wu-steps">${w.it.map(([e, d], i) => `<li><span class="row" style="gap:6px;align-items:center"><b style="flex:1">${esc(wEx(e).t)}</b><label class="row" style="gap:4px"><input type="number" min="15" step="15" data-wsd="${w.id}|${i}" value="${d}" style="width:80px" aria-label="Durée en secondes"> s</label><button class="btn small ghost" data-action="wUp" data-id="${w.id}" data-i="${i}" ${i ? "" : "disabled"} aria-label="Monter">↑</button><button class="btn small ghost danger" data-action="wStDel" data-id="${w.id}" data-i="${i}" aria-label="Retirer">✕</button></span></li>`).join("")}</ol>
       <label class="row" style="gap:6px">＋ Ajouter un exercice<select data-wadd="${w.id}"><option value="">— choisir —</option>${all.map(([id, t]) => `<option value="${id}">${esc(t)}</option>`).join("")}</select></label></div>`;
-    $("#main").innerHTML = sectHeader() + `<section class="panel"><h2>🔥 Échauffement de la leçon</h2>
+    $("#main").innerHTML = sectHeader() + `<section class="panel"><h2>🔥 Échauffement de la leçon</h2>${bandIllu("w-echauffement", "La classe s'échauffe en cercle autour de l'enseignant")}
     <p class="ck-sub">Préparez vos échauffements. Imposé : tous les élèves voient le même dans leur carnet (celui de la séance dans la Séquence, sinon celui marqué ici). Au choix : chaque élève choisit dans son carnet parmi ceux que vous proposez.</p>
     <div class="seg" role="group" aria-label="Mode"><button data-action="wMode" data-v="impose" aria-pressed="${o.mode === "impose"}">Imposé à tous</button><button data-action="wMode" data-v="choix" aria-pressed="${o.mode === "choix"}">Au choix de l'élève</button></div></section>
   <section class="panel"><div class="row between"><h2>Mes échauffements</h2><button class="btn small primary" data-action="wNew">＋ Nouvel échauffement</button></div>
@@ -20349,7 +20355,7 @@ function renderProg() {
     $("#main").innerHTML = sectHeader() + `
   <section class="panel"><div class="row between"><h2>🗓️ Séquence · ${esc(CY().name)}</h2>
     <div class="row"><button class="btn small" data-action="progReset">↺ Séquence par défaut</button><button class="btn orange" data-action="progPdf">📄 Fiche du cycle (PDF)</button><button class="btn" data-action="sheetsAll">📖 Toutes les fiches élèves (PDF)</button></div></div>
-    <p class="ck-sub">${plan.length} séance(s) (nombre réglé dans « Paramétrage du cycle »). Pour chaque séance : date, titre, contenus et piliers travaillés.</p>
+    ${bandIllu("seq-sequence", "L'enseignant et deux élèves devant le tableau des séances")}<p class="ck-sub">${plan.length} séance(s) (nombre réglé dans « Paramétrage du cycle »). Pour chaque séance : date, titre, contenus et piliers travaillés.</p>
     <div class="row" style="gap:8px;align-items:center;margin-top:6px"><b>Ouverture sur les tablettes élèves :</b>
       <label class="row" style="gap:4px">Avant dès J −<input type="number" min="0" max="14" data-cyw="a" value="${CYW().a}" style="width:60px"> jour(s)</label>
       <span>· Pendant le jour J ·</span>
@@ -21098,7 +21104,7 @@ function arOptsHtml(c) {
     const t = +c.balT || 0, A = arOf(c);
     return `<div class="sub-blk"><h3>❤️ FCE visée (carnet de l'élève)</h3>
     <div class="row"><label class="f">de (%)<input type="number" id="fceMin" min="0" max="100" value="${c.fceMin != null ? c.fceMin : ""}" style="width:90px"></label><label class="f">à (%)<input type="number" id="fceMax" min="0" max="100" value="${c.fceMax != null ? c.fceMax : ""}" style="width:90px"></label><span class="hint">Laisser vide si la FCE n'est pas utilisée pour cette course.</span></div></div>
-  ${isBal(c) ? `<div class="sub-blk"><h3>🎯 Passage de balise</h3>
+  ${isBal(c) ? `<div class="sub-blk"><h3>🎯 Passage de balise</h3>${bandIllu("bal-balise", "Des coureurs passent chacun leur plot au coup de sifflet")}
     <label class="row" for="balT" style="gap:6px">Signal sonore toutes les <input type="number" id="balT" value="${t}" min="5" step="5" style="width:80px"> s pendant les séries</label>
     <label class="ck"><input type="checkbox" data-copt="ar" ${c.ar ? "checked" : ""}> 🔁 Course en aller-retours : même temps pour tous, distance de couloir par groupe</label>
     ${A ? `<div class="ar-g">${A.g.map((g, i) => `<div class="ar-gi"><b>Groupe ${esc(g.n)}</b><label class="row" style="gap:4px"><input type="number" data-arg="${i}" value="${g.d}" min="5" step="5" style="width:80px" aria-label="Distance du groupe ${esc(g.n)}"> m</label><span class="hint">${fmt(Math.round(g.d / A.t * 3.6 * 10) / 10)} km/h · ${runners().filter(s => A.a[s.id] === g.n).length} élève(s)</span>${A.g.length > 1 ? `<button class="btn small ghost danger" data-action="arDel" data-i="${i}" aria-label="Supprimer le groupe">✕</button>` : ""}</div>`).join("")}</div>
@@ -24419,6 +24425,7 @@ function renderPilotageCore() {
     $("#main").innerHTML = sectHeader() + `
   <section class="panel" id="ctAtt">
     <div class="row between"><h2>🎯 Attendus de l'enseignant · ${esc(course().name)}</h2><button class="btn small" data-action="attCopy" ${S.settings.courses.length > 1 ? "" : "disabled"}>⇉ Copier vers les autres courses</button></div>
+    ${bandIllu("ct-contrat", "Un élève et son enseignant se mettent d'accord sur un objectif")}
     <p class="ck-sub">En % de VMA, une valeur ou une fourchette (ex. 80 à 90), et si besoin une stratégie attendue (les graphiques d'allure la suivent). Priorité : <b>élève › groupe › classe › % de la série</b> (${ser}). La plus précise s'applique ; rien n'est écrasé. Les attendus sont envoyés aux tablettes élèves avec le QR de séance.</p>
     <div class="ct-att-grid"><div class="ct-att-row"><span class="h">Niveau</span><span class="h">Min %</span><span class="h">Max %</span><span class="h hn">Stratégie attendue</span><span class="h hn">Objectif · consigne</span><span></span></div>
       ${attRow("🏫 Toute la classe", "c", "", A.c, P()[0] ? P()[0].pct : "")}
@@ -27715,7 +27722,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.5.1-alpha", date: "9 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.5.2-alpha", date: "9 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
