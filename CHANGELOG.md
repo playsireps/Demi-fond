@@ -2,6 +2,39 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.7.3-alpha (9 décembre 2026) : expérimentale · évaluation et bilan réorganisés
+- Menus enseignant :
+  - 👥 Mes élèves : Classes & élèves · Groupes & équipes · 👀 Observation (déplacée depuis Je prépare) · Carnet de l'élève.
+  - 🗓️ Je prépare : Séquence · Courses & séries · Piste & plots · Contrats.
+  - 🎓 J'évalue : 🧭 Positionner (positionnement, auto-évaluation et observation, élèves / enseignant, suivi du cycle) · 🧱 Piliers & maîtrise (ancien « Paramétrage du cycle ») · 🏅 Évaluation de fin de cycle · 🃏 Cartes de compétences.
+  - 📊 Je fais le bilan (nouveau) : Synthèse de la course · Passages & régularité · Toutes les courses · 🗂 Historique.
+  - ⚙️ Paramètres : Signaux sonores · Barème & pénalités · Table % VMA · Affichage élèves · Sécurité · Données · Application (cycle, historique et évaluation de fin de cycle en sont retirés).
+  - 📲 Je partage : QR de séance · Récupérer les saisies · Fiches PDF & tableaux.
+- Contrats : « Attendus de l'enseignant » et « Projet choisi par l'élève » ; le mot « pilotage » est remplacé par « Suivi individualisé » partout.
+- Carnet de l'élève : « Projets de course reçus » (avant la course : estimation, stratégie) et « Carnets de séance reçus aujourd'hui » (pendant et après : balise, FC, ressentis, bilan), avec une explication en tête d'écran.
+- Séquence : nombre de séances réglé ici ; séances passées rangées en bas (« 🗂 Séances passées »), la prochaine séance en haut.
+- Positionner : piliers de la leçon (par défaut) ou tous les piliers ; leçon globale en fin de séance (par défaut pour un nouveau cycle ou un cycle sans positionnement) ou chaque course.
+- Observation : « Auto-évaluation uniquement », « Observation d'un camarade » ou les deux ; le plan « Qui observe qui » n'apparaît que si l'observation est choisie ; le terme « co-observation » est retiré.
+- Cartes de compétences : choix des cartes proposées, cartes ajoutées par l'enseignant ; une carte ajoutée est envoyée à l'élève avec la validation (QR) et rejoint sa collection.
+- Paramètres › Affichage élèves : outils de la « Boîte à outils » proposés aux élèves (transmis par le QR de séance) ; langue des écrans élèves choisie par l'enseignant : français, anglais ou au choix de l'élève.
+- Table % VMA : toujours ouverte.
+- Écoute des consignes : lecture en phrases courtes mises en file (fiable sur téléphone), bouton 🔊 affiché par défaut quand l'enseignant le propose, nouvel appui pour arrêter, rappel de couper le mode silencieux.
+
+Version 8.7.2-alpha (9 décembre 2026) : expérimentale · évaluation réglable, contrats simplifiés
+- Auto et co-évaluation (Je prépare › Observation & co-observation) : tout se règle.
+  - Piliers évalués : ceux de la séance, ou un choix de l'enseignant.
+  - Affiché sous chaque pilier : « Ce que j'apprends », critères à observer, descripteurs des degrés (chacun activable).
+  - Critères ajoutés par l'enseignant, évalués en 4 degrés, avec descripteurs facultatifs.
+  - Remarque écrite de l'élève (auto) ou conseil au camarade (co), transmise avec les saisies.
+  - Co-évaluation : camarade au choix de l'élève, ou binôme prévu par le plan de co-observation.
+  - Résultats (J'évalue › Piliers › Auto & co-évaluation) : colonnes des critères ajoutés et des remarques ; bouton « ⚙ Régler l'auto et la co-évaluation ».
+- Contrats (Je prépare › Contrats) :
+  - encadré « Attendu, projet, contrat : qui décide quoi ? » en tête d'écran ;
+  - Attendus : « ✓ Valider pour toute la classe » (projet de l'élève, sinon l'attendu) ;
+  - « 📝 Projet de course · choisi par l'élève » : projet choisi ou valeur proposée automatiquement, validation élève par élève ou « ✓ Valider pour tous » ; le tableau série par série s'ouvre seulement à la demande (« ▾ Ouvrir le détail ») ;
+  - le tableau de pilotage devient le « 📋 Suivi individualisé », replié par défaut (ouvert directement par le bouton « Pilotage » de l'accueil).
+- Accueil enseignant : encadré « Conditions d'enseignement » (piste ou couloir, espacement des plots, plots par tour, soucoupes) juste après l'objectif de la leçon, avec le bouton « 🏟 Régler ».
+
 Version 8.7.1-alpha (9 décembre 2026) : expérimentale · séances validées, réussite selon le type de course
 - Séquence :
   - « ⚙ Créer ou régler » (dans « ＋ Échauffement », « ＋ Tests VMA », « ＋ Jeux », « ＋ Courses », « ＋ Évaluation ») ouvre l'écran de réglage avec un bandeau « Séance n de la séquence » ; ce que l'enseignant y crée est ajouté aux contenus de la séance au retour.

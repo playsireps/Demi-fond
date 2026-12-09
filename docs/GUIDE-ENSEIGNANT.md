@@ -59,6 +59,38 @@ En bas de l'accueil, les cartes **Mes élèves, Je prépare, Les contrats, J'ani
 
 Les écrans eux-mêmes, les QR, les calculs, les données, l'espace élève et Mon entraînement sont identiques à la version 8.0.2.
 
+## Nouveautés 8.7.3-alpha
+
+| Univers | Écrans |
+|---|---|
+| 👥 Mes élèves | Classes & élèves · Groupes & équipes · Observation · Carnet de l'élève |
+| 🗓️ Je prépare | Séquence (dont le nombre de séances) · Courses & séries · Piste & plots · Contrats |
+| 🏃 J'anime | Leçon du jour · Tests VMA · Jeux · Échauffement |
+| 🎓 J'évalue | Positionner · Piliers & maîtrise · Évaluation de fin de cycle · Cartes de compétences |
+| 📊 Je fais le bilan | Synthèse de la course · Passages & régularité · Toutes les courses · Historique |
+| ⚙️ Paramètres | Signaux sonores · Barème & pénalités · Table % VMA · Affichage élèves · Sécurité · Données · Application |
+
+**Projet de course et carnet de séance.** Le projet de course est rempli *avant* la course (estimation, stratégie) ; le carnet de séance *pendant et après* (balise, FC, ressentis, bilan). Chacun a ses réponses reçues.
+
+**Positionner.** Par défaut : piliers de la leçon, une fois en fin de séance. Les deux choix se changent en haut de l'écran.
+
+**Cartes de compétences.** « ⚙ Choisir et ajouter des cartes » : décochez les cartes que vous ne validez pas, ajoutez les vôtres. L'élève reçoit votre carte en scannant le QR de validation.
+
+**Affichage élèves.** Boîte à outils des élèves (outils proposés) et langue des écrans (français, anglais ou au choix de l'élève).
+
+## Nouveautés 8.7.2-alpha
+
+**Attendu, projet, contrat.**
+- 🎯 **Attendu** : ce que vous demandez (une allure en % de VMA, pour la classe, un groupe ou un élève).
+- 📝 **Projet** : ce que l'élève choisit pour sa course. Sans choix, l'application propose l'objectif de la série d'après sa VMA.
+- ✓ **Contrat validé** : le projet que vous acceptez ; c'est lui qui donne les couleurs pendant la course.
+
+Le plus simple : fixez l'attendu, puis « ✓ Valider pour toute la classe ». Le « 📋 Suivi individualisé » ne sert que pour un élève en particulier.
+
+**Auto et co-évaluation.** Je prépare › Observation & co-observation : choisissez la grille, les piliers, ce qui s'affiche, vos propres critères, la remarque écrite et les binômes.
+
+**Accueil.** L'encadré « Conditions d'enseignement » rappelle la piste et les plots ; « 🏟 Régler » ouvre leurs réglages.
+
 ## Nouveautés 8.7.1-alpha
 
 **Préparer puis partager une séance (Je prépare › Séquence).**

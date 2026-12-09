@@ -31,7 +31,7 @@ async def main():
         R['4b légende de la leçon']=await pg.evaluate("[...document.querySelectorAll('.legend span, #courseLegend span')].map(s=>s.innerText).filter(t=>/près|écart/.test(t))")
         # --- réglages élèves (enseignant)
         await pg.evaluate("go('params','eleves')"); await pg.wait_for_timeout(200)
-        await pg.uncheck('input[data-elv="lang"]'); await pg.dispatch_event('input[data-elv="lang"]','change')
+        await pg.click('[data-action=elvLang][data-v=fr]')
         pkt=await pg.evaluate("JSON.stringify(seancePacket())")
         R['5 QR : réglages élèves + réussite + grilles']=await pg.evaluate(f"(p=>[p.set.el, p.set.su && p.set.su.mode, Object.keys(p.set.cn.rg||{{}}).length])({pkt})")
         # --- classe démo
