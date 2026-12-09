@@ -1465,6 +1465,45 @@ body:not(.hc) .home-btn:focus-visible,body:not(.hc) .ep-case:focus-visible{outli
 @media(prefers-reduced-motion:reduce){body:not(.hc) .home-btn:active{transform:none}}
 }
 
+
+/* 8.1 · Incrément A : navigation enseignant, cockpit, univers, paramètres */
+#topbar{flex-wrap:wrap}
+#profNav{flex-basis:100%;display:flex;gap:6px;margin-top:2px}
+#profNav[hidden]{display:none}
+#profNav .pn{flex:1 1 0;min-width:0;min-height:48px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:800;font-size:15px;
+  display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 6px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#profNav .pn[aria-current="page"]{background:#fff;color:#082657}
+#profNav .pn.chrono{background:#FF8A00;color:#fff;flex-grow:1.35;font-size:16px}
+#profNav .pn.chrono[aria-current="page"]{background:#fff;color:#C25E00;box-shadow:inset 0 0 0 3px #FF8A00}
+#profNav .pn .dot{width:10px;height:10px;border-radius:50%;background:#7CFF6B;box-shadow:0 0 0 2px rgba(0,0,0,.25);flex:none}
+@media (max-width:560px){#profNav .pn{font-size:12px;flex-direction:column;gap:0;min-height:50px}#profNav .pn .ico{font-size:18px}}
+body.hc #profNav .pn{background:#222;border:2px solid #fff}
+body.hc #profNav .pn[aria-current="page"],body.hc #profNav .pn.chrono{background:#FFC400;color:#000}
+.ck-ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.ck-ctx .it{background:#F2F7FD;border:1px solid #D4E3F5;border-radius:12px;padding:8px 10px;min-width:0}
+.ck-ctx .it .l{font-size:12px;font-weight:800;color:#45607F;text-transform:uppercase;letter-spacing:.03em}
+.ck-ctx .it .v{font-size:17px;font-weight:800;color:#082657;overflow:hidden;text-overflow:ellipsis}
+.ck-ctx .it.wide{grid-column:1/-1}
+.ck-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ck-row{display:flex;align-items:center;gap:10px;border:1px solid #D4E3F5;border-radius:12px;padding:8px 10px;background:#fff}
+.ck-row .st{flex:none;min-width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
+.ck-row .st.ok{background:#E3F6DF;color:#1E6B12}.ck-row .st.todo{background:#FFF1DC;color:#8A4B00}.ck-row .st.info{background:#E6F1FB;color:#0C447C}
+.ck-row .tx{flex:1;min-width:0}.ck-row .tx b{display:block}.ck-row .tx .ck-sub{margin:2px 0 0;font-size:14px;color:#45607F;font-weight:600}
+body.hc .ck-row .tx .ck-sub{color:#fff}
+.ck-row .btn{flex:none}
+.ck-big{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ck-big .btn.huge{font-size:20px;min-height:60px;padding:10px 22px}
+.uni-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.uni-card{border:1px solid #D4E3F5;border-radius:16px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.uni-card h3{margin:0;font-size:18px}
+.uni-card .links{display:flex;flex-wrap:wrap;gap:6px}
+.uni-card .links .btn{min-height:40px}
+.uni-card.open{cursor:pointer}
+.uni-ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.uni-ref .pm-btn{text-align:left}
+.par-sec h2{margin-top:0}
+body.hc .ck-ctx .it,body.hc .ck-row,body.hc .uni-card{background:#000;color:#fff;border-color:#fff}
+body.hc .ck-ctx .it .v,body.hc .ck-ctx .it .l{color:#fff}
 </style>
 </head>
 <body class="has-dock">
@@ -1478,13 +1517,14 @@ body:not(.hc) .home-btn:focus-visible,body:not(.hc) .ep-case:focus-visible{outli
     <button class="btn small" id="publishBtn" data-action="publish">💾 Enregistrer</button>
     <span id="tbNav"></span>
   </div>
+  <nav id="profNav" aria-label="Navigation enseignant" hidden></nav>
 </header>
 <main id="main"></main>
 <aside id="dock" class="dock" aria-label="Chrono et piste"></aside>
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT · Romain CHAUVIRE · Quentin DELISLE">E. <b>BIDAULT</b> · R. <b>CHAUVIRE</b> · Q. <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.0.2 · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.1.0-alpha · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -15342,7 +15382,53 @@ SECT.s1 = { ico: "👥", t: "Élèves et projets", tabs: [["eleves", "👥 Class
 SECT.s4 = { ico: "🧮", t: "Outils pour les élèves", tabs: [ ["calcul", "🧮 Calculateur d'allure", "projet"], ["table", "📈 Table % VMA", "projet"], ["cartes", "🃏 Cartes de compétences", "cartesProf"]] };
 SECT.s2 = { ico: "🏟", t: "Contexte d'enseignement", tabs: [["piste", "🏟 Piste & plots", "prep"], ["courses", "⏱ Courses & séries", "prep"], ["points", "🏅 Barème & pénalités", "prep"], ["sons", "🔔 Signaux sonores", "prep"], ["prog", "🗓️ Séquence", "prep"]] };
 SECT.s3 = { ico: "🧭", t: "Piliers & maîtrise", tabs: [["cycle", "⚙️ Paramétrage du cycle", "prep"]].concat(SECT.piliers.tabs.map(t => [t[0], t[1], "piliers"])) };
+/* 8.1 · Univers pédagogiques (enseignant). Un onglet peut ouvrir un autre écran (3e élément = vue).
+   Chaque fonction garde son écran de référence unique ; les univers ne sont que des portes d'accès. */
+SECT.u1 = { ico: "👥", t: "Mes élèves", grp: true, tabs: [["eleves", "👥 Classes & élèves", "prep"], ["carnet", "📓 Carnet de l'élève", "carnetcfg"]] };
+SECT.u2 = { ico: "🗓️", t: "Je prépare", grp: true, tabs: [["prog", "🗓️ Séquence", "prep"], ["courses", "⏱ Courses & séries", "prep"], ["piste", "🏟 Piste & plots", "prep"], ["sons", "🔔 Signaux sonores", "prep"]] };
+SECT.u3 = { ico: "🎯", t: "Les contrats", grp: true, tabs: [["contrats", "🎯 Contrats des élèves", "projet"], ["eleve", "🧒 Projet de l'élève", "projet"]], course: true };
+SECT.u5r = { ico: "📊", t: "J'évalue · Résultats", grp: true, tabs: [["synthese", "📊 Synthèse de la course", "bilans"], ["seance", "🏆 Toutes les courses", "bilans"], ["historique", "🗂 Historique", "bilans"]] };
+SECT.u5c = { ico: "🧭", t: "J'évalue · Compétences", grp: true, tabs: [["cycle", "⚙️ Paramétrage du cycle", "prep"]].concat(SECT.piliers.tabs.map(t => [t[0], t[1], "piliers"])).concat([["points", "🏅 Barème & pénalités", "prep"]]) };
+SECT.u6 = { ico: "📲", t: "Je partage", grp: true, tabs: [["qr", "📲 QR de la séance", "echange"], ["recup", "📥 Récupérer les saisies", "echange"], ["export", "📄 Fiches PDF & tableaux", "bilans"], ["cartes", "🃏 Cartes de compétences", "cartesProf"]] };
+SECT.ur = { ico: "🧮", t: "Ressources", grp: true, tabs: [["calcul", "🧮 Calculateur d'allure", "projet"], ["table", "📈 Table % VMA", "projet"]] };
+/* Univers d'un écran (enseignant) : clé de page d'univers (vue « uni ») */
+const UNI = { eleves: { ico: "👥", t: "Mes élèves", sect: "u1" }, prepare: { ico: "🗓️", t: "Je prépare", sect: "u2" }, contrats: { ico: "🎯", t: "Les contrats", sect: "u3" },
+    anime: { ico: "🏃", t: "J'anime" }, evalue: { ico: "📊", t: "J'évalue" }, partage: { ico: "📲", t: "Je partage", sect: "u6" }, ressources: { ico: "🧮", t: "Ressources", sect: "ur" } };
+function uniOf(view, sub) {
+    if (view === "uni")
+        return sub;
+    if (view === "prep")
+        return sub === "eleves" ? "eleves" : (sub === "cycle" || sub === "points") ? "evalue" : "prepare";
+    if (view === "carnetcfg")
+        return "eleves";
+    if (view === "projet")
+        return (sub === "calcul" || sub === "table") ? "ressources" : "contrats";
+    if (view === "course" || view === "vma" || view === "exos")
+        return "anime";
+    if (view === "piliers" || view === "evaluation")
+        return "evalue";
+    if (view === "bilans")
+        return sub === "export" ? "partage" : "evalue";
+    if (view === "echange" || view === "cartesProf")
+        return "partage";
+    return "";
+}
 function sectOf(view, sub) {
+    if (isProf()) {
+        if (view === "prep")
+            return sub === "eleves" ? "u1" : (sub === "cycle" || sub === "points") ? "u5c" : "u2";
+        if (view === "carnetcfg")
+            return "u1";
+        if (view === "projet")
+            return (sub === "calcul" || sub === "table") ? "ur" : "u3";
+        if (view === "piliers")
+            return "u5c";
+        if (view === "bilans")
+            return sub === "export" ? "u6" : "u5r";
+        if (view === "echange" || view === "cartesProf")
+            return "u6";
+        return view;
+    }
     if (view === "prep")
         return sub === "eleves" ? "s1" : sub === "cycle" ? "s3" : "s2";
     if ((view === "projet" && (sub === "calcul" || sub === "table")) || view === "cartesProf")
@@ -15398,30 +15484,68 @@ function go(view, sub) {
 function renderTop() {
     var _a, _c;
     const c = course();
-    const T = { home: ["Demi-fond · CA1", isEleve() ? "Accueil élève" : "Mode enseignant"], menu: ["Espace enseignant", `${c.name} · ${courseSummary(c)}`], prep: ["Préparer le cycle", ""],
+    const T = { home: ["Demi-fond · CA1", isEleve() ? "Accueil élève" : "Mode enseignant"], menu: ["Plan complet (ancien menu)", `${c.name} · ${courseSummary(c)}`], uni: [(UNI[ui.sub] || {}).t || "Univers", ""], params: ["Paramètres", "Affichage · sécurité · données · application"], prep: ["Préparer le cycle", ""],
         projet: ["Projet de course", c.name], vma: ["Tests VMA", cls().name], exos: ["Jeux", dateFr(exDay())], evaluation: ["Évaluation de fin de cycle", ((_a = S.settings.cycle) === null || _a === void 0 ? void 0 : _a.name) || ""], piliers: ["Piliers & maîtrise", ((_c = S.settings.cycle) === null || _c === void 0 ? void 0 : _c.name) || ""], course: [`Leçon du jour · ${c.name}`, courseSummary(c)], bilans: ["Résultats et bilans", ""], echange: ["Tablettes élèves", ""],
         eps: ["En EPS", "Leçon du jour"], epsAvant: ["En EPS", "Avant · je me prépare"], epsPendant: ["En EPS", "Pendant · je cours et j'observe"], epsCoureur: ["En EPS", "Je cours"], epsObs: ["En EPS", "J'observe"], epsApres: ["En EPS", "Après · je fais mon bilan"], epsParcours: ["En EPS", "Mon parcours"], perso: ["Mon entraînement", ""], pPrep: ["Mon entraînement", "Je prépare ma sortie"], pLib: ["Mon entraînement", "Je choisis une séance"], pSeance: ["Mon entraînement", "Séance"], pEchauf: ["Mon entraînement", "Je m'échauffe"], pRun: ["Mon entraînement", "Je pars courir"], pRecup: ["Mon entraînement", "Je récupère"], pCarnet: ["Mon entraînement", "Mon carnet de bord"], pBuilder: ["Mon entraînement", "Constructeur de séances"], pEx: ["Mon entraînement", "Exercice d'échauffement"], pFiche: ["Mon entraînement", "Je récupère"], pFam: ["Mon entraînement", "Je cours en famille"], pFamA: ["Mon entraînement", "Je cours en famille"], pSecu: ["Mon entraînement", "Avant de partir"], tCalc: ["Ma boîte à outils", "Calculateurs"], tTime: ["Ma boîte à outils", "Outils de temps"], tSw: ["Ma boîte à outils", "Chronomètre simple"], tRpe: ["Ma boîte à outils", "Échelle de ressenti"], tLex: ["Ma boîte à outils", "Lexique du coureur"], tBdList: ["Ma boîte à outils", "Mini-BD"], tBd: ["Ma boîte à outils", "Mini-BD"], tQuiz: ["Ma boîte à outils", "Quiz"], tQuizList: ["Ma boîte à outils", "Quiz"], tCards: ["Ma boîte à outils", "Cartes de compétences"], tKnow: ["Ma boîte à outils", "Mes connaissances"], cardScan: ["Ma boîte à outils", "Validation"], cartesProf: ["Outils pour les élèves", "Cartes de compétences"], pPass: ["Mon entraînement", "Passerelles"], boite: ["Ma boîte à outils", ""],
         projetEl: ["Mon projet de course", course().name], evalgrid: ["Grille d'évaluation", (S.evalPend && S.evalPend.label) || ""], send: ["Envoyer mes saisies", "QR code à scanner par l'enseignant"], receive: ["Scanner la séance", "QR affiché par l'enseignant"] }[ui.view] || ["Demi-fond · CA1", ""];
     { const SK = sectOf(ui.view, ui.sub);
-        if (/^s[1234]$/.test(SK))
-            T[0] = SECT[SK].t; }
+        if (SECT[SK] && (SECT[SK].grp || /^s[1234]$/.test(SK)))
+            T[0] = SECT[SK].t;
+        if (isProf() && (ui.view === "vma" || ui.view === "exos"))
+            T[0] = "J'anime · " + T[0]; }
     $("#tb-main").textContent = T[0];
     $("#tb-sub").textContent = "🏫 " + cls().name + (isEleve() && Array.isArray(S.tabletSel) ? " · 🏃 " + S.tabletSel.length + " coureur(s)" : "") + (T[1] ? " · " + T[1] : "");
     $("#tbNav").innerHTML = !S.role ? ""
         : isEleve() ? (ui.view === "home" ? "" : `<button class="btn small" data-action="go" data-view="home">⌂ Accueil</button>`) + `<button class="btn small prof-btn" data-action="switchRole" title="Mode enseignant (code)">👩‍🏫 Mode enseignant</button>`
             : !ui.unlocked ? ""
-                : ui.view === "home" ? `<button class="btn small" data-action="go" data-view="menu">☰ Menu</button>`
-                    : ui.view === "menu" ? `<button class="btn small" data-action="go" data-view="home">⌂ Accueil</button><button class="btn small" data-action="lockProf" title="Verrouiller l'espace enseignant">🔒</button>`
-                        : `<button class="btn small" data-action="go" data-view="menu">☰ Menu</button>`;
+                : `<button class="btn small" data-action="go" data-view="params" title="Paramètres : affichage, code, sauvegardes, aide" aria-label="Paramètres">⚙</button><button class="btn small" data-action="lockProf" title="Verrouiller l'espace enseignant" aria-label="Verrouiller">🔒</button>`;
+    renderProfNav();
     document.body.classList.toggle("hc", !!S.hc);
     document.body.classList.toggle("easy", !!S.easy);
     if (S.role)
         $("#tbNav").insertAdjacentHTML("afterbegin", `${isEleve() ? `<button class="btn small hc-btn" data-action="easyToggle" aria-pressed="${!!S.easy}" title="Lecture facilitée">Aa</button>` : ""}<button class="btn small hc-btn" data-action="hcToggle" aria-pressed="${!!S.hc}" title="Fort contraste (plein soleil, piscine)">◐</button>`);
 }
+/* 8.1 · Navigation permanente enseignant : 5 accès. Changer d'écran n'arrête jamais le chrono (temps calculé depuis startedAt). */
+function navKey() {
+    const v = ui.view, u = uniOf(v, ui.sub);
+    if (v === "home")
+        return "home";
+    if (v === "course")
+        return "chrono";
+    if (u === "eleves")
+        return "eleves";
+    if (u === "prepare")
+        return "lecons";
+    if (v === "bilans" && ui.sub !== "export")
+        return "bilans";
+    return "";
+}
+function renderProfNav() {
+    const n = $("#profNav");
+    if (!n)
+        return;
+    const on = isProf() && ui.unlocked && !!S.role;
+    n.hidden = !on;
+    if (!on) {
+        n.innerHTML = "";
+        return;
+    }
+    let st = "idle";
+    try { st = race().chrono.status; }
+    catch (e) { }
+    const k = navKey(), B = (key, view, sub, ico, lab, cl, extra) => `<button class="pn ${cl || ""}" data-action="go" data-view="${view}"${sub ? ` data-sub="${sub}"` : ""}${k === key ? ` aria-current="page"` : ""}>${extra || ""}<span class="ico" aria-hidden="true">${ico}</span><span>${lab}</span></button>`;
+    n.innerHTML = B("home", "home", "", "⌂", "Accueil") + B("eleves", "prep", "eleves", "👥", "Élèves") + B("lecons", "prep", "prog", "🗓️", "Leçons")
+        + B("chrono", "course", "", "⏱", "Chrono", "chrono", st === "running" ? `<span class="dot" title="Chrono en cours" aria-label="Chrono en cours"></span>` : "")
+        + B("bilans", "bilans", "synthese", "📊", "Bilans");
+}
 function classPicker() {
     return `<div class="class-chips left">${S.classes.map(k => `<button class="class-chip ${k.id === S.currentClassId ? "on" : ""}" data-action="classOpen" data-id="${k.id}">🏫 ${esc(k.name)}</button>`).join("")}</div>`;
 }
-function backBtn() { return isEleve() ? (ui.view === "outilsEl" ? `<button class="btn small" data-action="go" data-view="${ui.outFrom === "epsAvant" ? "epsAvant" : "boite"}">← ${ui.outFrom === "epsAvant" ? "Avant" : "Ma boîte à outils"}</button>` : `<button class="btn small" data-action="go" data-view="${ui.epsFrom || "eps"}">← ${{ epsAvant: "Avant", epsPendant: "Pendant", epsApres: "Après" }[ui.epsFrom] || "En EPS"}</button>`) : `<button class="btn small" data-action="go" data-view="menu">← Menu enseignant</button>`; }
+function backBtn() { return isEleve() ? (ui.view === "outilsEl" ? `<button class="btn small" data-action="go" data-view="${ui.outFrom === "epsAvant" ? "epsAvant" : "boite"}">← ${ui.outFrom === "epsAvant" ? "Avant" : "Ma boîte à outils"}</button>` : `<button class="btn small" data-action="go" data-view="${ui.epsFrom || "eps"}">← ${{ epsAvant: "Avant", epsPendant: "Pendant", epsApres: "Après" }[ui.epsFrom] || "En EPS"}</button>`) : profBackBtn(); }
+function profBackBtn() {
+    const u = uniOf(ui.view, ui.sub), U = UNI[u];
+    return U ? `<button class="btn small" data-action="go" data-view="uni" data-sub="${u}">← ${U.ico} ${U.t}</button>` : `<button class="btn small" data-action="go" data-view="home">← Ma leçon du jour</button>`;
+}
 function teamChip() {
     if (!isEleve())
         return "";
@@ -15437,7 +15561,7 @@ function sectHeader() {
     if (ui.view === "course")
         return `<div class="card strong compact sect-head inline">
       ${backBtn()}${isEleve() ? teamChip() + evalPendBtn() + pjBtn() : classPicker() + partChip()}${courseBar(false)}</div>${partPanel()}`;
-    const tabs = /^s[1234]$/.test(SK) ? P_.tabs : tabsFor(ui.view);
+    const tabs = (P_.grp || /^s[1234]$/.test(SK)) ? P_.tabs : tabsFor(ui.view);
     return `<div class="btn-row">${backBtn()}</div>
     <div class="card strong compact sect-head"><h2>${P_.ico} ${P_.t}</h2>${isEleve() ? `<div class="class-chips left"><span class="class-chip on">🏫 ${esc(cls().name)}</span>${teamChip()}</div>` : classPicker()}
       ${showCourse ? `<h3>${ui.view === "prep" ? "Courses de la séance" : "Course"}</h3>${courseBar(ui.view === "prep")}` : ""}</div>
@@ -15476,6 +15600,7 @@ function renderHome() {
       </div></div>`;
         return;
     }
+    return renderCockpit();
     $("#main").innerHTML = `<div class="home coach-home">
     <header class="coach-hero"><img class="home-logo" src="${LOGO_SRC}" alt="N'EPS numérique – CA1 Demi-fond"><div><div class="coach-kicker">N'EPS numérique · CA1</div><h2>Demi-fond</h2><p>Espace enseignant · Sport Performance</p></div></header>
     <div class="class-chips">${S.classes.map(x => `<button class="class-chip ${x.id === S.currentClassId ? "on" : ""}" data-action="classOpen" data-id="${x.id}">🏫 ${esc(x.name)}</button>`).join("")}</div>
@@ -15690,7 +15815,7 @@ function render() {
     if (v !== "pRun" && document.body.classList.contains("prun-full"))
         pFull(false);
     document.body.classList.toggle("v-prun", v === "pRun");
-    const dockOn = !!S.role && v !== "home" && !(isEleve() && ["perso", "boite", "pPrep", "pLib", "pSeance", "pEchauf", "pRun", "pRecup", "pCarnet", "pBuilder", "pEx", "pFiche", "pFam", "pFamA", "pSecu", "tCalc", "tTime", "tSw", "tRpe", "tLex", "tBdList", "tBd", "tQuiz", "tQuizList", "tCards", "tKnow", "cardScan", "pPass", "eps", "epsAvant", "epsApres", "epsParcours", "epsCoureur", "epsObs", "epsPendant"].indexOf(v) >= 0);
+    const dockOn = !!S.role && v !== "home" && v !== "uni" && v !== "params" && !(isEleve() && ["perso", "boite", "pPrep", "pLib", "pSeance", "pEchauf", "pRun", "pRecup", "pCarnet", "pBuilder", "pEx", "pFiche", "pFam", "pFamA", "pSecu", "tCalc", "tTime", "tSw", "tRpe", "tLex", "tBdList", "tBd", "tQuiz", "tQuizList", "tCards", "tKnow", "cardScan", "pPass", "eps", "epsAvant", "epsApres", "epsParcours", "epsCoureur", "epsObs", "epsPendant"].indexOf(v) >= 0);
     document.body.classList.toggle("has-dock", dockOn);
     $("#dock").hidden = !dockOn;
     if (isProf() && ui.unlocked)
@@ -15708,6 +15833,10 @@ function render() {
         renderHome();
     else if (v === "menu")
         renderMenu();
+    else if (v === "uni" && isProf())
+        renderUni();
+    else if (v === "params" && isProf())
+        renderParams();
     else if (v === "prep")
         (ui.sub === "eleves" ? renderEleves : ui.sub === "cycle" ? renderCycle : ui.sub === "prog" ? renderProg : renderSeance)();
     else if (v === "piliers")
@@ -18124,7 +18253,7 @@ function renderCarnetCfg() {
     <div class="ck-list">${Object.keys(RESS).map(g => `<label class="ck"><input type="checkbox" data-cnress="${g}" ${o.ress.indexOf(g) >= 0 ? "checked" : ""}> ${RESS[g].t}</label>`).join("")}</div>
     <h3>Réussite d'une série (code couleur)</h3>
     <div class="row"><label class="f">Balise : vert si ⏩+⏪ ≤<input type="number" min="0" data-cncfg-n="bOk" value="${o.bOk}" style="width:80px"></label><label class="f">orange si ≤<input type="number" min="0" data-cncfg-n="bNear" value="${o.bNear}" style="width:80px"></label><label class="f">FCE : orange à ± (points de %)<input type="number" min="0" data-cncfg-n="fTol" value="${o.fTol}" style="width:80px"></label></div>
-    <p class="hint">La FCE visée se règle dans chaque course (Contexte d'enseignement → Courses & séries). Vous pouvez y reporter les repères de votre grille d'évaluation.</p>
+    <p class="hint">La FCE visée se règle dans chaque course (Je prépare → Courses & séries). Vous pouvez y reporter les repères de votre grille d'évaluation.</p>
     <h3>Aide à la formulation</h3>
     <div class="cn-lv"><span>Analyse et justification</span>${lv("aideAna")}</div><div class="cn-lv"><span>Thème aimé ou non</span>${lv("aideAime")}</div><div class="cn-lv"><span>Appris et à améliorer</span>${lv("aideApp")}</div>
     <p class="hint">Aide complète : une trame à compléter. Débuts de phrases : des boutons qui ajoutent une amorce. Sans aide : l'élève écrit seul. Réduisez l'aide au fil du cycle.</p>
@@ -23632,7 +23761,7 @@ function archive() {
             results: list.map(s => { const e = evalCurrent(s); return { sid: s.id, nom: s.nom, prenom: s.prenom, equipe: s.equipe || "", vma: s.vma, counts: isDist() ? [] : countsOf(s.id).slice(), times: isDist() ? e.perP.map(p => p.n) : null, sec: e.sec || null, targets: e.perP.map(p => p.t), meters: e.meters, kmh: e.kmh, pctReal: e.pctReal, ok: e.ok, near: e.near, withT: e.withT, flags: e.perP.map(pp => pp.fl || {}), pen: e.pen, points: e.points }; }) });
     }));
     persist();
-    toast((cs.length > 1 ? cs.length + " courses ajoutées à l'historique." : "Course ajoutée à l'historique.") + (backupDue() ? " Pensez à exporter une sauvegarde (Résultats et bilans)." : ""));
+    toast((cs.length > 1 ? cs.length + " courses ajoutées à l'historique." : "Course ajoutée à l'historique.") + (backupDue() ? " Pensez à exporter une sauvegarde (⚙ Paramètres)." : ""));
     renderTop();
 }
 /* Date de la dernière sauvegarde, en vert si elle a moins de 7 jours */
@@ -23730,21 +23859,9 @@ function renderExport() {
     <div class="btn-row"><button class="btn" data-action="exportCsvCourse">📊 Course : ${esc(course().name)}</button><button class="btn" data-action="exportCsvAll">🏆 Toutes les courses</button></div>
   </section>
   <section class="card">
-    <h2>🔑 Code enseignant & rôle de la tablette</h2>
-    <p class="hint">Le code protège l'espace enseignant (0000 par défaut). Cette tablette est actuellement une <b>tablette enseignant</b>.</p>
-    <div class="row" style="align-items:flex-end"><label class="f" for="newPin">Nouveau code (4 chiffres)<input type="password" inputmode="numeric" maxlength="4" id="newPin" style="max-width:160px" autocomplete="off"></label><button class="btn lane" data-action="setPin">Changer le code</button></div>
-    <div class="btn-row"><button class="btn" data-action="toEleve">🧒 Passer en tablette élève</button><button class="btn" data-action="lockProf">🔒 Verrouiller l'espace enseignant</button></div>
-  </section>
-  <section class="card">
-    <h2>🤝 Partager avec un collègue (co-animation)</h2>
-    <p class="hint">Pour une classe en co-animation ou partagée : chacun envoie sa classe à l'autre, qui fusionne le fichier reçu. Les saisies déjà présentes sont gardées, seules les données manquantes sont ajoutées. Faites l'échange dans les deux sens pour que chacun ait toutes les données.</p>
-    <div class="btn-row"><button class="btn lane" data-action="shareOut">📤 Envoyer « ${esc(cls().name)} » à un collègue</button><label class="btn" for="shareFile">📂 Fusionner le fichier d'un collègue…</label><input type="file" id="shareFile" accept=".json,application/json" hidden></div>
-  </section>
-  <section class="card">
-    <h2>💾 Sauvegarde & restauration</h2>
-    <p class="hint">Une sauvegarde contient toutes les classes, élèves, courses, réglages et l'historique. Elle sert à changer de tablette ou à garder une copie en fin de cycle.</p>
-    <p id="lastBackupInfo">${backupInfo()}</p>
-    <div class="btn-row"><button class="btn lane" data-action="exportJson">💾 Exporter une sauvegarde</button><label class="btn" for="jsonFile">📂 Restaurer une sauvegarde…</label><input type="file" id="jsonFile" accept=".json,application/json" hidden></div>
+    <h2>⚙ Code, sauvegardes, partage avec un collègue</h2>
+    <p class="hint">Ces fonctions techniques sont désormais regroupées dans les Paramètres.</p>
+    <div class="btn-row"><button class="btn" data-action="go" data-view="params">⚙ Ouvrir les Paramètres</button></div>
   </section>
   </div>`;
 }
@@ -23755,7 +23872,7 @@ function renderHistorique() {
     $("#main").innerHTML = sectHeader() + `
   <section class="panel">
     <div class="row between"><h2>🗂 Séances enregistrées</h2>
-      <button class="btn small" data-action="go" data-view="bilans" data-sub="export">💾 Sauvegarde & restauration</button></div>
+      <button class="btn small" data-action="go" data-view="params">💾 Sauvegarde & restauration</button></div>
     ${h.length ? `<div class="tablewrap"><table><thead><tr><th>Date</th><th>Classe</th><th>Course</th><th>Format</th><th class="r">Coureurs</th><th class="r">Distance moy.</th><th class="r">Meilleur</th><th></th></tr></thead><tbody>
       ${h.map(x => {
         const d = x.results.map(r => r.meters);
@@ -23780,6 +23897,152 @@ function renderHistorique() {
         return `<tr><td>${esc(s.prenom)} ${esc(s.nom)}</td>${vals.map(v => `<td class="r">${v ? fmt(v.kmh) + `<br><span class="hint">${v.pctReal != null ? Math.round(v.pctReal) + " %" : ""}</span>` : "<span class='hint'>abs.</span>"}</td>`).join("")}<td class="r">${d == null ? "–" : `<span class="chip ${d > 0.05 ? "good" : d < -0.05 ? "bad" : ""}">${d > 0 ? "+" : ""}${fmt(d)} km/h</span>`}</td></tr>`;
     }).join("")}
     </tbody></table></div></section>` : ""}`;
+}
+
+/* ===================== 8.1 · Cockpit « Ma leçon du jour » ===================== */
+/* Tous les indicateurs sont calculés à partir des données réelles de la tablette ; rien n'est simulé. */
+function sameDay(ts) { const d = new Date(ts), t = new Date(); return d.getFullYear() === t.getFullYear() && d.getMonth() === t.getMonth() && d.getDate() === t.getDate(); }
+function ckData() {
+    const k = cls(), c = course(), all = k.students, pres = all.filter(s => s.runs !== false);
+    const r = race(), part = Array.isArray(r.part) ? pres.filter(s => r.part.includes(s.id)) : pres;
+    const noVma = pres.filter(s => !(s.vma > 0));
+    const plan = todayPlan(), cy = CY() || {};
+    const pilNames = plan && plan.pil ? plan.pil.map(id => (cy.piliers || []).find(q => q.id === id)).filter(Boolean).map(q => q.name || q.t || "") : [];
+    const cs = S.settings.courses, done = cs.filter(x => hasData(k, x.id));
+    let withC = 0;
+    if (!imposed())
+        part.forEach(s => { const t = (r.targets || {})[s.id], pt = (r.plotTargets || {})[s.id], tt = (r.timeTargets || {})[s.id];
+            if ((t && Object.keys(t).length) || (pt && Object.keys(pt).length) || (tt && Object.keys(tt).length)) withC++; });
+    const archived = S.history.some(h => h.classId === k.id && sameDay(h.date));
+    let pilToday = false;
+    try { const pd = pilData(k)[todayKey()]; pilToday = !!pd && Object.values(pd).some(o => Object.keys(o || {}).length); }
+    catch (e) { }
+    const idx = cs.findIndex(x => x.id === c.id), next = idx >= 0 && idx < cs.length - 1 ? cs[idx + 1] : null;
+    return { k, c, all, pres, part, noVma, plan, cy, pilNames, cs, done, withC, archived, pilToday, next, chrono: r.chrono };
+}
+function ckRow(st, title, hint, btn) {
+    const ic = { ok: "✓", todo: "!", info: "i" }[st];
+    return `<li class="ck-row"><span class="st ${st}" aria-hidden="true">${ic}</span><div class="tx"><b>${title}</b>${hint ? `<p class="ck-sub">${hint}</p>` : ""}</div>${btn || ""}</li>`;
+}
+function ckBtn(view, sub, label, cl) { return `<button class="btn small ${cl || ""}" data-action="go" data-view="${view}"${sub ? ` data-sub="${sub}"` : ""}>${label}</button>`; }
+function renderCockpit() {
+    const D = ckData(), tab = ["avant", "pendant", "apres"].includes(ui.ckTab) ? ui.ckTab : (D.chrono.status === "running" || D.chrono.status === "paused" ? "pendant" : "avant");
+    const seqName = (D.cy && D.cy.name) || "Séquence sans nom";
+    const lesson = D.plan ? esc(D.plan.title || "Séance du jour") : "Aucune séance programmée aujourd'hui";
+    const obj = D.plan ? [D.pilNames.length ? "Piliers : " + D.pilNames.map(esc).join(", ") : "", D.plan.note ? esc(D.plan.note) : ""].filter(Boolean).join(" · ") : "";
+    const ctx = `<div class="ck-ctx">
+      <div class="it"><div class="l">Classe</div><div class="v">🏫 ${esc(D.k.name)}</div></div>
+      <div class="it"><div class="l">Séquence</div><div class="v">${esc(seqName)}</div></div>
+      <div class="it"><div class="l">Leçon</div><div class="v">${lesson}</div></div>
+      <div class="it"><div class="l">Course active</div><div class="v">${esc(D.c.name)}</div></div>
+      <div class="it"><div class="l">Effectif · présents</div><div class="v">${D.all.length} · ${D.pres.length}</div></div>
+      <div class="it"><div class="l">Partants (course active)</div><div class="v">${D.part.length}</div></div>
+      <div class="it wide"><div class="l">Objectif de la leçon</div><div class="v" style="font-size:15px">${obj || `<span class="hint">Non renseigné dans la séquence</span>`}</div></div>
+    </div>`;
+    let body = "";
+    if (tab === "avant") {
+        const rows = [];
+        rows.push(ckRow(D.pres.length ? "ok" : "todo", `${D.pres.length} présent(s) sur ${D.all.length}`, "Présences de la classe (élèves qui courent)", ckBtn("prep", "eleves", "👥 Élèves")));
+        rows.push(ckRow(D.noVma.length ? "todo" : "ok", D.noVma.length ? `${D.noVma.length} VMA manquante(s)` : "Toutes les VMA sont renseignées", D.noVma.length ? D.noVma.slice(0, 6).map(s => esc(s.prenom)).join(", ") + (D.noVma.length > 6 ? "…" : "") : "", ckBtn("prep", "eleves", "Compléter")));
+        rows.push(ckRow(D.plan ? "ok" : "info", D.plan ? `Séance prévue : ${esc(D.plan.title || "")}` : "Pas de séance datée d'aujourd'hui dans la séquence", D.plan && D.plan.items && D.plan.items.length ? D.plan.items.length + " élément(s) programmé(s)" : "", ckBtn("prep", "prog", "🗓️ Séquence")));
+        rows.push(ckRow("ok", `${D.cs.length} course(s) programmée(s)`, D.cs.map(x => esc(x.name) + " · " + esc(courseSummary(x))).join(" — "), ckBtn("prep", "courses", "⏱ Courses")));
+        rows.push(ckRow("info", `Piste ${S.settings.trackLen} m · plots tous les ${S.settings.plotDist} m`, "Configuration matérielle", ckBtn("prep", "piste", "🏟 Piste")));
+        rows.push(imposed() ? ckRow("info", "Contrats imposés par l'enseignant", "Chaque élève court au % de VMA de la série", ckBtn("projet", "contrats", "🎯 Contrats"))
+            : ckRow(D.withC < D.part.length ? "todo" : "ok", `${D.withC} contrat(s) renseigné(s) sur ${D.part.length} partant(s) · ${esc(D.c.name)}`, D.withC < D.part.length ? `${D.part.length - D.withC} élève(s) sans contrat : la valeur de la série s'applique` : "", ckBtn("projet", "contrats", "🎯 Contrats")));
+        rows.push(ckRow("info", "QR de la séance pour les tablettes élèves", "À générer après la préparation", ckBtn("echange", "qr", "📲 QR de séance", "orange")));
+        body = `<ul class="ck-list">${rows.join("")}</ul>`;
+    }
+    else if (tab === "pendant") {
+        const st = D.chrono.status, lab = { idle: "prêt à démarrer", running: "en cours", paused: "en pause", done: "terminée" }[st] || st;
+        body = `<div class="ck-big"><button class="btn primary huge" data-action="go" data-view="course">⏱ Ouvrir le chrono · ${esc(D.c.name)}</button><span class="chip ${st === "running" ? "ok" : ""}">Course ${lab}</span></div>
+        <ul class="ck-list" style="margin-top:10px">
+        ${ckRow("info", `${D.part.length} partant(s) sur ${esc(D.c.name)}`, esc(courseSummary(D.c)), ckBtn("course", "", "👥 Partants"))}
+        ${ckRow(imposed() ? "info" : (D.withC < D.part.length ? "todo" : "ok"), imposed() ? "Contrats imposés" : `${D.withC}/${D.part.length} contrat(s) renseigné(s)`, "", ckBtn("projet", "contrats", "🎯 Contrats"))}
+        ${D.cs.map(x => ckRow(hasData(D.k, x.id) ? "ok" : "info", esc(x.name) + (x.id === D.c.id ? " · course active" : ""), hasData(D.k, x.id) ? "Saisies présentes" : "Pas encore de saisie", x.id === D.c.id ? "" : `<button class="btn small" data-action="selCourse" data-id="${x.id}" ${D.chrono.status === "running" ? "disabled" : ""}>Sélectionner</button>`)).join("")}
+        ${D.next ? ckRow("info", `Course suivante : ${esc(D.next.name)}`, esc(courseSummary(D.next)), `<button class="btn small" data-action="selCourse" data-id="${D.next.id}" ${D.chrono.status === "running" ? "disabled" : ""}>Passer à cette course</button>`) : ""}
+        </ul>`;
+    }
+    else {
+        const rows = [];
+        rows.push(ckRow(D.done.length ? "ok" : "todo", `${D.done.length}/${D.cs.length} course(s) avec des résultats`, D.done.map(x => esc(x.name)).join(", "), ckBtn("bilans", "seance", "🏆 Toutes les courses")));
+        rows.push(ckRow("info", "Saisies des tablettes élèves", "Récupérez les QR des tablettes avant de faire les bilans", ckBtn("echange", "recup", "📥 Récupérer", "orange")));
+        rows.push(ckRow(D.done.length ? "info" : "info", "Synthèse et contrats de la course active", "Contrats atteints selon la règle actuelle (ok / proche / loin)", ckBtn("bilans", "synthese", "📊 Synthèse")));
+        rows.push(ckRow(D.pilToday ? "ok" : "todo", D.pilToday ? "Piliers positionnés aujourd'hui" : "Piliers pas encore positionnés aujourd'hui", "", ckBtn("piliers", "position", "🧭 Positionner")));
+        rows.push(ckRow(D.archived ? "ok" : (D.done.length ? "todo" : "info"), D.archived ? "Séance enregistrée dans l'historique aujourd'hui" : "Séance pas encore enregistrée dans l'historique", "L'enregistrement se fait depuis la Synthèse", ckBtn("bilans", "synthese", "🗂 Enregistrer")));
+        rows.push(ckRow("info", "Préparer la prochaine leçon", "Séquence, courses et contrats", ckBtn("prep", "prog", "🗓️ Séquence")));
+        body = `<ul class="ck-list">${rows.join("")}</ul>`;
+    }
+    const T = [["avant", "Avant"], ["pendant", "Pendant"], ["apres", "Après"]];
+    $("#main").innerHTML = `<div class="cockpit">
+    <section class="card strong compact"><div class="row between"><h2 style="margin:0">⌂ Ma leçon du jour</h2>${classPicker()}</div>${ctx}</section>
+    <div class="tabs" role="tablist">${T.map(([k2, l]) => `<button class="tab ${tab === k2 ? "on" : ""}" role="tab" aria-selected="${tab === k2}" data-action="ckTab" data-t="${k2}">${l}</button>`).join("")}</div>
+    <section class="card">${body}</section>
+    <h3>Univers pédagogiques</h3>
+    <div class="uni-grid">${uniCards()}</div>
+    ${appQRCard()}
+    <div class="btn-row" style="justify-content:center"><button class="btn small" data-action="classNew">＋ Nouvelle classe</button><button class="btn small" data-action="go" data-view="params">⚙ Paramètres</button></div>
+  </div>`;
+}
+/* Écrans de référence de chaque univers : [vue, onglet, libellé, description] */
+const UNI_REF = {
+    eleves: [["prep", "eleves", "👥 Classes & élèves", "Créer, importer, présences, VMA, équipes et groupes"], ["carnetcfg", "carnet", "📓 Carnet de l'élève", "Questions du carnet de séance des tablettes élèves"]],
+    prepare: [["prep", "prog", "🗓️ Séquence", "Séances du cycle, piliers et jeux programmés"], ["prep", "courses", "⏱ Courses & séries", "Durées, distances, séries, récupérations, départs, modèles"], ["prep", "piste", "🏟 Piste & plots", "Longueur de piste, espacement des plots, matériel"], ["prep", "sons", "🔔 Signaux sonores", "Bips, voix et signaux de course"]],
+    contrats: [["projet", "contrats", "🎯 Contrats des élèves", "Contrats par élève et forme du jour"], ["projet", "eleve", "🧒 Projet de l'élève", "Projet, estimation et stratégie"]],
+    anime: [["course", "", "⏱ Leçon du jour", "Chrono, plots, tours, départs, mode Animer"], ["vma", "cooper", "⚡ Tests VMA", "Demi-Cooper, VAMEVAL, Luc Léger, Gacon 45/15"], ["exos", "frac", "🧟 Zombie Frac'", "Jeu d'endurance"], ["exos", "loups", "🐺 Gare aux loups", "Jeu d'endurance"], ["exos", "aventuriers", "🚂 Run Express", "Jeu d'endurance"], ["exos", "kart", "🏎️ Kart'Endurance", "Jeu d'endurance"], ["piliers", "auto", "👀 Observation & co-évaluation", "Qui observe qui, auto-évaluation"]],
+    evalue: [["bilans", "synthese", "📊 Synthèse de la course", "Résultats, contrats, enregistrement"], ["bilans", "seance", "🏆 Toutes les courses", "Bilan multi-courses de la séance"], ["bilans", "historique", "🗂 Historique", "Séances enregistrées et progression"], ["piliers", "position", "🧭 Piliers & maîtrise", "Positionner, comparer, suivre le cycle"], ["piliers", "saisie", "🏅 Évaluation de fin de cycle", "Saisie, grille, fiches"], ["prep", "cycle", "⚙️ Paramétrage du cycle", "Piliers, niveaux, moments d'évaluation"], ["prep", "points", "🏅 Barème & pénalités", "Points, contrats, pénalités"]],
+    partage: [["echange", "qr", "📲 QR de la séance", "Classe ou équipe, vers les tablettes élèves"], ["echange", "recup", "📥 Récupérer les saisies", "Scanner les QR des tablettes élèves"], ["bilans", "export", "📄 Fiches PDF & tableaux", "Fiches A4, CSV pour Pronote ou tableur"], ["cartesProf", "cartes", "🃏 Cartes de compétences", "Valider les cartes par QR"]],
+    ressources: [["projet", "calcul", "🧮 Calculateur d'allure", "Allure, vitesse, temps et distance"], ["projet", "table", "📈 Table % VMA", "Repères par VMA et pourcentage"]]
+};
+function uniCards() {
+    return Object.keys(UNI_REF).map(u => { const U = UNI[u];
+        return `<div class="uni-card"><h3><button class="btn small ghost" data-action="go" data-view="uni" data-sub="${u}" style="font-size:17px;font-weight:900">${U.ico} ${U.t} ›</button></h3>
+        <div class="links">${UNI_REF[u].map(([v, sb, l]) => ckBtn(v, sb, l)).join("")}</div></div>`; }).join("");
+}
+function renderUni() {
+    const u = UNI[ui.sub] ? ui.sub : "eleves", U = UNI[u];
+    const EXTRA = { contrats: `<p class="hint">Le tableau de pilotage Attendu · Projet · Contrat validé · Réalisé et les attendus individualisés arriveront avec le chantier PED-01 (sous réserve de votre accord). Aujourd'hui, le contrat est soit imposé par l'enseignant, soit choisi par l'élève.</p>`,
+        eleves: `<p class="hint">La fiche individuelle transversale (profil, contrats, courses, régularité, ressentis, progression, compétences, évaluation) est prévue au chantier PED-05.</p>`,
+        ressources: `<p class="hint">Ces outils sont aussi visibles sur les tablettes élèves (Boîte à outils).</p>` };
+    $("#main").innerHTML = `<div class="btn-row"><button class="btn small" data-action="go" data-view="home">← Ma leçon du jour</button></div>
+    <section class="card strong compact"><h2>${U.ico} ${U.t}</h2>${classPicker()}${EXTRA[u] || ""}</section>
+    <div class="uni-ref">${UNI_REF[u].map(([v, sb, l, d]) => `<button class="pm-btn" data-action="go" data-view="${v}"${sb ? ` data-sub="${sb}"` : ""}>${l}<small>${d}</small></button>`).join("")}</div>`;
+}
+/* ===================== 8.1 · Paramètres (menu secondaire) ===================== */
+function renderParams() {
+    $("#main").innerHTML = `<div class="btn-row"><button class="btn small" data-action="go" data-view="home">← Ma leçon du jour</button></div>
+  <div class="cols">
+  <section class="card strong par-sec">
+    <h2>🖥 Affichage et accessibilité</h2>
+    <div class="btn-row"><button class="btn" data-action="hcToggle" aria-pressed="${!!S.hc}">Contraste élevé : ${S.hc ? "activé" : "désactivé"}</button><button class="btn" data-action="layOpen">🧩 Mise en page des réglages</button></div>
+    <p class="hint">Le mode Terrain correspond au mode « Animer » de la Leçon du jour (plein écran, gros boutons).</p>
+  </section>
+  <section class="card par-sec">
+    <h2>🔑 Sécurité</h2>
+    <p class="hint">Le code protège l'espace enseignant (0000 par défaut). Cette tablette est actuellement une <b>tablette enseignant</b>.</p>
+    <div class="row" style="align-items:flex-end"><label class="f" for="newPin">Nouveau code (4 chiffres)<input type="password" inputmode="numeric" maxlength="4" id="newPin" style="max-width:160px" autocomplete="off"></label><button class="btn lane" data-action="setPin">Changer le code</button></div>
+    <div class="btn-row"><button class="btn" data-action="toEleve">🧒 Passer en tablette élève</button><button class="btn" data-action="lockProf">🔒 Verrouiller l'espace enseignant</button></div>
+  </section>
+  <section class="card par-sec">
+    <h2>💾 Données et sauvegardes</h2>
+    <p class="hint">Une sauvegarde contient toutes les classes, élèves, courses, réglages et l'historique. Elle sert à changer de tablette ou à garder une copie en fin de cycle. Les fiches PDF et tableaux pédagogiques sont dans « Je partage ».</p>
+    <p id="lastBackupInfo">${backupInfo()}</p>
+    <div class="btn-row"><button class="btn lane" data-action="exportJson">💾 Exporter une sauvegarde</button><label class="btn" for="jsonFile">📂 Restaurer une sauvegarde…</label><input type="file" id="jsonFile" accept=".json,application/json" hidden></div>
+    <h3>🤝 Partager avec un collègue (co-animation)</h3>
+    <p class="hint">Chacun envoie sa classe à l'autre, qui fusionne le fichier reçu. Les saisies déjà présentes sont gardées, seules les données manquantes sont ajoutées. Faites l'échange dans les deux sens.</p>
+    <div class="btn-row"><button class="btn lane" data-action="shareOut">📤 Envoyer « ${esc(cls().name)} » à un collègue</button><label class="btn" for="shareFile">📂 Fusionner le fichier d'un collègue…</label><input type="file" id="shareFile" accept=".json,application/json" hidden></div>
+  </section>
+  <section class="card par-sec">
+    <h2>📲 Application</h2>
+    <p>${esc((($("#app-version") || {}).textContent || "").replace(" · ⓘ", ""))} · fonctionne hors connexion une fois installée.</p>
+    <div class="btn-row"><button class="btn" data-action="updCheck">🔄 Rechercher une mise à jour</button><button class="btn" data-action="instOpen">📲 Installer l'application</button></div>
+    ${appQRCard()}
+  </section>
+  <section class="card par-sec">
+    <h2>ⓘ Aide, À propos et crédits</h2>
+    <p class="hint">Auteurs : Emilie BIDAULT et Quentin DELISLE · Demi-fond : Romain CHAUVIRE. Guides, installation, historique des versions.</p>
+    <div class="btn-row"><button class="btn" data-action="about">ⓘ Aide et À propos</button><button class="btn" data-action="go" data-view="menu">🗺 Plan complet (ancien menu)</button></div>
+  </section>
+  </div>`;
 }
 /* ---------- PDF : générateur intégré (Helvetica, A4), sans bibliothèque externe ---------- */
 const HELV_W = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584];
@@ -26257,7 +26520,7 @@ function pinPad(onOk, title) {
     root._pinPress = press;
 }
 function openProf() { if (ui.unlocked)
-    return go("menu"); pinPad(() => { ui.unlocked = true; afterUnlock(() => go("menu")); }); }
+    return go("home"); pinPad(() => { ui.unlocked = true; afterUnlock(() => go("home")); }); }
 function afterUnlock(next) { if (String(S.pin || "0000") === "0000")
     askNewPin(next);
 else
@@ -26265,7 +26528,7 @@ else
 /* Premier accès : le code 0000 doit être remplacé par un code personnel */
 function askNewPin(next) {
     let first = "", code = "";
-    const later = () => { closeModal(); toast("Pensez à changer le code dans Résultats et bilans → Fiches PDF, export & code."); next(); };
+    const later = () => { closeModal(); toast("Pensez à changer le code dans ⚙ Paramètres → Sécurité."); next(); };
     const draw = () => {
         modal(`<h2 class="center">🔑 ${first ? "Confirmez votre code" : "Choisissez votre code"}</h2>
         <p class="center hint" style="margin:0 auto">${first ? "Tapez le même code une deuxième fois." : "Le code 0000 est le même partout : choisissez 4 chiffres personnels."}</p>
@@ -26309,7 +26572,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.0.2", date: "8 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.1.0-alpha", date: "9 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
@@ -26398,7 +26661,7 @@ document.addEventListener("click", e => {
             break;
         case "setRole": {
             if (el.dataset.r === "prof") {
-                pinPad(() => { S.role = "prof"; ui.unlocked = true; persist(); afterUnlock(() => go("menu")); });
+                pinPad(() => { S.role = "prof"; ui.unlocked = true; persist(); afterUnlock(() => go("home")); });
                 break;
             }
             S.role = "eleve";
@@ -26412,7 +26675,7 @@ document.addEventListener("click", e => {
             openProf();
             break;
         case "switchRole":
-            pinPad(() => { S.role = "prof"; ui.unlocked = true; persist(); afterUnlock(() => go("menu")); }, "🔒 Code enseignant · mode enseignant");
+            pinPad(() => { S.role = "prof"; ui.unlocked = true; persist(); afterUnlock(() => go("home")); }, "🔒 Code enseignant · mode enseignant");
             break;
         case "lockProf":
             ui.unlocked = false;
@@ -28773,6 +29036,11 @@ document.addEventListener("click", e => {
         case "layOpen":
             layModal();
             break;
+        case "ckTab":
+            ui.ckTab = el.dataset.t;
+            render();
+            break;
+
         case "laySet":
             S.settings.lay = el.dataset.v;
             persist();
@@ -31655,7 +31923,7 @@ function checkUpdate(manual) {
     }).catch(() => { if (manual)
         toast("Impossible de joindre le site de l'application. Réessayez avec une connexion."); });
 }
-function verNum(v) { return String(v).split(".").map(Number).reduce((a, n, i) => a + (n || 0) * Math.pow(1000, 3 - i), 0); }
+function verNum(v) { const pr = String(v).split("-"); /* 8.1 : « 8.1.0-alpha » < « 8.1.0 » */ return pr[0].split(".").map(Number).reduce((a, n, i) => a + (n || 0) * Math.pow(1000, 3 - i), 0) - (pr.length > 1 ? 0.5 : 0); }
 function showUpdBar(o) {
     let b = $("#updBar");
     if (!b) {

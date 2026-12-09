@@ -1,0 +1,74 @@
+﻿type;nom_actuel;code_vue;actions_visibles;boutons_visibles;champs;listes;nouvel_univers;ecran_de_reference;risque;statut
+écran;Menu enseignant (cartes);Accueil enseignant;9;23;0;0;Navigation;Remplacé par le cockpit « Ma leçon du jour » + 6 univers;Moyen;remplacé (navigation)
+écran;Élèves et projets › Classes & élèves;prep / eleves;20;82;144;21;Mes élèves;Classes et élèves;Faible;conservé (déplacé)
+écran;Contexte d'enseignement › Piste & plots;prep / piste;14;34;5;0;Je prépare;Configuration matérielle;Moyen;conservé (déplacé)
+écran;Contexte d'enseignement › Courses & séries;prep / courses;22;49;22;0;Je prépare;Paramétrage des courses (+ modèles de jeux → Bibliothèque);Élevé;conservé (déplacé)
+écran;Contexte d'enseignement › Barème & pénalités;prep / points;13;40;22;0;J'évalue;Barèmes et pénalités (raccourci depuis Je prépare);Moyen;conservé (déplacé)
+écran;Contexte d'enseignement › Signaux sonores;prep / sons;10;30;19;9;Je prépare;Paramétrage des courses › Signaux sonores;Faible;conservé (déplacé)
+écran;Piliers & maîtrise › Paramétrage du cycle;prep / cycle;14;64;96;0;J'évalue;Compétences › Paramétrage du cycle (raccourci Je prépare › Séquences);Moyen;conservé (déplacé)
+écran;Contexte d'enseignement › Séquence;prep / prog;18;360;91;0;Je prépare;Séquences et cycles;Moyen;conservé (déplacé)
+écran;Piliers & maîtrise › Positionner;piliers / position;12;109;1;0;J'évalue;Compétences › Positionnement;Moyen;conservé (déplacé)
+écran;Piliers & maîtrise › Auto & co-évaluation;piliers / auto;12;33;0;0;J'évalue;Compétences › Auto et co-évaluation (plan d'observation → J'anime);Moyen;conservé (déplacé)
+écran;Piliers & maîtrise › Élèves / enseignant;piliers / compare;8;18;0;0;J'évalue;Compétences › Comparaison élève-enseignant;Faible;conservé (déplacé)
+écran;Piliers & maîtrise › Suivi du cycle;piliers / suivi;9;22;0;0;J'évalue;Compétences › Suivi du cycle;Faible;conservé (déplacé)
+écran;Piliers & maîtrise › Évaluation de fin de cycle;piliers / saisie;13;64;1;0;J'évalue;Évaluation finale;Moyen;conservé (déplacé)
+écran;(vue « evaluation » redirigée) Grille d'évaluation;piliers / grille;12;38;30;4;J'évalue;Évaluation finale › Grille;Faible : doublon d'accès à supprimer, écran conservé;conservé (déplacé)
+écran;(vue « evaluation » redirigée) Fiches de fin de cycle;piliers / fiches;11;26;1;0;Je partage;Fiches PDF (raccourci J'évalue);Faible : doublon d'accès;conservé (déplacé)
+écran;Tests VMA › Demi-Cooper;vma / cooper;16;127;0;0;J'anime;Tests VMA (résultats → Mes élèves › Profil);Moyen;conservé (déplacé)
+écran;Tests VMA › VAMEVAL;vma / vameval;19;82;0;0;J'anime;Tests VMA;Moyen;conservé (déplacé)
+écran;Tests VMA › Luc Léger;vma / leger;21;73;0;0;J'anime;Tests VMA;Moyen;conservé (déplacé)
+écran;Tests VMA › Gacon 45/15;vma / gacon;19;76;0;0;J'anime;Tests VMA;Moyen;conservé (déplacé)
+écran;Élèves et projets › Contrats des élèves;projet / contrats;15;65;41;0;Les contrats;Attendus et projets (tableau de pilotage, PED-01);Élevé;conservé (déplacé)
+écran;Élèves et projets › Projet de l'élève;projet / eleve;9;20;2;0;Les contrats;Projets élèves;Élevé;conservé (déplacé)
+écran;Outils pour les élèves › Calculateur d'allure;projet / calcul;10;20;2;0;Ressources transversales;Calculateur d'allure (un seul écran, raccourcis Contrats, Courses, Fiche);Faible;conservé (déplacé)
+écran;Outils pour les élèves › Table % VMA;projet / table;12;32;22;0;Ressources transversales;Table % VMA;Faible;conservé (déplacé)
+écran;Jeux › Zombie Frac';exos / frac;20;335;9;3;J'anime;Jeux sportifs (modèles → Je prépare › Bibliothèque);Faible;conservé (déplacé)
+écran;Jeux › Gare aux loups;exos / loups;26;89;1;2;J'anime;Jeux sportifs;Faible;conservé (déplacé)
+écran;Jeux › Run Express;exos / aventuriers;14;33;5;3;J'anime;Jeux sportifs;Faible;conservé (déplacé)
+écran;Jeux › Kart'Endurance;exos / kart;19;95;3;2;J'anime;Jeux sportifs;Faible;conservé (déplacé)
+écran;Leçon du jour (chrono, plots, tours);course;22;188;0;2;J'anime;Leçon du jour = cible du bouton permanent « Chrono » et de l'onglet Pendant;Très élevé;conservé (déplacé)
+écran;Tablettes élèves › QR de la séance;echange / qr;8;30;19;0;Je partage;QR de séance;Élevé;conservé (déplacé)
+écran;Tablettes élèves › Récupérer les saisies;echange / recup;5;10;0;0;Je partage;Récupération des saisies (raccourci Cockpit Après);Élevé;conservé (déplacé)
+écran;Résultats et bilans › Synthèse de la course;bilans / synthese;14;29;20;0;J'évalue;Résultats › Dernière course;Élevé;conservé (déplacé)
+écran;Résultats et bilans › Toutes les courses;bilans / seance;14;26;0;0;J'évalue;Résultats › Bilans multi-courses;Élevé;conservé (déplacé)
+écran;Résultats et bilans › Historique;bilans / historique;8;17;0;0;J'évalue;Résultats › Historique;Moyen;conservé (déplacé)
+écran;Résultats et bilans › Fiches PDF, export & code;bilans / export;16;28;1;0;Je partage;Fiches PDF et exports (sauvegarde, code, partage collègue → Paramètres);Moyen : écran à scinder;conservé (déplacé)
+écran;Élèves et projets › Carnet de l'élève;carnetcfg;9;32;14;0;Mes élèves;Profil sportif › Carnet de l'élève (réglages);Moyen;conservé (déplacé)
+écran;Outils pour les élèves › Cartes de compétences;cartesProf;10;37;10;0;Je partage;Outils élèves › Cartes (raccourci J'évalue);Faible;conservé (déplacé)
+modale;👁 Compteurs affichés;cntModal;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;🖼 Mise en page des réglages;layModal;;;;;Paramètres;inchangée (suit son écran parent);Faible;conservée
+modale;ⓘ Légende;showLegend;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;🎯 Prêt pour la leçon ?;animerCheck;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;🎵 Bande son du test Luc Léger;legSndModal;;;;;Je prépare;inchangée (suit son écran parent);Faible;conservée
+modale;📍 Plots du test Gacon 45/15;testGuide;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;📍 Plots du VAMEVAL;testGuide;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;📍 Plots du demi-Cooper · personnaliser;testGuide;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;📋 Test navette Luc Léger;legerConsignes;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;📋 Texte pour le cahier de texte · Séance …;showCahier;;;;;Je prépare;inchangée (suit son écran parent);Faible;conservée
+modale;🔁 Ajuste ta stratégie;pjAfter;;;;;Espace élève;inchangée (suit son écran parent);Faible;conservée
+modale;📝 Avant la course;pjAsk;;;;;Espace élève;inchangée (suit son écran parent);Faible;conservée
+modale;📝 C'est le moment de t'évaluer !;evalTrigger;;;;;Espace élève;inchangée (suit son écran parent);Faible;conservée
+modale;🎁 Boîte à objets;kDrawModal;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;📄 Nouvelle classe à partir d'un CSV;csvModal;;;;;Mes élèves;inchangée (suit son écran parent);Faible;conservée
+modale;…;pinPad;;;;;Commun;inchangée (suit son écran parent);Faible;conservée
+modale;🔑 …;askNewPin;;;;;Paramètres;inchangée (suit son écran parent);Faible;conservée
+modale;📲 Installer l'application;showInstall;;;;;Paramètres;inchangée (suit son écran parent);Faible;conservée
+modale;ⓘ À propos;showAbout;;;;;Paramètres;inchangée (suit son écran parent);Faible;conservée
+modale;…;confirmBox;;;;;Commun;inchangée (suit son écran parent);Faible;conservée
+modale;…;promptBox;;;;;Commun;inchangée (suit son écran parent);Faible;conservée
+modale;…;showTextModal;;;;;Commun;inchangée (suit son écran parent);Faible;conservée
+modale;📱 Passe la tablette;setPeriods;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;🤫 Mission secrète;setPeriods;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;🤫 … vote;setPeriods;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;🔥 … révèle sa carte;setPeriods;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;⚖️ Égalité;setPeriods;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;… … · cible ?;setPeriods;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;(contenu généré : formePanel);setPeriods;;;;;Les contrats;inchangée (suit son écran parent);Faible;conservée
+modale;(contenu généré : formePanel);setPeriods;;;;;Les contrats;inchangée (suit son écran parent);Faible;conservée
+modale;(contenu généré : legerEqHtml);setPeriods;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;📍 Plot d'arrêt · … …;setPeriods;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;🃏 Joker de … · course …;setPeriods;;;;;J'anime;inchangée (suit son écran parent);Faible;conservée
+modale;🎨 Icône de « … »;setPeriods;;;;;J'évalue;inchangée (suit son écran parent);Faible;conservée
+modale;(contenu généré : bacGridHtml);setPeriods;;;;;J'évalue;inchangée (suit son écran parent);Faible;conservée
+modale;(contenu généré : cnViewHtml);setPeriods;;;;;Mes élèves;inchangée (suit son écran parent);Faible;conservée
+modale;🔄 Mise à jour disponible;showUpdate;;;;;Paramètres;inchangée (suit son écran parent);Faible;conservée

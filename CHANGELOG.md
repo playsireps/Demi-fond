@@ -2,6 +2,15 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.1.0-alpha (9 décembre 2026) : expérimentale · incrément A de la refonte de l'espace enseignant (UX-02, UX-03, PED-04 en lecture seule)
+- Navigation permanente enseignant en 5 accès : Accueil, Élèves, Leçons, Chrono (mis en avant, point vert quand une course tourne), Bilans. Changer d'écran n'arrête jamais le chrono (testé).
+- Nouvel accueil enseignant « Ma leçon du jour » : classe, séquence, leçon, course active, effectif, présents, partants, objectif ; onglets Avant, Pendant, Après ; liste de préparation avec accès direct aux écrans à compléter. Indicateurs calculés uniquement à partir des données réelles.
+- Six univers pédagogiques (Mes élèves, Je prépare, Les contrats, J'anime, J'évalue, Je partage) et Ressources ; les onglets des écrans suivent désormais ces univers. Chaque fonction garde son écran unique.
+- Menu ⚙ Paramètres : affichage, code et verrouillage, sauvegarde et restauration, partage avec un collègue, mise à jour, installation, aide et crédits. Ces fonctions quittent l'écran « Fiches PDF », qui ne garde que les exports pédagogiques.
+- Après déverrouillage, l'application ouvre « Ma leçon du jour ». L'ancien menu reste accessible : ⚙ Paramètres › Plan complet.
+- Comparaison des versions : une version « -alpha » est antérieure à la version finale du même numéro.
+- Aucune donnée modifiée, aucune fonction supprimée (491 actions d'origine toujours présentes).
+
 Version 8.0.2 (8 décembre 2026) : illustrations Gaming Performance
 - 19 illustrations remplacées (38 fichiers WebP et JPEG, mêmes noms et dimensions) : accueil, piste, chapitres Avant / Pendant / Après / Mon parcours, rubriques de Mon entraînement (préparer, s'échauffer, courir, carnet), récupération (hydratation, repos), mode famille (conversation, relais), séances (allures, coach, conversation, ensemble, pause).
 - Série v2 (cadrages refaits, élève en fauteuil sur Mon parcours). Petits logos évoquant une marque de sport effacés par retouche locale sur 11 images (maillots et débardeurs), conformément à la charte : aucune marque identifiable.

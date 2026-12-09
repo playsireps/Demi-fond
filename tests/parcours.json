@@ -1,0 +1,116 @@
+{
+ "8.0.2": {
+  "Créer une classe": {
+   "clics": 1,
+   "changements_ecran": 0,
+   "atteint": true
+  },
+  "Préparer une séquence": {
+   "clics": 2,
+   "changements_ecran": 2,
+   "atteint": true
+  },
+  "Construire une leçon (séquence + courses)": {
+   "clics": 3,
+   "changements_ecran": 3,
+   "atteint": true
+  },
+  "Individualiser les attendus (écran Contrats)": {
+   "clics": 2,
+   "changements_ecran": 2,
+   "atteint": true
+  },
+  "Consulter les projets élèves": {
+   "clics": 2,
+   "changements_ecran": 2,
+   "atteint": true
+  },
+  "Lancer une course (ouvrir le chrono)": {
+   "clics": 1,
+   "changements_ecran": 1,
+   "atteint": true
+  },
+  "Évaluer (fin de cycle)": {
+   "clics": 2,
+   "changements_ecran": 2,
+   "atteint": true
+  },
+  "Produire un bilan PDF (ouvrir l'écran)": {
+   "clics": 2,
+   "changements_ecran": 2,
+   "atteint": true
+  },
+  "Récupérer les saisies élèves": {
+   "clics": 2,
+   "changements_ecran": 2,
+   "atteint": true
+  },
+  "Préparer la leçon suivante (depuis les résultats)": {
+   "clics": 3,
+   "changements_ecran": 3,
+   "atteint": true
+  },
+  "Revenir au chrono (depuis les résultats)": {
+   "clics": 2,
+   "changements_ecran": 2,
+   "atteint": true
+  }
+ },
+ "8.1.0-alpha": {
+  "Créer une classe": {
+   "clics": 1,
+   "changements_ecran": 0,
+   "atteint": true
+  },
+  "Préparer une séquence": {
+   "clics": 1,
+   "changements_ecran": 1,
+   "atteint": true
+  },
+  "Construire une leçon (séquence + courses)": {
+   "clics": 2,
+   "changements_ecran": 2,
+   "atteint": true
+  },
+  "Individualiser les attendus (écran Contrats)": {
+   "clics": 1,
+   "changements_ecran": 1,
+   "atteint": true
+  },
+  "Consulter les projets élèves": {
+   "clics": 1,
+   "changements_ecran": 1,
+   "atteint": true
+  },
+  "Lancer une course (ouvrir le chrono)": {
+   "clics": 1,
+   "changements_ecran": 1,
+   "atteint": true
+  },
+  "Évaluer (fin de cycle)": {
+   "clics": 1,
+   "changements_ecran": 1,
+   "atteint": true
+  },
+  "Produire un bilan PDF (ouvrir l'écran)": {
+   "clics": 1,
+   "changements_ecran": 1,
+   "atteint": true
+  },
+  "Récupérer les saisies élèves": {
+   "clics": 1,
+   "changements_ecran": 1,
+   "atteint": true
+  },
+  "Préparer la leçon suivante (depuis les résultats)": {
+   "clics": 1,
+   "changements_ecran": 1,
+   "atteint": true
+  },
+  "Revenir au chrono (depuis les résultats)": {
+   "clics": 1,
+   "changements_ecran": 1,
+   "atteint": true
+  }
+ }
+}

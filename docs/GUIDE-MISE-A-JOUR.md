@@ -1,7 +1,7 @@
 # Guide de mise à jour · version 8.0.0
 
 ## 1. Avant la mise à jour
-1. Sur la **tablette enseignant** : Résultats et bilans → Fiches PDF, export & code → **💾 Exporter une sauvegarde**. Gardez le fichier.
+1. Sur la **tablette enseignant** : ⚙ Paramètres → Données et sauvegardes → **💾 Exporter une sauvegarde** (version 8.0 : Résultats et bilans → Fiches PDF, export & code). Gardez le fichier.
 2. Demandez aux élèves qui utilisent **Mon entraînement** sur leur téléphone d'exporter leurs données : Mon carnet de bord → Mes données → **Exporter mes données** (facultatif : la mise à jour les conserve, mais une copie est prudente).
 
 ## 2. Publier la version sur GitHub Pages

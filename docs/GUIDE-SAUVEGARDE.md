@@ -10,7 +10,7 @@ Deux ensembles de données sont totalement séparés :
 | **Données personnelles** | téléphone de l'élève | carnet de bord, séances enregistrées, bilans, quiz, cartes, réglages | l'élève |
 
 ## 1. Données de classe (enseignant)
-**Sauvegarder** : Résultats et bilans → Fiches PDF, export & code → **💾 Exporter une sauvegarde**. Un fichier `demi-fond_sauvegarde_AAAA-MM-JJ.json` est créé. L'application rappelle quand une sauvegarde est conseillée.
+**Sauvegarder** : ⚙ Paramètres → Données et sauvegardes → **💾 Exporter une sauvegarde** (version 8.0 : Résultats et bilans → Fiches PDF, export & code). Un fichier `demi-fond_sauvegarde_AAAA-MM-JJ.json` est créé. L'application rappelle quand une sauvegarde est conseillée.
 - Rythme conseillé : après chaque séance importante, et au moins une fois par semaine.
 - Rangez le fichier hors de la tablette (ENT, clé USB, espace de stockage de l'établissement).
 
