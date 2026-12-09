@@ -12,3 +12,14 @@
 | 8 | Les leçons à plusieurs courses archivées avec la 8.0.0 gardent les compteurs de la course 1 | Moyenne | Historique non recalculé (consigne) ; réarchiver si possible |
 | 9 | Correctif R01 différent de celui de la branche RunNEPS (`withCourseObject`) | Moyenne | À aligner à réception des archives |
 | 10 | Les illustrations mélangent style semi-réaliste et style BD | Faible | UX-05 |
+| 11 | Tableau de pilotage plus large qu'un iPad en portrait (768 px) : défilement horizontal | Faible | Comme les autres grands tableaux ; à revoir en UX-05 |
+| 12 | Régularité : temps de passage disponibles (8.3) ; indicateurs (écart-type, coefficient de variation…) et graphiques à venir | Attendu | PED-03 |
+| 17 | Temps de passage saisis sur une tablette élève non transmis à l'enseignant (le QR des saisies ne porte que les compteurs) | Moyenne | PED-06 |
+| 18 | En mode Expert, sur des tuiles petites (nombreux coureurs, écran paysage), le texte est dense | Faible | Utiliser Intermédiaire ou la vue Liste ; UX-05 |
+| 19 | Rattrapage et double appui sont distingués par l'allure (≤ 1,35 × allure de référence) : un élève qui change brutalement d'allure peut être mal classé | Faible | Le tableau signale le cas ; l'enseignant corrige |
+| 20 | Volume : chaque appui allonge le journal (≈ 70 octets) et la sauvegarde ; une sauvegarde impossible (stockage plein) n'est pas signalée (comportement existant) | Moyenne | À surveiller sur iPad ; alerte de stockage à prévoir |
+| 21 | Incertitude du chronométrage manuel (environ ± 0,3 s par appui) indiquée, mais non intégrée aux calculs | Info | PED-03 |
+| 13 | Attendus en % de VMA uniquement (pas encore en distance, plots, tours ou temps) ; objectifs de stratégie et de régularité en texte libre | Moyenne | Extension possible après retour d'usage |
+| 14 | Attendus par course et par classe ; pas de niveau « séquence » ou « leçon » distinct (copie vers les autres courses à la place) | Faible | À discuter |
+| 15 | Projets saisis sur tablette élève : seuls ceux du jour sont lus (stratégie `st` / `st2`) | Faible | Conforme au fonctionnement existant |
+| 16 | Tolérance par défaut 2,5 points de % VMA : valeur de départ, réglable, pas un seuil de réussite | Info | — |

@@ -24,3 +24,38 @@ Ces chantiers attendent votre accord et leur rattachement à la feuille de route
 - **Fiche individuelle** (PED-05), **ressentis RPE et retours** dans les échanges QR (PED-06).
 
 Aucun indicateur pédagogique fictif n'est affiché. Les lignes du cockpit qui dépendent de ces chantiers n'apparaissent pas encore.
+
+## 8.2.0-alpha · PED-01 contrats
+
+Les quatre moments du contrat sont désormais distincts et comparables :
+
+- **ce que l'enseignant attend** : attendu, individualisable, valeur ou fourchette, avec un objectif ;
+- **ce que l'élève prévoit** : projet ;
+- **ce qui est convenu** : contrat validé ou ajustement proposé ;
+- **ce qui est réalisé**.
+
+### Choix pédagogiques appliqués
+
+- **Aucune note ni niveau de maîtrise automatique.** L'analyse décrit les écarts (« Projet maîtrisé, différent de l'attendu », « Projet peut-être mal calibré »…).
+- **Un projet différent de l'attendu n'est pas un échec**, ni côté enseignant, ni côté élève.
+- **Rien n'est modifié en silence** : une proposition d'ajustement ne change pas le projet ; son application demande une confirmation et garde le projet initial.
+- **Pas de seuil universel** : la tolérance est réglée par l'enseignant.
+- **Confidentialité** : l'élève voit uniquement ce qui le concerne.
+
+### Limites assumées
+
+- Attendus en % de VMA seulement. La stratégie et la régularité sont exprimées en texte libre pour l'instant.
+- La régularité attend les temps de passage (PED-02).
+
+## 8.3.0-alpha · PED-02 temps de passage
+
+L'application ne mesure plus seulement combien l'élève a couru, mais **comment il a couru**. Chaque passage est horodaté sans effort supplémentaire pour l'enseignant.
+
+- **Stratégies de course** : le cas des élèves A, B et C (même performance de 600 m en 210 s, allures régulière, décroissante et croissante) est distingué dès la saisie (mode Expert) et après la course.
+- **Écarts au projet et à l'attendu** : passage par passage, en secondes. Ils relient le chronométrage aux contrats (PED-01).
+- **Fiabilité** : un temps douteux n'est jamais reconstitué. L'imprécision du chronométrage manuel est rappelée, et les vitesses sont présentées comme des moyennes de segment.
+
+### Prochaine étape (PED-03)
+
+- Indicateurs de régularité : temps moyen, écart-type, coefficient de variation, part des segments dans la cible, évolution début / fin.
+- Graphiques d'allure : attendue, choisie, réalisée, avec des références qui suivent une stratégie évolutive.

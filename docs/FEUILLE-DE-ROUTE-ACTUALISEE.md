@@ -17,8 +17,8 @@ La feuille de route officielle R01–R33 n'a pas été fournie. Elle n'est **pas
 | UX-02 Reclassement | ✅ fait (incrément A) | 8.1.0-alpha | non | à définir |
 | UX-03 Navigation | ✅ fait (incrément A) | 8.1.0-alpha | non | à définir |
 | PED-04 Cockpit | ✅ partiel : indicateurs existants seulement | 8.1.0-alpha | non | à définir |
-| PED-01 Contrats | ⏸ en attente d'accord | — | oui | probablement R02+ |
-| PED-02 Chronométrage des passages | ⏸ en attente d'accord | — | oui | idem |
+| PED-01 Contrats | ✅ fait (accord du 9 décembre) | 8.2.0-alpha | oui (ajouts : att, cv, pinit, ctTol, ct en QR et en historique) | à rattacher (probablement R02+) |
+| PED-02 Chronométrage des passages | ✅ fait (accord du 9 décembre) | 8.3.0-alpha | oui (ajouts : race.ev, evRun, cmode, psg archivé) | à rattacher |
 | PED-03 Régularité | ⏸ dépend de PED-02 | — | non | idem |
 | PED-05 Fiche individuelle | ⏸ | — | non | idem |
 | PED-06 Échanges | ⏸ | — | oui (champs QR optionnels) | idem |

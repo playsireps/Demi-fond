@@ -1504,6 +1504,36 @@ body.hc .ck-row .tx .ck-sub{color:#fff}
 .par-sec h2{margin-top:0}
 body.hc .ck-ctx .it,body.hc .ck-row,body.hc .uni-card{background:#000;color:#fff;border-color:#fff}
 body.hc .ck-ctx .it .v,body.hc .ck-ctx .it .l{color:#fff}
+
+/* 8.2 · PED-01 contrats */
+.ct-pil td,.ct-pil th{vertical-align:top;white-space:normal}
+.ct-pil td:last-child{min-width:190px}
+.ct-pil td:nth-child(5) .row .btn{padding:4px 8px;min-height:36px}
+.ct-v{font-weight:800;font-size:16px}
+.ct-src{display:block;font-size:12px;color:#45607F;font-weight:700}
+.ct-e{display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:700}
+.ct-e span{white-space:normal}
+.ct-tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;border:1px solid currentColor}
+.ct-tag.ok{color:#1E6B12;background:#E3F6DF}.ct-tag.up{color:#7A3E00;background:#FFF1DC}.ct-tag.dn{color:#0C447C;background:#E6F1FB}.ct-tag.na{color:#5F5E5A;background:#F1EFE8}.ct-tag.adj{color:#7A1F5C;background:#FBEAF0}
+.ct-att-grid{display:flex;flex-direction:column;gap:6px}
+.ct-att-row{display:grid;grid-template-columns:minmax(120px,1.2fr) 90px 90px minmax(140px,2fr) 44px;gap:6px;align-items:center}
+.ct-att-row input{width:100%;min-width:0}
+.ct-att-row .h{font-size:12px;font-weight:800;color:#45607F;text-transform:uppercase}
+@media (max-width:620px){.ct-att-row{grid-template-columns:1fr 64px 64px 44px}.ct-att-row .nt{grid-column:1/-1;order:5}.ct-att-row .hn{display:none}}
+.ct-tag{white-space:nowrap}
+.ct-det-t td{font-size:14px}
+.ct-me{border:2px solid #0062C4;border-radius:14px;padding:10px 12px;background:#F2F7FD}
+body.hc .ct-me{background:#000;border-color:#FFC400}
+body.hc .ct-src{color:#fff}
+
+/* 8.3 · PED-02 passages */
+.st-psg{display:block;font-size:12px;font-weight:800;line-height:1.25;opacity:.95;white-space:normal}
+.st-psg .tr{font-size:14px}
+.psg-t td,.psg-t th{white-space:nowrap}
+.psg-t tr.fx td{color:#8A4B00}
+.psg-t tr.nt td{color:#5F5E5A;font-style:italic}
+.psg-who{display:flex;flex-wrap:wrap;gap:6px}
+body.hc .psg-t tr.fx td,body.hc .psg-t tr.nt td{color:#fff}
 </style>
 </head>
 <body class="has-dock">
@@ -1524,7 +1554,7 @@ body.hc .ck-ctx .it .v,body.hc .ck-ctx .it .l{color:#fff}
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT · Romain CHAUVIRE · Quentin DELISLE">E. <b>BIDAULT</b> · R. <b>CHAUVIRE</b> · Q. <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.1.0-alpha · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.3.0-alpha · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -14133,7 +14163,7 @@ function seed() {
         history: []
     };
 }
-function newRace() { return { counts: {}, targets: {}, plotTargets: {}, timeTargets: {}, times: {}, offsets: {}, lapMarks: {}, manual: {}, flags: {}, chrono: { status: "idle", startedAt: 0, acc: 0 } }; }
+function newRace() { return { ev: {}, counts: {}, targets: {}, plotTargets: {}, timeTargets: {}, times: {}, offsets: {}, lapMarks: {}, manual: {}, flags: {}, chrono: { status: "idle", startedAt: 0, acc: 0 } }; }
 /* Époque des données : les sauvegardes plus anciennes (classes réelles de test) sont effacées une fois */
 const DATA_EPOCH = 4;
 function load() {
@@ -14860,6 +14890,7 @@ function launch(ts) {
     const c = race().chrono;
     c.acc = 0;
     c.startedAt = ts;
+    race().evRun = ts;
     c.status = "running";
     ui.manualP = null;
     ui.entryP = null;
@@ -15386,8 +15417,8 @@ SECT.s3 = { ico: "🧭", t: "Piliers & maîtrise", tabs: [["cycle", "⚙️ Para
    Chaque fonction garde son écran de référence unique ; les univers ne sont que des portes d'accès. */
 SECT.u1 = { ico: "👥", t: "Mes élèves", grp: true, tabs: [["eleves", "👥 Classes & élèves", "prep"], ["carnet", "📓 Carnet de l'élève", "carnetcfg"]] };
 SECT.u2 = { ico: "🗓️", t: "Je prépare", grp: true, tabs: [["prog", "🗓️ Séquence", "prep"], ["courses", "⏱ Courses & séries", "prep"], ["piste", "🏟 Piste & plots", "prep"], ["sons", "🔔 Signaux sonores", "prep"]] };
-SECT.u3 = { ico: "🎯", t: "Les contrats", grp: true, tabs: [["contrats", "🎯 Contrats des élèves", "projet"], ["eleve", "🧒 Projet de l'élève", "projet"]], course: true };
-SECT.u5r = { ico: "📊", t: "J'évalue · Résultats", grp: true, tabs: [["synthese", "📊 Synthèse de la course", "bilans"], ["seance", "🏆 Toutes les courses", "bilans"], ["historique", "🗂 Historique", "bilans"]] };
+SECT.u3 = { ico: "🎯", t: "Les contrats", grp: true, tabs: [["pilotage", "📋 Pilotage & attendus", "projet"], ["contrats", "🎯 Contrats des élèves", "projet"], ["eleve", "🧒 Projet de l'élève", "projet"]], course: true };
+SECT.u5r = { ico: "📊", t: "J'évalue · Résultats", grp: true, tabs: [["synthese", "📊 Synthèse de la course", "bilans"], ["passages", "⏱ Temps de passage", "bilans"], ["seance", "🏆 Toutes les courses", "bilans"], ["historique", "🗂 Historique", "bilans"]] };
 SECT.u5c = { ico: "🧭", t: "J'évalue · Compétences", grp: true, tabs: [["cycle", "⚙️ Paramétrage du cycle", "prep"]].concat(SECT.piliers.tabs.map(t => [t[0], t[1], "piliers"])).concat([["points", "🏅 Barème & pénalités", "prep"]]) };
 SECT.u6 = { ico: "📲", t: "Je partage", grp: true, tabs: [["qr", "📲 QR de la séance", "echange"], ["recup", "📥 Récupérer les saisies", "echange"], ["export", "📄 Fiches PDF & tableaux", "bilans"], ["cartes", "🃏 Cartes de compétences", "cartesProf"]] };
 SECT.ur = { ico: "🧮", t: "Ressources", grp: true, tabs: [["calcul", "🧮 Calculateur d'allure", "projet"], ["table", "📈 Table % VMA", "projet"]] };
@@ -15557,7 +15588,7 @@ function sectHeader() {
     const SK = sectOf(ui.view, ui.sub), P_ = SECT[SK] || SECT[ui.view];
     if (!P_)
         return "";
-    const showCourse = ui.view === "projet" || (ui.view !== "prep" && ui.view !== "piliers" && P_.course) || (ui.view === "prep" && ui.sub === "courses") || (ui.view === "bilans" && ui.sub === "synthese");
+    const showCourse = ui.view === "projet" || (ui.view !== "prep" && ui.view !== "piliers" && P_.course) || (ui.view === "prep" && ui.sub === "courses") || (ui.view === "bilans" && (ui.sub === "synthese" || ui.sub === "passages"));
     if (ui.view === "course")
         return `<div class="card strong compact sect-head inline">
       ${backBtn()}${isEleve() ? teamChip() + evalPendBtn() + pjBtn() : classPicker() + partChip()}${courseBar(false)}</div>${partPanel()}`;
@@ -15815,7 +15846,7 @@ function render() {
     if (v !== "pRun" && document.body.classList.contains("prun-full"))
         pFull(false);
     document.body.classList.toggle("v-prun", v === "pRun");
-    const dockOn = !!S.role && v !== "home" && v !== "uni" && v !== "params" && !(isEleve() && ["perso", "boite", "pPrep", "pLib", "pSeance", "pEchauf", "pRun", "pRecup", "pCarnet", "pBuilder", "pEx", "pFiche", "pFam", "pFamA", "pSecu", "tCalc", "tTime", "tSw", "tRpe", "tLex", "tBdList", "tBd", "tQuiz", "tQuizList", "tCards", "tKnow", "cardScan", "pPass", "eps", "epsAvant", "epsApres", "epsParcours", "epsCoureur", "epsObs", "epsPendant"].indexOf(v) >= 0);
+    const dockOn = !!S.role && v !== "home" && v !== "uni" && v !== "params" && !(v === "projet" && ui.sub === "pilotage") && !(v === "bilans" && ui.sub === "passages") && !(isEleve() && ["perso", "boite", "pPrep", "pLib", "pSeance", "pEchauf", "pRun", "pRecup", "pCarnet", "pBuilder", "pEx", "pFiche", "pFam", "pFamA", "pSecu", "tCalc", "tTime", "tSw", "tRpe", "tLex", "tBdList", "tBd", "tQuiz", "tQuizList", "tCards", "tKnow", "cardScan", "pPass", "eps", "epsAvant", "epsApres", "epsParcours", "epsCoureur", "epsObs", "epsPendant"].indexOf(v) >= 0);
     document.body.classList.toggle("has-dock", dockOn);
     $("#dock").hidden = !dockOn;
     if (isProf() && ui.unlocked)
@@ -15852,7 +15883,7 @@ function render() {
     else if (v === "evaluation")
         ({ grille: renderEvalGrille, fiches: renderEvalFiches }[ui.sub] || renderEvalSaisie)();
     else if (v === "projet")
-        (ui.sub === "eleve" ? renderPjProf : renderVma)();
+        (ui.sub === "eleve" ? renderPjProf : ui.sub === "pilotage" && isProf() ? renderPilotage : renderVma)();
     else if (v === "projetEl")
         renderPjEleve();
     else if (v === "carnet")
@@ -15947,7 +15978,7 @@ function render() {
     else if (v === "receive")
         renderReceive();
     else if (v === "bilans")
-        ({ synthese: renderSynthese, seance: renderSynthese, historique: renderHistorique, export: renderExport }[ui.sub] || renderSynthese)();
+        (ui.sub === "passages" && isProf() ? renderPassages : { synthese: renderSynthese, seance: renderSynthese, historique: renderHistorique, export: renderExport }[ui.sub] || renderSynthese)();
     updateSaveState();
     foldHints();
     animerSync();
@@ -21173,6 +21204,7 @@ function renderPjEleve() {
         const bp = c.bac ? bacProj(cls(), c, s.id) : null, ok = (!W.est || c.bac || (r.est || {})[c.id]) && (!W.strat || ((adj ? r.st2 : r.st) || {})[key]) && (!c.bac || (bp && bp.t1 && bp.s2 && bp.s3));
         return `<button class="ev-chip ${s.id === ui.pjMe ? "done" : ok ? "part" : ""}" aria-pressed="${s.id === ui.pjMe}" data-action="pjMe" data-sid="${s.id}" style="--tc:${teamColor(s.equipe)}">${ok ? "✓ " : ""}${esc(s.prenom)} ${esc((s.nom || "")[0] || "")}.</button>`;
     }).join("")}</div></section>
+  ${me ? ctEleveHtml(me) : ""}
   ${me ? `${W.est && !c.bac && ((S.settings.estP || {})[c.id] || {})[me.id] != null ? `<section class="panel"><h2>🔮 Mon estimation</h2><p style="font-size:18px">Fixée avec ton enseignant : <b>${pjEstTxt(c, ((S.settings.estP || {})[c.id] || {})[me.id])}</b></p></section>` : W.est && !c.bac ? `<section class="panel"><h2>🔮 ${c.type === "dist" ? "Mon temps estimé" : W.estU === "dist" ? "La distance que je pense parcourir" : "Le nombre de plots que je pense passer"}</h2>
     ${started ? `<p class="chip warn">La course a commencé : l'estimation ne peut plus être modifiée.</p>` : ""}
     <div class="row">${c.type === "dist" ? `<label class="f" style="max-width:200px">Temps (min:s)<input id="pjEst" inputmode="numeric" placeholder="ex. 4:30" value="${est != null ? mmss(est) : ""}" ${started ? "disabled" : ""}></label>`
@@ -23402,6 +23434,7 @@ function renderCourse() {
       <div class="row">
         <div class="seg" role="group" aria-label="Mode de saisie"><button data-action="mode" data-v="plus" aria-pressed="${!ui.minus}">+1</button><button data-action="mode" data-v="minus" aria-pressed="${ui.minus}">−1 correction</button></div>
         <button class="btn" data-action="undo" ${ui.undo.length ? "" : "disabled"}>Annuler</button>
+        ${cmodeBar()}
         ${view === "tiles" ? `<div class="seg" role="group" aria-label="Série saisie">${P().map((p, i) => `<button data-action="entryP" data-i="${i}" aria-pressed="${i === ep}" title="${durLabel(p.dur)}">S${i + 1}${i === ap && c.status === "running" ? " ●" : ""}</button>`).join("")}</div>` : ""}
       </div>
     </div>
@@ -23430,7 +23463,7 @@ function tileHtml(s, p) {
     ${side ? `<div class="st-side">${side}</div>` : ""}
     <button class="st-main" data-action="cell" data-sid="${s.id}" data-p="${p}" title="${esc(s.prenom + " " + s.nom)}${s.equipe ? " · " + esc(s.equipe) : ""}" aria-label="${esc(s.prenom)} ${esc(s.nom)}, série ${p + 1} : ${fp(cnt[p])} plots. Ajouter un plot">
       <span class="st-name">${esc(s.prenom)}${s.nom ? " " + esc(s.nom[0]) + "." : ""}</span>
-      <span class="st-count">${cntBig(cnt[p] || 0)}</span>
+      <span class="st-count">${cntBig(cnt[p] || 0)}</span>${psgTile(s, p)}
       <span class="st-sub">${arDist(s.id) ? `↔ ${arDist(s.id)} m · ` : ""}${+course().balT > 0 && !course().ar && baliseInfo(s) ? `🎯 +${fp(baliseInfo(s).per)} · ` : ""}${pp.t != null && sc.contrat ? `contrat ${fp(pp.t)}` : ""}${lap ? `${pp.t != null && sc.contrat ? " · " : ""}${lap}` : ""}</span>
     </button>
     ${(penOn() && CNT().pens) || balOn() ? `<div class="st-tools">${penOn() && CNT().pens ? flagBtns(s.id, p) : ""}${balBtns(s.id, p)}</div>` : ""}
@@ -23465,7 +23498,7 @@ function fitTiles() {
         if (!best || score > best.score)
             best = { cols, rows, w, h, score };
     }
-    const h = Math.max(74, Math.min(best.h, ui.animer ? 270 : 190));
+    const h = Math.max(cMode() === "exp" ? 150 : cMode() === "int" ? 112 : 74, Math.min(best.h, ui.animer ? 270 : 190));
     box.style.gridTemplateColumns = `repeat(${best.cols}, minmax(0,1fr))`;
     box.style.gridAutoRows = Math.floor(h) + "px";
     box.style.setProperty("--th", Math.floor(h) + "px");
@@ -23513,8 +23546,12 @@ function addPlot(sid, p, delta) {
     const nv = Math.max(0, a[p] + delta);
     if (nv === a[p])
         return;
+    const eff = nv - a[p];
     a[p] = nv;
-    ui.undo.push({ sid, p, delta });
+    let ev = null;
+    try { ev = evRecord(sid, p, eff); }
+    catch (e) { }
+    ui.undo.push({ sid, p, delta: eff, ev });
     if (ui.undo.length > 200)
         ui.undo.shift();
     try {
@@ -23758,7 +23795,7 @@ function archive() {
         snap.type = c.type || "time";
         snap.start = c.start || null;
         S.history.unshift({ id: uid(), sessionId, date, className: cls().name, classId: cls().id, courseName: c.name, courseId: c.id, settings: snap,
-            results: list.map(s => { const e = evalCurrent(s); return { sid: s.id, nom: s.nom, prenom: s.prenom, equipe: s.equipe || "", vma: s.vma, counts: isDist() ? [] : countsOf(s.id).slice(), times: isDist() ? e.perP.map(p => p.n) : null, sec: e.sec || null, targets: e.perP.map(p => p.t), meters: e.meters, kmh: e.kmh, pctReal: e.pctReal, ok: e.ok, near: e.near, withT: e.withT, flags: e.perP.map(pp => pp.fl || {}), pen: e.pen, points: e.points }; }) });
+            results: list.map(s => { const e = evalCurrent(s); return { ct: ctSnap(s), psg: psgSnap(s), sid: s.id, nom: s.nom, prenom: s.prenom, equipe: s.equipe || "", vma: s.vma, counts: isDist() ? [] : countsOf(s.id).slice(), times: isDist() ? e.perP.map(p => p.n) : null, sec: e.sec || null, targets: e.perP.map(p => p.t), meters: e.meters, kmh: e.kmh, pctReal: e.pctReal, ok: e.ok, near: e.near, withT: e.withT, flags: e.perP.map(pp => pp.fl || {}), pen: e.pen, points: e.points }; }) });
     }));
     persist();
     toast((cs.length > 1 ? cs.length + " courses ajoutées à l'historique." : "Course ajoutée à l'historique.") + (backupDue() ? " Pensez à exporter une sauvegarde (⚙ Paramètres)." : ""));
@@ -23881,8 +23918,8 @@ function renderHistorique() {
         return `<tr><td>${new Date(x.date).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", year: "numeric" })}<br><span class="hint">${new Date(x.date).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</span></td><td>${esc(x.className)}</td><td>${esc(x.courseName || "")}</td>
         <td>${x.settings.type === "dist" ? (per.length > 1 ? per.length + " × " : "") + per[0].dist + " m" : per.length + " × " + (per.every(p => p.dur === per[0].dur) ? durLabel(per[0].dur) : "durées variables")}${x.settings.rest && per.length > 1 ? ` · r ${durLabel(x.settings.rest)}` : ""}</td><td class="r">${x.results.length}</td><td class="r">${Math.round(m)} m</td><td class="r">${d.length ? Math.max(...d) : 0} m</td>
         <td><div class="row" style="justify-content:flex-end"><button class="btn small" data-action="histView" data-id="${x.id}">${ui.histOpen === x.id ? "Masquer" : "Détail"}</button><button class="btn small" data-action="histCsv" data-id="${x.id}">CSV</button><button class="btn small ghost danger" data-action="histDel" data-id="${x.id}">Supprimer</button></div></td></tr>
-        ${ui.histOpen === x.id ? `<tr><td colspan="8"><div class="tablewrap"><table><thead><tr><th>Élève</th><th>Équipe</th>${per.map((p, i) => `<th class="r">S${i + 1}</th>`).join("")}<th class="r">Distance</th><th class="r">% VMA</th><th class="r">Contrat</th><th class="r">Points</th></tr></thead><tbody>
-          ${x.results.slice().sort((a, b) => b.points - a.points).map(r => `<tr><td>${esc(r.prenom)} ${esc(r.nom)}</td><td>${esc(r.equipe)}</td>${(x.settings.type === "dist" ? (r.times || []).map(t => fmtT(t)) : r.counts.map(fp)).map(v => `<td class="r">${v}</td>`).join("")}<td class="r">${r.meters} m</td><td class="r">${r.pctReal != null ? Math.round(r.pctReal) + " %" : "–"}</td><td class="r">${r.withT ? r.ok + "/" + r.withT : "–"}</td><td class="r"><b>${fmt(r.points, r.points % 1 ? 1 : 0)}</b></td></tr>`).join("")}
+        ${ui.histOpen === x.id ? `<tr><td colspan="8"><div class="tablewrap"><table><thead><tr><th>Élève</th><th>Équipe</th>${per.map((p, i) => `<th class="r">S${i + 1}</th>`).join("")}<th class="r">Distance</th><th class="r">% VMA</th><th class="r">Contrat</th><th class="r">Points</th><th class="r">Passages chronométrés</th></tr></thead><tbody>
+          ${x.results.slice().sort((a, b) => b.points - a.points).map(r => `<tr><td>${esc(r.prenom)} ${esc(r.nom)}</td><td>${esc(r.equipe)}</td>${(x.settings.type === "dist" ? (r.times || []).map(t => fmtT(t)) : r.counts.map(fp)).map(v => `<td class="r">${v}</td>`).join("")}<td class="r">${r.meters} m</td><td class="r">${r.pctReal != null ? Math.round(r.pctReal) + " %" : "–"}</td><td class="r">${r.withT ? r.ok + "/" + r.withT : "–"}</td><td class="r"><b>${fmt(r.points, r.points % 1 ? 1 : 0)}</b></td><td class="r">${psgArchCount(r) ? psgArchCount(r) : `<span class="hint">non mesurable</span>`}</td></tr>`).join("")}
           </tbody></table></div></td></tr>` : ""}`;
     }).join("")}
     </tbody></table></div>` : `<p class="empty">Aucune séance enregistrée. Après les courses, cliquez sur « Enregistrer la séance dans l'historique » dans l'onglet Synthèse : chaque course saisie y est ajoutée.</p>`}
@@ -23899,6 +23936,423 @@ function renderHistorique() {
     </tbody></table></div></section>` : ""}`;
 }
 
+
+/* ===================== 8.2 · PED-01 Contrats pédagogiques ===================== */
+/* ATTENDU (enseignant) ≠ PROJET (élève) ≠ CONTRAT VALIDÉ ≠ RÉALISÉ. Valeurs en % de VMA.
+   Priorité de l'attendu : élève › groupe › classe (cette course) › % de la série. La plus précise s'applique ; rien n'est écrasé. */
+function CTS() { const sc = S.settings.scoring; if (sc.ctTol == null || isNaN(+sc.ctTol))
+    sc.ctTol = 2.5; return sc; }
+function ctRace(r) { r = r || race(); if (!r.att || typeof r.att !== "object")
+    r.att = {}; if (!r.cv || typeof r.cv !== "object")
+    r.cv = {}; if (!r.pinit || typeof r.pinit !== "object")
+    r.pinit = {}; return r; }
+function ctRng(o) {
+    if (!o)
+        return null;
+    const a = o.min != null && o.min !== "" ? +o.min : null, b = o.max != null && o.max !== "" ? +o.max : null;
+    if (a == null && b == null)
+        return null;
+    const lo = a != null ? a : b, hi = b != null ? b : a;
+    return { min: Math.min(lo, hi), max: Math.max(lo, hi), note: o.note || "" };
+}
+function ctAtt(s, p) {
+    const A = ctRace().att, tk = teamKey(s.equipe);
+    const lv = [["élève", (A.s || {})[s.id]], ["groupe", tk ? (A.g || {})[tk] : null], ["classe", A.c]];
+    for (let i = 0; i < lv.length; i++) {
+        const g = ctRng(lv[i][1]);
+        if (g) {
+            g.src = lv[i][0];
+            return g;
+        }
+    }
+    const pp = (P()[p] || {}).pct;
+    return { min: pp, max: pp, note: "", src: "série" };
+}
+function ctNotes(s) { const A = ctRace().att, tk = teamKey(s.equipe); return [A.c && A.c.note ? A.c.note : "", tk && (A.g || {})[tk] && A.g[tk].note ? A.g[tk].note : "", (A.s || {})[s.id] && A.s[s.id].note ? A.s[s.id].note : ""].filter(Boolean); }
+const ct1 = v => Math.round(v * 10) / 10;
+/* Projet de l'élève pour la série p : contrat saisi (%, plots, temps) sinon stratégie saisie sur la tablette élève */
+function ctProj(s, p) {
+    if (imposed())
+        return null;
+    const r = race(), t = (r.targets || {})[s.id];
+    if (t && t[p] != null && t[p] !== "")
+        return { v: +t[p], src: "contrat" };
+    const pl = (r.plotTargets || {})[s.id];
+    if (!isDist() && pl && pl[p] != null && pl[p] !== "" && s.vma && P()[p] && P()[p].dur)
+        return { v: ct1(pl[p] * S.settings.plotDist / P()[p].dur * 3.6 / s.vma * 100), src: "contrat en plots" };
+    if (isDist()) {
+        const tt = (r.timeTargets || {})[s.id];
+        if (tt && tt[p] > 0 && s.vma && P()[p] && P()[p].dist)
+            return { v: ct1(P()[p].dist / tt[p] * 3.6 / s.vma * 100), src: "contrat en temps" };
+    }
+    const rec = ((cls().pj || {})[todayKey()] || {})[s.id];
+    if (rec) {
+        const key = pjKey(course()), a = (rec.st2 || {})[key] || (rec.st || {})[key];
+        if (a && a.length) {
+            const i = key === "seance" ? S.settings.courses.findIndex(x => x.id === course().id) : p, v = a[i] != null ? a[i] : a[a.length - 1];
+            if (v != null)
+                return { v: +v, src: (rec.st2 || {})[key] ? "tablette, ajusté" : "tablette élève" };
+        }
+    }
+    return null;
+}
+/* Trace du projet initial : enregistrée juste avant la première modification d'un contrat déjà saisi */
+function ctTrace(sid) {
+    const s = cls().students.find(x => x.id === sid);
+    if (!s || imposed())
+        return;
+    const r = ctRace();
+    if (r.pinit[sid])
+        return;
+    const own = (r.targets || {})[sid] || (r.plotTargets || {})[sid] || (r.timeTargets || {})[sid];
+    if (!own || !own.some(x => x != null && x !== ""))
+        return;
+    r.pinit[sid] = { v: P().map((_, i) => { const q = ctProj(s, i); return q ? q.v : null; }), at: Date.now() };
+}
+const ctGap = (v, A) => v == null || !A || A.min == null ? null : v < A.min ? ct1(v - A.min) : v > A.max ? ct1(v - A.max) : 0;
+const ctMean = a => { const b = a.filter(x => x != null && !isNaN(x)); return b.length ? ct1(b.reduce((x, y) => x + y, 0) / b.length) : null; };
+const ctFmtR = A => A.min === A.max ? fmt(A.min, 0) + " %" : fmt(A.min, 0) + "–" + fmt(A.max, 0) + " %";
+const ctFmtL = L => { const v = L.filter(x => x != null); if (!v.length)
+    return "—"; return v.every(x => x === v[0]) && v.length === L.length ? fmt(v[0], 0) + " %" : L.map(x => x == null ? "–" : fmt(x, 0)).join(" · ") + " %"; };
+const ctSgn = x => x == null ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "±") + fmt(Math.abs(x), 1);
+/* Analyse d'un élève sur la course active (aucune note, aucun niveau : description des écarts) */
+function ctRow(s) {
+    const tol = +CTS().ctTol, r = ctRace(), n = P().length, cv = r.cv[s.id] || null;
+    const att = P().map((_, i) => ctAtt(s, i)), proj = P().map((_, i) => ctProj(s, i));
+    const pv = proj.map(q => q ? q.v : null), hasP = pv.some(x => x != null);
+    const val = cv && cv.st === "valide" && Array.isArray(cv.v) ? cv.v : null;
+    const ref = imposed() ? att.map(a => (a.min + a.max) / 2) : (val || pv);
+    let e = null, has = false;
+    try { e = evalCurrent(s); has = isDist() ? e.perP.some(q => q.kmh != null) : countsOf(s.id).some(x => x > 0); }
+    catch (err) { }
+    const real = P().map((_, i) => has && e && e.perP[i] && e.perP[i].pct != null && (isDist() ? e.perP[i].kmh != null : true) ? ct1(e.perP[i].pct) : null);
+    const e1s = pv.map((v, i) => ctGap(v, att[i])), e2s = real.map((v, i) => v != null && ref[i] != null ? ct1(v - ref[i]) : null), e3s = real.map((v, i) => ctGap(v, att[i]));
+    const e1 = ctMean(e1s), e2 = ctMean(e2s), e3 = ctMean(e3s);
+    const pS = imposed() ? "impose" : !hasP ? "manquant" : Math.abs(e1) <= tol ? "cible" : e1 < 0 ? "inf" : "sup";
+    const rS = !has || !s.vma ? "absent" : e2 == null ? "absent" : Math.abs(e2) <= tol ? "maitrise" : e2 > 0 ? "sup" : "inf";
+    let an;
+    if (!s.vma)
+        an = "VMA manquante : écarts non calculables";
+    else if (pS === "impose")
+        an = rS === "absent" ? "Contrat imposé · résultat à venir" : rS === "maitrise" ? "Attendu respecté" : rS === "sup" ? "Au-dessus de l'attendu" : "En dessous de l'attendu";
+    else if (pS === "manquant")
+        an = rS === "absent" ? "Projet non renseigné" : "Projet non renseigné · réalisé comparé à l'attendu";
+    else if (rS === "absent")
+        an = pS === "cible" ? "Projet dans la cible de l'attendu" : pS === "inf" ? "Projet en dessous de l'attendu" : "Projet au-dessus de l'attendu";
+    else if (pS === "cible")
+        an = rS === "maitrise" ? "Projet adapté et maîtrisé" : rS === "sup" ? (e3 === 0 ? "Au-dessus du projet, encore dans l'attendu" : "Objectif dépassé : allure prévue non tenue") : (e3 === 0 ? "En dessous du projet, encore dans l'attendu" : "En dessous du projet et de l'attendu");
+    else
+        an = rS === "maitrise" ? "Projet maîtrisé, différent de l'attendu" : "Projet peut-être mal calibré : différent de l'attendu et non tenu";
+    const help = has && (rS === "sup" || rS === "inf") || (cv && cv.st === "ajuster");
+    return { s, att, proj, pv, val, ref, real, has, e1, e2, e3, e1s, e2s, e3s, pS, rS, an, cv, help, init: r.pinit[s.id] || null, n };
+}
+function ctTag(cl, t) { return `<span class="ct-tag ${cl}">${t}</span>`; }
+const CT_FILTERS = [["all", "Tous"], ["manquant", "Projets manquants"], ["cible", "Dans la cible"], ["inf", "Inférieurs à l'attendu"], ["sup", "Supérieurs à l'attendu"], ["ajuster", "À ajuster"], ["valide", "Validés"], ["res", "Résultats disponibles"], ["noRes", "Résultats manquants"], ["help", "Accompagnement"]];
+function ctKeep(R, f) {
+    return f === "manquant" ? R.pS === "manquant" : f === "cible" ? R.pS === "cible" : f === "inf" ? R.pS === "inf" : f === "sup" ? R.pS === "sup" : f === "ajuster" ? !!(R.cv && R.cv.st === "ajuster")
+        : f === "valide" ? !!(R.cv && R.cv.st === "valide") : f === "res" ? R.has : f === "noRes" ? !R.has : f === "help" ? !!R.help : true;
+}
+/* Statistiques pour le cockpit (course active, partants) */
+function ctStats(list) {
+    const r = ctRace(), A = r.att;
+    let miss = 0, adj = 0, val = 0, mast = 0, withRes = 0;
+    list.forEach(s => { const R = ctRow(s); if (R.pS === "manquant")
+        miss++; if (R.cv && R.cv.st === "ajuster")
+        adj++; if (R.cv && R.cv.st === "valide")
+        val++; if (R.rS !== "absent") {
+        withRes++;
+        if (R.rS === "maitrise")
+            mast++;
+    } });
+    const lv = (ctRng(A.c) ? 1 : 0) + Object.keys(A.g || {}).filter(k => ctRng(A.g[k])).length + Object.keys(A.s || {}).filter(k => ctRng(A.s[k])).length;
+    return { miss, adj, val, mast, withRes, lv };
+}
+/* Instantané archivé avec chaque résultat */
+function ctSnap(s) {
+    try {
+        const R = ctRow(s);
+        return { att: R.att.map(a => [a.min, a.max]), as: R.att[0] ? R.att[0].src : "", pj: R.pv, val: R.val, cvs: R.cv ? R.cv.st : null, adj: R.cv && R.cv.adj != null ? R.cv.adj : null, init: R.init ? R.init.v : null, real: R.real, tol: +CTS().ctTol, imp: imposed() };
+    }
+    catch (e) {
+        return null;
+    }
+}
+/* Tableau de pilotage des contrats (enseignant) */
+function renderPilotage() {
+    const r = ctRace(), A = r.att, tol = +CTS().ctTol, f = CT_FILTERS.some(x => x[0] === ui.ctF) ? ui.ctF : "all";
+    const list = sortStudents(cls().students.filter(s => s.runs !== false), "nom"), rows = list.map(ctRow), shown = rows.filter(R => ctKeep(R, f));
+    const teams = classTeams(), ser = P().map(p => p.pct + " %").join(" · ");
+    const attRow = (lab, lvl, key, o, ph) => `<div class="ct-att-row"><div>${lab}</div><input type="number" inputmode="decimal" min="30" max="140" step="1" data-att="${lvl}" data-key="${esc(key || "")}" data-k="min" value="${o && o.min != null ? o.min : ""}" placeholder="${ph}" aria-label="${esc(lab)} : minimum % VMA">
+      <input type="number" inputmode="decimal" min="30" max="140" step="1" data-att="${lvl}" data-key="${esc(key || "")}" data-k="max" value="${o && o.max != null ? o.max : ""}" placeholder="${ph}" aria-label="${esc(lab)} : maximum % VMA">
+      <input type="text" class="nt" data-att="${lvl}" data-key="${esc(key || "")}" data-k="note" value="${esc(o && o.note || "")}" placeholder="Objectif, consigne, stratégie…" aria-label="${esc(lab)} : objectif">
+      <button class="btn small ghost" data-action="attClr" data-lvl="${lvl}" data-key="${esc(key || "")}" ${o ? "" : "disabled"} aria-label="Effacer">✕</button></div>`;
+    const trs = shown.map(R => {
+        const s = R.s, op = !!(ui.ctDet || {})[s.id], a0 = R.att[0], sameA = R.att.every(a => a.min === a0.min && a.max === a0.max);
+        const attTxt = sameA ? ctFmtR(a0) : R.att.map(a => a.min === a.max ? fmt(a.min, 0) : fmt(a.min, 0) + "–" + fmt(a.max, 0)).join(" · ") + " %";
+        const pTxt = imposed() ? `<span class="ct-v">imposé</span>` : R.pS === "manquant" ? ctTag("na", "manquant") : `<span class="ct-v">${ctFmtL(R.pv)}</span><span class="ct-src">${esc((R.proj.find(Boolean) || {}).src || "")}</span>${R.init && ctFmtL(R.init.v) !== ctFmtL(R.pv) ? `<span class="ct-src">initial : ${ctFmtL(R.init.v)}</span>` : ""}`;
+        const vTxt = imposed() ? "—" : R.cv && R.cv.st === "valide" ? `${ctTag("ok", "✓ validé")}<span class="ct-src">${ctFmtL(R.val || [])}${R.val && ctFmtL(R.val) !== ctFmtL(R.pv) ? " · projet modifié depuis" : ""}</span>`
+            : R.cv && R.cv.st === "ajuster" ? `${ctTag("adj", "↻ ajustement proposé")}<span class="ct-src">${R.cv.adj != null ? fmt(R.cv.adj, 0) + " %" : ""}</span>` : `<span class="ct-src">non validé</span>`;
+        const p1 = { cible: ctTag("ok", "dans la cible"), inf: ctTag("dn", "sous l'attendu"), sup: ctTag("up", "au-dessus de l'attendu"), manquant: "", impose: "" }[R.pS];
+        const rTxt = !R.has ? ctTag("na", "à venir") : `<span class="ct-v">${ctFmtL(R.real)}</span>`;
+        const btns = imposed() ? "" : `${R.pS !== "manquant" && !(R.cv && R.cv.st === "valide") ? `<button class="btn small primary" data-action="ctVal" data-sid="${s.id}">✓ Valider</button>` : ""}<button class="btn small" data-action="ctAdj" data-sid="${s.id}">↻ Proposer</button>${R.cv ? `<button class="btn small ghost" data-action="ctClr" data-sid="${s.id}">Annuler</button>` : ""}${R.cv && R.cv.st === "ajuster" && R.cv.adj != null ? `<button class="btn small orange" data-action="ctApply" data-sid="${s.id}">Appliquer ${fmt(R.cv.adj, 0)} %</button>` : ""}`;
+        const det = op ? `<tr class="ct-det"><td colspan="8"><div class="tablewrap"><table class="ct-det-t"><thead><tr><th>Série</th><th class="r">Attendu</th><th class="r">Projet</th><th class="r">Validé</th><th class="r">Réalisé</th><th class="r">Projet − attendu</th><th class="r">Réalisé − ${imposed() ? "attendu (centre)" : R.val ? "validé" : "projet"}</th><th class="r">Réalisé − attendu</th></tr></thead><tbody>
+          ${P().map((p, i) => `<tr><td>S${i + 1} · ${isDist() ? p.dist + " m" : durLabel(p.dur)}</td><td class="r">${ctFmtR(R.att[i])}</td><td class="r">${R.pv[i] != null ? fmt(R.pv[i], 0) + " %" : "—"}</td><td class="r">${R.val && R.val[i] != null ? fmt(R.val[i], 0) + " %" : "—"}</td><td class="r">${R.real[i] != null ? fmt(R.real[i], 0) + " %" : "—"}</td><td class="r">${ctSgn(R.e1s[i])}</td><td class="r">${ctSgn(R.e2s[i])}</td><td class="r">${ctSgn(R.e3s[i])}</td></tr>`).join("")}
+          </tbody></table></div>
+          <div class="row" style="margin-top:6px"><b>Attendu individualisé de ${esc(s.prenom)}</b></div>
+          <div class="ct-att-grid">${attRow("Pour " + esc(s.prenom), "s", s.id, (A.s || {})[s.id], a0.src === "élève" ? "" : fmt(a0.min, 0))}</div>
+          ${ctNotes(s).length ? `<p class="ck-sub">Objectifs : ${ctNotes(s).map(esc).join(" · ")}</p>` : ""}
+          ${R.init ? `<p class="ck-sub">Projet initial (${new Date(R.init.at).toLocaleDateString("fr-FR")}) : ${ctFmtL(R.init.v)}</p>` : ""}
+          ${R.cv && R.cv.at ? `<p class="ck-sub">${R.cv.st === "valide" ? "Validé" : "Ajustement proposé"} le ${new Date(R.cv.at).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}${R.cv.from ? " · après ajustement" : ""}</p>` : ""}
+        </td></tr>` : "";
+        return `<tr class="${R.help ? "ct-help" : ""}"><td><b>${esc(s.prenom)} ${esc(s.nom)}</b>${s.equipe ? `<br><span class="chip">${esc(s.equipe)}</span>` : ""}<br><button class="btn small ghost" data-action="ctDet" data-sid="${s.id}" aria-expanded="${op}">${op ? "▴ Replier" : "▾ Analyse"}</button></td>
+          <td class="r">${s.vma ? fmt(s.vma) : ctTag("na", "?")}</td>
+          <td><span class="ct-v">${attTxt}</span><span class="ct-src">${a0.src}</span></td>
+          <td>${pTxt}${p1 ? "<br>" + p1 : ""}</td>
+          <td>${vTxt}<div class="row" style="gap:4px;margin-top:4px">${btns}</div></td>
+          <td>${rTxt}</td>
+          <td>${(() => { const n = psgCount(s); return n ? `<span class="ct-v">${n}</span><span class="ct-src">segment(s) chronométré(s)</span><button class="btn small ghost" data-action="go" data-view="bilans" data-sub="passages" data-psg="${s.id}">⏱ Détail</button>` : `<span class="ct-src">non mesurable : pas de temps de passage</span>`; })()}</td>
+          <td><div class="ct-e"><b>${esc(R.an)}</b>${imposed() ? "" : `<span>Projet / attendu : ${ctSgn(R.e1)}</span>`}<span>Réalisé / ${imposed() ? "attendu" : R.val ? "validé" : "projet"} : ${ctSgn(R.e2)}</span><span>Réalisé / attendu : ${ctSgn(R.e3)}</span></div></td></tr>${det}`;
+    }).join("");
+    $("#main").innerHTML = sectHeader() + `
+  <section class="panel">
+    <div class="row between"><h2>🎯 Attendus de l'enseignant · ${esc(course().name)}</h2><button class="btn small" data-action="attCopy" ${S.settings.courses.length > 1 ? "" : "disabled"}>⇉ Copier vers les autres courses</button></div>
+    <p class="ck-sub">En % de VMA, une valeur ou une fourchette (ex. 80 à 90). Priorité : <b>élève › groupe › classe › % de la série</b> (${ser}). La plus précise s'applique ; rien n'est écrasé. Les attendus sont envoyés aux tablettes élèves avec le QR de séance.</p>
+    <div class="ct-att-grid"><div class="ct-att-row"><span class="h">Niveau</span><span class="h">Min %</span><span class="h">Max %</span><span class="h hn">Objectif · consigne</span><span></span></div>
+      ${attRow("🏫 Toute la classe", "c", "", A.c, P()[0] ? P()[0].pct : "")}
+      ${teams.map(t => attRow("🎽 " + esc(t.label), "g", t.key, (A.g || {})[t.key], "")).join("")}</div>
+    <p class="ck-sub">Attendus individualisés : bouton « ▾ Analyse » de chaque élève, ci-dessous.</p>
+  </section>
+  <section class="panel">
+    <div class="row between"><h2>📋 Tableau de pilotage</h2><label class="row" style="gap:6px">Tolérance ± <input type="number" data-cttol="1" value="${tol}" min="0" max="20" step="0.5" style="width:70px" aria-label="Tolérance en points de % VMA"> points de % VMA</label></div>
+    <p class="ck-sub">${imposed() ? "Mode « contrat imposé » : chaque élève court à l'attendu ; seul l'écart réalisé / attendu est calculé." : "Projet = contrat saisi (%, plots ou temps) ou stratégie de la tablette élève. Un écart n'est pas un échec : il peut correspondre à une adaptation voulue."} Les écarts sont des moyennes sur les séries, en points de % VMA ; dans la fourchette d'attendu, l'écart à l'attendu vaut 0.</p>
+    <div class="row" role="group" aria-label="Filtrer" style="gap:6px">${CT_FILTERS.map(([k2, l]) => `<button class="btn small ${f === k2 ? "primary" : ""}" data-action="ctF" data-v="${k2}" aria-pressed="${f === k2}">${l} (${rows.filter(R => ctKeep(R, k2)).length})</button>`).join("")}</div>
+    <div class="tablewrap"><table class="ct-pil"><thead><tr><th>Élève</th><th class="r">VMA</th><th>Attendu</th><th>Projet élève</th><th>Contrat validé</th><th>Réalisé</th><th>Régularité</th><th>Analyse</th></tr></thead>
+    <tbody>${trs || `<tr><td colspan="8" class="empty">Aucun élève pour ce filtre.</td></tr>`}</tbody></table></div>
+  </section>`;
+}
+/* Tablette élève : ce que l'enseignant attend de moi (mes données seulement) */
+function ctEleveHtml(s) {
+    if (!s)
+        return "";
+    const R = ctRow(s), A = R.att[0], notes = ctNotes(s), v = s.vma;
+    const conv = (pct) => v ? ` · ${fmt(speed(v, pct))} km/h${!isDist() ? ` · 1 plot toutes les ${fmt(secPerPlot(v, pct), 1)} s` : ""}` : "";
+    const attTxt = R.att.every(a => a.min === A.min && a.max === A.max) ? ctFmtR(A) : R.att.map(a => a.min === a.max ? fmt(a.min, 0) : fmt(a.min, 0) + "–" + fmt(a.max, 0)).join(" · ") + " %";
+    return `<section class="panel ct-me"><h2>🎯 Ce que ton enseignant attend</h2>
+    <p style="font-size:18px">Courir à <b>${attTxt}</b> de ta VMA${A.min === A.max ? conv(A.min) : ""}${A.min !== A.max && v ? ` · entre ${fmt(speed(v, A.min))} et ${fmt(speed(v, A.max))} km/h` : ""}.</p>
+    ${notes.length ? `<p>${notes.map(esc).join(" · ")}</p>` : ""}
+    ${R.cv && R.cv.st === "valide" ? `<p class="chip good">✓ Ton projet est validé par ton enseignant.</p>` : ""}
+    ${R.cv && R.cv.st === "ajuster" && R.cv.adj != null ? `<p class="chip warn">↻ Ton enseignant te propose de courir à ${fmt(R.cv.adj, 0)} % de ta VMA${conv(R.cv.adj)}. Parles-en avec lui : ton projet n'est pas modifié sans toi.</p>` : ""}
+    ${!imposed() && R.pS !== "manquant" && R.pS !== "cible" ? `<p class="ck-sub">Ton projet (${ctFmtL(R.pv)}) est ${R.pS === "inf" ? "en dessous" : "au-dessus"} de l'attendu. Ce n'est pas interdit : explique ton choix à ton enseignant.</p>` : ""}
+    </section>`;
+}
+
+/* ===================== 8.3 · PED-02 Journal des passages ===================== */
+function evOf(sid, r) { r = r || race(); if (!r.ev || typeof r.ev !== "object")
+    r.ev = {}; return r.ev[sid] = r.ev[sid] || []; }
+function perStart(p) { const sg = segments(); let acc = 0; for (let i = 0; i < sg.length; i++) {
+    if (sg[i].type === "run" && sg[i].p === p)
+        return acc;
+    acc += sg[i].dur;
+} return null; }
+const r2 = x => Math.round(x * 100) / 100;
+/* Enregistre l'appui (appelé par addPlot, courses en temps). Coût constant, aucun rendu supplémentaire. */
+function evRecord(sid, p, delta) {
+    if (isDist())
+        return null;
+    const r = race(), c = r.chrono, d = r2(Math.abs(delta) * S.settings.plotDist), L = evOf(sid, r), w = Date.now();
+    if (delta > 0) {
+        let t = null, E = null, fl = "";
+        if (c.status === "idle" || c.status === "done")
+            fl = c.status === "idle" ? "idle" : "fin";
+        else {
+            E = elapsed();
+            const st = perStart(p), dur = (P()[p] || {}).dur || 0;
+            if (st == null)
+                fl = "hors";
+            else {
+                t = E - st;
+                if (c.status === "paused")
+                    fl = "pause";
+                else if (t < 0 || t > dur + 2)
+                    fl = "hors";
+            }
+        }
+        L.push([p, t == null ? null : r2(t), d, delta === 0.5 ? "h" : delta === 1 ? "p" : "l", 0, E == null ? null : r2(E), w, r.evRun || 0, fl, null]);
+        return { add: L.length - 1 };
+    }
+    let i = -1;
+    for (let j = L.length - 1; j >= 0; j--)
+        if (L[j][0] === p && !L[j][4]) {
+            if (i < 0)
+                i = j;
+            if (L[j][2] === d) {
+                i = j;
+                break;
+            }
+        }
+    if (i >= 0) {
+        L[i][4] = 1;
+        L[i][9] = w;
+    }
+    return { cancel: i };
+}
+/* Vitesse maximale plausible (km/h) : au-delà, deux appuis sont trop rapprochés (double appui ou rattrapage) */
+const psgVmax = s => s && s.vma ? Math.max(s.vma * 1.6, 12) : 30;
+function psgRef(s, p) {
+    let pj = null, at = null;
+    try { const cv = ctRace().cv[s.id], q = ctProj(s, p); pj = cv && cv.st === "valide" && Array.isArray(cv.v) && cv.v[p] != null ? cv.v[p] : q ? q.v : null; const A = ctAtt(s, p); at = A ? (A.min + A.max) / 2 : null; }
+    catch (e) { }
+    return { pj, at };
+}
+/* Points chronométrés d'une série : [{d: distance cumulée, t: temps individuel, ...}] puis segments.
+   Courses en temps : journal ; courses à distance : tours horodatés existants. */
+function psgRows(s, p) {
+    const r = race(), rows = [];
+    if (isDist()) {
+        const c = course(), per = c.periods[p], tm = timesOf(s.id)[p], tl = S.settings.trackLen || 400;
+        let pts = [];
+        if (tm && tm.laps && tm.laps.length)
+            pts = tm.laps.map((t, i, a) => ({ d: i < a.length - 1 ? (i + 1) * tl : per.dist, t, k: i < a.length - 1 ? "l" : "a" }));
+        else if (tm && tm.t != null)
+            pts = [{ d: per.dist, t: tm.t, k: "a" }];
+        else {
+            const st = r.chrono.status !== "idle" ? distState(s.id, elapsed()) : null, marks = (r.lapMarks || {})[s.id + ":" + p] || [];
+            if (st && st.k === p && st.start != null && isFinite(st.start))
+                pts = marks.map((E, i) => ({ d: (i + 1) * tl, t: r2(E - st.start), k: "l" }));
+        }
+        pts.forEach((q, i) => rows.push({ n: i + 1, dd0: q.d - (i ? pts[i - 1].d : 0), cum: q.d, t: q.t, k: q.k, fl: "" }));
+    }
+    else {
+        const L = ((r.ev || {})[s.id] || []).filter(e => e[0] === p && !e[4]), run = r.evRun || 0;
+        let cum = 0;
+        L.forEach((e, i) => { cum = r2(cum + e[2]); const ok = e[1] != null && !e[8] && (!run || e[7] === run);
+            rows.push({ n: i + 1, dd0: e[2], cum, t: ok ? e[1] : null, k: e[3], fl: e[8] || (ok ? "" : e[1] != null && run && e[7] !== run ? "ancien" : "notime") }); });
+    }
+    const vmax = psgVmax(s), ref = psgRef(s, p);
+    const refV = s.vma && (ref.pj != null || ref.at != null) ? s.vma * (ref.pj != null ? ref.pj : ref.at) / 100 : null;
+    let pT = 0, pD = 0, last = null, lT = 0, lD = 0, sumV = 0, nV = 0;
+    const setSeg = (q, t0, d0) => {
+        const dt = r2(q.t - t0), dd = r2(q.cum - d0), v = dd / dt * 3.6;
+        q.dt = dt;
+        q.dd = dd;
+        q.v = v;
+        q.pct = s.vma ? v / s.vma * 100 : null;
+        q.merged = dd > q.dd0 + 0.01;
+        q.gPj = s.vma && ref.pj != null ? r2(q.t - q.cum / (s.vma * ref.pj / 100 / 3.6)) : null;
+        q.gAt = s.vma && ref.at != null ? r2(q.t - q.cum / (s.vma * ref.at / 100 / 3.6)) : null;
+        q.sPj = s.vma && ref.pj != null ? r2(dt - dd / (s.vma * ref.pj / 100 / 3.6)) : null;
+        q.sAt = s.vma && ref.at != null ? r2(dt - dd / (s.vma * ref.at / 100 / 3.6)) : null;
+        q.fx = s.vma && q.pct != null && q.pct < 45 ? "lent" : "";
+    };
+    const clr = q => { ["dt", "dd", "v", "pct", "gPj", "gAt", "sPj", "sAt"].forEach(k => { q[k] = null; }); q.merged = false; };
+    rows.forEach(q => {
+        if (q.t == null)
+            return;
+        const dt = r2(q.t - pT), dd = r2(q.cum - pD), v = dt > 0 ? dd / dt * 3.6 : Infinity;
+        if (v <= vmax) {
+            setSeg(q, pT, pD);
+            last = q;
+            lT = pT;
+            lD = pD;
+            sumV += q.v;
+            nV++;
+            pT = q.t;
+            pD = q.cum;
+            return;
+        }
+        /* Appui trop rapproché : rattrapage (le plot a été passé avant) ou double appui (plot en trop) ? */
+        const base = nV ? sumV / nV : refV, dtE = last ? r2(q.t - lT) : 0, vE = last && dtE > 0 ? r2(q.cum - lD) / dtE * 3.6 : Infinity;
+        if (last && vE <= vmax && (base == null || vE <= base * 1.35)) {
+            sumV -= last.v;
+            clr(last);
+            last.fx = "fusion";
+            setSeg(q, lT, lD);
+            q.fx = "rattrapage";
+            sumV += q.v;
+            last = q;
+            pT = q.t;
+            pD = q.cum;
+        }
+        else {
+            q.fx = "double";
+            pD = q.cum;
+        }
+    });
+    return rows;
+}
+/* Cohérence compteur / journal (courses en temps) : distance comptée sans passage enregistré */
+function psgGap(s, p) {
+    if (isDist())
+        return 0;
+    const L = ((race().ev || {})[s.id] || []).filter(e => e[0] === p && !e[4]);
+    return r2((countsOf(s.id)[p] || 0) * S.settings.plotDist - L.reduce((a, e) => a + e[2], 0));
+}
+function psgCount(s) { let n = 0; P().forEach((_, p) => { psgRows(s, p).forEach(q => { if (q.dt != null)
+    n++; }); }); return n; }
+const fs1 = x => x == null ? "—" : fmt(x, 1) + " s";
+const fsg = x => x == null ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "±") + fmt(Math.abs(x), 1) + " s";
+/* Affichage en direct sur la tuile : essentiel (rien de plus), intermédiaire, expert */
+function cMode() { return ["ess", "int", "exp"].includes(S.settings.cmode) ? S.settings.cmode : "ess"; }
+function psgTile(s, p) {
+    const m = cMode();
+    if (m === "ess")
+        return "";
+    let rows;
+    try { rows = psgRows(s, p); }
+    catch (e) { return ""; }
+    const seg = rows.filter(q => q.dt != null), last = seg[seg.length - 1], lastAny = rows[rows.length - 1];
+    if (!last)
+        return lastAny && lastAny.fx === "double" ? `<span class="st-psg">⚠ double appui ?</span>` : `<span class="st-psg">⏱ —</span>`;
+    const ref = psgRef(s, p), D = isDist() ? (S.settings.trackLen || 400) : S.settings.plotDist;
+    const cible = s.vma && ref.pj != null ? D / (s.vma * ref.pj / 100 / 3.6) : null, cAt = s.vma && ref.at != null ? D / (s.vma * ref.at / 100 / 3.6) : null;
+    const warn = lastAny && lastAny.fx === "double" ? " ⚠ double appui ?" : "";
+    if (m === "int")
+        return `<span class="st-psg">⏱ ${fmt(last.dt, 1)} s${last.merged ? "*" : ""}${cible != null ? ` · projet ${fmt(cible, 1)}` : ""}${cAt != null && Math.abs((cAt || 0) - (cible || 0)) > 0.05 ? ` · attendu ${fmt(cAt, 1)}` : ""}${last.sPj != null ? ` · ${fsg(last.sPj)}` : ""}${warn}</span>`;
+    const prev = seg.slice(0, -1), avg = prev.length ? prev.reduce((a, q) => a + q.v, 0) / prev.length : null;
+    const tr = avg == null ? "" : last.v > avg * 1.03 ? "↗" : last.v < avg * 0.97 ? "↘" : "→";
+    return `<span class="st-psg"><span class="tr" title="Évolution de l'allure">${tr}</span> ${seg.slice(-3).map(q => fmt(q.dt, 1)).join(" · ")} s · ${fmt(last.v, 1)} km/h${last.pct != null ? " · " + Math.round(last.pct) + " %" : ""}${last.sPj != null ? ` · proj. ${fsg(last.sPj)}` : ""}${last.sAt != null ? ` · att. ${fsg(last.sAt)}` : ""}${warn}</span>`;
+}
+function cmodeBar() {
+    return `<div class="seg" role="group" aria-label="Affichage des temps de passage"><button data-action="cmode" data-v="ess" aria-pressed="${cMode() === "ess"}" title="Nom, compteur, gros bouton, annulation">Essentiel</button><button data-action="cmode" data-v="int" aria-pressed="${cMode() === "int"}" title="Dernier temps de passage, temps cible du projet et de l'attendu, écart">Intermédiaire</button><button data-action="cmode" data-v="exp" aria-pressed="${cMode() === "exp"}" title="Derniers passages, vitesse, % VMA, écarts, évolution de l'allure">Expert</button></div>`;
+}
+/* Après la course : tous les passages d'un élève */
+function renderPassages() {
+    const list = sortStudents(cls().students.filter(s => s.runs !== false), "nom"), withP = list.filter(s => P().some((_, p) => psgRows(s, p).length));
+    const sel = list.find(s => s.id === ui.psgSid) || withP[0] || list[0];
+    const L = sel ? P().map((per, p) => {
+        const rows = psgRows(sel, p), gap = psgGap(sel, p), ref = psgRef(sel, p), nT = rows.filter(q => q.dt != null).length;
+        const lab = isDist() ? `F${p + 1} · ${per.dist} m` : `S${p + 1} · ${durLabel(per.dur)}`;
+        if (!rows.length)
+            return `<h3>${lab}</h3><p class="ck-sub">${gap > 0 ? `${fmt(gap, 0)} m comptés sans passage enregistré (saisie sans chrono, correction ou saisies reçues d'une tablette élève) : temps de passage non mesurables.` : "Aucun passage."}</p>`;
+        return `<h3>${lab}</h3>
+      <p class="ck-sub">${nT} segment(s) chronométré(s) sur ${rows.length} passage(s) · projet ${ref.pj != null ? fmt(ref.pj, 0) + " %" : "—"} · attendu ${ref.at != null ? fmt(ref.at, 0) + " %" : "—"}${gap > 0 ? ` · <b>${fmt(gap, 0)} m comptés sans passage enregistré</b>` : gap < 0 ? ` · <b>le compteur est inférieur au journal de ${fmt(-gap, 0)} m (correction du compteur)</b>` : ""}</p>
+      <div class="tablewrap"><table class="psg-t"><thead><tr><th>Passage</th><th class="r">Distance</th><th class="r">Temps cumulé</th><th class="r">Temps intermédiaire</th><th class="r">Vitesse</th><th class="r">% VMA</th><th class="r">Écart au projet</th><th class="r">Écart à l'attendu</th><th>Remarque</th>${isDist() ? "" : "<th></th>"}</tr></thead><tbody>
+      ${rows.map((q, i) => { const note = q.fx === "double" ? "double appui probable : distance exclue des temps (annulez-le si besoin)" : q.fx === "rattrapage" ? `rattrapage : segment de ${fmt(q.dd, 0)} m depuis le passage chronométré précédent` : q.fx === "fusion" ? "temps fusionné avec le passage suivant (rattrapage)" : q.fx === "lent" ? "très lent : passage oublié ?" : q.fl === "idle" ? "saisi chrono arrêté : sans temps" : q.fl === "fin" ? "saisi après la course : sans temps" : q.fl === "pause" ? "saisi pendant une pause : sans temps" : q.fl === "hors" ? "saisi hors de la série : sans temps" : q.fl === "ancien" ? "départ précédent : sans temps" : q.k === "m" ? "passage oublié ajouté : sans temps" : q.merged ? `segment de ${fmt(q.dd, 0)} m (passages fusionnés)` : "";
+            return `<tr class="${q.t == null ? "nt" : q.fx && q.fx !== "rattrapage" ? "fx" : ""}"><td>${q.n}${q.k === "h" ? " ½" : q.k === "l" ? " (tour)" : q.k === "a" ? " (arrivée)" : ""}</td><td class="r">${fmt(q.cum, 0)} m</td><td class="r">${q.t != null ? fmtT(q.t, false) : "—"}</td><td class="r">${q.dt != null ? fs1(q.dt) : "—"}</td><td class="r">${q.v != null ? fmt(q.v, 1) + " km/h" : "—"}</td><td class="r">${q.pct != null ? Math.round(q.pct) + " %" : "—"}</td><td class="r">${fsg(q.gPj)}</td><td class="r">${fsg(q.gAt)}</td><td>${note}</td>${isDist() ? "" : `<td><button class="btn small ghost" data-action="psgMiss" data-sid="${sel.id}" data-p="${p}" data-i="${i}" title="Ajouter un passage oublié après celui-ci (sans temps)">＋ oublié</button><button class="btn small ghost" data-action="psgDel" data-sid="${sel.id}" data-p="${p}" data-i="${i}" title="Annuler ce passage">✕</button></td>`}</tr>`; }).join("")}
+      </tbody></table></div>`;
+    }).join("") : "";
+    $("#main").innerHTML = sectHeader() + `<section class="panel">
+    <div class="row between"><h2>⏱ Temps de passage · ${esc(course().name)}</h2></div>
+    <p class="ck-sub">Chaque appui sur Plot, Soucoupe ou Tour est horodaté automatiquement (temps individuel depuis le départ de la série ou depuis le départ individuel). Chronométrage manuel : compter environ ± 0,3 s par appui. Les vitesses sont des moyennes par segment, pas des vitesses instantanées. Un passage sans temps fiable n'est jamais reconstitué.</p>
+    <div class="psg-who">${list.map(s => { const n = psgCount(s); return `<button class="btn small ${sel && s.id === sel.id ? "primary" : ""}" data-action="psgSel" data-sid="${s.id}">${esc(s.prenom)} ${esc((s.nom || "")[0] || "")}.${n ? ` · ${n}` : ""}</button>`; }).join("")}</div>
+  </section>
+  ${sel ? `<section class="panel"><h2>${esc(sel.prenom)} ${esc(sel.nom)}${sel.vma ? ` · VMA ${fmt(sel.vma)}` : " · VMA ?"}</h2>${L}</section>` : ""}`;
+}
+/* Instantané archivé, compact : une chaîne par série, un jeton par passage actif :
+   temps individuel en dixièmes de seconde (« - » sans temps) + type (p plot, h soucoupe, l tour, a arrivée, m oublié)
+   + éventuellement « ! » et un code de remarque (d double appui, r rattrapage, f fusion, s lent, i chrono arrêté, n après la course, z pause, o hors série, x ancien départ, t sans temps).
+   Distances déduites des réglages archivés (plots, piste). Ex. : « 350p 700p 1050p ». */
+const PSG_FL = { double: "d", rattrapage: "r", fusion: "f", lent: "s", idle: "i", fin: "n", pause: "z", hors: "o", ancien: "x", notime: "t" };
+function psgSnap(s) {
+    try {
+        return P().map((_, p) => psgRows(s, p).map(q => { const f = q.fx || q.fl || ""; return (q.t == null ? "-" : String(Math.round(q.t * 10))) + q.k + (f && PSG_FL[f] ? "!" + PSG_FL[f] : ""); }).join(" "));
+    }
+    catch (e) {
+        return null;
+    }
+}
+/* Nombre de passages chronométrés d'un résultat archivé (absent pour les courses archivées avant 8.3) */
+function psgArchCount(r) { return Array.isArray(r.psg) ? r.psg.reduce((n, x) => n + String(x || "").split(" ").filter(t => t && t[0] !== "-").length, 0) : 0; }
 /* ===================== 8.1 · Cockpit « Ma leçon du jour » ===================== */
 /* Tous les indicateurs sont calculés à partir des données réelles de la tablette ; rien n'est simulé. */
 function sameDay(ts) { const d = new Date(ts), t = new Date(); return d.getFullYear() === t.getFullYear() && d.getMonth() === t.getMonth() && d.getDate() === t.getDate(); }
@@ -23918,7 +24372,10 @@ function ckData() {
     try { const pd = pilData(k)[todayKey()]; pilToday = !!pd && Object.values(pd).some(o => Object.keys(o || {}).length); }
     catch (e) { }
     const idx = cs.findIndex(x => x.id === c.id), next = idx >= 0 && idx < cs.length - 1 ? cs[idx + 1] : null;
-    return { k, c, all, pres, part, noVma, plan, cy, pilNames, cs, done, withC, archived, pilToday, next, chrono: r.chrono };
+    let ct = null;
+    try { ct = ctStats(part); }
+    catch (e) { }
+    return { k, c, all, pres, part, noVma, plan, cy, pilNames, cs, done, withC, archived, pilToday, next, chrono: r.chrono, ct };
 }
 function ckRow(st, title, hint, btn) {
     const ic = { ok: "✓", todo: "!", info: "i" }[st];
@@ -23947,8 +24404,9 @@ function renderCockpit() {
         rows.push(ckRow(D.plan ? "ok" : "info", D.plan ? `Séance prévue : ${esc(D.plan.title || "")}` : "Pas de séance datée d'aujourd'hui dans la séquence", D.plan && D.plan.items && D.plan.items.length ? D.plan.items.length + " élément(s) programmé(s)" : "", ckBtn("prep", "prog", "🗓️ Séquence")));
         rows.push(ckRow("ok", `${D.cs.length} course(s) programmée(s)`, D.cs.map(x => esc(x.name) + " · " + esc(courseSummary(x))).join(" — "), ckBtn("prep", "courses", "⏱ Courses")));
         rows.push(ckRow("info", `Piste ${S.settings.trackLen} m · plots tous les ${S.settings.plotDist} m`, "Configuration matérielle", ckBtn("prep", "piste", "🏟 Piste")));
-        rows.push(imposed() ? ckRow("info", "Contrats imposés par l'enseignant", "Chaque élève court au % de VMA de la série", ckBtn("projet", "contrats", "🎯 Contrats"))
-            : ckRow(D.withC < D.part.length ? "todo" : "ok", `${D.withC} contrat(s) renseigné(s) sur ${D.part.length} partant(s) · ${esc(D.c.name)}`, D.withC < D.part.length ? `${D.part.length - D.withC} élève(s) sans contrat : la valeur de la série s'applique` : "", ckBtn("projet", "contrats", "🎯 Contrats")));
+        rows.push(ckRow(D.ct && D.ct.lv ? "ok" : "info", D.ct && D.ct.lv ? `${D.ct.lv} attendu(s) défini(s) · ${esc(D.c.name)}` : `Attendu : % de la série · ${esc(D.c.name)}`, "Classe, groupes ou élèves ; la plus précise s'applique", ckBtn("projet", "pilotage", "🎯 Attendus")));
+        rows.push(imposed() ? ckRow("info", "Contrats imposés par l'enseignant", "Chaque élève court à l'attendu", ckBtn("projet", "contrats", "🎯 Contrats"))
+            : ckRow(D.ct && D.ct.miss ? "todo" : "ok", D.ct ? `${D.part.length - D.ct.miss} projet(s) renseigné(s) sur ${D.part.length} partant(s)` : `${D.withC} contrat(s) renseigné(s)`, D.ct ? [D.ct.miss ? D.ct.miss + " manquant(s)" : "", D.ct.adj ? D.ct.adj + " à ajuster" : "", D.ct.val ? D.ct.val + " validé(s)" : ""].filter(Boolean).join(" · ") : "", ckBtn("projet", "pilotage", "📋 Pilotage")));
         rows.push(ckRow("info", "QR de la séance pour les tablettes élèves", "À générer après la préparation", ckBtn("echange", "qr", "📲 QR de séance", "orange")));
         body = `<ul class="ck-list">${rows.join("")}</ul>`;
     }
@@ -23966,7 +24424,9 @@ function renderCockpit() {
         const rows = [];
         rows.push(ckRow(D.done.length ? "ok" : "todo", `${D.done.length}/${D.cs.length} course(s) avec des résultats`, D.done.map(x => esc(x.name)).join(", "), ckBtn("bilans", "seance", "🏆 Toutes les courses")));
         rows.push(ckRow("info", "Saisies des tablettes élèves", "Récupérez les QR des tablettes avant de faire les bilans", ckBtn("echange", "recup", "📥 Récupérer", "orange")));
-        rows.push(ckRow(D.done.length ? "info" : "info", "Synthèse et contrats de la course active", "Contrats atteints selon la règle actuelle (ok / proche / loin)", ckBtn("bilans", "synthese", "📊 Synthèse")));
+        rows.push(ckRow("info", "Synthèse de la course active", "Résultats, points, contrats atteints selon la règle des points", ckBtn("bilans", "synthese", "📊 Synthèse")));
+        if (D.ct && !imposed())
+            rows.push(ckRow(D.ct.withRes ? "info" : "info", D.ct.withRes ? `${D.ct.mast}/${D.ct.withRes} projet(s) maîtrisé(s) à ± ${fmt(+CTS().ctTol, 1)} point(s)` : "Projets : résultats à venir", "Attendu · projet · réalisé, sans note automatique", ckBtn("projet", "pilotage", "📋 Pilotage")));
         rows.push(ckRow(D.pilToday ? "ok" : "todo", D.pilToday ? "Piliers positionnés aujourd'hui" : "Piliers pas encore positionnés aujourd'hui", "", ckBtn("piliers", "position", "🧭 Positionner")));
         rows.push(ckRow(D.archived ? "ok" : (D.done.length ? "todo" : "info"), D.archived ? "Séance enregistrée dans l'historique aujourd'hui" : "Séance pas encore enregistrée dans l'historique", "L'enregistrement se fait depuis la Synthèse", ckBtn("bilans", "synthese", "🗂 Enregistrer")));
         rows.push(ckRow("info", "Préparer la prochaine leçon", "Séquence, courses et contrats", ckBtn("prep", "prog", "🗓️ Séquence")));
@@ -23987,9 +24447,9 @@ function renderCockpit() {
 const UNI_REF = {
     eleves: [["prep", "eleves", "👥 Classes & élèves", "Créer, importer, présences, VMA, équipes et groupes"], ["carnetcfg", "carnet", "📓 Carnet de l'élève", "Questions du carnet de séance des tablettes élèves"]],
     prepare: [["prep", "prog", "🗓️ Séquence", "Séances du cycle, piliers et jeux programmés"], ["prep", "courses", "⏱ Courses & séries", "Durées, distances, séries, récupérations, départs, modèles"], ["prep", "piste", "🏟 Piste & plots", "Longueur de piste, espacement des plots, matériel"], ["prep", "sons", "🔔 Signaux sonores", "Bips, voix et signaux de course"]],
-    contrats: [["projet", "contrats", "🎯 Contrats des élèves", "Contrats par élève et forme du jour"], ["projet", "eleve", "🧒 Projet de l'élève", "Projet, estimation et stratégie"]],
+    contrats: [["projet", "pilotage", "📋 Pilotage & attendus", "Attendus de l'enseignant, projets, validation, écarts"], ["projet", "contrats", "🎯 Contrats des élèves", "Contrats par élève et forme du jour"], ["projet", "eleve", "🧒 Projet de l'élève", "Projet, estimation et stratégie"]],
     anime: [["course", "", "⏱ Leçon du jour", "Chrono, plots, tours, départs, mode Animer"], ["vma", "cooper", "⚡ Tests VMA", "Demi-Cooper, VAMEVAL, Luc Léger, Gacon 45/15"], ["exos", "frac", "🧟 Zombie Frac'", "Jeu d'endurance"], ["exos", "loups", "🐺 Gare aux loups", "Jeu d'endurance"], ["exos", "aventuriers", "🚂 Run Express", "Jeu d'endurance"], ["exos", "kart", "🏎️ Kart'Endurance", "Jeu d'endurance"], ["piliers", "auto", "👀 Observation & co-évaluation", "Qui observe qui, auto-évaluation"]],
-    evalue: [["bilans", "synthese", "📊 Synthèse de la course", "Résultats, contrats, enregistrement"], ["bilans", "seance", "🏆 Toutes les courses", "Bilan multi-courses de la séance"], ["bilans", "historique", "🗂 Historique", "Séances enregistrées et progression"], ["piliers", "position", "🧭 Piliers & maîtrise", "Positionner, comparer, suivre le cycle"], ["piliers", "saisie", "🏅 Évaluation de fin de cycle", "Saisie, grille, fiches"], ["prep", "cycle", "⚙️ Paramétrage du cycle", "Piliers, niveaux, moments d'évaluation"], ["prep", "points", "🏅 Barème & pénalités", "Points, contrats, pénalités"]],
+    evalue: [["bilans", "synthese", "📊 Synthèse de la course", "Résultats, contrats, enregistrement"], ["bilans", "passages", "⏱ Temps de passage", "Tous les passages chronométrés, élève par élève"], ["bilans", "seance", "🏆 Toutes les courses", "Bilan multi-courses de la séance"], ["bilans", "historique", "🗂 Historique", "Séances enregistrées et progression"], ["piliers", "position", "🧭 Piliers & maîtrise", "Positionner, comparer, suivre le cycle"], ["piliers", "saisie", "🏅 Évaluation de fin de cycle", "Saisie, grille, fiches"], ["prep", "cycle", "⚙️ Paramétrage du cycle", "Piliers, niveaux, moments d'évaluation"], ["prep", "points", "🏅 Barème & pénalités", "Points, contrats, pénalités"]],
     partage: [["echange", "qr", "📲 QR de la séance", "Classe ou équipe, vers les tablettes élèves"], ["echange", "recup", "📥 Récupérer les saisies", "Scanner les QR des tablettes élèves"], ["bilans", "export", "📄 Fiches PDF & tableaux", "Fiches A4, CSV pour Pronote ou tableur"], ["cartesProf", "cartes", "🃏 Cartes de compétences", "Valider les cartes par QR"]],
     ressources: [["projet", "calcul", "🧮 Calculateur d'allure", "Allure, vitesse, temps et distance"], ["projet", "table", "📈 Table % VMA", "Repères par VMA et pourcentage"]]
 };
@@ -24000,7 +24460,7 @@ function uniCards() {
 }
 function renderUni() {
     const u = UNI[ui.sub] ? ui.sub : "eleves", U = UNI[u];
-    const EXTRA = { contrats: `<p class="hint">Le tableau de pilotage Attendu · Projet · Contrat validé · Réalisé et les attendus individualisés arriveront avec le chantier PED-01 (sous réserve de votre accord). Aujourd'hui, le contrat est soit imposé par l'enseignant, soit choisi par l'élève.</p>`,
+    const EXTRA = { contrats: `<p class="ck-sub">Attendu de l'enseignant, projet de l'élève, contrat validé et réalisé sont distincts. Les temps de passage et la régularité arriveront avec le chantier PED-02.</p>`,
         eleves: `<p class="hint">La fiche individuelle transversale (profil, contrats, courses, régularité, ressentis, progression, compétences, évaluation) est prévue au chantier PED-05.</p>`,
         ressources: `<p class="hint">Ces outils sont aussi visibles sur les tablettes élèves (Boîte à outils).</p>` };
     $("#main").innerHTML = `<div class="btn-row"><button class="btn small" data-action="go" data-view="home">← Ma leçon du jour</button></div>
@@ -25011,7 +25471,7 @@ function tileDist(s, E) {
     <button class="st-main" data-action="arrive" data-sid="${s.id}" title="${esc(s.prenom + " " + s.nom)}" aria-label="${esc(s.prenom)} ${esc(s.nom)} : arrivée">
       <span class="st-name">${esc(s.prenom)}${s.nom ? " " + esc(s.nom[0]) + "." : ""}</span>
       <span class="st-count dist">${big}</span>
-      <span class="st-sub">${sub}</span>
+      <span class="st-sub">${sub}</span>${psgTile(s, k)}
     </button>
     <div class="st-tools">
       <button class="st-half" data-action="lap" data-sid="${s.id}" aria-label="Temps de passage (tour)" title="Temps de passage (tour)">⏱</button>
@@ -25060,6 +25520,7 @@ function renderCourseDist() {
       <div class="row">
         <div class="seg" role="group" aria-label="Mode de saisie"><button data-action="mode" data-v="plus" aria-pressed="${!ui.minus}">Arrivée</button><button data-action="mode" data-v="minus" aria-pressed="${ui.minus}">↩ Annuler l'arrivée</button></div>
         <button class="btn" data-action="undo" ${ui.undo.length ? "" : "disabled"}>Annuler</button>
+        ${cmodeBar()}
         <button class="btn ${ui.arrMode ? "primary" : ""}" data-action="arrMode" title="Taper seulement les temps, attribuer ensuite">⏱ Arrivées rapides${(race().arrQ || []).length ? ` (${race().arrQ.length})` : ""}</button>
         ${n > 1 ? `<div class="seg" role="group" aria-label="Fraction pour ✎">${co.periods.map((p, i) => { var _a; return `<button data-action="entryP" data-i="${i}" aria-pressed="${((_a = ui.entryP) !== null && _a !== void 0 ? _a : -1) === i}" title="✎ corrige cette fraction">F${i + 1} · ${p.dist} m</button>`; }).join("")}</div>` : ""}
       </div>
@@ -26125,6 +26586,11 @@ function seancePacket(team) {
         if (Object.keys(t).length || Object.keys(p).length || Object.keys(tt).length)
             tg[c.id] = { t, p, tt };
     });
+    /* 8.2 : attendus et validations (facultatif, ignoré par les anciennes tablettes) */
+    const ct = {};
+    st.courses.forEach(c => { const r = (k.races || {})[c.id]; if (!r)
+        return; const a = r.att && Object.keys(r.att).length ? r.att : null, v = r.cv && Object.keys(r.cv).length ? r.cv : null; if (a || v)
+        ct[c.id] = { a: a || {}, v: v || {} }; });
     return { k: "S", v: 1, sg: sugPacket(k), at: Date.now(), from: S.deviceId, team: team || null, cur: S.currentCourseId,
         cls: { id: k.id, name: k.name, st: k.students.map(s => [s.id, s.nom, s.prenom, s.equipe || "", s.vma || 0, s.runs === false ? 0 : 1, ...(s.sexe ? [s.sexe] : [])]) },
         set: { tm: st.trackMode || "ovale", td: st.trackDir === "cw" ? 1 : 0, pd: st.plotDist, tl: st.trackLen, sc: st.soucoupe ? 1 : 0, so: st.startOffset, cd: st.countdown ? 1 : 0, vo: st.voice ? 1 : 0, bp: st.beep ? 1 : 0, gv: st.gridView, scoring: st.scoring,
@@ -26133,7 +26599,7 @@ function seancePacket(team) {
             bac: Object.fromEntries(st.courses.filter(c => c.bac && bacC1(c).id === c.id).map(c => [c.id, (raceFor(k, c.id).bac || {})])),
             pt: st.pctTable, cn: CN(), cx: Object.fromEntries(st.courses.filter(c => c.balT || c.ar || c.fceMin != null).map(c => [c.id, { balT: c.balT || 0, ar: !!c.ar, arG: c.ar ? arGroups(c) : null, arA: c.ar ? (c.arA || {}) : null, fceMin: c.fceMin != null ? c.fceMin : null, fceMax: c.fceMax != null ? c.fceMax : null }])), fc: Object.fromEntries(k.students.filter(s => s.fcr || fcMaxOf(s) || s.naiss).map(s => [s.id, [+s.fcr || 0, +s.fcm || fcMaxOf(s) || 0, s.naiss || ""]])), dep: depCfg(k),
             tol: [st.scoring.tolOk, st.scoring.tolNear], pil: pilOn().map(p => [p.id, p.name, p.ico || "", p.desc || [], p.cont || []]), sp: (cyclePlan().find(q => q.date === todayKey()) || {}).pil || null, sd: (() => { const q = cyclePlan().find(x => x.date === todayKey()); return q ? { t: q.title || "", it: q.items.map(id => noEmo(progLabel(id))) } : null; })(), snd: SND(), ev: EVC(), pj: PJ(), om: obsMap() },
-        tg };
+        tg, ct: Object.keys(ct).length ? ct : undefined };
 }
 function applySeance(p) {
     if (!p || p.k !== "S" || !p.cls)
@@ -26177,7 +26643,8 @@ function applySeance(p) {
         k.students = students;
         k.races = k.races || {};
     }
-    st.courses.forEach(c => { const r = raceFor(k, c.id), t = (p.tg || {})[c.id]; r.targets = (t && t.t) || {}; r.plotTargets = (t && t.p) || {}; r.timeTargets = (t && t.tt) || {}; });
+    st.courses.forEach(c => { const r = raceFor(k, c.id), t = (p.tg || {})[c.id]; r.targets = (t && t.t) || {}; r.plotTargets = (t && t.p) || {}; r.timeTargets = (t && t.tt) || {};
+        const ct_ = (p.ct && typeof p.ct === "object" ? p.ct[c.id] : null) || null; r.att = ct_ && ct_.a && typeof ct_.a === "object" ? ct_.a : {}; r.cv = ct_ && ct_.v && typeof ct_.v === "object" ? ct_.v : {}; });
     if (s_.tol) {
         st.scoring.tolOk = s_.tol[0];
         st.scoring.tolNear = s_.tol[1];
@@ -26572,7 +27039,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.1.0-alpha", date: "9 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.3.0-alpha", date: "9 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
@@ -26657,6 +27124,8 @@ document.addEventListener("click", e => {
     }
     switch (a) {
         case "go":
+            if (el.dataset.psg)
+                ui.psgSid = el.dataset.psg;
             go(el.dataset.view, el.dataset.sub);
             break;
         case "setRole": {
@@ -26807,6 +27276,17 @@ document.addEventListener("click", e => {
                 else {
                     const arr = countsOf(u.sid);
                     arr[u.p] = Math.max(0, arr[u.p] - u.delta);
+                    if (u.ev && !isDist()) {
+                        const L = evOf(u.sid);
+                        if (u.ev.add != null && L[u.ev.add]) {
+                            L[u.ev.add][4] = 2;
+                            L[u.ev.add][9] = Date.now();
+                        }
+                        if (u.ev.cancel != null && u.ev.cancel >= 0 && L[u.ev.cancel]) {
+                            L[u.ev.cancel][4] = 0;
+                            L[u.ev.cancel][9] = null;
+                        }
+                    }
                 }
                 persist();
                 renderCourse();
@@ -27633,6 +28113,7 @@ document.addEventListener("click", e => {
             modal(formePanel() + `<div class="row" style="justify-content:flex-end"><button class="btn primary" data-action="modalClose">Fermer</button></div>`, "forme-modal");
             break;
         case "tgSame": {
+            ctTrace(el.dataset.sid);
             const sid = el.dataset.sid, T_ = race().targets, cur = T_[sid] && T_[sid][0] != null && T_[sid][0] !== "" ? +T_[sid][0] : P()[0].pct;
             T_[sid] = P().map(() => cur);
             if (race().plotTargets && race().plotTargets[sid])
@@ -28632,10 +29113,10 @@ document.addEventListener("click", e => {
             updateStartBoard();
             break;
         case "newRace":
-            confirmBox("Effacer « " + course().name + " »", "Les plots, le chrono et les bonus de cette course seront effacés pour cette classe (les contrats choisis sont gardés). Pensez à enregistrer la séance dans l'historique avant.", "Effacer", () => { const r = race(); const n = newRace(); n.targets = r.targets; n.plotTargets = r.plotTargets; cls().races[course().id] = n; ui.undo = []; stopTick(); persist(); render(); });
+            confirmBox("Effacer « " + course().name + " »", "Les plots, le chrono et les bonus de cette course seront effacés pour cette classe (les contrats choisis sont gardés). Pensez à enregistrer la séance dans l'historique avant.", "Effacer", () => { const r = race(); const n = newRace(); n.targets = r.targets; n.plotTargets = r.plotTargets; n.att = r.att; n.cv = r.cv; n.pinit = r.pinit; cls().races[course().id] = n; ui.undo = []; stopTick(); persist(); render(); });
             break;
         case "newSession":
-            confirmBox("Nouvelle séance", "Les plots, chronos et bonus de toutes les courses seront effacés pour cette classe. Enregistrez d'abord la séance dans l'historique si vous voulez la garder.", "Tout effacer", () => { const old = cls().races || {}; const nr = {}; Object.entries(old).forEach(([k, r]) => { const n = newRace(); n.targets = r.targets; n.plotTargets = r.plotTargets; nr[k] = n; }); cls().races = nr; ui.undo = []; stopTick(); persist(); render(); });
+            confirmBox("Nouvelle séance", "Les plots, chronos et bonus de toutes les courses seront effacés pour cette classe. Enregistrez d'abord la séance dans l'historique si vous voulez la garder.", "Tout effacer", () => { const old = cls().races || {}; const nr = {}; Object.entries(old).forEach(([k, r]) => { const n = newRace(); n.targets = r.targets; n.plotTargets = r.plotTargets; n.att = r.att; n.cv = r.cv; n.pinit = r.pinit; nr[k] = n; }); cls().races = nr; ui.undo = []; stopTick(); persist(); render(); });
             break;
         case "addStudent": {
             const s = { id: uid(), nom: "", prenom: "", equipe: "", vma: null, runs: true };
@@ -29040,6 +29521,131 @@ document.addEventListener("click", e => {
             ui.ckTab = el.dataset.t;
             render();
             break;
+        case "cmode":
+            S.settings.cmode = el.dataset.v;
+            persist();
+            render();
+            break;
+        case "psgSel":
+            ui.psgSid = el.dataset.sid;
+            renderPassages();
+            break;
+        case "psgMiss": {
+            const sid_ = el.dataset.sid, p_ = +el.dataset.p, i_ = +el.dataset.i, s_ = cls().students.find(x => x.id === sid_);
+            confirmBox("Ajouter un passage oublié ?", "Un plot sera ajouté au compteur de " + (s_ ? s_.prenom : "l'élève") + " (série " + (p_ + 1) + "), sans temps : le segment concerné sera mesuré sur la distance totale entre les deux passages chronométrés.", "Ajouter", () => {
+                const L = evOf(sid_), act = L.map((e, j) => [e, j]).filter(x => x[0][0] === p_ && !x[0][4]), at = act[i_] ? act[i_][1] + 1 : L.length;
+                L.splice(at, 0, [p_, null, S.settings.plotDist, "m", 0, null, Date.now(), race().evRun || 0, "", null]);
+                const a = countsOf(sid_);
+                a[p_] = (a[p_] || 0) + 1;
+                ui.undo = [];
+                persist();
+                renderPassages();
+                toast("Passage oublié ajouté (sans temps).");
+            });
+            break;
+        }
+        case "psgDel": {
+            const sid_ = el.dataset.sid, p_ = +el.dataset.p, i_ = +el.dataset.i;
+            confirmBox("Annuler ce passage ?", "Le passage est conservé dans le journal comme annulé, et le compteur de la série est diminué de sa distance.", "Annuler le passage", () => {
+                const L = evOf(sid_), act = L.map((e, j) => [e, j]).filter(x => x[0][0] === p_ && !x[0][4]), e = act[i_] ? act[i_][0] : null;
+                if (!e)
+                    return;
+                e[4] = 1;
+                e[9] = Date.now();
+                const a = countsOf(sid_);
+                a[p_] = Math.max(0, (a[p_] || 0) - e[2] / S.settings.plotDist);
+                ui.undo = [];
+                persist();
+                renderPassages();
+            });
+            break;
+        }
+        case "ctF":
+            ui.ctF = el.dataset.v;
+            renderPilotage();
+            break;
+        case "ctDet":
+            ui.ctDet = ui.ctDet || {};
+            ui.ctDet[el.dataset.sid] = !ui.ctDet[el.dataset.sid];
+            renderPilotage();
+            break;
+        case "ctVal": {
+            const s_ = cls().students.find(x => x.id === el.dataset.sid);
+            if (!s_)
+                break;
+            const R = ctRow(s_);
+            if (R.pS === "manquant" || R.pS === "impose")
+                break;
+            ctRace().cv[s_.id] = { st: "valide", v: R.pv.slice(), at: Date.now() };
+            persist();
+            renderPilotage();
+            toast("✓ Projet de " + s_.prenom + " validé.");
+            break;
+        }
+        case "ctAdj": {
+            const s_ = cls().students.find(x => x.id === el.dataset.sid);
+            if (!s_)
+                break;
+            const cur = ctRow(s_), A0 = cur.att[0];
+            promptBox("↻ Proposer un ajustement à " + s_.prenom, "Allure proposée en % de VMA. Le projet de l'élève n'est pas modifié : vous pourrez appliquer la proposition ensuite.", String(cur.cv && cur.cv.adj != null ? cur.cv.adj : Math.round((A0.min + A0.max) / 2)), v => {
+                const n = parseNum(v);
+                if (n == null || n < 20 || n > 150)
+                    return toast("Valeur non valide (20 à 150 %).");
+                ctRace().cv[s_.id] = { st: "ajuster", adj: Math.round(n * 10) / 10, at: Date.now() };
+                persist();
+                renderPilotage();
+            });
+            break;
+        }
+        case "ctApply": {
+            const s_ = cls().students.find(x => x.id === el.dataset.sid), c_ = s_ ? ctRace().cv[s_.id] : null;
+            if (!s_ || !c_ || c_.adj == null)
+                break;
+            confirmBox("Appliquer l'ajustement ?", "Le contrat de " + s_.prenom + " passera à " + c_.adj + " % de VMA sur toutes les séries. Son projet initial reste enregistré.", "Appliquer", () => {
+                ctTrace(s_.id);
+                const r = race();
+                if (!r.pinit[s_.id]) {
+                    const R0 = ctRow(s_);
+                    if (R0.pv.some(x => x != null))
+                        r.pinit[s_.id] = { v: R0.pv.slice(), at: Date.now() };
+                }
+                r.targets[s_.id] = P().map(() => c_.adj);
+                if (r.plotTargets)
+                    delete r.plotTargets[s_.id];
+                if (r.timeTargets)
+                    delete r.timeTargets[s_.id];
+                r.cv[s_.id] = { st: "valide", v: P().map(() => c_.adj), at: Date.now(), from: "ajustement" };
+                persist();
+                renderPilotage();
+                toast("Contrat de " + s_.prenom + " ajusté et validé.");
+            });
+            break;
+        }
+        case "ctClr":
+            delete ctRace().cv[el.dataset.sid];
+            persist();
+            renderPilotage();
+            break;
+        case "attClr": {
+            const r = ctRace(), lvl = el.dataset.lvl, key = el.dataset.key;
+            if (lvl === "c")
+                delete r.att.c;
+            else if (r.att[lvl])
+                delete r.att[lvl][key];
+            persist();
+            renderPilotage();
+            break;
+        }
+        case "attCopy": {
+            const src = JSON.parse(JSON.stringify(ctRace().att)), cid = course().id;
+            confirmBox("Copier les attendus ?", "Les attendus de « " + course().name + " » (classe, groupes, élèves) remplaceront ceux des autres courses de cette classe.", "Copier", () => {
+                S.settings.courses.forEach(c2 => { if (c2.id !== cid)
+                    ctRace(raceFor(cls(), c2.id)).att = JSON.parse(JSON.stringify(src)); });
+                persist();
+                toast("Attendus copiés vers " + (S.settings.courses.length - 1) + " course(s).");
+            });
+            break;
+        }
 
         case "laySet":
             S.settings.lay = el.dataset.v;
@@ -29293,6 +29899,7 @@ document.addEventListener("click", e => {
             renderVma();
             break;
         case "clearTargets":
+            cls().students.forEach(x => ctTrace(x.id));
             race().targets = {};
             race().plotTargets = {};
             race().timeTargets = {};
@@ -29326,7 +29933,7 @@ document.addEventListener("click", e => {
             const v = parseNum($("#bulkPl").value);
             if (v == null || !($("#bulkPl").value))
                 return;
-            runners().forEach(s => { race().plotTargets[s.id] = P().map(() => roundPl(v)); });
+            runners().forEach(s => { ctTrace(s.id); race().plotTargets[s.id] = P().map(() => roundPl(v)); });
             persist();
             renderVma();
             break;
@@ -29335,7 +29942,7 @@ document.addEventListener("click", e => {
             const v = parseNum($("#bulkPct").value);
             if (!v)
                 return;
-            runners().forEach(s => { race().targets[s.id] = P().map(() => v); delete race().plotTargets[s.id]; if (race().timeTargets)
+            runners().forEach(s => { ctTrace(s.id); race().targets[s.id] = P().map(() => v); delete race().plotTargets[s.id]; if (race().timeTargets)
                 delete race().timeTargets[s.id]; });
             persist();
             renderVma();
@@ -31513,7 +32120,41 @@ document.addEventListener("change", e => {
         renderVma();
         return;
     }
+    if (d.att) {
+        const r = ctRace(), lvl = d.att, key = d.key || "", k = d.k;
+        let o;
+        if (lvl === "c")
+            o = r.att.c = r.att.c || {};
+        else {
+            const b = r.att[lvl] = r.att[lvl] || {};
+            o = b[key] = b[key] || {};
+        }
+        if (k === "note")
+            o.note = String(t.value || "").slice(0, 200);
+        else {
+            const v = parseNum(t.value);
+            o[k] = t.value === "" || v == null ? null : Math.max(20, Math.min(150, v));
+        }
+        if (!ctRng(o) && !o.note) {
+            if (lvl === "c")
+                delete r.att.c;
+            else
+                delete r.att[lvl][key];
+        }
+        persist();
+        if (ui.view === "projet" && ui.sub === "pilotage")
+            renderPilotage();
+        return;
+    }
+    if (d.cttol) {
+        const v = parseNum(t.value);
+        CTS().ctTol = v == null || v < 0 ? 0 : Math.min(20, v);
+        persist();
+        renderPilotage();
+        return;
+    }
     if (d.tgt != null) {
+        ctTrace(d.sid);
         const v = parseNum(t.value);
         const a = race().targets[d.sid] = race().targets[d.sid] || P().map(() => null);
         while (a.length < P().length)
@@ -31530,6 +32171,7 @@ document.addEventListener("change", e => {
         return;
     }
     if (d.ttg != null) {
+        ctTrace(d.sid);
         const v = parseTime(t.value);
         const r = race();
         r.timeTargets = r.timeTargets || {};
@@ -31556,6 +32198,7 @@ document.addEventListener("change", e => {
         return;
     }
     if (d.tref) {
+        ctTrace(d.tref);
         const v = parseNum(t.value), r = race(), sv = cls().students.find(x => x.id === d.tref);
         const ok = v != null && v >= 0 && t.value !== "";
         if (S.settings.scoring.targetUnit === "plots") {
@@ -31574,6 +32217,7 @@ document.addEventListener("change", e => {
         return;
     }
     if (d.tpl != null) {
+        ctTrace(d.sid);
         const v = parseNum(t.value);
         { const r = race(), sv = cls().students.find(x => x.id === d.sid); r.tgV = r.tgV || {}; if (sv)
             r.tgV[d.sid] = sv.vma; }

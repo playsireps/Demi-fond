@@ -2,6 +2,27 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.3.0-alpha (9 décembre 2026) : expérimentale · PED-02 chronométrage des passages
+- Courses en temps : chaque appui Plot, Soucoupe ou Tour enregistre automatiquement un passage horodaté (temps depuis le départ de la série, distance, chrono général, heure). Aucune manipulation supplémentaire ; un appui prend environ 1 à 2 ms.
+- Courses à distance : les tours déjà horodatés (temps depuis le départ individuel, départs différés, vagues et All finishers compris) sont exploités de la même façon.
+- Leçon du jour : affichage des temps Essentiel / Intermédiaire / Expert, sans interrompre le chrono. Intermédiaire : dernier temps de passage, temps cible du projet et de l'attendu, écart. Expert : trois derniers passages, vitesse, % VMA, écarts, évolution de l'allure.
+- J'évalue › ⏱ Temps de passage : pour chaque élève et chaque série, passage, distance, temps cumulé, temps intermédiaire, vitesse, % VMA, écart au projet, écart à l'attendu.
+- Erreurs de saisie : « Annuler » et « −1 correction » annulent le passage correspondant en le gardant dans le journal ; deux appuis trop rapprochés (vitesse impossible) sont fusionnés avec le segment suivant ; un passage oublié peut être ajouté (sans temps) ; un passage saisi chrono arrêté, en pause, hors de la série ou lors d'un départ précédent reste sans temps. Aucun temps n'est reconstitué.
+- Pilotage des contrats : colonne Régularité = nombre de segments chronométrés, lien vers le détail.
+- Historique : passages archivés avec chaque résultat ; colonne « Passages chronométrés » (« non mesurable » pour les anciennes courses).
+- Correctif 8.2 : « Effacer cette course » et « Nouvelle séance » gardent désormais les attendus, validations et projets initiaux, comme les contrats.
+
+Version 8.2.0-alpha (9 décembre 2026) : expérimentale · PED-01 contrats pédagogiques
+- Les contrats › 📋 Pilotage & attendus : l'enseignant définit ses attendus en % de VMA (valeur ou fourchette, objectif ou consigne) pour toute la classe, un groupe ou un élève, course par course. Priorité : élève › groupe › classe › % de la série ; rien n'est écrasé. Copie possible vers les autres courses.
+- Tableau de pilotage : Élève · VMA · Attendu · Projet élève · Contrat validé · Réalisé · Régularité · Analyse. Le projet est le contrat saisi (%, plots ou temps) ou la stratégie de la tablette élève, avec sa source.
+- Trois écarts distincts (projet/attendu, réalisé/projet ou validé, réalisé/attendu), en points de % de VMA, avec tolérance réglable (2,5 par défaut). Analyse descriptive, sans note ni niveau automatique. Détail série par série.
+- Filtres : manquants, dans la cible, inférieurs, supérieurs, à ajuster, validés, résultats disponibles ou manquants, accompagnement.
+- Valider un projet ; proposer un ajustement (le projet n'est pas modifié) ; l'appliquer après confirmation. Le projet initial est conservé dès qu'un contrat existant est modifié.
+- Tablette élève (Mon projet de course) : « Ce que ton enseignant attend », avec vitesse et temps par plot, et la proposition d'ajustement éventuelle. Transmis par le QR de séance (champ facultatif, ignoré par les anciennes versions).
+- Historique : chaque résultat archivé garde un instantané attendu / projet / validé / réalisé, indépendant des modifications ultérieures.
+- Ma leçon du jour : attendus définis, projets renseignés, manquants, à ajuster, validés, projets maîtrisés.
+- Régularité : « non mesurable » tant que les temps de passage ne sont pas enregistrés (chantier PED-02).
+
 Version 8.1.0-alpha (9 décembre 2026) : expérimentale · incrément A de la refonte de l'espace enseignant (UX-02, UX-03, PED-04 en lecture seule)
 - Navigation permanente enseignant en 5 accès : Accueil, Élèves, Leçons, Chrono (mis en avant, point vert quand une course tourne), Bilans. Changer d'écran n'arrête jamais le chrono (testé).
 - Nouvel accueil enseignant « Ma leçon du jour » : classe, séquence, leçon, course active, effectif, présents, partants, objectif ; onglets Avant, Pendant, Après ; liste de préparation avec accès direct aux écrans à compléter. Indicateurs calculés uniquement à partir des données réelles.
