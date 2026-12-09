@@ -190,3 +190,10 @@ Prochaines étapes proposées :
 1. Retour de l'enseignante sur la 8.5.0-alpha, puis test sur l'iPad mini 2 (fenêtre de séance, visionneuse PDF, carnet de l'inapte).
 2. Fiches PDF : ajouter l'échauffement et la présence (absents, inaptes, responsables).
 3. PED-05 Fiche élève, PED-06 Échanges (dont temps de passage saisis sur tablette).
+
+
+## 8.5.1-alpha · 9 décembre 2026 · VAL-01
+
+- `lot96.py` : vue `diag` (permise sur tablette élève), `valRun` (vérifications automatiques sur paquet fictif : `encodePacket` → `chunkQR` → `qrDataURL` → `decodeImageSource` → `decodePacket`), `valPdf`, `VAL_MAN` (16 contrôles), `valReport`. Réponses dans `localStorage["demifond-val01"]`, à part des données de la classe.
+- `lot97.py` : numéro de version.
+- Protocole : `docs/PROTOCOLE-VAL-01.md`. Les rapports reçus des iPad décideront des corrections de la 8.5.2.

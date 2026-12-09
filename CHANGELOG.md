@@ -2,6 +2,13 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.5.1-alpha (9 décembre 2026) : expérimentale · VAL-01 validation sur iPad
+- Nouvel écran « 🩺 Vérifier cet appareil » : Paramètres › Application (enseignant), ou ⓘ À propos (toutes les tablettes, élève compris).
+- Vérifications automatiques, sur des données fictives : système et version d'iOS, installation sur l'écran d'accueil, date de l'appareil, enregistrement, hors connexion, fonctions du navigateur (caméra, son, lecteurs QR). S'y ajoutent la fabrication et la relecture de QR (compressés et « mode photo »), le calcul des jours de la fenêtre de séance (changements d'heure compris), la fabrication d'une fiche PDF, et la durée d'enregistrement et d'affichage des écrans.
+- Fiche PDF de test de 2 pages, pour vérifier la visionneuse sur l'iPad. Test du son.
+- Grille de 16 contrôles manuels (8 sur la tablette enseignant, 8 sur la tablette élève) : Réussi, Échec ou Non testé, avec une note. Les réponses restent sur la tablette, à part des données de la classe.
+- Rapport sans nom d'élève, à copier, partager (mail, message) ou enregistrer en texte.
+
 Version 8.5.0-alpha (9 décembre 2026) : expérimentale · séquence, échauffement, présence
 - Séquence : séance ouverte sur les tablettes élèves sur plusieurs jours, avec un réglage par l'enseignant. « Avant » s'ouvre J − n jours (3 par défaut), « Pendant » le jour J et « Après » jusqu'à J + n jours (3 par défaut). Les saisies de l'élève sont rangées sous la date de la leçon. Le QR porte la séance du jour, sinon la prochaine dont l'Avant est ouvert, sinon la dernière dont l'Après est encore ouvert. Les anciens QR gardent le fonctionnement « jour du scan ».
 - Séquence : les contenus se choisissent par catégorie (Échauffement, Tests VMA, Jeux, Courses, Évaluation), puis par élément. « ⚙ Régler » ouvre le menu de la catégorie. Chaque contenu se retire avec ✕.

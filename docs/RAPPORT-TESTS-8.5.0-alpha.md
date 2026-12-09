@@ -90,3 +90,23 @@ Aucun `?.`, `??` ni spread d'objet dans le code. `flatMap` était déjà présen
 
 - iPad mini 2 / iOS 12, réel : fenêtre de séance, visionneuse PDF (risque d'affichage limité à la première page), saisie dans le carnet de l'inapte.
 - Lecture des QR par la caméra (seuls les paquets sont testés).
+
+
+## Ajout 8.5.1-alpha · VAL-01
+
+### `t96.py` · Vérifier cet appareil
+Testé dans Chrome sur ordinateur : la vérification sur iPad reste à faire avec cet écran.
+- Accès depuis Paramètres (enseignant) et depuis ⓘ À propos (élève).
+- Vérifications automatiques exécutées, et l'écran revient ensuite sur l'autotest. Résultats :
+  - stockage, QR compressé (1 QR, 194 ms) et QR « mode photo » (7 QR, 511 ms) relus à l'identique ;
+  - calcul des jours juste, changements d'heure compris ;
+  - fiche PDF fabriquée ; enregistrement en 0,7 ms ; écrans affichés en 25 à 58 ms.
+- Grille : une réponse « Échec » avec une note est reprise dans le rapport. Le rapport ne contient aucun nom d'élève de la classe.
+- La fiche de test s'ouvre et se ferme. Copie et son se déclenchent sans erreur. Les données de la classe ne sont pas modifiées.
+- Erreurs JS : aucune.
+
+### Non-régression 8.5.1
+- `t84.py` : sortie identique à la 8.5.0.
+- `t90` à `t94` : 0 erreur JS.
+- `smoke.py` : 79 écrans (diag compris) × 4 formats, 0 problème, 0 erreur JS.
+- `t851sw.py` : mise à jour de 8.5.0 vers 8.5.1 réussie ; données conservées ; application disponible hors connexion.
