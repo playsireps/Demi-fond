@@ -1,0 +1,72 @@
+import asyncio,json,sys
+from playwright.async_api import async_playwright
+PORT=sys.argv[1] if len(sys.argv)>1 else "8797"
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(executable_path="/usr/bin/google-chrome"); pg=await b.new_page(viewport={"width":1024,"height":1366}); errs=[]
+        pg.on("pageerror",lambda e:errs.append(str(e))); R={}
+        await pg.goto(f"http://localhost:{PORT}/index.html"); await pg.wait_for_timeout(1500)
+        await pg.evaluate("closeModal(); S.role='prof'; ui.unlocked=true; showAbout()"); await pg.wait_for_timeout(200)
+        R['1 À propos sans la ligne']=await pg.evaluate("!/CHAUVIRE/.test(document.body.innerHTML)")
+        await pg.evaluate("closeModal(); go('prep','courses')"); await pg.wait_for_timeout(150)
+        R['2 retour']=await pg.evaluate("document.querySelector('#main .btn-row button').innerText")
+        await pg.click('#main .btn-row button'); await pg.wait_for_timeout(150)
+        R['2b arrivée']=await pg.evaluate("ui.view")
+        for v,s_ in [("exos","frac"),("prep","obs"),("params","donnees"),("diag",None),("tCalc",None)]:
+            await pg.evaluate(f"go({json.dumps(v)},{json.dumps(s_)})"); await pg.wait_for_timeout(120)
+            R['2c retour '+v]=await pg.evaluate("[...document.querySelectorAll('#main button')].filter(b=>/^←/.test(b.innerText.trim())).map(b=>b.innerText.trim()+'>'+b.dataset.view)[0]")
+        # 3 réussite selon le type de course
+        await pg.evaluate("go('prep','points')"); await pg.wait_for_timeout(150)
+        R['3 types']=await pg.evaluate("S.settings.courses.map(c=>(c.type||'time')+(c.game?'/jeu':''))")
+        R['3a bloc temps']=await pg.evaluate("[!!document.querySelector('.succ-box [data-action=succMode]'), !!document.querySelector('#tolOk'), (document.querySelector('.succ-box h3')||{}).innerText]")
+        await pg.evaluate("S.settings.courses.push(Object.assign(JSON.parse(JSON.stringify(S.settings.courses[0])),{id:'dzz',name:'800 m',type:'dist',periods:[{dist:800,pct:85}]})); persist(); render()"); await pg.wait_for_timeout(150)
+        R['3b onglets']=await pg.evaluate("[...document.querySelectorAll('[data-action=succTy]')].map(b=>b.innerText+':'+b.getAttribute('aria-pressed'))")
+        await pg.click('[data-action=succTy][data-v=dist]'); await pg.wait_for_timeout(150)
+        R['3c bloc distance']=await pg.evaluate("[!!document.querySelector('.succ-box #tolOk'), document.querySelectorAll('#tolOk').length, !!document.querySelector('.succ-box [data-action=succMode]')]")
+        await pg.fill('#tolOk','4'); await pg.dispatch_event('#tolOk','change'); await pg.wait_for_timeout(100)
+        R['3d tolOk']=await pg.evaluate("S.settings.scoring.tolOk")
+        await pg.evaluate("S.settings.scoring.contrat=false; render()"); await pg.wait_for_timeout(100)
+        R['3e sans contrat : bloc visible']=await pg.evaluate("!!document.querySelector('.succ-box')")
+        await pg.evaluate("S.settings.courses=S.settings.courses.filter(c=>c.id!=='dzz'); S.settings.scoring.contrat=true; persist()")
+        # 4 séquence
+        await pg.evaluate("go('prep','prog')"); await pg.wait_for_timeout(150)
+        await pg.evaluate("document.querySelector('[data-action=pgAdd][data-i=\"0\"][data-c=warm]').click()"); await pg.wait_for_timeout(150)
+        await pg.click('[data-action=pgCfg][data-i="0"]'); await pg.wait_for_timeout(200)
+        R['4a écran ouvert']=await pg.evaluate("[ui.view, ui.sub, !!document.querySelector('.pg-from')]")
+        await pg.click('[data-action=wNew]'); await pg.wait_for_timeout(150)
+        await pg.click('.pg-from [data-action=go]'); await pg.wait_for_timeout(250)
+        R['4b ajouté aux contenus']=await pg.evaluate("[ui.view+'/'+ui.sub, cyclePlan()[0].items.filter(x=>/^warm:/.test(x)).length, [...document.querySelectorAll('.toast')].map(t=>t.textContent).pop()]")
+        await pg.evaluate("cyclePlan()[0].pil=[]; persist(); render()"); await pg.wait_for_timeout(100)
+        R['4c validation bloquée sans pilier']=await pg.evaluate("document.querySelector('[data-action=pgOk][data-i=\"0\"]').disabled")
+        await pg.evaluate("cyclePlan()[0].pil=[CY().piliers[0].id]; persist(); render()"); await pg.wait_for_timeout(100)
+        await pg.click('[data-action=pgOk][data-i="0"]'); await pg.wait_for_timeout(150)
+        R['4d validée']=await pg.evaluate("cyclePlan()[0].ok")
+        await pg.click('[data-action=pgOpen][data-i="0"]'); await pg.wait_for_timeout(150)
+        await pg.click('[data-action=modalOk]'); await pg.wait_for_timeout(250)
+        R['4e Leçon du jour']=await pg.evaluate("[ui.view, cyclePlan()[0].date===todayKey(), qrLesson()===cyclePlan()[0], (document.querySelector('[data-view=echange][data-sub=qr]')||{}).innerText]")
+        await pg.evaluate("go('prep','prog')"); await pg.wait_for_timeout(100)
+        await pg.evaluate("document.querySelector('[data-action=pgPil][data-i=\"0\"]').click()"); await pg.wait_for_timeout(100)
+        R['4f modification → à revalider']=await pg.evaluate("cyclePlan()[0].ok")
+        await pg.evaluate("cyclePlan()[0].pil=[CY().piliers[0].id]; cyclePlan()[0].ok=true; persist()")
+        # échauffement imposé → contenus de la séance partagée
+        await pg.evaluate("go('prep','warm')"); await pg.wait_for_timeout(120)
+        wid=await pg.evaluate("W_().list[0].id")
+        await pg.evaluate(f"(document.querySelector('[data-action=wImp][data-id=\"{wid}\"]')||{{click(){{}}}}).click()"); await pg.wait_for_timeout(120)
+        R['4g échauffement imposé dans la séance']=await pg.evaluate(f"cyclePlan()[0].items.includes('warm:{wid}')")
+        # 5 paquet
+        await pg.evaluate("S.settings.soucoupe=false; SUCC().mode='pct'; S.settings.evEl={mode:'both',when:'seance'}; persist(); go('params','eleves')"); await pg.wait_for_timeout(150)
+        R['5a récap affichage élèves']=await pg.evaluate("(document.querySelector('#main').innerText.match(/Évaluation proposée[^\\n]*/)||[''])[0]")
+        pk=await pg.evaluate("JSON.stringify(seancePacket())")
+        R['5b paquet']=await pg.evaluate(f"(p=>[p.set.sc, p.set.su&&p.set.su.mode, p.set.sp])({pk})")
+        pg2=await b.new_page(viewport={"width":1024,"height":1366}); pg2.on("pageerror",lambda e:errs.append('élève:'+str(e)))
+        await pg2.goto(f"http://localhost:{PORT}/index.html"); await pg2.wait_for_timeout(1200)
+        await pg2.evaluate("localStorage.clear(); location.reload()"); await pg2.wait_for_timeout(1500)
+        await pg2.evaluate(f"closeModal(); S.role='eleve'; S.settings.soucoupe=true; applySeance({pk}); persist();")
+        R['5c élève reçoit']=await pg2.evaluate("[S.settings.soucoupe, SUCC().mode, EVC().mode, S.seance.pil]")
+        await pg2.evaluate("ui.evMe=runners()[0].id; go('evalgrid')"); await pg2.wait_for_timeout(200)
+        R['5d grille élève : piliers']=await pg2.evaluate("[...document.querySelectorAll('.ob-pil h3')].map(h=>h.innerText)")
+        R['5e piliers du cycle (enseignant)']=await pg.evaluate("pilOn().length")
+        R['erreurs']=errs
+        for k,v in R.items(): print(k,'→',json.dumps(v,ensure_ascii=False))
+        await b.close()
+asyncio.run(main())

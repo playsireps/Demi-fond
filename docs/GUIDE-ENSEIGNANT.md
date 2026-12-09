@@ -59,6 +59,41 @@ En bas de l'accueil, les cartes **Mes élèves, Je prépare, Les contrats, J'ani
 
 Les écrans eux-mêmes, les QR, les calculs, les données, l'espace élève et Mon entraînement sont identiques à la version 8.0.2.
 
+## Nouveautés 8.7.1-alpha
+
+**Préparer puis partager une séance (Je prépare › Séquence).**
+1. Dans la carte de la séance, ajoutez les contenus : « ＋ Échauffement », « ＋ Tests VMA », « ＋ Jeux », « ＋ Courses », « ＋ Évaluation ». Pour en créer un nouveau, touchez « ⚙ Créer ou régler » : il sera ajouté à la séance quand vous reviendrez (bouton « ↩ Revenir à la séquence »).
+2. Choisissez les piliers travaillés.
+3. Touchez « ✓ Valider la séance ».
+4. Touchez « ▶ Ouvrir dans la Leçon du jour » : la séance est datée d'aujourd'hui et sa première course est prête. « 📲 Partager la séance » affiche le QR à scanner par les tablettes élèves.
+
+**Ce que voient les élèves.** Paramètres › Affichage élèves récapitule la séance partagée, la grille proposée (auto, co ou les deux) et les piliers : les élèves ne s'évaluent que sur les piliers de la séance.
+
+**Réussite d'une série.** Paramètres › Barèmes et pénalités : un onglet par type de course programmée (au temps : plots ou % ; sur distance : % du temps visé).
+
+**Retour.** Depuis n'importe quel écran, « ← ⌂ Accueil » ramène à Ma leçon du jour.
+
+## Nouveautés 8.7.0-alpha
+
+**Où trouver quoi**
+| Univers | Écrans |
+|---|---|
+| 👥 Mes élèves | Classes & élèves · Groupes & équipes · Carnet de l'élève (projet de course, puis carnet) |
+| 🗓️ Je prépare | Séquence · Courses & séries · Piste & plots · Contrats · Observation & co-observation |
+| 🏃 J'anime | Leçon du jour · Échauffement · Tests VMA · Jeux |
+| 📊 J'évalue | Synthèse de la course · Passages & régularité · Toutes les courses · Piliers & maîtrise |
+| ⚙️ Paramètres | Cycle · Historique · Évaluation de fin de cycle · Signaux sonores · Barèmes et pénalités · Table VMA · Affichage élèves · Sécurité · Données et sauvegardes · Application |
+
+**Élèves inaptes.** Dans Je prépare › Observation & co-observation, donnez à chaque élève inapte un rôle (chronométreur, juge de balise, observateur…), une équipe et les groupes qu'il suit. L'élève voit « Ton rôle » dans son carnet.
+
+**Grilles de ressentis.** Même écran : modifiez les grilles proposées aux élèves (titre, niveaux), ajoutez-en une, ou revenez aux grilles d'origine.
+
+**Réussite d'une série.** Paramètres › Barèmes et pénalités : écart en plots (réglage d'origine) ou en % de la distance. Les couleurs vert, orange et rouge suivent ce choix.
+
+**Classe démo.** Elle sert à découvrir l'application. « 🗑 Supprimer la classe démo » (Classes & élèves ou Paramètres › Données) la retire complètement ; vous pouvez la remettre.
+
+**Tablettes élèves.** Paramètres › Affichage élèves : cochez les réglages que les élèves peuvent changer (taille du texte, lecture facilitée, contraste, écoute, langue français ou anglais). L'élève les trouve sous « ⚙ Réglages ». Pour repasser en mode enseignant : ⚙ Réglages › Mode enseignant, puis le code.
+
 ## Nouveautés 8.5.0-alpha
 
 **Séquence (Je prépare › 🗓️ Séquence).** Réglez l'ouverture sur les tablettes : « Avant » dès J − n jours, « Pendant » le jour J, « Après » jusqu'à J + n jours. Pour chaque séance, ajoutez les contenus par catégorie (＋ Échauffement, ＋ Tests VMA, ＋ Jeux, ＋ Courses, ＋ Évaluation), puis touchez l'élément voulu ; « ⚙ Régler » ouvre le menu correspondant. Les piliers proposés sont ceux retenus dans Piliers & maîtrise (« Afficher tous les piliers » pour les autres). Le jour de la séance, « ▶ Lancer la leçon du jour » ouvre la course.

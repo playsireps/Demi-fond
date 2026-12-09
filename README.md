@@ -18,10 +18,10 @@ Application web installable (PWA), utilisable hors connexion, pour l'enseignemen
 | [docs/RAPPORT-TESTS.md](docs/RAPPORT-TESTS.md) | Tests réalisés, résultats et limitations restantes |
 | [CHANGELOG.md](CHANGELOG.md) | Journal complet des modifications |
 
-Auteurs : Emilie BIDAULT et Quentin DELISLE. Version d'origine du module Demi-fond : Romain CHAUVIRE.
+Auteurs : Emilie BIDAULT et Quentin DELISLE.
 
 PWA de suivi du demi-fond en EPS : chrono, saisie des plots, contrats d'allure, VMA, observations (marche, arrêt, changement de rythme), synthèse, classements et fiches PDF.
-Emilie BIDAULT et Quentin DELISLE (version d'origine du module : Romain CHAUVIRE). Interface reprise du modèle N'EPS numérique (Biathlon 5 s).
+Emilie BIDAULT et Quentin DELISLE. Interface reprise du modèle N'EPS numérique (Biathlon 5 s).
 
 ## Mise en ligne
 L'installation et le mode hors connexion demandent une adresse **https**.

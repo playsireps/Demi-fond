@@ -60,7 +60,7 @@ Ils sont détaillés écran par écran dans la matrice.
   - Données : exporter, restaurer, partager une classe avec un collègue ;
   - Application : version, installation, mise à jour ;
   - Aide ;
-  - À propos : auteurs, **crédits Romain CHAUVIRE**.
+  - À propos : auteurs (Emilie BIDAULT et Quentin DELISLE).
 
 ## 4. Modes Bureau et Terrain
 

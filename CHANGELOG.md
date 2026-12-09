@@ -2,6 +2,34 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.7.1-alpha (9 décembre 2026) : expérimentale · séances validées, réussite selon le type de course
+- Séquence :
+  - « ⚙ Créer ou régler » (dans « ＋ Échauffement », « ＋ Tests VMA », « ＋ Jeux », « ＋ Courses », « ＋ Évaluation ») ouvre l'écran de réglage avec un bandeau « Séance n de la séquence » ; ce que l'enseignant y crée est ajouté aux contenus de la séance au retour.
+  - L'échauffement imposé dans J'anime › Échauffement devient aussi celui de la séance partagée.
+  - « ✓ Valider la séance » dès qu'elle a au moins un contenu et un pilier ; une séance validée modifiée est à revalider.
+  - « ▶ Ouvrir dans la Leçon du jour » : la séance est datée d'aujourd'hui (une autre séance prévue aujourd'hui perd sa date, après confirmation), sa première course devient la course active, la Leçon du jour s'ouvre. « 📲 Partager (QR de séance) » et le bouton « 📲 Partager la séance » de la Leçon du jour ouvrent le QR de séance.
+- Réussite d'une série (Barèmes et pénalités) : le réglage suit le type des courses programmées. Courses au temps : écart en plots ou en % de la distance (pas de 0,5 plot si les soucoupes sont activées). Courses sur distance : écart en % du temps visé (les seuils vert et orange sont déplacés ici). Un onglet par type quand les deux existent ; les points du contrat sont rappelés ; le bloc reste visible quand le contrat ne rapporte pas de points.
+- Réglages transmis aux élèves vérifiés :
+  - correction : dans le QR de séance de la 8.7.0, le réglage de réussite écrasait l'option « soucoupes » (les tablettes élèves la recevaient toujours activée) ; clés séparées ;
+  - auto-évaluation et co-évaluation sur la tablette élève : seulement les piliers de la séance partagée ;
+  - Paramètres › Affichage élèves : récapitulatif de ce que la tablette élève proposera pour la leçon du jour (séance, grille, moment, piliers).
+- Navigation enseignant : le bouton retour mène toujours à l'accueil (⌂ Ma leçon du jour), jamais à une page intermédiaire.
+- Crédit « Version d'origine du module Demi-fond : Romain CHAUVIRE » retiré de « À propos », du README et des documents de référence, à la demande des autrices et auteurs.
+
+Version 8.7.0-alpha (9 décembre 2026) : expérimentale · nouvelle architecture enseignant, réglages élèves, anglais
+- Mode enseignant réorganisé en cinq univers, sans doublon (chaque écran a une seule place) :
+  - 👥 Mes élèves : Classes & élèves · Groupes & équipes (sorti de « Classes & élèves ») · Carnet de l'élève (le projet de course demandé aux élèves est placé avant le carnet).
+  - 🗓️ Je prépare : Séquence · Courses & séries · Piste & plots · Contrats · Observation & co-observation (nouvel écran : rôles d'observation, grilles de ressentis, rôle, équipe et groupes suivis des élèves inaptes).
+  - 🏃 J'anime : Leçon du jour · Échauffement · Tests VMA · Jeux (les quatre jeux réunis sur une page).
+  - 📊 J'évalue : Synthèse de la course · Passages & régularité · Toutes les courses · Piliers & maîtrise.
+  - ⚙️ Paramètres : paramétrage du cycle · historique · évaluation de fin de cycle · signaux sonores · barèmes et pénalités · table VMA de référence · affichage et accessibilité des élèves · sécurité · données et sauvegardes · application.
+  - Les anciens liens mènent au nouvel emplacement. Aucune fonction retirée.
+- Grilles de ressentis modifiables : l'enseignant ajoute une grille, renomme une grille ou un niveau, ajoute ou retire un niveau, revient aux grilles d'origine. Les grilles partent avec le QR de la séance.
+- Réussite d'une série réglable (Barèmes et pénalités) : écart au contrat en plots (réglage d'origine : vert à moins d'un quart de plot, orange à 1 plot près) ou écart en % de la distance (vert et orange réglables). Les couleurs, légendes et critères affichés suivent le réglage ; les anciens résultats ne sont pas recalculés.
+- Classe de démonstration présente à l'ouverture, supprimable complètement (élèves, courses, historique) depuis Classes & élèves ou Paramètres › Données, et que l'on peut remettre.
+- Tablettes élèves : bouton « ⚙ Réglages » (taille du texte, lecture facilitée, contraste, écoute des consignes, langue) ; l'enseignant choisit les réglages proposés. Le mode enseignant s'ouvre depuis ces réglages, avec le code ; le bouton séparé est retiré.
+- Écrans élèves en anglais (au choix de l'élève) : textes, boutons, quiz, mini-BD, fenêtres, messages et voix. Les noms des élèves, des classes et des équipes ne sont pas traduits. Le mode enseignant reste en français.
+
 Version 8.6.0-alpha (9 décembre 2026) : expérimentale · nouvel accueil, contrats dans « Je prépare »
 - Accueil élève redessiné dans l'esprit d'un menu de jeu vidéo sportif.
   - Bandeau panoramique compact (environ 110 à 170 px de haut au lieu de 270 à 330) avec le seul titre « N'EPS numérique · Demi-fond ».

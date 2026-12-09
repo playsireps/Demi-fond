@@ -1,6 +1,6 @@
 # Rapport d'audit initial · RunNEPS Essentiel, phase 1
 
-Date : 8 décembre 2026. Auteurs du projet : Emilie BIDAULT et Quentin DELISLE (crédits historiques Demi-fond : Romain CHAUVIRE).
+Date : 8 décembre 2026. Auteurs du projet : Emilie BIDAULT et Quentin DELISLE.
 
 ## 1. Archives analysées
 

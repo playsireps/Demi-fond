@@ -1,6 +1,6 @@
 # Audit de l'interface enseignant · Demi-fond (RunNEPS Essentiel)
 
-Date : 8 décembre 2026. Auteurs du projet : Emilie BIDAULT et Quentin DELISLE (crédits historiques : Romain CHAUVIRE).
+Date : 8 décembre 2026. Auteurs du projet : Emilie BIDAULT et Quentin DELISLE.
 Chantier : UX-01, inventaire exhaustif. Aucune modification de code dans ce chantier.
 
 ## 1. Base auditée

@@ -11,6 +11,10 @@ Ce journal permet de reprendre le travail dans une nouvelle conversation.
 - **Publié** le 9 décembre : 8.3.0-alpha (PED-01 + PED-02), commit ee8f375.
 - **Livré, non publié** : 8.4.2-alpha (8.4.1 + table % VMA réglable + projet de l'élève dans le carnet). Avant : 8.4.1-alpha. Elle contient PED-03 (autorisé le 9 décembre) et le retrait des doublons « Calculateur de la classe » et « Table % VMA », demandé par l'utilisatrice.
 
+- **Livré, non publié** : 8.7.1-alpha (`lot112` sur la 8.7.0 : séances validées et ouvertes dans la Leçon du jour, réussite selon le type de course, clé `su` du QR, retour à l'accueil, crédit Romain CHAUVIRE retiré à la demande de l'utilisatrice).
+- 8.7.0-alpha (nouvelle architecture enseignant, grilles de ressentis modifiables, réussite d'une série réglable, classe démo supprimable, réglages élèves, écrans élèves en anglais). Patchs `lot104` à `lot111` sur la 8.6.0 publiée.
+- Anglais : sources de traduction dans `tests/i18n/` (`en_*.txt` et `ex_*.txt` alignés ligne à ligne sur les modèles, `check.py` puis `merge.py` produisent `en.json`, embarqué par `lot110.py`). Pour ajouter un texte élève : ajouter la phrase française et sa traduction dans `extra.json`.
+
 ## Décisions prises
 
 1. **Base de travail.** Demi-fond 8.x : les archives RunNEPS, la feuille de route R01–R33 et les protocoles WC-01, WC-02 et MOT-13 n'ont jamais été fournis.
