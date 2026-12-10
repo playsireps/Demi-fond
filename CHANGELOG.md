@@ -2,6 +2,14 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.8.1-alpha (10 décembre 2026) : expérimentale · réglages simplifiés
+- Classes & élèves :
+  - le tableau des élèves contient les contrats de la course choisie au-dessus : 🎯 attendu de l'enseignant (% VMA, ex. 85 ou 80-90 ; sinon celui du groupe, de la classe ou de la série, affiché en gris), 📝 projet de l'élève (% VMA pour toute la course, avec l'équivalent en plots ou en temps), 💪 forme du jour ;
+  - « ⚙ Individualiser » ouvre l'écran Contrats (série par série, validation, suivi individualisé) ;
+  - Groupes & équipes sous le tableau (l'onglet séparé est retiré ; l'ancien lien y mène).
+- Contrats › Projet choisi par l'élève : un projet saisi vaut pour toute la course (plots ou temps ⇄ % VMA) ; « ▾ Série par série » ouvre le détail si besoin.
+- Tablette élève · J'observe : bouton « 🎯 J'anime » qui ouvre le chrono en grand, plein écran, pour relever les passages du camarade.
+
 Version 8.8.0-alpha (10 décembre 2026) : expérimentale · réglages par classe, passage de balise
 - Réglages propres à chaque classe : séquence, courses et séries, piste et plots, barème et pénalités, contrats, échauffements, observation, carnet, affichage des élèves, cartes, boîte à outils. Changer de classe ne modifie plus les réglages de l'autre.
   - Données existantes : chaque classe reçoit une copie des réglages communs d'avant ; rien n'est perdu.
