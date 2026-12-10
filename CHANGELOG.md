@@ -2,6 +2,18 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.8.0-alpha (10 décembre 2026) : expérimentale · réglages par classe, passage de balise
+- Réglages propres à chaque classe : séquence, courses et séries, piste et plots, barème et pénalités, contrats, échauffements, observation, carnet, affichage des élèves, cartes, boîte à outils. Changer de classe ne modifie plus les réglages de l'autre.
+  - Données existantes : chaque classe reçoit une copie des réglages communs d'avant ; rien n'est perdu.
+  - Nouvelle classe : reprend les réglages de la classe active, avec une séquence vierge.
+  - Classes & élèves : « 📋 Reprendre les réglages d'une autre classe » (après confirmation).
+  - Restent communs : code enseignant, réglages de cette tablette, langue de l'enseignant, application.
+  - Changer le type d'une course ou la supprimer ne touche plus que la classe active.
+  - Tablette élève : les réglages reçus par le QR de séance vont à la classe reçue.
+- Passage de balise · signal régulier : une série par signal, enchaînées sans récupération (ex. 6 min avec un signal toutes les 60 s → 6 séries de 1 min) ; recalcul quand on change le signal ou la « Durée de la course » ; retour en durée fixe : séries d'origine restaurées.
+- Chrono en passage de balise (Leçon du jour, mode Animer) : chaque tuile montre seulement ⏩ en avance et ⏪ en retard (propres à ce mode) et les pénalités ; ni plots ni tours.
+- Pénalités identiques pour durée fixe, distance fixe et passage de balise (marche, arrêt, changement de rythme…), réglées une seule fois dans Barème & pénalités ; la case « Pénalités » propre à chaque course est retirée.
+
 Version 8.7.6-alpha (9 décembre 2026) : expérimentale · anciens iPad
 - Photos de QR (« 📷 Photo du QR », « 🖼 Choisir des photos ») : correction d'un défaut qui empêchait de lire toute photo de plus de 1 600 pixels (donc les photos de l'appareil) sur les tablettes sans lecteur de QR intégré, dont les iPad. Chargement de la photo moins gourmand en mémoire ; message plus précis en cas d'échec.
 - Fichiers (CSV de classe, sauvegarde, fichier de séance ou de saisies, fichier d'un collègue) :

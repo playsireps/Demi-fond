@@ -1544,6 +1544,7 @@ body.hc .psg-t tr.fx td,body.hc .psg-t tr.nt td{color:#fff}
    orange #F59A1B. Polices système : Avenir Next Condensed (iPad) ou équivalent condensé ; texte : police système.
    ===================================================================== */
 .ct-def-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.ct-def-g>div{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.bal-tile .st-balm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;min-height:96px}.st-balc{display:flex;gap:12px;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}.bal-tile .st-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px}.bal-tile .st-tools .fl{min-width:44px;min-height:44px}.bal-tile .st-tools .fl.bal{min-width:58px;font-size:20px}
 .file-hid{position:absolute!important;left:0;top:0;width:1px!important;height:1px!important;opacity:0;overflow:hidden;pointer-events:none}label.btn{position:relative}
 .pj-ser{display:flex;flex-direction:column;gap:4px;margin:4px 0}.pj-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pj-l{font-weight:800;min-width:72px;font-size:14px}.pj-in{display:flex;align-items:center;gap:3px}.pj-in input{width:68px;min-height:38px}.pj-in small,.pj-auto{color:var(--muted);font-size:12px}.pj-auto{font-style:italic}.pj-flash{outline:3px solid var(--good)}
 .ct-suivi{margin-top:12px;padding-top:10px;border-top:2px dashed var(--line)}
@@ -1687,7 +1688,7 @@ body.hc .rg-ind .it{background:#000;border-color:#fff}body.hc .rg-ind .l,body.hc
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT et Quentin DELISLE">Emilie <b>BIDAULT</b> · Quentin <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.7.6-alpha · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.8.0-alpha · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -14321,6 +14322,10 @@ function load() {
         emb = null;
     const c = [emb, loc].filter(x => x && x.v === 1).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
     S = c[0] || seed();
+    postLoad();
+}
+/* 8.8 · Après chargement ou restauration : chaque classe porte ses propres réglages (S.settings = ceux de la classe active) */
+function postLoad() {
     S.epoch = DATA_EPOCH;
     if (!S.classes.length) {
         const k = { id: uid(), name: "Ma classe", students: [], races: {} };
@@ -14332,6 +14337,42 @@ function load() {
     S.classes.forEach(k => { if (k.demo)
         k.students.forEach(x => { if (!x.sexe)
             x.sexe = DEMO_F.includes(x.prenom) ? "F" : "G"; }); });
+    bindSettings();
+    const cur0 = S.currentClassId;
+    S.classes.forEach(k => { S.currentClassId = k.id; migrateSettings(); });
+    S.currentClassId = cur0;
+    if (!S.settings.courses.find(c => c.id === S.currentCourseId))
+        S.currentCourseId = S.settings.courses[0].id;
+}
+let SET_LAST = null;
+/* Réglages d'une nouvelle classe : ceux de la classe active, avec une séquence vierge (sans dates ni contenus) */
+function freshSettings(base) {
+    const o = JSON.parse(JSON.stringify(base || seed().settings));
+    if (o.cycle) {
+        const n = (o.cycle.plan || []).length || o.cycle.nbSeances || 8;
+        o.cycle.plan = Array.from({ length: n }, () => ({ title: "", date: "", items: [], pil: [], note: "" }));
+        o.cycle.planV = 2;
+    }
+    return o;
+}
+function bindSettings() {
+    const d = Object.getOwnPropertyDescriptor(S, "settings"), g = d && "value" in d ? d.value : null;
+    if (d)
+        delete S.settings;
+    const src = g || (S.classes.find(x => x.settings) || {}).settings || null;
+    S.classes.forEach(k => { if (!k.settings)
+        k.settings = JSON.parse(JSON.stringify(src || seed().settings)); });
+    Object.defineProperty(S, "settings", { configurable: true, enumerable: false,
+        get() { const k = cls() || S.classes[0]; if (!k)
+            return SET_LAST || (SET_LAST = seed().settings); if (!k.settings)
+            k.settings = freshSettings(SET_LAST); return (SET_LAST = k.settings); },
+        set(v) { const k = cls() || S.classes[0]; if (k)
+            k.settings = v;
+        else
+            SET_LAST = v; } });
+}
+function migrateSettings() {
+    var _a;
     const st = S.settings, sc = st.scoring;
     if (st.trackLen == null)
         st.trackLen = 200;
@@ -14418,8 +14459,6 @@ function load() {
                 delete r[key][id]; }); });
         });
     });
-    if (!st.courses.find(c => c.id === S.currentCourseId))
-        S.currentCourseId = st.courses[0].id;
 }
 function cls() { return S.classes.find(c => c.id === S.currentClassId); }
 function course() { return S.settings.courses.find(c => c.id === S.currentCourseId) || S.settings.courses[0]; }
@@ -14670,6 +14709,13 @@ function penOf(fl) { if (!fl)
 const balV = () => { const v = S.settings.scoring.balV; return v == null ? 0.5 : +v || 0; };
 const isBal = c => { c = c || course(); return c.type !== "dist" && !c.bac && (c.bal === true || (c.bal !== false && (+c.balT > 0 || !!c.ar))); };
 const balOn = c => isBal(c);
+/* 8.8 · Passage de balise : une série par signal, enchaînées sans récupération (ex. 6 min, signal toutes les 60 s → 6 séries de 1 min) */
+function balTotal(c) { return (c.periods || []).reduce((a, q) => a + (+q.dur || 0), 0) || 360; }
+function balSeries(c, total) {
+    const t = Math.max(5, +c.balT || 60), n = Math.max(1, Math.min(60, Math.round((total || balTotal(c)) / t))), pct = ((c.periods || [])[0] || {}).pct || 85;
+    c.periods = Array.from({ length: n }, () => ({ dur: t, pct }));
+    c.rest = 0;
+}
 function balBtns(sid, p) {
     if (!balOn())
         return "";
@@ -15407,7 +15453,7 @@ function courseLegendHtml() {
         return `<span>Touchez la tuile d'un élève à l'arrivée · <b>⏱</b> temps de passage · <b>✎</b> corriger un temps</span>
     ${sc.contrat ? `<span><i style="border-color:var(--good);background:var(--good-soft)"></i>±${(_a = sc.tolOk) !== null && _a !== void 0 ? _a : 3} %</span><span><i style="border-color:var(--warn);background:var(--warn-soft)"></i>±${(_c = sc.tolNear) !== null && _c !== void 0 ? _c : 6} %</span><span><i style="border-color:var(--bad);background:var(--bad-soft)"></i>au-delà</span>` : ""}
     ${penOn() ? `<span>⚠️ ${PENS().filter(x => x.on !== false).map(x => `<b class="flk">${esc(x.l)}</b>${esc(x.t)}`).join(" ")}</span>` : ""}`;
-    return `${view === "tiles" ? `<span>Touchez une tuile : +1 plot sur <b>S${ep + 1}</b>${ep !== ap && c.status === "running" ? " (choisie à la main)" : ""}</span>` : `<span>Touchez une case : +1 plot</span>`}
+    return `${isBal() ? `<span>Passage de balise · <b>S${ep + 1}</b> : ⏩ en avance, ⏪ en retard au signal (−${fmt(balV(), 1)} pt chacun)</span>` : view === "tiles" ? `<span>Touchez une tuile : +1 plot sur <b>S${ep + 1}</b>${ep !== ap && c.status === "running" ? " (choisie à la main)" : ""}</span>` : `<span>Touchez une case : +1 plot</span>`}
     ${souOn() ? `<span><b class="souc-k">🥏 +½</b> soucoupe</span>` : ""}
     ${sc.contrat ? `<span><i style="border-color:var(--good);background:var(--good-soft)"></i>Contrat atteint</span><span><i style="border-color:var(--warn);background:var(--warn-soft)"></i>${succTxt().near}</span><span><i style="border-color:var(--bad);background:var(--bad-soft)"></i>${succTxt().far}</span>` : ""}
     ${penOn() ? `<span>⚠️ ${PENS().filter(x => x.on !== false).map(x => `<b class="flk">${esc(x.l)}</b>${esc(x.t)}${sc.pen ? ` (−${x.v})` : ""}`).join(" ")}</span>` : ""}`;
@@ -21467,7 +21513,8 @@ const pjWant = c => ({ est: !!(PJ().est || c.est), strat: !!(PJ().strat || c.str
 const pjOn = () => { const c = PJ(); return c.est || c.strat || S.settings.courses.some(x => x.bac || x.est || x.strat); };
 /* Options de la course (tablette enseignant) : estimation et stratégie demandées aux élèves pour cette course */
 const souOn = c => { c = c || course(); return c.type !== "dist" && (c.souc != null ? !!c.souc : !!S.settings.soucoupe); };
-const penOn = c => { c = c || course(); return c.pens != null ? !!c.pens : !!S.settings.scoring.pen; };
+/* 8.8 · Pénalités identiques pour durée fixe, distance fixe et passage de balise : la liste réglée dans Barème & pénalités */
+const penOn = c => PENS().some(x => x.on !== false);
 /* Aller-retours : même temps pour tous, distance de couloir par groupe */
 const AR_DEF_V = [14, 12, 10, 8];
 function arGroups(c) {
@@ -21500,6 +21547,7 @@ function arOptsHtml(c) {
     <div class="row"><label class="f">de (%)<input type="number" id="fceMin" min="0" max="100" value="${c.fceMin != null ? c.fceMin : ""}" style="width:90px"></label><label class="f">à (%)<input type="number" id="fceMax" min="0" max="100" value="${c.fceMax != null ? c.fceMax : ""}" style="width:90px"></label><span class="hint">Laisser vide si la FCE n'est pas utilisée pour cette course.</span></div></div>
   ${isBal(c) ? `<div class="sub-blk"><h3>🎯 Passage de balise</h3>${bandIllu("bal-balise", "Des coureurs passent chacun leur plot au coup de sifflet")}
     <label class="row" for="balT" style="gap:6px">Signal sonore toutes les <input type="number" id="balT" value="${t}" min="5" step="5" style="width:80px"> s pendant les séries</label>
+    <label class="row" for="balTot" style="gap:6px">Durée de la course <input type="number" id="balTot" value="${Math.round(balTotal(c) / 6) / 10}" min="1" step="0.5" style="width:80px"> min → <b>${(c.periods || []).length} série(s)</b> de ${durLabel(+c.balT || 60)}, une par signal, enchaînées</label>
     <label class="ck"><input type="checkbox" data-copt="ar" ${c.ar ? "checked" : ""}> 🔁 Course en aller-retours : même temps pour tous, distance de couloir par groupe</label>
     ${A ? `<div class="ar-g">${A.g.map((g, i) => `<div class="ar-gi"><b>Groupe ${esc(g.n)}</b><label class="row" style="gap:4px"><input type="number" data-arg="${i}" value="${g.d}" min="5" step="5" style="width:80px" aria-label="Distance du groupe ${esc(g.n)}"> m</label><span class="hint">${fmt(Math.round(g.d / A.t * 3.6 * 10) / 10)} km/h · ${runners().filter(s => A.a[s.id] === g.n).length} élève(s)</span>${A.g.length > 1 ? `<button class="btn small ghost danger" data-action="arDel" data-i="${i}" aria-label="Supprimer le groupe">✕</button>` : ""}</div>`).join("")}</div>
     <div class="row"><button class="btn small" data-action="arAdd">＋ Groupe</button><button class="btn small lane" data-action="arAuto">⚖️ Répartir d'après la VMA (${(P()[0] && P()[0].pct) || 80} % de VMA)</button></div>
@@ -21512,7 +21560,7 @@ function courseOptsHtml(c, locked) {
     const ck = (k, on, l) => `<label class="ck"><input type="checkbox" data-copt="${k}" ${on ? "checked" : ""}> ${l}</label>`;
     const opt = `<div class="sub-blk"><h3>Pendant la course</h3>${optLine("Seules les options cochées s'affichent sur les tablettes · icônes dans « Barème & pénalités ».")}
     ${c.type !== "dist" && c.periods.length > 1 ? `<div style="margin-bottom:8px"><span class="opt-l">Position sur la piste (schéma et tours)</span><div class="seg wrap" role="group">${[["auto", "Cumuler les séries sans récupération"], ["on", "Toujours cumuler"], ["off", "Repartir de zéro à chaque série"]].map(([k, l]) => `<button data-action="trkCum" data-v="${k}" aria-pressed="${(c.trkCum || "auto") === k}" ${locked ? "disabled" : ""}>${l}</button>`).join("")}</div></div>` : ""}
-    <div class="ck-list">${c.type !== "dist" ? ck("souc", souOn(c), "🥏 Soucoupes (demi-distance entre deux plots)") : ""}${ck("pens", penOn(c), `⚠️ Pénalités (${PENS().filter(x => x.on !== false).map(x => esc(x.l)).join(" ") || "aucune cochée"})`)}</div></div>`;
+    <div class="ck-list">${c.type !== "dist" ? ck("souc", souOn(c), "🥏 Soucoupes (demi-distance entre deux plots)") : ""}</div><p class="hint">⚠️ Pénalités (${PENS().filter(x => x.on !== false).map(x => esc(x.l) + " " + esc(x.t)).join(", ") || "aucune cochée"}) : les mêmes pour les trois modes, réglées dans Paramètres › Barème & pénalités.</p></div>`;
     /* v6.3 : le projet de l'élève n'est plus réglé dans la course (voir Élèves et projets → Projet de l'élève) */
     return opt + (c.type !== "dist" && !c.bac ? arOptsHtml(c) : "");
     void `<div class="sub-blk"><h3>Projet de l'élève</h3>
@@ -23422,7 +23470,8 @@ function classesPanel() {
         ${k.id === S.currentClassId ? `<span class="chip good">classe active</span>` : ""}
       </div>`;
     }).join("")}</div>
-    <p class="hint">Chaque classe garde ses élèves, ses plots et ses contrats. Les courses, la piste et le barème sont communs à toutes les classes. Changez de classe en touchant son nom : ici, sur l'accueil ou en haut de chaque section.</p>
+    <p class="hint">Chaque classe garde <b>ses propres réglages</b> : séquence, courses et séries, piste et plots, barème et pénalités, contrats, échauffements, observation, carnet, affichage des élèves, cartes. Une nouvelle classe reprend les réglages de la classe active, avec une séquence vierge. Le code enseignant et les réglages de cette tablette restent communs.</p>
+    ${S.classes.length > 1 ? `<div class="row" style="gap:8px;align-items:flex-end"><label class="f">Reprendre les réglages d'une autre classe<select id="setFrom"><option value="">— choisir une classe —</option>${S.classes.filter(k => k.id !== S.currentClassId).map(k => `<option value="${k.id}">${esc(k.name)}</option>`).join("")}</select></label><button class="btn small" data-action="setCopy">📋 Copier dans ${esc(cls().name)}</button></div>` : ""}
   </section>`;
 }
 function csvModal() {
@@ -24220,7 +24269,20 @@ function renderCourse() {
     if (c.status === "running" && !tickTimer)
         startTick();
 }
+function balTileHtml(s, p) {
+    const f = flagsOf(s.id, p), ap = activePeriod(), live = p === ap && inRunPhase(), all = P().map((_, i) => flagsOf(s.id, i)), ta = all.reduce((a, x) => a + (+x.ba || 0), 0), tr = all.reduce((a, x) => a + (+x.br || 0), 0);
+    return `<div class="stile bal-tile${live ? " live" : ""}" id="tile-${s.id}" style="--tc:${teamColor(s.equipe)}">
+    <div class="st-main st-balm" title="${esc(s.prenom + " " + s.nom)}${s.equipe ? " · " + esc(s.equipe) : ""}">
+      <span class="st-name">${esc(s.prenom)}${s.nom ? " " + esc(s.nom[0]) + "." : ""}</span>
+      <span class="st-balc"><span title="En avance à la balise">⏩ ${f.ba || 0}</span><span title="En retard à la balise">⏪ ${f.br || 0}</span></span>
+      <span class="st-sub">${arDist(s.id) ? `↔ ${arDist(s.id)} m · ` : ""}S${p + 1}${ta || tr ? ` · total ⏩ ${ta} ⏪ ${tr}` : ""}</span>
+    </div>
+    <div class="st-tools">${balBtns(s.id, p)}${penOn() ? flagBtns(s.id, p) : ""}</div>
+  </div>`;
+}
 function tileHtml(s, p) {
+    if (isBal())
+        return balTileHtml(s, p);
     const cnt = countsOf(s.id), e = evalCurrent(s), sc = S.settings.scoring, d = S.settings.plotDist, c = race().chrono, ap = activePeriod();
     const pp = e.perP[p], col = cellStatus(s, e, p), lap = cntSub(s.id, p, true);
     const live = p === ap && inRunPhase();
@@ -27827,7 +27889,7 @@ function applySeance(p) {
             epsArchive();
     }
     catch (e) { }
-    const st = S.settings, s_ = p.set;
+    const st = S.settings, s_ = p.set, k0_ = cls(), st0_ = JSON.parse(JSON.stringify(st));
     st.plotDist = s_.pd;
     st.trackLen = s_.tl;
     st.trackMode = s_.tm || "ovale";
@@ -27894,6 +27956,10 @@ function applySeance(p) {
         } x.on = true; x.name = name; x.ico = ico; if (desc && desc.some(Boolean))
             x.desc = desc.slice(0, 4); if (Array.isArray(cont))
             x.cont = cont.slice(); });
+    }
+    if (k0_ && k0_ !== k) {
+        k.settings = st;
+        k0_.settings = st0_;
     }
     S.currentClassId = k.id;
     S.currentCourseId = st.courses.some(c => c.id === p.cur) ? p.cur : st.courses[0].id;
@@ -28284,7 +28350,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.7.6-alpha", date: "9 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.8.0-alpha", date: "10 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
@@ -28558,12 +28624,22 @@ document.addEventListener("click", e => {
                 if (v === "bal" && !isBal(c)) {
                     c.bal = true;
                     c.balT = +c._balT || 60;
+                    c._tPer = JSON.parse(JSON.stringify(c.periods || []));
+                    c._tRest = c.rest;
+                    balSeries(c);
+                    toast(`Passage de balise : ${c.periods.length} série(s) de ${durLabel(c.balT)}, une par signal.`);
                 }
                 else if (v === "time" && isBal(c)) {
                     c.bal = false;
                     c._balT = +c.balT || 0;
                     c.balT = 0;
                     c.ar = false;
+                    if (Array.isArray(c._tPer) && c._tPer.length) {
+                        c.periods = c._tPer;
+                        c.rest = c._tRest != null ? c._tRest : c.rest;
+                    }
+                    delete c._tPer;
+                    delete c._tRest;
                 }
                 persist();
                 render();
@@ -28591,14 +28667,16 @@ document.addEventListener("click", e => {
                     c.rest = 60;
                 }
                 applyAutoPct(c);
-                S.classes.forEach(k => { if (k.races)
+                if (v === "bal")
+                    balSeries(c, 360);
+                [cls()].forEach(k => { if (k && k.races)
                     k.races[c.id] = newRace(); });
                 ui.entryP = null;
                 persist();
                 render();
             };
-            if (S.classes.some(k => hasData(k, c.id)))
-                confirmBox("Changer le type de course", "Les résultats déjà saisis pour « " + c.name + " » seront effacés dans toutes les classes.", "Changer", doIt);
+            if (hasData(cls(), c.id))
+                confirmBox("Changer le type de course", "Les résultats déjà saisis pour « " + c.name + " » dans cette classe seront effacés.", "Changer", doIt);
             else
                 doIt();
             break;
@@ -30652,6 +30730,14 @@ document.addEventListener("click", e => {
                 render();
             } });
             break;
+        case "setCopy": {
+            const from = S.classes.find(k => k.id === ($("#setFrom") || {}).value), k_ = cls();
+            if (!from || !from.settings || !k_)
+                return toast("Choisissez d'abord la classe dont reprendre les réglages.");
+            confirmBox("Copier les réglages", `Les réglages de « ${from.name} » (séquence comprise) remplaceront ceux de « ${k_.name} ». Les élèves et les résultats ne changent pas.`, "Copier", () => { k_.settings = JSON.parse(JSON.stringify(from.settings)); if (!S.settings.courses.find(c => c.id === S.currentCourseId))
+                S.currentCourseId = S.settings.courses[0].id; persist(); render(); toast("Réglages copiés."); });
+            break;
+        }
         case "demoDel": {
             if (race().chrono.status === "running") {
                 toast("Arrêtez le chrono avant de supprimer la classe démo.");
@@ -32715,7 +32801,7 @@ document.addEventListener("click", e => {
             break;
         case "courseDel": {
             const c = course();
-            confirmBox("Supprimer la course", `Supprimer « ${c.name} » et les plots saisis pour cette course, dans toutes les classes ? L'historique est conservé.`, "Supprimer", () => { S.settings.courses = S.settings.courses.filter(x => x.id !== c.id); S.classes.forEach(k => { if (k.races)
+            confirmBox("Supprimer la course", `Supprimer « ${c.name} » et les plots saisis pour cette course dans la classe ${cls().name} ? L'historique est conservé.`, "Supprimer", () => { S.settings.courses = S.settings.courses.filter(x => x.id !== c.id); [cls()].forEach(k => { if (k.races)
                 delete k.races[c.id]; }); S.currentCourseId = S.settings.courses[0].id; persist(); render(); });
             break;
         }
@@ -33082,7 +33168,8 @@ document.addEventListener("change", e => {
             const o = JSON.parse(r.result);
             if (o.v !== 1 || !o.classes)
                 throw 0;
-            confirmBox("Restaurer la sauvegarde", "Toutes les données actuelles seront remplacées par celles du fichier.", "Restaurer", () => { S = o; S.publishedAt = 0; S.epoch = DATA_EPOCH; persist(); render(); });
+            confirmBox("Restaurer la sauvegarde", "Toutes les données actuelles seront remplacées par celles du fichier.", "Restaurer", () => { S = o; S.publishedAt = 0; if (!S.classes.some(k => k.id === S.currentClassId))
+    S.currentClassId = (S.classes[0] || {}).id; postLoad(); persist(); render(); });
         }
         catch (err) {
             toast("Ce fichier n'est pas une sauvegarde de l'application.");
@@ -33378,8 +33465,20 @@ document.addEventListener("change", e => {
         persist();
         return;
     }
+    if (t.id === "balTot") {
+        const c = course(), m = parseNum(t.value);
+        if (m > 0 && isBal(c)) {
+            balSeries(c, Math.round(m * 60));
+            persist();
+            render();
+        }
+        return;
+    }
     if (t.id === "balT") {
+        const tot0 = isBal(course()) ? balTotal(course()) : 0;
         course().balT = Math.max(0, parseNum(t.value) || 0);
+        if (tot0 && course().balT >= 5 && isBal(course()))
+            balSeries(course(), tot0);
         if (course().bal && !course().balT)
             course().balT = 60;
         if (course().ar && !course().balT)
