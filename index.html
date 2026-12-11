@@ -1657,7 +1657,10 @@ body.fs1 #main h2,body.fs2 #main h2{font-size:1.25em}
 .sto-sw{border:2px solid #b8c4d4;background:#fff;color:#45607F;border-radius:999px;font-weight:800;font-size:13px;padding:6px 12px;min-height:36px;cursor:pointer;white-space:nowrap}.sto-sw[aria-pressed="true"]{background:#0062C4;border-color:#0062C4;color:#fff}.sto-sw:disabled{opacity:.5}
 .sto-must{font-size:12px}.sto-r{margin:6px 0 0;font-size:14px;color:#2b3d55}.sto:not(.on) .sto-r{color:#5b6b80}.sto-d{margin-top:8px;padding-top:8px;border-top:1px dashed #c6d6ea}
 body.hc .sto{border-color:#000;background:#fff}body.hc .sto-sw[aria-pressed="true"]{background:#000;color:#fff}
-.att-th small{font-size:11px}.att-h{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin:4px 0 2px}.att-v{border:1px solid var(--line,#d0d7e2);background:var(--card,#fff);border-radius:8px;padding:6px 10px;font-weight:800;font-size:15px;min-height:38px;cursor:pointer;color:inherit}.att-v.own{border-color:#0062C4;color:#0062C4}.stu-t select.ev-own{border-color:#0062C4;color:#0062C4;font-weight:700}
+.att-th small{font-size:11px}.att-hc{display:inline-flex;gap:3px;align-items:center;font-size:12px;font-weight:800;text-transform:none}.att-cl{display:flex;gap:4px;align-items:center;margin:2px 0;font-size:13px;font-weight:700}.att-cl.att-cur span{color:#0062C4}
+.att-all{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:14px;text-align:left}.att-c{white-space:nowrap;font-weight:600}.att-c.att-cur{font-weight:900}.att-c.own{color:#0062C4}
+.pg-piste>summary{display:flex;gap:10px;align-items:center;flex-wrap:wrap;cursor:pointer;min-height:44px;list-style:none}.pg-piste>summary::-webkit-details-marker{display:none}.pg-piste-k{margin-left:auto;font-weight:800;color:#0062C4}
+.el-data td{vertical-align:top}.att-h{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin:4px 0 2px}.att-v{border:1px solid var(--line,#d0d7e2);background:var(--card,#fff);border-radius:8px;padding:6px 10px;font-weight:800;font-size:15px;min-height:38px;cursor:pointer;color:inherit}.att-v.own{border-color:#0062C4;color:#0062C4}.stu-t select.ev-own{border-color:#0062C4;color:#0062C4;font-weight:700}
 .stu-t select.stat-abs{background:#FDECEC;color:#9B1C1C;font-weight:700}
 .stu-t select.stat-inap{background:#FFF4E0;color:#8A4B00;font-weight:700}
 .resp-g{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;max-width:260px}
@@ -1701,7 +1704,7 @@ body.hc .rg-ind .it{background:#000;border-color:#fff}body.hc .rg-ind .l,body.hc
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT et Quentin DELISLE">Emilie <b>BIDAULT</b> · Quentin <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.8.4-alpha · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.8.5-alpha · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -15675,7 +15678,7 @@ SECT.s3 = { ico: "🧭", t: "Piliers & maîtrise", tabs: [["cycle", "⚙️ Para
 /* 8.1 · Univers pédagogiques (enseignant). Un onglet peut ouvrir un autre écran (3e élément = vue).
    Chaque fonction garde son écran de référence unique ; les univers ne sont que des portes d'accès. */
 SECT.u1 = { ico: "👥", t: "Mes élèves", grp: true, tabs: [["eleves", "👥 Classes & élèves", "prep"], ["obs", "👀 Observation", "prep"], ["carnet", "📓 Carnet de l'élève", "carnetcfg"]] };
-SECT.u2 = { ico: "🗓️", t: "Je prépare", grp: true, tabs: [["prog", "🗓️ Séquence", "prep"], ["courses", "⏱ Courses & séries", "prep"], ["piste", "🏟 Piste & plots", "prep"], ["contrats", "🎯 Contrats", "projet"]] };
+SECT.u2 = { ico: "🗓️", t: "Je prépare", grp: true, tabs: [["prog", "🗓️ Séquence", "prep"], ["courses", "⏱ Courses & séries", "prep"], ["contrats", "🎯 Contrats", "projet"]] };
 SECT.ua = { ico: "🏃", t: "J'anime", grp: true, tabs: [["course", "⏱ Leçon du jour", "course"], ["cooper", "⚡ Tests VMA", "vma"], ["jeux", "🎲 Jeux", "exos"], ["warm", "🔥 Échauffement", "prep"]] };
 SECT.u5 = { ico: "🎓", t: "J'évalue", grp: true, tabs: [["position", "🧭 Positionner", "piliers"], ["cycle", "🧱 Piliers & maîtrise", "prep"], ["saisie", "🏅 Évaluation de fin de cycle", "piliers"], ["cartes", "🃏 Cartes de compétences", "cartesProf"]] };
 SECT.ub = { ico: "📊", t: "Je fais le bilan", grp: true, tabs: [["synthese", "📊 Synthèse de la course", "bilans"], ["passages", "⏱ Passages & régularité", "bilans"], ["seance", "🏆 Toutes les courses", "bilans"], ["historique", "🗂 Historique", "bilans"]] };
@@ -15758,6 +15761,11 @@ function syncTab() {
 function tabsFor(view) { const P_ = SECT[view]; if (!P_)
     return []; return isEleve() && view === "bilans" ? P_.tabs.filter(t => t[0] === "synthese" || t[0] === "seance") : P_.tabs; }
 function go(view, sub) {
+    /* 8.8.5 : Piste & plots est en tête de la Séquence */
+    if (view === "prep" && sub === "piste") {
+        sub = "prog";
+        ui.pisteOpen = true;
+    }
     if (view === "projet" && sub === "eleve") {
         view = "carnetcfg";
         sub = "carnet";
@@ -20906,7 +20914,7 @@ function pgStateHtml(p, i, today) {
 function renderProg() {
     pgAbsorb();
     const plan = cyclePlan(), on = CY().piliers, items = progItems(), today = todayKey();
-    $("#main").innerHTML = sectHeader() + `
+    $("#main").innerHTML = sectHeader() + pisteBarHtml() + `
   <section class="panel"><div class="row between"><h2>🗓️ Séquence · ${esc(CY().name)}</h2>
     <div class="row"><button class="btn small" data-action="progReset">🗑 Vider la séquence</button><button class="btn orange" data-action="progPdf">📄 Fiche du cycle (PDF)</button><button class="btn" data-action="sheetsAll">📖 Toutes les fiches élèves (PDF)</button></div></div>
     ${bandIllu("seq-sequence", "L'enseignant et deux élèves devant le tableau des séances")}<p class="ck-sub">Pour chaque séance : date, titre, contenus et piliers travaillés.</p>
@@ -21687,17 +21695,17 @@ function projPanel() {
     const c = course();
     if (isEleve() || c.bac)
         return "";
-    const W = pjWant(c);
-    if (!W.est && !W.strat)
+    const W = pjWant(c), PR = !imposed() && STC().proj;
+    if (!W.est && !W.strat && !PR)
         return "";
     const k = cls(), r = race(), list = sortCourse(runners()), D = ((k.pj || {})[dayKey()]) || {}, cf = PJ(), dist = c.type === "dist";
     return `<details class="panel proj-p" ${ui.projOpen ? "open" : ""}><summary data-action="projTog"><b>🔮 Projets des élèves · ${esc(c.name)}</b> <span class="hint">${W.est ? (dist ? "temps estimé" : "plots ou distance annoncés") : ""}${W.est && W.strat ? " · " : ""}${W.strat ? "stratégie" : ""} — saisis ici ou sur les tablettes élèves</span></summary>
-    <p class="hint">Ce que vous saisissez ici s'affiche sur la tablette de l'élève ; une case vide lui est demandée sur sa tablette avant la course. Tous les élèves restent affichés.</p>
-    <div class="tablewrap"><table><thead><tr><th>Élève</th><th class="r">VMA</th>${W.est ? `<th>${dist ? "Temps estimé" : cf.estU === "dist" ? "Distance annoncée (m)" : "Plots annoncés"}</th><th class="r">Réalisé</th>` : ""}${W.strat ? `<th>Stratégie</th>` : ""}</tr></thead><tbody>
+    <p class="hint">${PR ? "Le projet en % de VMA est le même que dans Mes élèves › Classes & élèves : le modifier ici le modifie là-bas. " : ""}${W.est || W.strat ? "Ce que vous saisissez ici s'affiche sur la tablette de l'élève ; une case vide lui est demandée sur sa tablette avant la course. " : ""}Tous les élèves restent affichés.</p>
+    <div class="tablewrap"><table><thead><tr><th>Élève</th><th class="r">VMA</th>${PR ? `<th>🎯 Attendu</th><th>📝 Projet % VMA</th>` : ""}${W.est ? `<th>${dist ? "Temps estimé" : cf.estU === "dist" ? "Distance annoncée (m)" : "Plots annoncés"}</th><th class="r">Réalisé</th>` : ""}${W.strat ? `<th>Stratégie</th>` : ""}</tr></thead><tbody>
     ${list.map(s_ => {
         const own = (r.est || {})[s_.id], el = ((D[s_.id] || {}).est || {})[c.id], re = pjRealised(k, s_.id, c), st = ((D[s_.id] || {}).st || {})[pjKey(c)], st2 = ((D[s_.id] || {}).st2 || {})[pjKey(c)];
         return `<tr><td><b>${esc(s_.prenom)}</b> ${esc(s_.nom)}</td><td class="r">${s_.vma ? fmt(s_.vma) : "–"}</td>
-      ${W.est ? `<td><input data-est="${s_.id}" value="${own != null ? (dist ? mmss(own) : own) : ""}" placeholder="${el ? (dist ? mmss(el.v) : el.v) + " (élève)" : dist ? "m:ss" : "…"}" inputmode="numeric" style="width:110px"></td><td class="r">${re ? (dist ? mmss(re.t) : cf.estU === "dist" ? re.d + " m" : re.plots + " plots") : "–"}</td>` : ""}
+      ${PR ? `<td>${attCurTxt(s_).t}</td><td>${projInner(s_)}</td>` : ""}${W.est ? `<td><input data-est="${s_.id}" value="${own != null ? (dist ? mmss(own) : own) : ""}" placeholder="${el ? (dist ? mmss(el.v) : el.v) + " (élève)" : dist ? "m:ss" : "…"}" inputmode="numeric" style="width:110px"></td><td class="r">${re ? (dist ? mmss(re.t) : cf.estU === "dist" ? re.d + " m" : re.plots + " plots") : "–"}</td>` : ""}
       ${W.strat ? `<td style="min-width:200px">${st ? pjSvg([{ v: st, col: "#9aa7bd", dash: !!st2, w: 2.5, r: 4 }, { v: st2, col: "#0062C4", w: 3, r: 4 }], st.length, pjPoints(c).map(x => x.lab)) : `<span class="hint">sur la tablette de l'élève</span>`}</td>` : ""}</tr>`;
     }).join("")}
     </tbody></table></div></details>`;
@@ -23678,8 +23686,8 @@ function ctEquiv(s, pct) {
 function ctBarHtml() {
     const C = S.settings.courses;
     return `<div class="ct-bar row" style="gap:8px;align-items:flex-end;margin:6px 0">
-      <label class="f" style="max-width:260px">🎯 Contrats pour la course<select id="ctCourse">${C.map(c => `<option value="${c.id}" ${c.id === course().id ? "selected" : ""}>${esc(c.name)} · ${esc(courseSummary(c))}</option>`).join("")}</select></label>
-      <span class="hint">${imposed() ? "Contrat imposé : chacun court à l'attendu." : `Attendu = ce que vous demandez (% VMA, ex. 85 ou 80-90) ; dessous, les % des courses de la leçon du jour. Projet = ce que l'élève choisit pour toute la course, converti en ${isBal() ? "distance attendue à chaque signal (passage de balise)" : isDist() ? "temps attendu (distance fixe)" : "nombre de plots (durée fixe)"}. Forme du jour = cibles à −10 %.`}</span>
+      <label class="f" style="max-width:260px">🎯 Projet et contrats pour la course<select id="ctCourse">${C.map(c => `<option value="${c.id}" ${c.id === course().id ? "selected" : ""}>${esc(c.name)} · ${esc(courseSummary(c))}</option>`).join("")}</select></label>
+      <span class="hint">${imposed() ? "Contrat imposé : chacun court à l'attendu." : `Attendu = ce que vous demandez (% VMA, ex. 85 ou 80-90), course par course de la leçon du jour (en tête de colonne pour toute la classe, « Détailler » pour chaque élève). Projet = ce que l'élève choisit pour toute la course, converti en ${isBal() ? "distance attendue à chaque signal (passage de balise)" : isDist() ? "temps attendu (distance fixe)" : "nombre de plots (durée fixe)"}. Forme du jour = cibles à −10 %.`}</span>
       <button class="btn small" data-action="go" data-view="projet" data-sub="contrats">⚙ Individualiser (série par série, validation, suivi)</button></div>`;
 }
 /* Courses de la leçon du jour (séance partagée), sinon toutes les courses */
@@ -23716,7 +23724,7 @@ function evCellHtml(s) { const c = EVC(), m = evModeOf(s.id), own = !!(c.s && c.
 /* 8.8.4 · Options du tableau des élèves (par classe). L'attendu de l'enseignant est toujours affiché. */
 function STC() { const C = S.settings.stuCols = S.settings.stuCols || { sante: true, ruf: false }; [["info", true], ["sexe", true], ["grp", true], ["proj", true], ["forme", true], ["sante", true], ["ruf", false]].forEach(([k, v]) => { if (C[k] === undefined)
     C[k] = v; }); return C; }
-const STO = [["info", "🧑", "Informations élèves"], ["grp", "🤝", "Groupes & équipes"], ["ev", "📝", "Auto-évaluation et observation"], ["att", "🎯", "Attendus de l'enseignant"], ["proj", "🗒", "Projet de l'élève"]];
+const STO = [["info", "🧑", "Informations élèves"], ["grp", "🤝", "Groupes & équipes"], ["ev", "📝", "Auto-évaluation et observation"], ["proj", "🗒", "Projet de l'élève"]];
 function stoOn(k) { return k === "att" ? true : k === "ev" ? evAnyOn() : !!STC()[k]; }
 /* Évaluation : désactiver garde le réglage pour le retrouver à la réactivation */
 function evToggle(on) { const c = EVC();
@@ -23759,8 +23767,8 @@ function stoRecall(k) {
     if (k === "proj") {
         if (imposed())
             return "Contrat imposé : chaque élève court à l'attendu";
-        const Q = PJ(), R = runners(), n = R.filter(x => ctProj(x, 0)).length;
-        return `${n} projet(s) sur ${R.length} élève(s) qui courent · sur la tablette : ${[Q.est ? "estimation" : "", Q.strat ? "stratégie" : ""].filter(Boolean).join(" et ") || "rien demandé"}`;
+        const Q = PJ(), R = runners(), n = R.filter(x => ctProj(x, 0)).length, nF = R.filter(x => isForme(x.id)).length;
+        return `${esc(course().name)} : ${n} projet(s) sur ${R.length} élève(s) qui courent · sur la tablette : ${[Q.est ? "estimation" : "", Q.strat ? "stratégie" : ""].filter(Boolean).join(" et ") || "rien demandé"}${STC().forme ? ` · forme du jour : ${nF}` : ""}`;
     }
     return "";
 }
@@ -23787,6 +23795,8 @@ function stoDetail(k) {
         const Q = PJ(), pj = (key, l) => `<label class="ck"><input type="checkbox" data-pj="${key}" ${Q[key] ? "checked" : ""}> ${l}</label>`;
         return `<div class="seg" role="group" aria-label="Contrat"><button data-action="ckCmode" data-v="choisi" aria-pressed="${!imposed()}">Choisi par l'élève</button><button data-action="ckCmode" data-v="impose" aria-pressed="${imposed()}">Imposé par l'enseignant</button></div>
       ${imposed() ? "" : `<div class="ck-list" style="margin-top:6px">${pj("est", "🔮 L'élève estime sa performance sur sa tablette")}${pj("strat", "📈 L'élève renseigne sa stratégie de course")}</div>`}
+      <div class="ck-list" style="margin-top:6px">${ck("forme", "💪 Forme du jour (cibles à −10 %)")}</div>
+      <p class="hint">Le projet se saisit dans le tableau des élèves ou dans la Leçon du jour (🔮 Projets des élèves, sous le chrono) : c'est la même donnée.</p>
       <div class="row" style="gap:6px;margin-top:6px">${ckBtn("projet", "contrats", "⚙ Projets série par série")}</div>`;
     }
     return "";
@@ -23804,20 +23814,42 @@ function stuConsoleHtml() {
     <div class="sto-grid">${STO.map(o => stoTile(o[0], false)).join("")}</div>
     <p class="hint">Une option activée ajoute sa colonne au tableau, où elle se règle ; désactivée, sa colonne disparaît. Les données saisies sont gardées.</p></section>`;
 }
+const cShort = c => c.name.replace(/^Course\s*/i, "C");
+/* 8.8.5 · Attendu par course de la leçon (course active en gras) : une ligne par course, saisie par élève dans « Détailler » */
+function attCellHtml(s) {
+    const L = lessonCourses();
+    if (ui.attDet)
+        return L.map(c => withCourse(c.id, () => { const A = (ctRace().att.s || {})[s.id], a0 = ctAtt(s, 0); return `<label class="att-cl ${c.id === S.currentCourseId ? "att-cur" : ""}"><span>${esc(cShort(c))}</span><input type="text" inputmode="decimal" data-catt="${s.id}" data-cid="${c.id}" value="${esc(ctAttTxt(A))}" placeholder="${a0 && a0.min != null ? ctFmtR(a0).replace(" %", "") + " (" + a0.src + ")" : ""}" style="width:96px" aria-label="Attendu en % de VMA pour ${esc(s.prenom)}, ${esc(c.name)}"></label>`; })).join("");
+    return `<button class="att-v att-all" data-action="attDet" title="Détailler les attendus élève par élève">${L.map(c => withCourse(c.id, () => { const ac = attCurTxt(s), own = ac.src === "élève" || ac.src === "groupe"; return `<span class="att-c ${c.id === S.currentCourseId ? "att-cur" : ""} ${own ? "own" : ""}" title="${esc(c.name)}${own ? " · " + ac.src : ""}">${esc(cShort(c))} ${ac.t}</span>`; })).join("")}</button>`;
+}
+function attHeadHtml() {
+    const L = lessonCourses();
+    return `🎯 Attendu <small>% VMA · par course</small>
+        <div class="att-h">${L.map(c => withCourse(c.id, () => { const AC = ctRace().att.c; return `<label class="att-hc"><span>${esc(cShort(c))}</span><input type="text" inputmode="decimal" data-attc="1" data-cid="${c.id}" value="${esc(AC && ctRng(AC) ? ctAttTxt(AC) : ctSerTxt())}" placeholder="ex. 85" style="width:70px" aria-label="Attendu pour toute la classe, ${esc(c.name)}" title="${esc(c.name)} : pour toute la classe (ex. 85 ou 80-90). Videz pour revenir aux % des séries."></label>`; })).join("")}<button class="btn small ${ui.attDet ? "primary" : "ghost"}" data-action="attDet" aria-pressed="${!!ui.attDet}">${ui.attDet ? "✓ Détail par élève" : "🔍 Détailler"}</button></div>
+        <small>pour toute la classe · ${L.length > 1 ? "courses de la leçon du jour" : "course"}</small>`;
+}
+/* Estimation annoncée (enseignant ou tablette) pour la course active */
+function pjAnnTxt(s) { const c = course(), r = race(), own = (r.est || {})[s.id], el = ((((cls().pj || {})[dayKey()] || {})[s.id] || {}).est || {})[c.id], v = own != null ? own : el ? el.v : null;
+    if (v == null)
+        return ""; return `annonce${own == null ? " (tablette)" : ""} : ${c.type === "dist" ? mmss(v) : v + (PJ().estU === "dist" ? " m" : " plots")}`; }
+/* Projet de l'élève (course active) : même saisie dans le tableau des élèves et dans la Leçon du jour */
+function projInner(s) {
+    if (imposed())
+        return `<span class="hint">imposé</span>`;
+    const w = ctWhole(s.id), own = ctOwnAny(s.id), per = own && w == null, q0 = ctProj(s, 0), auto = targetPct(s.id, 0), shown = w != null ? w : (q0 && !per ? q0.v : null), est = pjAnnTxt(s);
+    return (per ? `<button class="btn small ghost" data-action="go" data-view="projet" data-sub="contrats" title="Projet saisi série par série">${ctFmtL(P().map((_, i) => { const q = ctProj(s, i); return q ? q.v : null; }))}</button>` : `<input type="number" inputmode="decimal" data-cproj="${s.id}" value="${shown != null ? Math.round(shown) : ""}" placeholder="${auto != null ? "auto " + Math.round(auto) : ""}" min="30" max="140" style="width:80px" aria-label="Projet de ${esc(s.prenom)} en % de VMA, toute la course">${(shown != null || auto != null) && s.vma ? `<small class="hint" style="display:block">${ctEquiv(s, shown != null ? shown : auto)}</small>` : ""}`) + (est ? `<small class="hint" style="display:block">🔮 ${esc(est)}</small>` : "");
+}
 function ctCellsHtml(s) {
-    const A = (ctRace().att.s || {})[s.id], a0 = ctAtt(s, 0), w = ctWhole(s.id), own = ctOwnAny(s.id), per = own && w == null;
-    const q0 = ctProj(s, 0), auto = targetPct(s.id, 0), shown = w != null ? w : (q0 && !per ? q0.v : null);
-    const ac = attCurTxt(s);
-    return `<td>${ui.attDet ? `<input type="text" inputmode="decimal" data-catt="${s.id}" value="${esc(ctAttTxt(A))}" placeholder="${a0 && a0.min != null ? ctFmtR(a0).replace(" %", "") + " (" + a0.src + ")" : ""}" style="width:110px" aria-label="Attendu en % de VMA pour ${esc(s.prenom)}, ${esc(course().name)}">` : `<button class="att-v ${ac.src === "élève" || ac.src === "groupe" ? "own" : ""}" data-action="attDet" title="Détailler les attendus par élève">${ac.t}${ac.src === "élève" || ac.src === "groupe" ? ` <small>(${ac.src})</small>` : ""}</button>`}<small class="hint att-les" style="display:block">${attLessonHtml(s)}</small></td>
-      ${STC().proj ? `<td>${imposed() ? `<span class="hint">imposé</span>` : per ? `<button class="btn small ghost" data-action="go" data-view="projet" data-sub="contrats" title="Projet saisi série par série">${ctFmtL(P().map((_, i) => { const q = ctProj(s, i); return q ? q.v : null; }))}</button>` : `<input type="number" inputmode="decimal" data-cproj="${s.id}" value="${shown != null ? Math.round(shown) : ""}" placeholder="${auto != null ? "auto " + Math.round(auto) : ""}" min="30" max="140" style="width:80px" aria-label="Projet de ${esc(s.prenom)} en % de VMA, toute la course">${(shown != null || auto != null) && s.vma ? `<small class="hint" style="display:block">${ctEquiv(s, shown != null ? shown : auto)}</small>` : ""}`}</td>` : ""}
+    return `<td class="att-td">${attCellHtml(s)}</td>
+      ${STC().proj ? `<td>${projInner(s)}</td>` : ""}
       ${STC().forme ? `<td class="c"><input type="checkbox" data-forme="${s.id}" ${isForme(s.id) ? "checked" : ""} aria-label="Forme du jour (−10 %) pour ${esc(s.prenom)}"></td>` : ""}${evAnyOn() ? evCellHtml(s) : ""}`;
 }
 function renderEleves() {
     const c = cls();
     const st0 = c.students, st = stuSorted(st0), SC = STC(), sa = SC.info && SC.sante, rf = SC.info && SC.ruf, sx = SC.info && SC.sexe, gp = SC.grp;
     const ncol = 30, AC = ctRace().att.c, evc = EVC();
-    $("#main").innerHTML = sectHeader() + stuConsoleHtml() + `
-  ${classesPanel()}
+    $("#main").innerHTML = sectHeader() + `
+  ${classesPanel()}${stuConsoleHtml()}
   <section class="panel">
     <div class="row between"><h2>${esc(c.name)} · ${st.length} élève${st.length > 1 ? "s" : ""}</h2>
       <div class="row">
@@ -23831,9 +23863,7 @@ function renderEleves() {
     ${sa ? `<p class="hint">FC max estimée à partir de l'âge (formule de Tanaka : 208 − 0,7 × âge). C'est une estimation : un test d'effort maximal donne la valeur réelle.</p>` : ""}
     ${ctBarHtml()}
     <div class="tablewrap"><table class="stu-t">
-      <thead><tr><th>Présence<div class="run-all"><button class="btn small" data-action="statClear" title="Tous les élèves sont présents">✓ Tous présents</button></div></th><th>Court<div class="run-all"><button class="btn small" data-action="runsAll" data-v="1" title="Tous les élèves courent">Tous</button><button class="btn small ghost" data-action="runsAll" data-v="0" title="Aucun élève ne court">Aucun</button></div></th><th>Nom</th><th>Prénom</th>${sx ? "<th>F / G</th>" : ""}${gp ? "<th>Équipe</th>" : ""}<th>VMA (km/h)</th><th class="att-th" title="Ce que vous demandez, en % de VMA ; dessous, les attendus des courses de la leçon du jour">🎯 Attendu <small>% VMA</small>
-        <div class="att-h"><input type="text" inputmode="decimal" data-attc="1" value="${esc(AC && ctRng(AC) ? ctAttTxt(AC) : ctSerTxt())}" placeholder="ex. 85" style="width:76px" aria-label="Attendu pour toute la classe, en % de VMA, ${esc(course().name)}" title="Pour toute la classe (ex. 85 ou 80-90). Videz pour revenir aux % des séries."><button class="btn small ${ui.attDet ? "primary" : "ghost"}" data-action="attDet" aria-pressed="${!!ui.attDet}">${ui.attDet ? "✓ Détail par élève" : "🔍 Détailler"}</button></div>
-        <small>${AC && ctRng(AC) ? "pour toute la classe" : "% des séries"} · dessous : courses de la leçon</small></th>${SC.proj ? `<th title="Ce que l'élève choisit, pour toute la course">📝 Projet élève<br><small>% VMA → ${isBal() ? "distance par signal" : isDist() ? "temps" : "plots"}</small></th>` : ""}${SC.forme ? `<th title="Petite forme aujourd'hui : cibles à −10 %">💪 Forme<br><small>du jour</small></th>` : ""}${evAnyOn() ? `<th title="Grille remplie sur la tablette élève">📝 Évaluation<br><select data-evall="1" aria-label="Évaluation pour toute la classe">${EV_SHORT.map(([v, l]) => `<option value="${v}" ${evc.mode === v ? "selected" : ""}>${l}</option>`).join("")}</select><br><button class="btn small ghost" data-action="go" data-view="prep" data-sub="obs" style="margin-top:4px">⚙ Grille</button></th>` : ""}${sa ? `<th>Naissance</th><th class="r">Âge</th><th>FC repos</th><th class="r">FC max</th>` : ""}${rf ? `<th>P0</th><th>P1</th><th>P2</th><th class="r">Ruffier</th><th class="r">Dickson</th>` : ""}<th></th></tr></thead>
+      <thead><tr><th>Présence<div class="run-all"><button class="btn small" data-action="statClear" title="Tous les élèves sont présents">✓ Tous présents</button></div></th><th>Court<div class="run-all"><button class="btn small" data-action="runsAll" data-v="1" title="Tous les élèves courent">Tous</button><button class="btn small ghost" data-action="runsAll" data-v="0" title="Aucun élève ne court">Aucun</button></div></th><th>Nom</th><th>Prénom</th>${sx ? "<th>F / G</th>" : ""}${gp ? "<th>Équipe</th>" : ""}<th>VMA (km/h)</th><th class="att-th" title="Ce que vous demandez, en % de VMA, pour chaque course de la leçon du jour">${attHeadHtml()}</th>${SC.proj ? `<th title="Ce que l'élève choisit, pour toute la course ; même saisie que dans la Leçon du jour">📝 Projet élève · ${esc(cShort(course()))}<br><small>% VMA → ${isBal() ? "distance par signal" : isDist() ? "temps" : "plots"}</small></th>` : ""}${SC.forme ? `<th title="Petite forme aujourd'hui : cibles à −10 %">💪 Forme<br><small>du jour</small></th>` : ""}${evAnyOn() ? `<th title="Grille remplie sur la tablette élève">📝 Évaluation<br><select data-evall="1" aria-label="Évaluation pour toute la classe">${EV_SHORT.map(([v, l]) => `<option value="${v}" ${evc.mode === v ? "selected" : ""}>${l}</option>`).join("")}</select><br><button class="btn small ghost" data-action="go" data-view="prep" data-sub="obs" style="margin-top:4px">⚙ Grille</button></th>` : ""}${sa ? `<th>Naissance</th><th class="r">Âge</th><th>FC repos</th><th class="r">FC max</th>` : ""}${rf ? `<th>P0</th><th>P1</th><th>P2</th><th class="r">Ruffier</th><th class="r">Dickson</th>` : ""}<th></th></tr></thead>
       <tbody>${st.map(s => {
         var _a;
         const r = rufOf(s), a = ageOf(s), fm = fcMaxOf(s);
@@ -24015,6 +24045,8 @@ function pctTableHtml() {
   </section>`;
 }
 function renderSeance() {
+    if (ui.sub === "prog" && !ui._pisteOnly)
+        return renderProg();
     const st = S.settings, sc = st.scoring, per = P(), rest = REST();
     const run = isDist() ? 0 : per.reduce((a, p) => a + p.dur, 0), tot = run + per.slice(0, -1).reduce((a, p, i) => a + restAt(course(), i), 0);
     const locked = race().chrono.status === "running" || race().chrono.status === "paused";
@@ -24143,7 +24175,24 @@ function renderSeance() {
 `
     };
     blocks.courses = blocks.courses + courseModelsPanel(locked);
+    if (ui._pisteOnly)
+        return blocks.piste;
     $("#main").innerHTML = sectHeader() + (blocks[ui.sub] || blocks.piste);
+}
+/* 8.8.5 · Piste & plots : long onglet repliable en tête de la Séquence */
+function pisteBarHtml() {
+    const st = S.settings, cl = st.trackMode === "couloir", L = st.trackLen || 200, d = st.plotDist || 0;
+    let body = "";
+    if (ui.pisteOpen) {
+        ui._pisteOnly = true;
+        try {
+            body = renderSeance();
+        }
+        finally {
+            ui._pisteOnly = false;
+        }
+    }
+    return `<details class="panel pg-piste" ${ui.pisteOpen ? "open" : ""}><summary data-action="pisteTog"><b>🏟 Piste & plots</b> <span class="hint">${cl ? `couloir de ${fmt(L / 2, 0)} m en aller-retour` : `piste de ${fmt(L, 0)} m`} · plots tous les ${fmt(d, d % 1 ? 1 : 0)} m${st.soucoupe ? " · soucoupes à mi-distance" : ""}${cl ? "" : st.trackDir === "cw" ? " · sens horaire" : " · sens anti-horaire"}</span><span class="pg-piste-k">${ui.pisteOpen ? "Replier ▴" : "Régler ▾"}</span></summary>${body}</details>`;
 }
 /* Modèles de course : enregistrer une course pour la réutiliser (autre classe, autre cycle) */
 const CM = () => (S.settings.courseModels = S.settings.courseModels || []);
@@ -24925,7 +24974,36 @@ function renderSyntheseAll() {
     }).join("") || `<tr><td colspan="20" class="empty">Pas encore de résultats.</td></tr>`}</tbody>
     </table></div>
     <p class="hint">Le bonus manuel se saisit dans la synthèse de chaque course. La vitesse moyenne et les contrats ne prennent en compte que les courses où l'élève a des plots saisis.</p>
-  </section>`;
+  </section>
+  ${isEleve() ? "" : elDataHtml(list)}`;
+}
+/* 8.8.5 · Données des élèves de la séance : attendu, projet et réalisé par course, estimation, carnet, grilles (colonnes selon le cockpit) */
+function elDataHtml(list) {
+    const k = cls(), d = dayKey(), cs = S.settings.courses.filter(c => !c.game), CNd = (k.carnet || {})[d] || {}, Ad = (k.autoEl || {})[d] || {}, Od = (k.obsEl || {})[d] || {}, Q = PJ();
+    const showP = STC().proj && !imposed(), showC = CN().on || Object.keys(CNd).length > 0, showE = evAnyOn() || Object.keys(Ad).length > 0 || Object.keys(Od).length > 0, showEst = !!Q.est;
+    const pil = pilOn().concat(evExtraCols()), deg = o => pil.map(q => o && o[q.id] ? degCell(o[q.id], true) : "").join("");
+    const nm = id => { const x = k.students.find(y => y.id === id); return x ? x.prenom : "?"; };
+    const row = s => {
+        const per = cs.map(c => withCourse(c.id, () => { const e = evalCurrent(s), at = attCurTxt(s).t, q = imposed() ? null : ctProj(s, 0), re = e.total > 0 && e.pctReal != null ? Math.round(e.pctReal) + " %" : "–";
+            return `<td class="r"><span class="hint">attendu</span> ${at}${showP ? `<br><span class="hint">projet</span> ${q ? fmt(q.v, 0) + " %" : "–"}` : ""}<br><span class="hint">réalisé</span> <b>${re}</b></td>`; })).join("");
+        const est = showEst ? `<td>${cs.map(c => withCourse(c.id, () => { const t = pjAnnTxt(s); return t ? `<div><small>${esc(cShort(c))}</small> ${esc(t.replace(/^annonce( \(tablette\))? : /, ""))}</div>` : ""; })).join("") || "–"}</td>` : "";
+        let car = "";
+        if (showC) {
+            const D = CNd[s.id];
+            if (!D)
+                car = `<td class="hint">pas reçu</td>`;
+            else {
+                const sm = cnSummary(s.id, { s: D.s || {}, c: D.c || {}, f: D.f || {}, fcr: D.fcr, fcm: D.fcm }), lastB = Object.keys(D.s || {}).map(x => (D.s[x].r || {}).borg).filter(x => x != null).pop(), bt = lastB != null && RG().borg ? String(RG().borg.o[lastB] || "") : "";
+                car = `<td>${sm.bal[1] ? `balise ${sm.bal[0]}/${sm.bal[1]}` : ""}${sm.fce[1] ? ` · FCE ${sm.fce[0]}/${sm.fce[1]}` : ""}${bt ? ` · effort ${esc(bt)}` : ""}${(D.f || {}).appris || (D.f || {}).an ? " · bilan ✓" : ""}${!sm.bal[1] && !sm.fce[1] && !bt ? "reçu" : ""}</td>`;
+            }
+        }
+        const ev = showE ? `<td>${Ad[s.id] ? `<div>🙋 ${deg(Ad[s.id].deg)}</div>` : ""}${Od[s.id] ? `<div>👀 ${deg(Od[s.id].deg)} <small class="hint">par ${esc(nm(Od[s.id].by))}</small></div>` : ""}${!Ad[s.id] && !Od[s.id] ? `<span class="hint">–</span>` : ""}</td>` : "";
+        return `<tr><td><b>${esc(s.prenom)}</b> ${esc(s.nom)}</td><td class="r">${s.vma ? fmt(s.vma) : "–"}</td>${per}${est}${car}${ev}</tr>`;
+    };
+    return `<section class="panel el-data"><h2>🧒 Données des élèves · ${dateFr(d)}</h2>
+    <p class="hint">Par course : l'attendu de l'enseignant${showP ? ", le projet de l'élève" : ""} et le % de VMA réalisé. ${showEst ? "Estimations annoncées. " : ""}${showC ? "Carnet : balise et FCE réussies, effort ressenti, bilan. " : ""}${showE ? "Grilles : 🙋 auto-évaluation, 👀 observation par un camarade (un degré par pilier). " : ""}Les saisies des tablettes arrivent avec 📥 Récupérer les saisies ; les colonnes suivent les options activées dans le cockpit.</p>
+    <div class="tablewrap"><table><thead><tr><th>Élève</th><th class="r">VMA</th>${cs.map(c => `<th class="r">${esc(c.name)}</th>`).join("")}${showEst ? "<th>🔮 Estimation</th>" : ""}${showC ? "<th>📓 Carnet</th>" : ""}${showE ? "<th>📝 Grilles</th>" : ""}</tr></thead>
+    <tbody>${list.map(row).join("") || `<tr><td colspan="20" class="empty">Aucun élève.</td></tr>`}</tbody></table></div></section>`;
 }
 function synthRowsAll() {
     const list = runners(), cs = S.settings.courses;
@@ -25826,7 +25904,7 @@ function renderCockpit() {
         body = `<ul class="ck-list">${rows.join("")}</ul>`;
     }
     if (tab === "eleves")
-        body = `<p class="ck-sub">Activez les options du tableau des élèves : chacune ajoute sa colonne au tableau, où elle se règle élève par élève ; les réglages détaillés restent ici. L'attendu de l'enseignant est toujours affiché.</p>
+        body = `<p class="ck-sub">Activez les options du tableau des élèves : chacune ajoute sa colonne au tableau, où elle se règle élève par élève ; les réglages détaillés restent ici. L'attendu de l'enseignant, obligatoire, est toujours dans le tableau, course par course.</p>
       <div class="sto-grid full">${STO.map(o => stoTile(o[0], true)).join("")}</div>
       <div class="btn-row">${ckBtn("prep", "eleves", "👥 Ouvrir le tableau des élèves", "primary")}</div>`;
     else if (tab === "carnet")
@@ -28693,7 +28771,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.8.4-alpha", date: "11 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.8.5-alpha", date: "11 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
@@ -32621,6 +32699,11 @@ document.addEventListener("click", e => {
             persist();
             render();
             break;
+        case "pisteTog":
+            e.preventDefault();
+            ui.pisteOpen = !ui.pisteOpen;
+            render();
+            break;
         case "pgPast":
             e.preventDefault();
             ui.pgPast = !ui.pgPast;
@@ -34648,21 +34731,25 @@ document.addEventListener("change", e => {
         return;
     }
     if (d.attc) {
-        const R = ctRace(), g = ctParse(t.value);
-        if (g === false) {
-            toast("Attendu en % de VMA, entre 30 et 140 (ex. 85 ou 80-90).");
-            return;
-        }
-        const note = R.att.c && R.att.c.note, str = R.att.c && R.att.c.str;
-        if (g)
-            R.att.c = Object.assign({}, R.att.c || {}, g);
-        else if (note || str)
-            R.att.c = { min: null, max: null, note, str };
-        else
-            delete R.att.c;
+        const cid_ = d.cid && S.settings.courses.some(c => c.id === d.cid) ? d.cid : S.currentCourseId;
+        withCourse(cid_, () => {
+            const R = ctRace(), g = ctParse(t.value);
+            if (g === false) {
+                toast("Attendu en % de VMA, entre 30 et 140 (ex. 85 ou 80-90).");
+                return;
+            }
+            const note = R.att.c && R.att.c.note, str = R.att.c && R.att.c.str;
+            if (g)
+                R.att.c = Object.assign({}, R.att.c || {}, g);
+            else if (note || str)
+                R.att.c = { min: null, max: null, note, str };
+            else
+                delete R.att.c;
+            persist();
+            const sy = scrollY;
+            setTimeout(() => { render(); scrollTo(0, sy); }, 0);
+        });
         persist();
-        const sy = scrollY;
-        setTimeout(() => { render(); scrollTo(0, sy); }, 0);
         return;
     }
     if (d.evall) {
@@ -34692,22 +34779,26 @@ document.addEventListener("change", e => {
         return;
     }
     if (d.catt) {
-        const R = ctRace(), sid = d.catt, v = String(t.value).replace(/%/g, "").trim();
-        R.att.s = R.att.s || {};
-        if (!v)
-            delete R.att.s[sid];
-        else {
-            const n = v.split(/\s*(?:-|–|à|a)\s*/).map(x => parseNum(x)).filter(x => x != null && !isNaN(x));
-            if (!n.length || n.some(x => x < 30 || x > 140)) {
-                toast("Attendu en % de VMA, entre 30 et 140 (ex. 85 ou 80-90).");
-                return;
+        const cid_ = d.cid && S.settings.courses.some(c => c.id === d.cid) ? d.cid : S.currentCourseId;
+        withCourse(cid_, () => {
+            const R = ctRace(), sid = d.catt, v = String(t.value).replace(/%/g, "").trim();
+            R.att.s = R.att.s || {};
+            if (!v)
+                delete R.att.s[sid];
+            else {
+                const n = v.split(/\s*(?:-|–|à|a)\s*/).map(x => parseNum(x)).filter(x => x != null && !isNaN(x));
+                if (!n.length || n.some(x => x < 30 || x > 140)) {
+                    toast("Attendu en % de VMA, entre 30 et 140 (ex. 85 ou 80-90).");
+                    return;
+                }
+                R.att.s[sid] = { min: Math.min.apply(null, n), max: Math.max.apply(null, n) };
             }
-            R.att.s[sid] = { min: Math.min.apply(null, n), max: Math.max.apply(null, n) };
-        }
+            persist();
+            const sy = scrollY;
+            render();
+            scrollTo(0, sy);
+        });
         persist();
-        const sy = scrollY;
-        render();
-        scrollTo(0, sy);
         return;
     }
     if (d.cproj) {

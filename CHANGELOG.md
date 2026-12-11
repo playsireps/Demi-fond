@@ -2,6 +2,17 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.8.5-alpha (11 décembre 2026) : expérimentale · attendus par course, projet lié, piste dans la Séquence, données des élèves
+- Classes & élèves : la console de contrôle vient après le choix de la classe.
+- Options (console et cockpit) : « Attendus de l'enseignant » n'est plus une option, puisqu'il est obligatoire. La forme du jour rejoint « Projet de l'élève ».
+- Tableau des élèves · 🎯 Attendu, course par course de la leçon du jour :
+  - en tête de colonne, une case par course (C1, C3…) pré-remplie avec le % des séries ; la changer règle toute la classe pour cette course ;
+  - chaque case montre une ligne par course (course active en gras, valeur propre à l'élève en bleu) ;
+  - « 🔍 Détailler » ouvre une saisie par course pour chaque élève.
+- Projet de l'élève lié : le % de VMA saisi dans le tableau des élèves est le même que dans la Leçon du jour (🔮 Projets des élèves, sous le chrono, avec l'attendu à côté). Le modifier à un endroit le modifie à l'autre. L'estimation annoncée (enseignant ou tablette) s'affiche sous le projet dans le tableau.
+- Je prépare : l'onglet « Piste & plots » est retiré ; ses réglages sont dans un long onglet repliable en tête de la Séquence, avec le rappel de la piste. Les anciens liens (« 🏟 Régler » de l'accueil) l'ouvrent.
+- Bilans › Toutes les courses : nouveau tableau « 🧒 Données des élèves » du jour : pour chaque course, attendu, projet et % de VMA réalisé ; estimation annoncée ; carnet (balise et FCE réussies, effort ressenti, bilan) ; grilles d'auto-évaluation et d'observation (un degré par pilier). Les colonnes suivent les options du cockpit.
+
 Version 8.8.4-alpha (11 décembre 2026) : expérimentale · cockpit des élèves et du carnet
 - Accueil (cockpit) : deux nouveaux onglets à côté de Avant, Pendant, Après.
   - « 👥 Élèves » : les options du tableau des élèves, chacune avec un bouton Activé / Désactivé, le rappel de ses réglages et ses réglages détaillés :
