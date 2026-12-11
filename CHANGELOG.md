@@ -2,6 +2,33 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.8.4-alpha (11 décembre 2026) : expérimentale · cockpit des élèves et du carnet
+- Accueil (cockpit) : deux nouveaux onglets à côté de Avant, Pendant, Après.
+  - « 👥 Élèves » : les options du tableau des élèves, chacune avec un bouton Activé / Désactivé, le rappel de ses réglages et ses réglages détaillés :
+    - 🧑 Informations élèves : filles / garçons, naissance et FC, test de Ruffier-Dickson ;
+    - 🤝 Groupes & équipes : colonne Équipe et groupes sous le tableau ;
+    - 📝 Auto-évaluation et observation : grille de la classe, moment, lien vers les piliers et les binômes ; désactiver garde le réglage, qui revient à la réactivation ;
+    - 🎯 Attendus de l'enseignant : toujours affichés (obligatoires) ; course, attendu de la classe, forme du jour, saisie élève par élève, réglages série par série ;
+    - 🗒 Projet de l'élève : contrat choisi ou imposé, estimation et stratégie demandées sur la tablette.
+  - Une option activée ajoute sa colonne au tableau, où elle se règle ; désactivée, la colonne disparaît. Les données saisies sont gardées.
+  - « 📓 Carnet de l'élève » : carnet proposé ou non, puis chaque partie à activer (leçon du jour, échauffement, fréquence cardiaque, balise, ressentis, analyse, thème aimé, ce que j'ai appris, élève inapte) avec le rappel de ses réglages, le lien vers tous les réglages, et l'aperçu du carnet que l'élève remplit.
+- Classes & élèves : console de contrôle en haut de la page (présents, élèves qui courent, course, contrat, et les cinq options avec leur rappel) ; bouton « ⚙ Régler en détail dans le cockpit ». Les cases « Colonnes affichées » sont remplacées par la console.
+- Correctif : après une saisie de l'attendu de la classe, d'une course ou d'une grille d'évaluation, l'écran se redessine sans erreur quand le champ perd le focus.
+
+Version 8.8.3-alpha (11 décembre 2026) : expérimentale · tableau des élèves et carnet
+- Tableau des élèves :
+  - la colonne « Présence » (présent, absent, inapte) passe avant « Court » ; bouton « ✓ Tous présents » en tête de colonne ;
+  - 🎯 Attendu pré-renseigné : la tête de colonne affiche le % de VMA des séries de la course (ex. 85) ; le changer règle l'attendu de toute la classe (ex. 85 ou 80-90), le vider revient aux % des séries ;
+  - chaque case montre l'attendu qui s'applique à l'élève ; « 🔍 Détailler » (ou un clic sur une case) ouvre la saisie élève par élève, un second clic la referme ;
+  - nouvelle colonne 📝 Évaluation : aucune, auto-évaluation, observation ou les deux ; la tête de colonne règle toute la classe, chaque ligne règle un élève (« propre à l'élève »). Le réglage part avec le QR de la séance.
+- Mes élèves › Observation : rappel des élèves qui ont une grille propre, bouton pour revenir au réglage de la classe pour tous.
+- Tablette élève : la grille d'évaluation suit le réglage de chaque élève (un élève sans grille n'apparaît pas dans la liste).
+- Carnet de l'élève :
+  - nouvelle partie « 📋 Ma leçon du jour » : programme de la Séquence ; pour chaque course, les séries (durée ou distance, % de VMA, récupération) et l'attendu de l'élève ; pour un test VMA, son but et « Comment se déroule le test ? » ; pour un jeu, son but ;
+  - Mes élèves › Carnet de l'élève : nouvelles cases (leçon du jour, détail des courses et des jeux, tests VMA, échauffement) et choix de l'échauffement imposé ou au choix, sans quitter l'écran ;
+  - en bas de page, « 👁 Aperçu de la tablette élève » : le carnet tel que l'élève le voit, pour l'élève choisi, sans rien enregistrer.
+- Anglais : textes de la leçon du jour, des tests VMA et des jeux ajoutés au dictionnaire des écrans élèves.
+
 Version 8.8.2-alpha (10 décembre 2026) : expérimentale · chasubles et contrats
 - Groupes & équipes :
   - nouveau mode par défaut « 🎽 Chasubles selon la VMA », d'après le tableau de l'équipe EPS : 8-8,5 blanc · 9-9,5 rouge · 10-10,5 bleu ciel · 11-11,5 jaune fluo · 12-12,5 vert clair · 13-13,5 bleu · 14-14,5 noir · 15-15,5 vert foncé · 16-16,5 jaune foncé · 17-17,5 orange · 18-18,5 rose · 19-19,5 violet (blanc en dessous de 9, violet au-dessus de 19,5) ;
