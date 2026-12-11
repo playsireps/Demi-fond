@@ -2,6 +2,16 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.8.2-alpha (10 décembre 2026) : expérimentale · chasubles et contrats
+- Groupes & équipes :
+  - nouveau mode par défaut « 🎽 Chasubles selon la VMA », d'après le tableau de l'équipe EPS : 8-8,5 blanc · 9-9,5 rouge · 10-10,5 bleu ciel · 11-11,5 jaune fluo · 12-12,5 vert clair · 13-13,5 bleu · 14-14,5 noir · 15-15,5 vert foncé · 16-16,5 jaune foncé · 17-17,5 orange · 18-18,5 rose · 19-19,5 violet (blanc en dessous de 9, violet au-dessus de 19,5) ;
+  - couleur d'une équipe en un clic : toucher sa pastille, puis la couleur voulue ; une équipe au nom de couleur change de nom, une équipe au nom libre garde son nom et prend la couleur ;
+  - les couleurs blanc, bleu ciel, jaune fluo, vert clair, vert foncé, jaune foncé sont reconnues partout (tuiles, piste, légendes).
+- Tableau des élèves :
+  - 🎯 Attendu : sous la case, les % de VMA des courses de la leçon du jour (course active en gras) ;
+  - 📝 Projet : converti selon le type de course : nombre de plots (durée fixe), temps attendu (distance fixe), distance attendue à chaque signal, par exemple « ≈ 165 m en 1 min » (passage de balise).
+- Chrono (mode normal et mode Animer) : chaque tuile affiche « 🎯 attendu », l'attendu de l'enseignant converti selon le type de course : plots (durée fixe, ex. 11-12), temps (distance fixe, ex. 3:57-4:27), mètres par signal (passage de balise, ex. 180-205 m).
+
 Version 8.8.1-alpha (10 décembre 2026) : expérimentale · réglages simplifiés
 - Classes & élèves :
   - le tableau des élèves contient les contrats de la course choisie au-dessus : 🎯 attendu de l'enseignant (% VMA, ex. 85 ou 80-90 ; sinon celui du groupe, de la classe ou de la série, affiché en gris), 📝 projet de l'élève (% VMA pour toute la course, avec l'équivalent en plots ou en temps), 💪 forme du jour ;

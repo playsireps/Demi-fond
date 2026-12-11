@@ -581,6 +581,7 @@ tr.zr-inf td{background:#F3E9E9}
 .st-count{font-family:var(--display);font-weight:900;color:var(--ink);line-height:1;font-size:clamp(20px,calc(var(--th,110px)*.36),56px)}
 .stile.has-souc .st-count{font-size:clamp(18px,min(calc(var(--th,110px)*.34),calc((var(--tw,120px) - 52px)*.38)),52px)}.stile.has-souc .st-main{overflow:hidden;min-width:0}
 .st-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.st-att{display:block;font-size:12px;font-weight:800;color:var(--lane-ink,#0b4f9c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}body.animer .st-att,.as-list .st-att{font-size:14px}body.hc .st-att{color:#000!important}
 .st-tools{display:flex;gap:3px;justify-content:center;padding:2px 3px}
 .st-tools button{flex:1 1 0;min-width:0;max-width:36px}
 .st-tools .st-half{max-width:40px}
@@ -635,7 +636,7 @@ body.minus .st-half{color:var(--bad)}
 .pchip.far{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
 .st-pts{font-size:10.5px;color:var(--muted);margin-left:4px;white-space:nowrap}
 .st-pts em{color:var(--bad);font-style:normal;font-weight:700}
-.tiles-grid[data-size="xs"] .st-sub,.tiles-grid[data-size="xs"] .st-per{display:none}
+.tiles-grid[data-size="xs"] .st-sub,.tiles-grid[data-size="xs"] .st-per{display:none}.tiles-grid[data-size="xs"] .st-att{font-size:12px}
 .tiles-grid[data-size="s"] .st-per{display:none}
 .tiles-grid[data-size="xs"] .st-tools{padding:1px 2px}
 .grid.compact .cell{min-height:44px}
@@ -1546,6 +1547,9 @@ body.hc .psg-t tr.fx td,body.hc .psg-t tr.nt td{color:#fff}
 .ct-def-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.ct-def-g>div{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--surface-2)}
 .bal-tile .st-balm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;min-height:96px}.st-balc{display:flex;gap:12px;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}.bal-tile .st-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px}.bal-tile .st-tools .fl{min-width:44px;min-height:44px}.bal-tile .st-tools .fl.bal{min-width:58px;font-size:20px}
 .file-hid{position:absolute!important;left:0;top:0;width:1px!important;height:1px!important;opacity:0;overflow:hidden;pointer-events:none}label.btn{position:relative}
+.tc-dot{width:26px;height:26px;min-width:26px;min-height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px var(--line);padding:0;margin-right:6px;cursor:pointer;vertical-align:middle}
+.tc-pal{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:8px;border:2px solid var(--line);border-radius:12px;background:var(--surface-2)}.tc-sw{border:2px solid rgba(0,0,0,.25);border-radius:10px;padding:6px 10px;font-weight:800;min-height:40px;cursor:pointer}
+.att-les span{white-space:nowrap;margin-right:6px}.att-les .att-cur{font-weight:800;color:var(--ink)}
 .pj-ser{display:flex;flex-direction:column;gap:4px;margin:4px 0}.pj-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pj-l{font-weight:800;min-width:72px;font-size:14px}.pj-in{display:flex;align-items:center;gap:3px}.pj-in input{width:68px;min-height:38px}.pj-in small,.pj-auto{color:var(--muted);font-size:12px}.pj-auto{font-style:italic}.pj-flash{outline:3px solid var(--good)}
 .ct-suivi{margin-top:12px;padding-top:10px;border-top:2px dashed var(--line)}
 .pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:8px;margin-top:8px}.pj-v{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--surface)}.pj-v.on{border-color:var(--good);background:var(--good-soft)}
@@ -1688,7 +1692,7 @@ body.hc .rg-ind .it{background:#000;border-color:#fff}body.hc .rg-ind .l,body.hc
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT et Quentin DELISLE">Emilie <b>BIDAULT</b> · Quentin <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.8.1-alpha · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.8.2-alpha · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -23545,8 +23549,12 @@ function ctOwnAny(sid) { const r = race(); return [(r.targets || {})[sid], (r.pl
 function ctEquiv(s, pct) {
     if (pct == null || !s.vma)
         return "";
+    if (isBal()) {
+        const t = +course().balT || 60, m = s.vma * pct / 100 / 3.6 * t;
+        return `≈ ${Math.round(m / 5) * 5} m en ${t === 60 ? "1 min" : durLabel(t)} (${fp(roundPl(m / S.settings.plotDist))} plots), à chaque signal`;
+    }
     if (isDist())
-        return P().map(q => q.dist ? mmss(q.dist / (s.vma * pct / 100 / 3.6)) : "–").join(" · ");
+        return P().map(q => q.dist ? `${q.dist} m en ${mmss(q.dist / (s.vma * pct / 100 / 3.6))}` : "–").join(" · ");
     const L = P().map(q => roundPl(plotsIn(s.vma, pct, q.dur)));
     return L.every(x => x === L[0]) ? `≈ ${fp(L[0])} plots par série` : L.map((x, i) => `S${i + 1} ${fp(x)}`).join(" · ") + " plots";
 }
@@ -23554,13 +23562,25 @@ function ctBarHtml() {
     const C = S.settings.courses;
     return `<div class="ct-bar row" style="gap:8px;align-items:flex-end;margin:6px 0">
       <label class="f" style="max-width:260px">🎯 Contrats pour la course<select id="ctCourse">${C.map(c => `<option value="${c.id}" ${c.id === course().id ? "selected" : ""}>${esc(c.name)} · ${esc(courseSummary(c))}</option>`).join("")}</select></label>
-      <span class="hint">${imposed() ? "Contrat imposé : chacun court à l'attendu." : "Attendu = ce que vous demandez (% VMA, ex. 85 ou 80-90). Projet = ce que l'élève choisit, pour toute la course. Forme du jour = cibles à −10 %."}</span>
+      <span class="hint">${imposed() ? "Contrat imposé : chacun court à l'attendu." : `Attendu = ce que vous demandez (% VMA, ex. 85 ou 80-90) ; dessous, les % des courses de la leçon du jour. Projet = ce que l'élève choisit pour toute la course, converti en ${isBal() ? "distance attendue à chaque signal (passage de balise)" : isDist() ? "temps attendu (distance fixe)" : "nombre de plots (durée fixe)"}. Forme du jour = cibles à −10 %.`}</span>
       <button class="btn small" data-action="go" data-view="projet" data-sub="contrats">⚙ Individualiser (série par série, validation, suivi)</button></div>`;
+}
+/* Courses de la leçon du jour (séance partagée), sinon toutes les courses */
+function lessonCourses() { const q = typeof qrLesson === "function" ? qrLesson() : null, C = S.settings.courses, L = q ? q.items.map(id => /^course:/.test(id) ? C.find(c => "course:" + c.id === id) : null).filter(Boolean) : []; return L.length ? L : C; }
+function withCourse(cid, fn) { const c0 = S.currentCourseId; S.currentCourseId = cid; try {
+    return fn();
+}
+finally {
+    S.currentCourseId = c0;
+} }
+function attLessonHtml(s) {
+    return lessonCourses().map(c => withCourse(c.id, () => { const L = P().map((_, i) => ctAtt(s, i)), lo = Math.min.apply(null, L.map(a => a.min)), hi = Math.max.apply(null, L.map(a => a.max)), same = L.every(a => a.min === L[0].min && a.max === L[0].max);
+        return `<span class="${c.id === S.currentCourseId ? "att-cur" : ""}" title="${esc(c.name)}">${esc(c.name.replace(/^Course\s*/i, "C"))} ${same ? ctFmtR(L[0]) : L.map(a => a.min === a.max ? fmt(a.min, 0) : fmt(a.min, 0) + "-" + fmt(a.max, 0)).join("·") + " %"}</span>`; })).join(" ");
 }
 function ctCellsHtml(s) {
     const A = (ctRace().att.s || {})[s.id], a0 = ctAtt(s, 0), w = ctWhole(s.id), own = ctOwnAny(s.id), per = own && w == null;
     const q0 = ctProj(s, 0), auto = targetPct(s.id, 0), shown = w != null ? w : (q0 && !per ? q0.v : null);
-    return `<td><input type="text" inputmode="decimal" data-catt="${s.id}" value="${esc(ctAttTxt(A))}" placeholder="${a0 && a0.min != null ? ctFmtR(a0).replace(" %", "") + " (" + a0.src + ")" : ""}" style="width:110px" aria-label="Attendu en % de VMA pour ${esc(s.prenom)}"></td>
+    return `<td><input type="text" inputmode="decimal" data-catt="${s.id}" value="${esc(ctAttTxt(A))}" placeholder="${a0 && a0.min != null ? ctFmtR(a0).replace(" %", "") + " (" + a0.src + ")" : ""}" style="width:110px" aria-label="Attendu en % de VMA pour ${esc(s.prenom)}, ${esc(course().name)}"><small class="hint att-les" style="display:block">${attLessonHtml(s)}</small></td>
       <td>${imposed() ? `<span class="hint">imposé</span>` : per ? `<button class="btn small ghost" data-action="go" data-view="projet" data-sub="contrats" title="Projet saisi série par série">${ctFmtL(P().map((_, i) => { const q = ctProj(s, i); return q ? q.v : null; }))}</button>` : `<input type="number" inputmode="decimal" data-cproj="${s.id}" value="${shown != null ? Math.round(shown) : ""}" placeholder="${auto != null ? "auto " + Math.round(auto) : ""}" min="30" max="140" style="width:80px" aria-label="Projet de ${esc(s.prenom)} en % de VMA, toute la course">${(shown != null || auto != null) && s.vma ? `<small class="hint" style="display:block">${ctEquiv(s, shown != null ? shown : auto)}</small>` : ""}`}</td>
       <td class="c"><input type="checkbox" data-forme="${s.id}" ${isForme(s.id) ? "checked" : ""} aria-label="Forme du jour (−10 %) pour ${esc(s.prenom)}"></td>`;
 }
@@ -23586,7 +23606,7 @@ function renderEleves() {
     ${sa ? `<p class="hint">FC max estimée à partir de l'âge (formule de Tanaka : 208 − 0,7 × âge). C'est une estimation : un test d'effort maximal donne la valeur réelle.</p>` : ""}
     ${ctBarHtml()}
     <div class="tablewrap"><table class="stu-t">
-      <thead><tr><th>Court<div class="run-all"><button class="btn small" data-action="runsAll" data-v="1" title="Tous les élèves courent">Tous</button><button class="btn small ghost" data-action="runsAll" data-v="0" title="Aucun élève ne court">Aucun</button></div></th><th>Présence</th><th>Nom</th><th>Prénom</th><th>F / G</th><th>Équipe</th><th>VMA (km/h)</th><th title="Ce que vous demandez, en % de VMA">🎯 Attendu<br><small>% VMA</small></th><th title="Ce que l'élève choisit, pour toute la course">📝 Projet élève<br><small>% VMA · toute la course</small></th><th title="Petite forme aujourd'hui : cibles à −10 %">💪 Forme<br><small>du jour</small></th>${sa ? `<th>Naissance</th><th class="r">Âge</th><th>FC repos</th><th class="r">FC max</th>` : ""}${rf ? `<th>P0</th><th>P1</th><th>P2</th><th class="r">Ruffier</th><th class="r">Dickson</th>` : ""}<th></th></tr></thead>
+      <thead><tr><th>Court<div class="run-all"><button class="btn small" data-action="runsAll" data-v="1" title="Tous les élèves courent">Tous</button><button class="btn small ghost" data-action="runsAll" data-v="0" title="Aucun élève ne court">Aucun</button></div></th><th>Présence</th><th>Nom</th><th>Prénom</th><th>F / G</th><th>Équipe</th><th>VMA (km/h)</th><th title="Ce que vous demandez, en % de VMA ; dessous, les attendus des courses de la leçon du jour">🎯 Attendu<br><small>% VMA · courses de la leçon</small></th><th title="Ce que l'élève choisit, pour toute la course">📝 Projet élève<br><small>% VMA → ${isBal() ? "distance par signal" : isDist() ? "temps" : "plots"}</small></th><th title="Petite forme aujourd'hui : cibles à −10 %">💪 Forme<br><small>du jour</small></th>${sa ? `<th>Naissance</th><th class="r">Âge</th><th>FC repos</th><th class="r">FC max</th>` : ""}${rf ? `<th>P0</th><th>P1</th><th>P2</th><th class="r">Ruffier</th><th class="r">Dickson</th>` : ""}<th></th></tr></thead>
       <tbody>${st.map(s => {
         var _a;
         const r = rufOf(s), a = ageOf(s), fm = fcMaxOf(s);
@@ -23622,24 +23642,25 @@ function renderGroupes() {
   </section>`;
 }
 /* ---------- Groupements : plusieurs modes, puis ajustement libre par glisser-déposer ---------- */
-const GROUP_MODES = [["hetero", "⚖️ Équipes équilibrées (VMA)"], ["homog", "📶 Groupes de niveau (VMA)"], ["besoin", "🧭 Selon un besoin (pilier)"], ["contrat", "🎯 Selon l'allure du contrat"], ["hasard", "🎲 Au hasard"], ["libre", "✋ Libre"]];
+const GROUP_MODES = [["chasuble", "🎽 Chasubles selon la VMA"], ["hetero", "⚖️ Équipes équilibrées (VMA)"], ["homog", "📶 Groupes de niveau (VMA)"], ["besoin", "🧭 Selon un besoin (pilier)"], ["contrat", "🎯 Selon l'allure du contrat"], ["hasard", "🎲 Au hasard"], ["libre", "✋ Libre"]];
 function groupFormHtml() {
-    const m = ui.gMode || "hetero", pil = pilOn(), nm = ui.teamNames || "Rouge, Bleu, Vert, Jaune, Violet, Orange";
+    const m = ui.gMode || "chasuble", pil = pilOn(), nm = ui.teamNames || "Rouge, Bleu, Vert, Jaune, Violet, Orange";
     return `<p class="hint">Choisissez un mode de groupement : l'appli propose les groupes, puis vous les ajustez librement en faisant glisser les élèves d'une colonne à l'autre (ou touchez un élève puis la colonne voulue).</p>
     <div class="seg wrap" role="group" aria-label="Mode de groupement">${GROUP_MODES.map(([k, l]) => `<button data-action="gMode" data-v="${k}" aria-pressed="${m === k}">${l}</button>`).join("")}</div>
-    <p class="hint" style="margin-top:6px">${{ hetero: "Groupes de niveau équivalent : les VMA sont réparties en serpentin, chaque équipe a des rapides et des moins rapides.", homog: "Groupes de VMA proches (les plus rapides ensemble…). Indiquez des seuils pour fixer vous-même les tranches, et une couleur de chasuble par tranche.", besoin: "Un groupe par degré de maîtrise du pilier choisi, d'après votre dernier positionnement (« Piliers & maîtrise › Positionner »).", contrat: "Groupes de coureurs qui visent une allure proche (vitesse du contrat de la course sélectionnée) : utile pour courir ensemble.", hasard: "Répartition aléatoire en groupes de même taille.", libre: "Créez vos colonnes (couleurs ou noms) puis placez les élèves à la main." }[m]}</p>
+    <p class="hint" style="margin-top:6px">${{ chasuble: "Chaque élève reçoit la couleur de chasuble de sa VMA : 8 à 8,5 blanc · 9 rouge · 10 bleu ciel · 11 jaune fluo · 12 vert clair · 13 bleu · 14 noir · 15 vert foncé · 16 jaune foncé · 17 orange · 18 rose · 19 violet (km/h). Touchez la pastille d'une équipe pour changer sa couleur.", hetero: "Groupes de niveau équivalent : les VMA sont réparties en serpentin, chaque équipe a des rapides et des moins rapides.", homog: "Groupes de VMA proches (les plus rapides ensemble…). Indiquez des seuils pour fixer vous-même les tranches, et une couleur de chasuble par tranche.", besoin: "Un groupe par degré de maîtrise du pilier choisi, d'après votre dernier positionnement (« Piliers & maîtrise › Positionner »).", contrat: "Groupes de coureurs qui visent une allure proche (vitesse du contrat de la course sélectionnée) : utile pour courir ensemble.", hasard: "Répartition aléatoire en groupes de même taille.", libre: "Créez vos colonnes (couleurs ou noms) puis placez les élèves à la main." }[m]}</p>
     <div class="row" style="align-items:flex-end">
-      ${m !== "besoin" && m !== "libre" ? `<label class="f" for="nTeams" style="max-width:170px">Nombre de groupes<input type="number" id="nTeams" value="${ui.nTeams || (m === "homog" ? 3 : 4)}" min="2" max="12"></label>` : ""}
+      ${m !== "besoin" && m !== "libre" && m !== "chasuble" ? `<label class="f" for="nTeams" style="max-width:170px">Nombre de groupes<input type="number" id="nTeams" value="${ui.nTeams || (m === "homog" ? 3 : 4)}" min="2" max="12"></label>` : ""}
       ${m === "besoin" ? `<label class="f" style="max-width:300px">Pilier<select id="gPil">${pil.map(x => `<option value="${x.id}" ${ui.gPil === x.id ? "selected" : ""}>${esc(x.ico || "")} ${esc(x.name)}</option>`).join("")}</select></label>` : ""}
       ${m === "homog" ? `<label class="f" style="max-width:220px">Seuils de VMA (facultatif)<input id="gSeuils" placeholder="ex. 11, 13, 15" value="${esc(ui.gSeuils || "")}"></label>` : ""}
-      <label class="f" for="teamNames" style="flex:2 1 260px">${m === "homog" || m === "contrat" ? "Couleurs des chasubles (de la plus rapide à la moins rapide)" : m === "besoin" ? "Couleurs (degré 1 → degré 4)" : "Noms ou couleurs (séparés par des virgules)"}<input type="text" id="teamNames" value="${esc(nm)}"></label></div>
+      ${m === "chasuble" ? `<input type="hidden" id="teamNames" value="${esc(nm)}">` : `<label class="f" for="teamNames" style="flex:2 1 260px">${m === "homog" || m === "contrat" ? "Couleurs des chasubles (de la plus rapide à la moins rapide)" : m === "besoin" ? "Couleurs (degré 1 → degré 4)" : "Noms ou couleurs (séparés par des virgules)"}<input type="text" id="teamNames" value="${esc(nm)}"></label>`}</div>
     <div class="row">${m !== "libre" ? `<button class="btn lane" data-action="makeTeams">Former les groupes</button>` : `<button class="btn lane" data-action="gAddCol">＋ Colonne</button>`}<button class="btn ghost" data-action="clearTeams">Effacer les équipes</button></div>`;
 }
 function teamBoardHtml() {
     const k = cls(), all = sortStudents(k.students.filter(s => s.runs !== false), "nom"), cols = [...classTeams().map(t => t.label), ...(ui.gCols || []).filter(c => !classTeams().some(t => teamKey(t.label) === teamKey(c)))];
     const card = s => `<button class="dnd-chip ${ui.dndSel === s.id ? "sel" : ""}" data-drag="team" data-sid="${s.id}" data-action="dndPick" style="--tc:${teamColor(s.equipe)}">${esc(s.prenom)} ${esc((s.nom || "")[0] || "")}.${s.vma ? ` <small>${fmt(s.vma)}</small>` : ""}</button>`;
-    const col = (lbl, list, key) => { const v = list.filter(s => s.vma); return `<div class="dnd-col" data-drop="${esc(key)}" data-action="dndPut" style="--tc:${key ? teamColor(lbl) : "#9aa7bd"}"><div class="dnd-h"><b>${esc(lbl)}</b><span>${list.length} · ${v.length ? "VMA " + fmt(v.reduce((x, s) => x + s.vma, 0) / v.length) : "–"}</span></div>${list.map(card).join("") || `<p class="hint">Déposez ici</p>`}</div>`; };
-    return `<div class="dnd-board">${cols.map(c => col(c, all.filter(s => teamKey(s.equipe) === teamKey(c)), c)).join("")}${col("Sans équipe", all.filter(s => !teamKey(s.equipe)), "")}</div>`;
+    const col = (lbl, list, key) => { const v = list.filter(s => s.vma); return `<div class="dnd-col" data-drop="${esc(key)}" data-action="dndPut" style="--tc:${key ? teamColor(lbl) : "#9aa7bd"}"><div class="dnd-h">${key ? `<button class="tc-dot" data-action="tcOpen" data-team="${esc(lbl)}" style="background:${teamColor(lbl)}" title="Changer la couleur de l'équipe" aria-label="Changer la couleur de ${esc(lbl)}"></button>` : ""}<b>${esc(lbl)}</b><span>${list.length} · ${v.length ? "VMA " + fmt(v.reduce((x, s) => x + s.vma, 0) / v.length) : "–"}</span></div>${list.map(card).join("") || `<p class="hint">Déposez ici</p>`}</div>`; };
+    const pal = ui.tcOpen && cols.some(c => teamKey(c) === teamKey(ui.tcOpen)) ? `<div class="tc-pal" role="group" aria-label="Couleur de ${esc(ui.tcOpen)}"><b>🎽 ${esc(ui.tcOpen)} :</b>${CHASUBLES.map(c => `<button class="tc-sw" data-action="tcSet" data-team="${esc(ui.tcOpen)}" data-v="${c[1]}" style="background:${c[2]};color:${inkOn(c[2])}">${c[1]}</button>`).join("")}<button class="btn small ghost" data-action="tcOpen" data-team="">Fermer</button></div>` : "";
+    return pal + `<div class="dnd-board">${cols.map(c => col(c, all.filter(s => teamKey(s.equipe) === teamKey(c)), c)).join("")}${col("Sans équipe", all.filter(s => !teamKey(s.equipe)), "")}</div>`;
 }
 function teamSummaryHtml() { return teamBoardHtml(); }
 function teamSummaryHtmlOld() {
@@ -23979,12 +24000,21 @@ function startPresets() {
         { label: "Milieu de la ligne droite du haut", m: sm * 1.5 + cm }
     ].map(p => ({ label: p.label, m: Math.round(p.m) }));
 }
-const TEAM_HUES = [["roug", "#e03131"], ["bleu", "#1c7ed6"], ["vert", "#2f9e44"], ["jaun", "#f2b705"], ["viol", "#7048e8"], ["orang", "#f76707"], ["rose", "#e64980"], ["noir", "#343a40"], ["gris", "#868e96"], ["blanc", "#ced4da"], ["marron", "#8d5524"], ["cyan", "#1098ad"]];
+/* 8.8.2 · Couleur de chasuble selon la VMA (tableau de l'équipe EPS) : 8-8,5 blanc, 9-9,5 rouge, 10-10,5 bleu ciel, 11-11,5 jaune fluo,
+   12-12,5 vert clair, 13-13,5 bleu, 14-14,5 noir, 15-15,5 vert foncé, 16-16,5 jaune foncé, 17-17,5 orange, 18-18,5 rose, 19-19,5 violet */
+const CHASUBLES = [[0, "Blanc", "#e9ecef"], [9, "Rouge", "#e03131"], [10, "Bleu ciel", "#4dabf7"], [11, "Jaune fluo", "#e6f520"], [12, "Vert clair", "#82e05a"], [13, "Bleu", "#1c5fd6"], [14, "Noir", "#212529"], [15, "Vert foncé", "#2b8a3e"], [16, "Jaune foncé", "#e0a800"], [17, "Orange", "#f76707"], [18, "Rose", "#f06595"], [19, "Violet", "#7048e8"]];
+function chasubleOf(vma) { if (!(vma > 0))
+    return null; let r = CHASUBLES[0]; CHASUBLES.forEach(c => { if (vma >= c[0])
+    r = c; }); return r; }
+const TEAM_HUES = [["bleu ciel", "#4dabf7"], ["vert clair", "#82e05a"], ["vert fonce", "#2b8a3e"], ["jaune fluo", "#e6f520"], ["jaune fonce", "#e0a800"], ["roug", "#e03131"], ["bleu", "#1c7ed6"], ["vert", "#2f9e44"], ["jaun", "#f2b705"], ["viol", "#7048e8"], ["orang", "#f76707"], ["rose", "#e64980"], ["noir", "#343a40"], ["gris", "#868e96"], ["blanc", "#ced4da"], ["marron", "#8d5524"], ["cyan", "#1098ad"]];
 const PALETTE = ["#1c7ed6", "#e03131", "#2f9e44", "#f08c00", "#7048e8", "#1098ad", "#e64980", "#5c940d", "#495057"];
 function teamColor(name) {
     const n = (name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     if (!n)
         return "#1d3f73";
+    const k_ = typeof cls === "function" && cls(), tc = k_ && k_.teamCol && k_.teamCol[teamKey(name)];
+    if (tc)
+        return tc;
     for (const [k, c] of TEAM_HUES)
         if (n.includes(k))
             return c;
@@ -24324,13 +24354,35 @@ function renderCourse() {
     if (c.status === "running" && !tickTimer)
         startTick();
 }
+/* Attendu de l'enseignant pour la série p, converti selon le type de course : plots (durée fixe), temps (distance fixe),
+   mètres par signal (passage de balise). Vide sans VMA ou sans attendu. */
+function attTileTxt(s, p) {
+    const a = ctAtt(s, p), q = P()[p];
+    if (!a || a.min == null || !s.vma || !q)
+        return "";
+    const v = x => s.vma * x / 100 / 3.6;
+    let t;
+    if (isDist()) {
+        const t1 = mmss(q.dist / v(a.max)), t2 = mmss(q.dist / v(a.min));
+        t = t1 === t2 ? t1 : t1 + "-" + t2;
+    }
+    else if (isBal()) {
+        const T = +course().balT || 60, m1 = Math.round(v(a.min) * T / 5) * 5, m2 = Math.round(v(a.max) * T / 5) * 5;
+        t = (m1 === m2 ? m1 : m1 + "-" + m2) + " m";
+    }
+    else {
+        const p1 = roundPl(plotsIn(s.vma, a.min, q.dur)), p2 = roundPl(plotsIn(s.vma, a.max, q.dur));
+        t = p1 === p2 ? fp(p1) : fp(p1) + "-" + fp(p2);
+    }
+    return `<span class="st-att" title="Attendu de l'enseignant : ${ctFmtR(a)} de VMA (${esc(a.src || "")})">🎯 attendu ${t}</span>`;
+}
 function balTileHtml(s, p) {
     const f = flagsOf(s.id, p), ap = activePeriod(), live = p === ap && inRunPhase(), all = P().map((_, i) => flagsOf(s.id, i)), ta = all.reduce((a, x) => a + (+x.ba || 0), 0), tr = all.reduce((a, x) => a + (+x.br || 0), 0);
     return `<div class="stile bal-tile${live ? " live" : ""}" id="tile-${s.id}" style="--tc:${teamColor(s.equipe)}">
     <div class="st-main st-balm" title="${esc(s.prenom + " " + s.nom)}${s.equipe ? " · " + esc(s.equipe) : ""}">
       <span class="st-name">${esc(s.prenom)}${s.nom ? " " + esc(s.nom[0]) + "." : ""}</span>
       <span class="st-balc"><span title="En avance à la balise">⏩ ${f.ba || 0}</span><span title="En retard à la balise">⏪ ${f.br || 0}</span></span>
-      <span class="st-sub">${arDist(s.id) ? `↔ ${arDist(s.id)} m · ` : ""}S${p + 1}${ta || tr ? ` · total ⏩ ${ta} ⏪ ${tr}` : ""}</span>
+      <span class="st-sub">${arDist(s.id) ? `↔ ${arDist(s.id)} m · ` : ""}S${p + 1}${ta || tr ? ` · total ⏩ ${ta} ⏪ ${tr}` : ""}</span>${attTileTxt(s, p)}
     </div>
     <div class="st-tools">${balBtns(s.id, p)}${penOn() ? flagBtns(s.id, p) : ""}</div>
   </div>`;
@@ -24347,7 +24399,7 @@ function tileHtml(s, p) {
     <button class="st-main" data-action="cell" data-sid="${s.id}" data-p="${p}" title="${esc(s.prenom + " " + s.nom)}${s.equipe ? " · " + esc(s.equipe) : ""}" aria-label="${esc(s.prenom)} ${esc(s.nom)}, série ${p + 1} : ${fp(cnt[p])} plots. Ajouter un plot">
       <span class="st-name">${esc(s.prenom)}${s.nom ? " " + esc(s.nom[0]) + "." : ""}</span>
       <span class="st-count">${cntBig(cnt[p] || 0)}</span>${psgTile(s, p)}
-      <span class="st-sub">${arDist(s.id) ? `↔ ${arDist(s.id)} m · ` : ""}${+course().balT > 0 && !course().ar && baliseInfo(s) ? `🎯 +${fp(baliseInfo(s).per)} · ` : ""}${pp.t != null && sc.contrat ? `contrat ${fp(pp.t)}` : ""}${lap ? `${pp.t != null && sc.contrat ? " · " : ""}${lap}` : ""}</span>
+      <span class="st-sub">${arDist(s.id) ? `↔ ${arDist(s.id)} m · ` : ""}${+course().balT > 0 && !course().ar && baliseInfo(s) ? `🎯 +${fp(baliseInfo(s).per)} · ` : ""}${pp.t != null && sc.contrat ? `contrat ${fp(pp.t)}` : ""}${lap ? `${pp.t != null && sc.contrat ? " · " : ""}${lap}` : ""}</span>${attTileTxt(s, p)}
     </button>
     ${(penOn() && CNT().pens) || balOn() ? `<div class="st-tools">${penOn() && CNT().pens ? flagBtns(s.id, p) : ""}${balBtns(s.id, p)}</div>` : ""}
     <div class="st-per" ${CNT().per ? "" : "hidden"}>${P().map((x, i) => { const st = cellStatus(s, e, i); return `<span class="pchip ${st}${i === p ? " cur" : ""}" title="S${i + 1}">${fp(cnt[i])}</span>`; }).join("")}<span class="st-pts">${fmt(e.points, e.points % 1 ? 1 : 0)} pts${e.pen ? ` <em>−${fmt(e.pen, e.pen % 1 ? 1 : 0)}</em>` : ""}</span></div>
@@ -26782,7 +26834,7 @@ function tileDist(s, E) {
     <button class="st-main" data-action="arrive" data-sid="${s.id}" title="${esc(s.prenom + " " + s.nom)}" aria-label="${esc(s.prenom)} ${esc(s.nom)} : arrivée">
       <span class="st-name">${esc(s.prenom)}${s.nom ? " " + esc(s.nom[0]) + "." : ""}</span>
       <span class="st-count dist">${big}</span>
-      <span class="st-sub">${sub}</span>${psgTile(s, k)}
+      <span class="st-sub">${sub}</span>${attTileTxt(s, k)}${psgTile(s, k)}
     </button>
     <div class="st-tools">
       <button class="st-half" data-action="lap" data-sid="${s.id}" aria-label="Temps de passage (tour)" title="Temps de passage (tour)">⏱</button>
@@ -28405,7 +28457,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.8.1-alpha", date: "10 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.8.2-alpha", date: "10 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
@@ -30674,6 +30726,30 @@ document.addEventListener("click", e => {
         case "importCsv":
             doImport($("#csvText").value);
             break;
+        case "tcOpen":
+            ui.tcOpen = el.dataset.team || null;
+            render();
+            break;
+        case "tcSet": {
+            const old = el.dataset.team, ok_ = teamKey(old), C_ = CHASUBLES.find(c => c[1] === el.dataset.v), k_ = cls();
+            if (!C_)
+                break;
+            const isCol = TEAM_HUES.some(([h]) => old.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(h)) || CHASUBLES.some(c => teamKey(c[1]) === ok_);
+            k_.teamCol = k_.teamCol || {};
+            if (isCol) {
+                k_.students.forEach(x => { if (teamKey(x.equipe) === ok_)
+                    x.equipe = C_[1]; });
+                delete k_.teamCol[ok_];
+                ui.gCols = (ui.gCols || []).map(c => teamKey(c) === ok_ ? C_[1] : c);
+            }
+            else
+                k_.teamCol[ok_] = C_[2];
+            ui.tcOpen = null;
+            persist();
+            render();
+            toast(isCol ? `Équipe « ${old} » → ${C_[1]}` : `Couleur ${C_[1]} pour « ${old} »`);
+            break;
+        }
         case "makeTeams":
             makeTeams();
             break;
@@ -34652,14 +34728,16 @@ document.addEventListener("change", e => {
         renderSeance();
 });
 function makeTeams() {
-    const m = ui.gMode || "hetero", nEl = $("#nTeams"), n = Math.max(2, Math.round(parseNum(nEl ? nEl.value : 3) || 3));
+    const m = ui.gMode || "chasuble", nEl = $("#nTeams"), n = Math.max(2, Math.round(parseNum(nEl ? nEl.value : 3) || 3));
     if (nEl)
         ui.nTeams = n;
     ui.teamNames = $("#teamNames").value;
     const names = ui.teamNames.split(",").map(x => x.trim()).filter(Boolean), nm = i => names[i] || ("Groupe " + (i + 1));
     const R = runners().slice(), byV = R.slice().sort((a, b) => (b.vma || 0) - (a.vma || 0) || Math.random() - .5);
     const chunk = (list, n) => list.forEach((s, i) => { s.equipe = nm(Math.min(n - 1, Math.floor(i * n / list.length))); });
-    if (m === "hetero")
+    if (m === "chasuble")
+        R.forEach(s => { const c = chasubleOf(s.vma); s.equipe = c ? c[1] : ""; });
+    else if (m === "hetero")
         byV.forEach((s, i) => { const round = Math.floor(i / n), pos = i % n; s.equipe = nm(round % 2 === 0 ? pos : n - 1 - pos); });
     else if (m === "homog") {
         const th = String(ui.gSeuils = ($("#gSeuils") || {}).value || "").split(/[,; ]+/).map(parseNum).filter(x => x > 0).sort((a, b) => b - a);
