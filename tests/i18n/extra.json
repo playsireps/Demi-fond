@@ -293,5 +293,17 @@
 "projet": "plan",
 "pas de projet": "no plan",
 "VMA à renseigner": "MAS missing",
-"série": "set"
+"série": "set",
+"§ passage(s) à l'heure sur §": "§ on-time pass(es) out of §",
+"§ signal(aux), toutes les § s": "§ signal(s), every § s",
+"Résultats individuels · passage de balise": "Individual results · pacing beacon",
+"Une balise est réussie quand l'élève passe à l'heure au signal : ni en avance, ni en retard, sans arrêt. ✓ réussie · ⏩ en avance · ⏪ en retard · 🛑 arrêt · – signal pas encore passé. Pénalités : chaque avance ou retard (§ pt) et les pénalités cochées.": "A beacon is passed when the student is on time at the signal: not early, not late, without stopping. ✓ passed · ⏩ early · ⏪ late · 🛑 stop · – signal not reached yet. Penalties: each early or late arrival (§ pt) and the penalties ticked.",
+"arrivé(e)s trop tard à la balise": "arrived too late at the beacon",
+"arrivé(e)s trop tôt à la balise": "arrived too early at the beacon",
+"série(s) avec un arrêt": "set(s) with a stop",
+"⏩ Avances": "⏩ Early",
+"⏪ Retards": "⏪ Late",
+"✅ Balises réussies": "✅ Beacons passed",
+"🛑 Arrêts": "🛑 Stops",
+"Balise réussie": "Beacon passed"
 }

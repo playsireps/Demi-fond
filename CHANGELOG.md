@@ -2,6 +2,16 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.9.2-alpha (11 décembre 2026) : expérimentale · passage de balise
+- Tuiles du passage de balise adaptées au nombre d'élèves : trois tailles choisies selon la place disponible (grande, moyenne, compacte). En mode Animer, toute la classe tient à l'écran (30 élèves sur une tablette de 1024 × 768) ; en mode normal, la taille se calcule sur la hauteur de l'écran. En taille compacte, le prénom et la distance sont sur une ligne et les touches plus petites ; le prénom reste toujours visible.
+- Résultats d'une course en passage de balise (Bilans › Synthèse de la course) :
+  - en tête : balises réussies (% et nombre de passages à l'heure), avances, retards, arrêts ;
+  - tableau par élève : une case par signal (✓ réussie, ⏩ en avance, ⏪ en retard, 🛑 arrêt, – pas encore passé), balises réussies sur signaux passés, avances, retards, arrêts, pénalités, bonus manuel, total ; tri par points, par nom ou par balises réussies ;
+  - une balise est réussie quand l'élève passe à l'heure : ni en avance, ni en retard, sans arrêt ;
+  - l'export CSV et « Copier le tableau » reprennent ces colonnes.
+- Toutes les courses et Données des élèves : pour une course de balise, « ✅ réussies / signaux · ⏩ · ⏪ · 🛑 » à la place de la distance ; une course de balise saisie seulement avec des avances, retards ou pénalités compte comme courue et peut être enregistrée dans l'historique ; elle ne fausse plus la vitesse moyenne.
+- Les messages parlent de « ⚙ Réglages » (et non plus « ⚙ Paramètres »).
+
 Version 8.9.1-alpha (11 décembre 2026) : expérimentale · tuiles du passage de balise
 - Correctif d'affichage : les tuiles du passage de balise se chevauchaient et le prénom était caché (taille calculée pour les tuiles de plots). Elles ont maintenant leur propre taille, en mode normal, en mode Animer et sur téléphone ; s'il y a beaucoup d'élèves, la page défile.
 - Contenu de la tuile :
