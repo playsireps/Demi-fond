@@ -1,1 +1,1 @@
-{"version": "8.8.5-alpha", "date": "11 décembre 2026", "notes": "Version expérimentale 8.8.5-alpha : console après le choix de la classe, attendus course par course dans le tableau, projet de l'élève lié entre le tableau et la Leçon du jour, Piste & plots en tête de la Séquence, données des élèves dans les résultats de la séance."}
+{"version": "8.9.1-alpha", "date": "11 décembre 2026", "notes": "Version expérimentale 8.9.1-alpha : tuiles du passage de balise corrigées (prénom, distance à chaque signal selon le projet, touches avance, retard et pénalités)."}

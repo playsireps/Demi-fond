@@ -2,6 +2,33 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.9.1-alpha (11 décembre 2026) : expérimentale · tuiles du passage de balise
+- Correctif d'affichage : les tuiles du passage de balise se chevauchaient et le prénom était caché (taille calculée pour les tuiles de plots). Elles ont maintenant leur propre taille, en mode normal, en mode Animer et sur téléphone ; s'il y a beaucoup d'élèves, la page défile.
+- Contenu de la tuile :
+  - le prénom de l'élève (avec l'initiale du nom seulement si deux élèves ont le même prénom) ;
+  - la distance en mètres à parcourir à chaque signal, selon le projet de course de l'élève (forme du jour comprise) ; sans projet, selon l'attendu de l'enseignant, sinon selon le % de la série ; le rappel dit lequel (« projet », « attendu », « série ») et la durée du signal ;
+  - seulement les touches ⏩ en avance, ⏪ en retard et les pénalités (🚶 marche, 🛑 arrêt, 〰️ changement de rythme) ; le nombre d'avances et de retards s'affiche sur la touche.
+- Retirés de la tuile : compteurs en double, numéro de série, totaux et aller-retour.
+
+Version 8.9.0-alpha (11 décembre 2026) : expérimentale · outils des élèves, carnet préparé par l'élève, réglages
+- Boîte à outils des élèves simplifiée : 6 familles (Calculer, Chronométrer, Mon cœur et mon effort, Mes séances personnelles, Fiches pratiques, Comprendre en jouant), chacune avec une phrase « pour… ». Les quatre calculateurs sont réunis en un outil, de même que minuteur, intervalles et signaux. Chaque outil dit à quoi il sert. L'enseignant peut toujours retirer chaque partie (Réglages › Affichage & accessibilité).
+- Nouvel outil 🏃 Ma vitesse : l'élève rentre la distance (raccourcis 50 à 1 000 m), touche Départ puis Arrivée ; l'outil donne la vitesse (km/h et m/s), l'allure (min/km) et le % de VMA si la VMA est connue. Les dernières mesures sont gardées.
+- Nouvel outil ❤️ Ma fréquence cardiaque :
+  - FC au repos : comment la mesurer (position, où poser les doigts, durée, moment), comptage guidé par un minuteur de 15 ou 30 s, comptage en tapant à chaque battement, et mesure par la caméra avec le doigt sur l'objectif (flash allumé quand l'appareil le permet : Android ; sur iPhone et iPad, face à une lumière). La mesure par caméra est marquée « indicative » et n'est pas un appareil médical ;
+  - FC max : 208 − 0,7 × âge, ou valeur saisie ;
+  - FCE : tableau des fréquences à viser pour les pourcentages choisis (50 à 95 %), avec le nombre de battements en 15 s ; enregistrement de la FC de repos et de la FC max dans le carnet de l'élève.
+- Nouvel onglet « 📓 Carnet » dans la barre du haut de l'enseignant, et bouton « 📓 Mon carnet » en haut de la tablette élève.
+- Carnet · « 🧭 Qui prépare l'entraînement ? » : une case par partie (échauffement, courses, tests VMA, jeux, bilan). Cochée, la partie est imposée par l'enseignant ; décochée, l'élève la prépare lui-même. Tout coché : carnet entièrement pré-rempli ; rien coché : l'élève prépare tout ; sinon, en partie. Boutons « Tout imposer » et « Tout laisser à l'élève ».
+- Ce que l'élève prépare, avec les mêmes informations que l'enseignant :
+  - échauffement : exercices de la bibliothèque et durées, ordre, départ possible d'un échauffement proposé, durée totale ;
+  - courses : durée fixe ou distance fixe, séries (durée ou distance, % de VMA, récupération, en trottinant), copie de série ; calcul pour sa VMA : vitesse, distance et plots, ou temps et un plot toutes les … s ; après la course, ce qu'il a réalisé et son % de VMA ;
+  - test VMA : choix du test, but et déroulement, résultat et VMA calculée (demi-Cooper : distance ÷ 100 ; VAMEVAL et Gacon : vitesse du dernier palier) ;
+  - jeu : choix du jeu, objectif, ce qu'il a réussi ;
+  - bilan : choix des éléments (analyse, j'ai aimé, ce que j'ai appris) et un bilan libre.
+- L'enseignant récupère les entraînements de tous avec 📥 Récupérer les saisies : tableau « 📥 Entraînements préparés par les élèves » dans l'onglet Carnet, mention dans Bilans › Données des élèves. L'aperçu de la tablette montre les parties à préparer.
+- ⚙ Réglages : chez l'enseignant, le bouton s'appelle « ⚙ Réglages » et réunit les réglages de l'application et les réglages pédagogiques (tableau des élèves, options du tableau, piste et plots, courses et séries, contrats, échauffements, grilles d'évaluation, carnet). Chez l'élève, ⚙ Réglages ajoute « Ma tablette » (coureurs de la tablette, nom du carnet). Le contraste ◐ et la taille du texte restent où ils sont, y compris en mode Animer.
+- Anglais : tous les nouveaux textes des écrans élèves sont traduits.
+
 Version 8.8.5-alpha (11 décembre 2026) : expérimentale · attendus par course, projet lié, piste dans la Séquence, données des élèves
 - Classes & élèves : la console de contrôle vient après le choix de la classe.
 - Options (console et cockpit) : « Attendus de l'enseignant » n'est plus une option, puisqu'il est obligatoire. La forme du jour rejoint « Projet de l'élève ».
