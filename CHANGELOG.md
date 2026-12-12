@@ -2,6 +2,13 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.10.0-alpha (12 décembre 2026) : expérimentale · réorganisation autour de la leçon du jour
+- Mes élèves : la présentation des classes disparaît. Créer, importer, renommer, supprimer une classe et copier des réglages se font depuis la console. Nom et prénom restent visibles pendant le défilement horizontal. Le bouton « 👁 Mode relecture » affiche toutes les colonnes, modifiables directement. Le carnet de l'élève quitte Mes élèves : il a son propre onglet « 📓 Carnet ».
+- Leçons : l'onglet ouvre la leçon du jour (contenus, piliers, échauffement, courses & séries, contrats, évaluation, piste). Si aucune leçon n'est prévue aujourd'hui, « ＋ Préparer la leçon du jour » en crée une. La séquence devient une option en fin de préparation : « 💾 Enregistrer dans la séquence » à la position choisie ; « Voir toute la séquence » reste accessible. L'onglet Courses n'affiche que les courses de la leçon, avec « Toutes les courses » si besoin.
+- Chrono : un panneau « Leçon du jour » rappelle l'échauffement, les courses, jeux et tests, et les piliers évalués (déjà transmis aux élèves par le QR). En mode Animer, l'enseignant choisit d'afficher le programme, les piliers ou les deux.
+- Carnet : deux parties, « 📤 Avant le cours » (ce qui part sur les tablettes) et « 📥 À la fin du cours » (ce qui est récupéré), puis l'aperçu tablette.
+- Accueil et ⚙ Réglages : les univers suivent la nouvelle organisation. Données, résultats anciens et synthèses inchangés ; chaque synthèse de course correspond toujours au type d'élément de la leçon (balise, plots, temps).
+
 Version 8.9.2-alpha (11 décembre 2026) : expérimentale · passage de balise
 - Tuiles du passage de balise adaptées au nombre d'élèves : trois tailles choisies selon la place disponible (grande, moyenne, compacte). En mode Animer, toute la classe tient à l'écran (30 élèves sur une tablette de 1024 × 768) ; en mode normal, la taille se calcule sur la hauteur de l'écran. En taille compacte, le prénom et la distance sont sur une ligne et les touches plus petites ; le prénom reste toujours visible.
 - Résultats d'une course en passage de balise (Bilans › Synthèse de la course) :

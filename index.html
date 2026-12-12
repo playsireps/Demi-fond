@@ -1662,7 +1662,13 @@ body.fs1 #main h2,body.fs2 #main h2{font-size:1.25em}
 .sto-sw{border:2px solid #b8c4d4;background:#fff;color:#45607F;border-radius:999px;font-weight:800;font-size:13px;padding:6px 12px;min-height:36px;cursor:pointer;white-space:nowrap}.sto-sw[aria-pressed="true"]{background:#0062C4;border-color:#0062C4;color:#fff}.sto-sw:disabled{opacity:.5}
 .sto-must{font-size:12px}.sto-r{margin:6px 0 0;font-size:14px;color:#2b3d55}.sto:not(.on) .sto-r{color:#5b6b80}.sto-d{margin-top:8px;padding-top:8px;border-top:1px dashed #c6d6ea}
 body.hc .sto{border-color:#000;background:#fff}body.hc .sto-sw[aria-pressed="true"]{background:#000;color:#fff}
-.att-th small{font-size:11px}
+.att-th small{font-size:11px}.lec-ban{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#FFF4E6;border:1px solid #FFD8A8;border-left:5px solid #F08C00;border-radius:12px;padding:8px 12px;margin:6px 0}.lec-ban.none{background:#F7F9FC;border-color:#D4E3F5;border-left-color:#b8c4d4}
+.lec-chr>summary{cursor:pointer;min-height:40px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lec-chr-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.lec-chr h3{margin:6px 0}.lec-prog{margin:0;padding-left:20px}.lec-prog li{margin:4px 0}.lec-prog li.cur b{color:#F08C00}.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
+.cn-part{margin:18px 4px 6px;font-size:20px;color:#082657;border-bottom:3px solid #F08C00;padding-bottom:4px}body.hc .cn-part{color:#fff}
+.lec-strip{display:none}body.animer .lec-chr{display:none}body.animer .lec-strip{display:flex;flex-wrap:wrap;gap:6px 16px;background:#FFF4E6;border:1px solid #FFD8A8;border-radius:12px;padding:6px 12px;margin:0 0 6px;font-size:15px}body.hc.animer .lec-strip{background:#000;border-color:#fff}
+.lec-step{display:flex;gap:10px;align-items:center;border-top:1px dashed #c6d6ea;padding:8px 0}.lec-step>div{flex:1;min-width:0}.lec-i{font-size:24px}.lec-head h2{margin:6px 0}
+body.hc .lec-ban{background:#000;border-color:#fff}.stu-t .stk{position:sticky;background:var(--card,#fff);z-index:2;box-shadow:1px 0 0 #D4E3F5}.stu-t thead .stk{z-index:3;background:#F2F7FD}.stu-t .stk1{left:0}.stu-t .stk2{left:var(--stk2,130px);box-shadow:3px 0 4px -2px rgba(8,38,87,.25)}.stu-t .stk input{min-width:96px;max-width:140px}
+body.hc .stu-t .stk{background:#000}
 .cn-imp .ck-list label{font-size:16px}.pl-c{border:1px solid #D4E3F5;border-radius:12px;padding:10px;margin:8px 0;background:#FAFCFF}.pl-s{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;border-top:1px dashed #c6d6ea;padding:8px 0}.pl-n{width:100%;font-size:15px}.pl-f{display:flex;flex-direction:column;font-size:13px;font-weight:700;color:#45607F;gap:2px}.pl-s .pl-f .tb-in{display:flex;align-items:center;gap:4px}.pl-s .pl-f input{width:100px!important;min-width:90px;flex:none}.pl-calc{font-weight:800;color:#0062C4;flex:1 1 200px;min-width:180px;padding-bottom:8px}.pl-act{display:flex;gap:4px}.ck.sm{font-size:13px;display:flex;gap:4px;align-items:center;margin-top:2px}.nowrap{white-space:nowrap}
 body.hc .pl-c{background:#000;border-color:#fff}body.hc .pl-calc{color:#fff}
 .sp-time{font-size:64px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0;color:#082657}.sp-time.sm{font-size:28px;margin:0}
@@ -1718,7 +1724,7 @@ body.hc .rg-ind .it{background:#000;border-color:#fff}body.hc .rg-ind .l,body.hc
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT et Quentin DELISLE">Emilie <b>BIDAULT</b> · Quentin <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.9.2-alpha · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.10.0-alpha · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -14531,9 +14537,10 @@ function courseSummary(c) {
 }
 function hasData(k, cid) { const r = k.races && k.races[cid]; return !!r && (Object.values(r.counts || {}).some(a => a.some(n => n > 0)) || Object.values(r.times || {}).some(a => a.some(x => x && x.t != null)) || Object.values(r.flags || {}).some(a => Object.values(a || {}).some(f => f && (+f.ba || +f.br || f.a || f.m || f.r)))); }
 function courseBar(editable) {
-    const running = race().chrono.status === "running";
+    const running = race().chrono.status === "running", inLec = isProf() && ui.view !== "course" && sectOf(ui.view, ui.sub) === "u2", LC = inLec ? lessonCourses() : S.settings.courses, filt = inLec && !ui.allCourses && LC.length < S.settings.courses.length;
     return `<div class="course-picker" role="group" aria-label="Choisir la course">
-    ${S.settings.courses.map(c => `<button class="lp-course" data-action="selCourse" data-id="${c.id}" aria-pressed="${c.id === course().id}" ${running && c.id !== course().id && !(c.bac && c.bac.set && course().bac && course().bac.set === c.bac.set) ? "disabled" : ""}>${(raceFor(cls(), c.id).chrono || {}).status === "running" && c.id !== course().id ? "⏱ " : ""}${esc(c.name)}<small>${courseSummary(c)}</small>${hasData(cls(), c.id) ? `<i class="dot" title="Plots saisis"></i>` : ""}</button>`).join("")}
+    ${S.settings.courses.filter(c => !filt || LC.indexOf(c) >= 0 || c.id === course().id).map(c => `<button class="lp-course" data-action="selCourse" data-id="${c.id}" aria-pressed="${c.id === course().id}" ${running && c.id !== course().id && !(c.bac && c.bac.set && course().bac && course().bac.set === c.bac.set) ? "disabled" : ""}>${(raceFor(cls(), c.id).chrono || {}).status === "running" && c.id !== course().id ? "⏱ " : ""}${esc(c.name)}<small>${courseSummary(c)}</small>${hasData(cls(), c.id) ? `<i class="dot" title="Plots saisis"></i>` : ""}</button>`).join("")}
+    ${inLec && LC.length < S.settings.courses.length ? `<button class="btn small ghost" data-action="allCourses" aria-pressed="${!!ui.allCourses}">${ui.allCourses ? "Seulement les courses de la leçon" : "Toutes les courses (" + S.settings.courses.length + ")"}</button>` : ""}
     ${editable ? `<button class="btn small" data-action="courseAdd" ${running ? "disabled" : ""}>＋ Ajouter une course</button><button class="btn small" data-action="bacNew" ${running ? "disabled" : ""} title="Course type de l'épreuve du baccalauréat">＋ 3 × 500 m (bac)</button><button class="btn small" data-action="courseRename">✏️ Renommer</button><button class="btn small danger" data-action="courseDel" ${S.settings.courses.length < 2 || running ? "disabled" : ""}>🗑 Supprimer</button>` : ""}
   </div>${running ? `<span class="hint">Chrono en cours : changez de course une fois la course arrêtée.</span>` : ""}`;
 }
@@ -15691,9 +15698,10 @@ SECT.s2 = { ico: "🏟", t: "Contexte d'enseignement", tabs: [["piste", "🏟 Pi
 SECT.s3 = { ico: "🧭", t: "Piliers & maîtrise", tabs: [["cycle", "⚙️ Paramétrage du cycle", "prep"]].concat(SECT.piliers.tabs.map(t => [t[0], t[1], "piliers"])) };
 /* 8.1 · Univers pédagogiques (enseignant). Un onglet peut ouvrir un autre écran (3e élément = vue).
    Chaque fonction garde son écran de référence unique ; les univers ne sont que des portes d'accès. */
-SECT.u1 = { ico: "👥", t: "Mes élèves", grp: true, tabs: [["eleves", "👥 Classes & élèves", "prep"], ["obs", "👀 Observation", "prep"], ["carnet", "📓 Carnet de l'élève", "carnetcfg"]] };
-SECT.u2 = { ico: "🗓️", t: "Je prépare", grp: true, tabs: [["prog", "🗓️ Séquence", "prep"], ["courses", "⏱ Courses & séries", "prep"], ["contrats", "🎯 Contrats", "projet"]] };
-SECT.ua = { ico: "🏃", t: "J'anime", grp: true, tabs: [["course", "⏱ Leçon du jour", "course"], ["cooper", "⚡ Tests VMA", "vma"], ["jeux", "🎲 Jeux", "exos"], ["warm", "🔥 Échauffement", "prep"]] };
+SECT.u1 = { ico: "👥", t: "Mes élèves", grp: true, tabs: [["eleves", "👥 Classes & élèves", "prep"]] };
+SECT.uc = { ico: "📓", t: "Carnet de l'élève", grp: true, tabs: [] };
+SECT.u2 = { ico: "📋", t: "Je prépare la leçon", grp: true, tabs: [["lecon", "📋 Leçon du jour", "prep"], ["warm", "🔥 Échauffement", "prep"], ["courses", "⏱ Courses & séries", "prep"], ["contrats", "🎯 Contrats", "projet"], ["obs", "📝 Évaluation", "prep"]] };
+SECT.ua = { ico: "🏃", t: "J'anime", grp: true, tabs: [["course", "⏱ Leçon du jour", "course"], ["cooper", "⚡ Tests VMA", "vma"], ["jeux", "🎲 Jeux", "exos"]] };
 SECT.u5 = { ico: "🎓", t: "J'évalue", grp: true, tabs: [["position", "🧭 Positionner", "piliers"], ["cycle", "🧱 Piliers & maîtrise", "prep"], ["saisie", "🏅 Évaluation de fin de cycle", "piliers"], ["cartes", "🃏 Cartes de compétences", "cartesProf"]] };
 SECT.ub = { ico: "📊", t: "Je fais le bilan", grp: true, tabs: [["synthese", "📊 Synthèse de la course", "bilans"], ["passages", "⏱ Passages & régularité", "bilans"], ["seance", "🏆 Toutes les courses", "bilans"], ["historique", "🗂 Historique", "bilans"]] };
 SECT.up = { ico: "⚙️", t: "Paramètres", grp: true, tabs: [["sons", "🔔 Signaux sonores", "prep"], ["points", "🏅 Barème & pénalités", "prep"], ["vmatab", "📈 Table % VMA", "prep"], ["eleves", "🧒 Affichage élèves", "params"], ["secu", "🔑 Sécurité", "params"], ["donnees", "💾 Données & sauvegardes", "params"], ["app", "📲 Application", "params"]] };
@@ -15708,7 +15716,7 @@ function uniOf(view, sub) {
     if (view === "uni")
         return sub === "contrats" ? "prepare" : sub;
     if (view === "prep")
-        return sub === "eleves" || sub === "groupes" || sub === "obs" ? "eleves" : sub === "cycle" ? "evalue" : ["points", "sons", "vmatab"].includes(sub) ? "params" : sub === "warm" ? "anime" : "prepare";
+        return sub === "eleves" || sub === "groupes" ? "eleves" : sub === "cycle" ? "evalue" : ["points", "sons", "vmatab"].includes(sub) ? "params" : "prepare";
     if (view === "carnetcfg")
         return "eleves";
     if (view === "projet")
@@ -15734,9 +15742,9 @@ function uniOf(view, sub) {
 function sectOf(view, sub) {
     if (isProf()) {
         if (view === "prep")
-            return sub === "eleves" || sub === "groupes" || sub === "obs" ? "u1" : sub === "cycle" ? "u5" : ["points", "sons", "vmatab"].includes(sub) ? "up" : sub === "warm" ? "ua" : "u2";
+            return sub === "eleves" || sub === "groupes" ? "u1" : sub === "cycle" ? "u5" : ["points", "sons", "vmatab"].includes(sub) ? "up" : "u2";
         if (view === "carnetcfg")
-            return "u1";
+            return "uc";
         if (view === "projet")
             return "u2";
         if (view === "params")
@@ -15876,7 +15884,7 @@ function renderProfNav() {
     try { st = race().chrono.status; }
     catch (e) { }
     const k = navKey(), B = (key, view, sub, ico, lab, cl, extra) => `<button class="pn ${cl || ""}" data-action="go" data-view="${view}"${sub ? ` data-sub="${sub}"` : ""}${k === key ? ` aria-current="page"` : ""}>${extra || ""}<span class="ico" aria-hidden="true">${ico}</span><span>${lab}</span></button>`;
-    n.innerHTML = B("home", "home", "", "⌂", "Accueil") + B("eleves", "prep", "eleves", "👥", "Élèves") + B("lecons", "prep", "prog", "🗓️", "Leçons")
+    n.innerHTML = B("home", "home", "", "⌂", "Accueil") + B("eleves", "prep", "eleves", "👥", "Élèves") + B("lecons", "prep", "lecon", "📋", "Leçons")
         + B("chrono", "course", "", "⏱", "Chrono", "chrono", st === "running" ? `<span class="dot" title="Chrono en cours" aria-label="Chrono en cours"></span>` : "")
         + B("carnet", "carnetcfg", "carnet", "📓", "Carnet") + B("bilans", "bilans", "synthese", "📊", "Bilans");
 }
@@ -15905,8 +15913,8 @@ function sectHeader() {
     if (ui.view === "course")
         return `<div class="card strong compact sect-head inline">
       ${backBtn()}${isEleve() ? teamChip() + evalPendBtn() + pjBtn() : classPicker() + partChip() + lessonShareBtn()}${courseBar(false)}</div>${pgFromBar()}${partPanel()}`;
-    const tabs = (P_.grp || /^s[1234]$/.test(SK)) ? P_.tabs : tabsFor(ui.view);
-    return `<div class="btn-row">${backBtn()}</div>${pgFromBar()}
+    const tabs = (P_.grp || /^s[1234]$/.test(SK)) ? P_.tabs : tabsFor(ui.view), ban = SK === "u2" && isProf() && !(ui.view === "prep" && ui.sub === "lecon") ? leconBanHtml() : "";
+    return `<div class="btn-row">${backBtn()}</div>${pgFromBar()}${ban}
     <div class="card strong compact sect-head"><h2>${P_.ico} ${P_.t}</h2>${isEleve() ? `<div class="class-chips left"><span class="class-chip on">🏫 ${esc(cls().name)}</span>${teamChip()}</div>` : classPicker()}
       ${showCourse ? `<h3>${ui.view === "prep" ? "Courses de la séance" : "Course"}</h3>${courseBar(ui.view === "prep")}` : ""}</div>
     ${tabs.length ? `<div class="tabs" role="tablist">${tabs.map(([k, l, tv]) => { const vv = tv || ui.view, on = vv === ui.view && (ui.sub === k || (k === "position" && SK === "u5" && ui.view === "piliers" && ["position", "auto", "compare", "suivi"].indexOf(ui.sub) >= 0) || (k === "cooper" && ui.view === "vma") || (k === "jeux" && ui.view === "exos") || (k === "saisie" && ui.view === "piliers" && ["grille", "fiches"].includes(ui.sub)) || (k === "contrats" && ui.view === "projet" && !ui.sub) || (k === "cartes" && ui.view === "cartesProf")); return `<button class="tab ${on ? "on" : ""}" role="tab" aria-selected="${on}" data-action="go" data-view="${vv}" data-sub="${k}">${l}</button>`; }).join("")}</div>` : ""}
@@ -16203,7 +16211,7 @@ function render() {
         renderParams();
     else if (v === "prep")
         (ui.sub === "eleves" ? renderEleves : ui.sub === "groupes" ? () => { ui.sub = "eleves"; renderEleves(); setTimeout(() => { const g = $("#grp"); if (g)
-    g.scrollIntoView(); }, 30); } : ui.sub === "obs" ? renderObsPrep : ui.sub === "vmatab" ? renderVmaTab : ui.sub === "cycle" ? renderCycle : ui.sub === "prog" ? renderProg : ui.sub === "warm" ? renderWarmProf : renderSeance)();
+    g.scrollIntoView(); }, 30); } : ui.sub === "obs" ? renderObsPrep : ui.sub === "vmatab" ? renderVmaTab : ui.sub === "cycle" ? renderCycle : ui.sub === "prog" ? renderProg : ui.sub === "lecon" ? renderLecon : ui.sub === "warm" ? renderWarmProf : renderSeance)();
     else if (v === "piliers")
         ({ suivi: renderSuivi, compare: renderCompare, auto: renderAutoEval, saisie: renderEvalSaisie, grille: renderEvalGrille, fiches: renderEvalFiches }[ui.sub] || renderPosition)();
     else if (v === "vma") {
@@ -19362,7 +19370,8 @@ function renderCarnetCfg() {
     const o = CN(), lv = k => `<div class="seg" role="group">${[["complete", "Aide complète"], ["partielle", "Débuts de phrases"], ["aucune", "Sans aide"]].map(([v, l]) => `<button data-action="cnCfg" data-k="${k}" data-v="${v}" aria-pressed="${o[k] === v}">${l}</button>`).join("")}</div>`;
     const ck = (k, l) => `<label class="ck"><input type="checkbox" data-cncfg="${k}" ${o[k] ? "checked" : ""}> ${l}</label>`;
     const D = cnData(), R = runners().concat(cls().students.filter(isInap));
-    $("#main").innerHTML = sectHeader() + cnImpHtml() + `<p class="ck-sub">Deux documents demandés aux élèves sur leur tablette : <b>1. le projet de course</b>, rempli <b>avant</b> de courir (ce que l'élève prévoit : estimation de sa performance, stratégie) ; <b>2. le carnet de séance</b>, rempli <b>pendant et après</b> (ce qui s'est passé : balise, fréquence cardiaque, ressentis, analyse, ce qu'il a appris). Chacun a ses réponses reçues, en bas de sa partie.</p>${pjProfHtml()}<section class="panel"><h2>📓 Carnet de l'élève</h2>
+    const PJH = pjProfHtml(), cut = PJH.indexOf('<section class="panel"><div class="row between"><h2>📥 Projets'), pjCfg = cut > 0 ? PJH.slice(0, cut) : PJH, pjRecv = cut > 0 ? PJH.slice(cut) : "";
+    $("#main").innerHTML = sectHeader() + `<h2 class="cn-part">📤 Avant le cours <span class="hint">ce qui part sur les tablettes avec le QR de séance</span></h2>` + cnImpHtml() + `<p class="ck-sub">Deux documents demandés aux élèves sur leur tablette : <b>1. le projet de course</b>, rempli <b>avant</b> de courir (ce que l'élève prévoit : estimation de sa performance, stratégie) ; <b>2. le carnet de séance</b>, rempli <b>pendant et après</b> (ce qui s'est passé : balise, fréquence cardiaque, ressentis, analyse, ce qu'il a appris). Chacun a ses réponses reçues, en bas de sa partie.</p>${pjCfg}<section class="panel"><h2>📓 Carnet de l'élève</h2>
     <h3>📋 Leçon du jour dans le carnet</h3>
     <div class="ck-list">${ck("les", "📋 Montrer le contenu complet de la leçon du jour (programme de la Séquence)")}${o.les ? ck("lesC", "🏃 Détail des courses et des jeux : séries, % de VMA, récupération et attendu de l'élève") + ck("lesT", "⚡ Tests VMA : but et déroulement du test, s'il est au programme") : ""}${ck("wu", "🔥 Échauffement de la leçon, détaillé exercice par exercice")}</div>
     ${o.wu ? `<div class="row" style="gap:8px;align-items:center;margin:4px 0 8px"><span class="hint">Échauffement</span><div class="seg" role="group"><button data-action="cnWMode" data-v="impose" aria-pressed="${W_().mode === "impose"}">Imposé à tous</button><button data-action="cnWMode" data-v="choix" aria-pressed="${W_().mode === "choix"}">Au choix de l'élève</button></div><button class="btn small ghost" data-action="go" data-view="prep" data-sub="warm">⚙ Préparer les échauffements</button>${W_().list.length ? "" : `<span class="hint">Aucun échauffement préparé pour l'instant.</span>`}</div>` : ""}
@@ -19384,6 +19393,8 @@ function renderCarnetCfg() {
     <p class="ck-sub">Cases visibles pour un élève déclaré inapte dans la liste de classe (Élèves). Il est responsable des groupes que vous lui confiez.</p>
     <div class="ck-list">${INAP_CASES.map(([k, l]) => `<label class="ck"><input type="checkbox" data-cninap="${k}" ${(o.inap || []).includes(k) ? "checked" : ""}> ${l}</label>`).join("")}</div>
   </section>
+  <h2 class="cn-part">📥 À la fin du cours <span class="hint">ce qui est récupéré avec 📥 Récupérer les saisies</span></h2>
+  ${pjRecv}
   <section class="panel"><h2>📥 Carnets de séance reçus aujourd'hui <span class="hint">pendant et après la course : balise, FC, ressentis, bilan</span></h2>
     ${Object.keys(D).length ? `<div class="tablewrap"><table><thead><tr><th>Élève</th><th>FC repos</th><th>Balise</th><th>FCE</th><th>Thème</th><th></th></tr></thead><tbody>${R.filter(s_ => D[s_.id]).map(s_ => { const d = D[s_.id], sm = cnSummary(s_.id); return `<tr><td><b>${esc(s_.prenom)}</b> ${esc(s_.nom)}</td><td>${d.fcr || "–"}</td><td>${sm.bal[1] ? sm.bal[0] + " / " + sm.bal[1] : "–"}</td><td>${sm.fce[1] ? sm.fce[0] + " / " + sm.fce[1] : "–"}</td><td>${d.f && d.f.aime != null ? ["😀", "🙂", "😐", "🙁"][d.f.aime] : "–"}</td><td><button class="btn small" data-action="cnView" data-sid="${s_.id}">Lire</button>${(d.vma && +d.vma !== +s_.vma) || (d.naiss && d.naiss !== s_.naiss) || (d.fcr && +d.fcr !== +s_.fcr) ? ` <button class="btn small orange" data-action="cnTake" data-sid="${s_.id}" title="Reprendre dans la fiche de l'élève les valeurs saisies sur sa tablette">↻ VMA ${d.vma || "–"} · FC ${d.fcr || "–"}${d.naiss ? " · né(e) " + esc(dateFr(d.naiss)) : ""}</button>` : ""}</td></tr>`; }).join("")}</tbody></table></div>` : `<p class="hint">Aucun carnet reçu pour l'instant. Les carnets arrivent avec les saisies des tablettes élèves.</p>`}
   </section>` + cnPlansHtml() + cnPreviewHtml();
@@ -21351,20 +21362,8 @@ function pgStateHtml(p, i, today) {
       ${p.ok ? `<button class="btn primary" data-action="pgOpen" data-i="${i}">▶ Ouvrir dans la Leçon du jour</button><button class="btn orange" data-action="pgShare" data-i="${i}">📲 Partager (QR de séance)</button>` : ""}</div>
       <p class="hint">${p.ok ? (p.date === today ? "Séance du jour : les tablettes élèves la reçoivent avec le QR de séance (contenus, piliers, échauffement, réglages)." : "« Ouvrir dans la Leçon du jour » la date d'aujourd'hui, choisit sa première course et ouvre la Leçon du jour ; partagez-la ensuite avec le QR de séance.") : "Choisissez les contenus et les piliers, puis validez la séance pour l'ouvrir dans la Leçon du jour et la partager."}</p></div>`;
 }
-function renderProg() {
-    pgAbsorb();
-    const plan = cyclePlan(), on = CY().piliers, items = progItems(), today = todayKey();
-    $("#main").innerHTML = sectHeader() + pisteBarHtml() + `
-  <section class="panel"><div class="row between"><h2>🗓️ Séquence · ${esc(CY().name)}</h2>
-    <div class="row"><button class="btn small" data-action="progReset">🗑 Vider la séquence</button><button class="btn orange" data-action="progPdf">📄 Fiche du cycle (PDF)</button><button class="btn" data-action="sheetsAll">📖 Toutes les fiches élèves (PDF)</button></div></div>
-    ${bandIllu("seq-sequence", "L'enseignant et deux élèves devant le tableau des séances")}<p class="ck-sub">Pour chaque séance : date, titre, contenus et piliers travaillés.</p>
-    <div class="row" style="gap:8px;align-items:flex-end"><label class="f" for="cyNb2">Nombre de séances de la séquence<input type="number" id="cyNb2" data-cy="nb" value="${CY().nbSeances || plan.length}" min="1" max="30" style="max-width:120px"></label><span class="hint">${plan.length} séance(s). Les séances passées sont rangées en bas de la page.</span></div>
-    <div class="row" style="gap:8px;align-items:center;margin-top:6px"><b>Ouverture sur les tablettes élèves :</b>
-      <label class="row" style="gap:4px">Avant dès J −<input type="number" min="0" max="14" data-cyw="a" value="${CYW().a}" style="width:60px"> jour(s)</label>
-      <span>· Pendant le jour J ·</span>
-      <label class="row" style="gap:4px">Après jusqu'à J +<input type="number" min="0" max="14" data-cyw="b" value="${CYW().b}" style="width:60px"> jour(s)</label></div>
-    <p class="ck-sub">Le QR de séance porte la séance du jour, sinon la prochaine séance dont l'Avant est ouvert, sinon la dernière dont l'Après est encore ouvert.</p></section>
-  ${(() => { const card = (p, i) => `<section class="panel prog-card ${p.date === today ? "today" : ""}">
+function progCardHtml(p, i, today) {
+    return `<section class="panel prog-card ${p.date === today ? "today" : ""}">
     <div class="row between" style="align-items:flex-end">
       <div class="row" style="align-items:flex-end"><span class="prog-n">S${i + 1}</span>
         <label class="f">Date<input type="date" data-pg="date" data-i="${i}" value="${p.date || ""}" style="max-width:170px"></label>
@@ -21378,7 +21377,78 @@ function renderProg() {
     ${pgStateHtml(p, i, today)}
     <div class="row" style="margin-top:6px"><button class="btn small orange" data-action="pgPoster" data-i="${i}" ${p.items.length ? "" : "disabled"}>🖼 Affiches A4 à plastifier (PDF)</button><button class="btn small" data-action="pgCahier" data-i="${i}">📋 Texte pour le cahier de texte</button></div>
     ${matosHtml(p, i)}
-  </section>`, past = plan.map((p, i) => [p, i]).filter(([p]) => p.date && p.date < today), next = plan.map((p, i) => [p, i]).filter(([p]) => !(p.date && p.date < today));
+  </section>`;
+}
+/* 8.10 · Leçon du jour : séance de la séquence datée d'aujourd'hui, ou leçon préparée hors séquence (p.hors) */
+function leconIdx() {
+    const plan = cyclePlan();
+    if (ui.lecI != null && plan[ui.lecI])
+        return ui.lecI;
+    const t = todayKey(), i = plan.findIndex(q => q.date === t);
+    return i;
+}
+function leconBanHtml() {
+    const i = leconIdx(), p = i >= 0 ? cyclePlan()[i] : null, today = todayKey();
+    if (!p)
+        return `<div class="lec-ban none"><b>📋 Leçon du jour</b> <span class="hint">Aucune leçon prévue aujourd'hui.</span> <button class="btn small primary" data-action="go" data-view="prep" data-sub="lecon">Préparer la leçon du jour</button></div>`;
+    return `<div class="lec-ban"><b>📋 ${p.date === today ? "Leçon du jour" : "Leçon préparée"}</b> <span>${p.hors ? "hors séquence" : "S" + (i + 1)}${p.date ? " · " + dateFr(p.date) : ""}${p.title ? " · " + esc(p.title) : ""}</span> <span class="hint">${p.items.length ? p.items.map(id => esc(progLabel(id).split(" · ")[0])).join(" · ") : "aucun contenu"}</span></div>`;
+}
+function lecRecapHtml(p) {
+    const C = S.settings.courses, ids = p.items, cs = ids.filter(x => /^course:/.test(x)).map(x => C.find(c => "course:" + c.id === x)).filter(Boolean);
+    const W = W_(), w = ids.filter(x => /^warm:/.test(x)).map(x => W.list.find(y => "warm:" + y.id === x)).filter(Boolean), ev = EVC(), pil = p.pil.map(id => CY().piliers.find(q => q.id === id)).filter(Boolean);
+    const row = (ico, l, txt, view, sb) => `<div class="lec-step"><span class="lec-i" aria-hidden="true">${ico}</span><div><b>${l}</b><div class="hint">${txt}</div></div><button class="btn small" data-action="go" data-view="${view}" data-sub="${sb}">Régler</button></div>`;
+    return `<section class="panel lec-rec"><h2>⚙ Réglages de la leçon</h2>
+    ${row("🔥", "Échauffement", w.length ? w.map(x => esc(x.t)).join(", ") + ` · ${W.mode === "choix" ? "au choix de l'élève" : "imposé à tous"}` : "aucun échauffement dans les contenus", "prep", "warm")}
+    ${row("⏱", "Courses & séries", cs.length ? cs.map(c => `${esc(c.name)} : ${courseSummary(c)}`).join(" · ") : "aucune course dans les contenus", "prep", "courses")}
+    ${row("🎯", "Contrats", imposed() ? "contrat imposé par l'enseignant" : "projet choisi par l'élève", "projet", "contrats")}
+    ${row("📝", "Évaluation", `${evAnyOn() ? (EV_SHORT.find(x => x[0] === ev.mode) || ["", ""])[1] : "aucune grille"}${pil.length ? " · piliers : " + pil.map(q => esc(q.name)).join(", ") : ""}`, "prep", "obs")}
+    ${row("🏟", "Piste & plots", `${S.settings.trackMode === "couloir" ? "couloir" : "piste de " + S.settings.trackLen + " m"} · plots tous les ${S.settings.plotDist} m`, "prep", "piste")}
+    </section>`;
+}
+function renderLecon() {
+    pgAbsorb();
+    const plan = cyclePlan(), today = todayKey(), i = leconIdx(), p = i >= 0 ? plan[i] : null;
+    const others = plan.map((q, j) => [q, j]).filter(([q, j]) => j !== i && !q.hors);
+    const pick = `<label class="f" style="max-width:420px">Préparer une autre séance de la séquence<select id="lecPick"><option value="">— choisir —</option>${others.map(([q, j]) => `<option value="${j}">S${j + 1}${q.date ? " · " + dateFr(q.date) : ""}${q.title ? " · " + esc(q.title) : ""}</option>`).join("")}</select></label>`;
+    let body;
+    if (!p)
+        body = `<section class="panel"><h2>📋 Leçon du jour · ${dateFr(today)}</h2><p>Aucune leçon n'est prévue aujourd'hui.</p>
+      <div class="btn-row"><button class="btn primary" data-action="lecNew">＋ Préparer la leçon du jour</button></div>${others.length ? pick : ""}</section>`;
+    else {
+        const free = plan.map((q, j) => [q, j]).filter(([q, j]) => j === i || (!q.hors && !q.date && !q.items.length && !(q.title || "").trim() && !q.pil.length));
+        body = `<div class="lec-head row between"><h2>📋 ${p.date === today ? "Leçon du jour" : "Leçon"}${p.date ? " · " + dateFr(p.date) : ""}</h2>${ui.lecI != null && p.date !== today ? `<button class="btn small ghost" data-action="lecToday">↩ Revenir à la leçon du jour</button>` : ""}</div>
+      ${progCardHtml(p, i, today)}
+      ${lecRecapHtml(p)}
+      <section class="panel lec-seq"><h2>🗓️ Séquence</h2>
+        ${p.hors ? `<p>Cette leçon n'est pas encore enregistrée dans la séquence.</p>
+          <div class="row" style="gap:8px;align-items:flex-end"><label class="f" style="max-width:260px">Place dans la séquence<select id="lecPos">${free.map(([q, j]) => `<option value="${j}" ${j === i ? "selected" : ""}>Séance ${j + 1}${j === i ? "" : " (vide)"}</option>`).join("")}<option value="new">Nouvelle séance (S${plan.length + 1})</option></select></label><button class="btn primary" data-action="lecSave">💾 Enregistrer dans la séquence</button></div>`
+        : `<p><span class="chip good">✓ Séance ${i + 1} de la séquence « ${esc(CY().name)} »</span></p>`}
+        <div class="row" style="gap:8px;margin-top:6px"><button class="btn small" data-action="go" data-view="prep" data-sub="prog">🗓️ Voir toute la séquence</button></div>
+        ${others.length ? pick : ""}</section>`;
+    }
+    $("#main").innerHTML = sectHeader() + body;
+    const lp = $("#lecPick");
+    if (lp)
+        lp.onchange = () => { if (lp.value !== "") {
+            ui.lecI = +lp.value;
+            render();
+            scrollTo(0, 0);
+        } };
+}
+function renderProg() {
+    pgAbsorb();
+    const plan = cyclePlan(), on = CY().piliers, items = progItems(), today = todayKey();
+    $("#main").innerHTML = sectHeader() + pisteBarHtml() + `
+  <section class="panel"><div class="row between"><h2>🗓️ Séquence · ${esc(CY().name)}</h2>
+    <div class="row"><button class="btn small" data-action="progReset">🗑 Vider la séquence</button><button class="btn orange" data-action="progPdf">📄 Fiche du cycle (PDF)</button><button class="btn" data-action="sheetsAll">📖 Toutes les fiches élèves (PDF)</button></div></div>
+    ${bandIllu("seq-sequence", "L'enseignant et deux élèves devant le tableau des séances")}<p class="ck-sub">Pour chaque séance : date, titre, contenus et piliers travaillés.</p>
+    <div class="row" style="gap:8px;align-items:flex-end"><label class="f" for="cyNb2">Nombre de séances de la séquence<input type="number" id="cyNb2" data-cy="nb" value="${CY().nbSeances || plan.length}" min="1" max="30" style="max-width:120px"></label><span class="hint">${plan.length} séance(s). Les séances passées sont rangées en bas de la page.</span></div>
+    <div class="row" style="gap:8px;align-items:center;margin-top:6px"><b>Ouverture sur les tablettes élèves :</b>
+      <label class="row" style="gap:4px">Avant dès J −<input type="number" min="0" max="14" data-cyw="a" value="${CYW().a}" style="width:60px"> jour(s)</label>
+      <span>· Pendant le jour J ·</span>
+      <label class="row" style="gap:4px">Après jusqu'à J +<input type="number" min="0" max="14" data-cyw="b" value="${CYW().b}" style="width:60px"> jour(s)</label></div>
+    <p class="ck-sub">Le QR de séance porte la séance du jour, sinon la prochaine séance dont l'Avant est ouvert, sinon la dernière dont l'Après est encore ouvert.</p></section>
+  ${(() => { const card = (p, i) => progCardHtml(p, i, today), past = plan.map((p, i) => [p, i]).filter(([p]) => !p.hors && p.date && p.date < today), next = plan.map((p, i) => [p, i]).filter(([p]) => !p.hors && !(p.date && p.date < today));
     return next.map(([p, i]) => card(p, i)).join("") + (past.length ? `<details class="panel pg-past" ${ui.pgPast ? "open" : ""}><summary data-action="pgPast"><b>🗂 Séances passées (${past.length})</b> <span class="hint">contenus, piliers, affiches et cahier de texte</span></summary>${past.map(([p, i]) => card(p, i)).join("")}</details>` : ""); })()}`;
 }
 const noEmo = t => String(t || "").replace(/[^\u0000-\u00FF\u2013\u2014\u2019\u201C\u201D\u2026\u20AC\u0152\u0153]/g, "").replace(/\s+/g, " ").trim();
@@ -24250,9 +24320,13 @@ function stoTile(k, full) {
 function stuConsoleHtml() {
     const K = cls(), pres = K.students.filter(x => !x.stat).length;
     return `<section class="panel stu-console"><div class="row between"><h2>🎛 Console · ${esc(K.name)}</h2><button class="btn small" data-action="stoCk">⚙ Régler en détail dans le cockpit</button></div>
-    <p class="ck-sub">${pres} présent(s) sur ${K.students.length} · ${runners().length} qui courent · course : <b>${esc(course().name)}</b> · ${imposed() ? "contrat imposé" : "contrat choisi par l'élève"}</p>
+    <div class="row stu-cls" style="gap:8px;align-items:flex-end;flex-wrap:wrap"><span class="opt-l">🏫 Classes (choix en haut de la page)</span>
+      <button class="btn small primary" data-action="classNew">＋ Classe vide</button><button class="btn small lane" data-action="classCsv">📄 Classe à partir d'un CSV</button><button class="btn small" data-action="classRename">✏️ Renommer</button><button class="btn small danger" data-action="classDelete">🗑 Supprimer</button>
+      ${S.classes.length > 1 ? `<label class="f" style="max-width:240px">Reprendre les réglages de<select id="setFrom"><option value="">— choisir une classe —</option>${S.classes.filter(k => k.id !== S.currentClassId).map(k => `<option value="${k.id}">${esc(k.name)}</option>`).join("")}</select></label><button class="btn small" data-action="setCopy">⧉ Copier</button>` : ""}</div>
+    ${demoBoxHtml()}
+    <p class="ck-sub">${pres} présent(s) sur ${K.students.length} · ${runners().length} qui courent · course : <b>${esc(course().name)}</b> · ${imposed() ? "contrat imposé" : "contrat choisi par l'élève"} · chaque classe garde ses propres réglages</p>
     <div class="sto-grid">${STO.map(o => stoTile(o[0], false)).join("")}</div>
-    <p class="hint">Une option activée ajoute sa colonne au tableau, où elle se règle ; désactivée, sa colonne disparaît. Les données saisies sont gardées.</p></section>`;
+    <div class="row" style="gap:8px;align-items:center"><button class="btn ${ui.stuAll ? "primary" : ""}" data-action="stuAll" aria-pressed="${!!ui.stuAll}">👁 Mode relecture${ui.stuAll ? " : activé" : ""}</button><span class="hint">${ui.stuAll ? "Toutes les colonnes sont affichées et modifiables, même celles des options désactivées. Touchez à nouveau pour revenir aux seules options activées." : "Une option activée ajoute sa colonne au tableau, où elle se règle ; désactivée, sa colonne disparaît (les données sont gardées). Le mode relecture affiche toutes les données pour les vérifier et les corriger."}</span></div></section>`;
 }
 const cShort = c => c.name.replace(/^Course\s*/i, "C");
 /* 8.8.5 · Attendu par course de la leçon (course active en gras) : une ligne par course, saisie par élève dans « Détailler » */
@@ -24281,21 +24355,17 @@ function projInner(s) {
 }
 function ctCellsHtml(s) {
     return `<td class="att-td">${attCellHtml(s)}</td>
-      ${STC().proj ? `<td>${projInner(s)}</td>` : ""}
-      ${STC().forme ? `<td class="c"><input type="checkbox" data-forme="${s.id}" ${isForme(s.id) ? "checked" : ""} aria-label="Forme du jour (−10 %) pour ${esc(s.prenom)}"></td>` : ""}${evAnyOn() ? evCellHtml(s) : ""}`;
+      ${ui.stuAll || STC().proj ? `<td>${projInner(s)}</td>` : ""}
+      ${ui.stuAll || STC().forme ? `<td class="c"><input type="checkbox" data-forme="${s.id}" ${isForme(s.id) ? "checked" : ""} aria-label="Forme du jour (−10 %) pour ${esc(s.prenom)}"></td>` : ""}${ui.stuAll || evAnyOn() ? evCellHtml(s) : ""}`;
 }
 function renderEleves() {
     const c = cls();
-    const st0 = c.students, st = stuSorted(st0), SC = STC(), sa = SC.info && SC.sante, rf = SC.info && SC.ruf, sx = SC.info && SC.sexe, gp = SC.grp;
+    const st0 = c.students, st = stuSorted(st0), SC = STC(), RL = !!ui.stuAll, sa = RL || (SC.info && SC.sante), rf = RL || (SC.info && SC.ruf), sx = RL || (SC.info && SC.sexe), gp = RL || SC.grp;
     const ncol = 30, AC = ctRace().att.c, evc = EVC();
     $("#main").innerHTML = sectHeader() + `
-  ${classesPanel()}${stuConsoleHtml()}
+  ${stuConsoleHtml()}
   <section class="panel">
-    <div class="row between"><h2>${esc(c.name)} · ${st.length} élève${st.length > 1 ? "s" : ""}</h2>
-      <div class="row">
-        <button class="btn small" data-action="classRename">Renommer la classe</button>
-        <button class="btn small danger" data-action="classDelete">Supprimer la classe</button>
-      </div></div>
+    <div class="row between"><h2>${esc(c.name)} · ${st.length} élève${st.length > 1 ? "s" : ""}${RL ? ` <span class="chip good">👁 relecture</span>` : ""}</h2></div>
     <p class="hint">Faites l'appel dans la colonne « Présence » (✓ Tous présents remet tout le monde présent), puis décochez « Court » pour un élève présent qui ne court pas (observateur…). L'équipe est facultative.</p>
     ${presenceHtml()}
     <div>${stuSortBar()}</div>
@@ -24303,15 +24373,15 @@ function renderEleves() {
     ${sa ? `<p class="hint">FC max estimée à partir de l'âge (formule de Tanaka : 208 − 0,7 × âge). C'est une estimation : un test d'effort maximal donne la valeur réelle.</p>` : ""}
     ${ctBarHtml()}
     <div class="tablewrap"><table class="stu-t">
-      <thead><tr><th>Présence<div class="run-all"><button class="btn small" data-action="statClear" title="Tous les élèves sont présents">✓ Tous présents</button></div></th><th>Court<div class="run-all"><button class="btn small" data-action="runsAll" data-v="1" title="Tous les élèves courent">Tous</button><button class="btn small ghost" data-action="runsAll" data-v="0" title="Aucun élève ne court">Aucun</button></div></th><th>Nom</th><th>Prénom</th>${sx ? "<th>F / G</th>" : ""}${gp ? "<th>Équipe</th>" : ""}<th>VMA (km/h)</th><th class="att-th" title="Ce que vous demandez, en % de VMA, pour chaque course de la leçon du jour">${attHeadHtml()}</th>${SC.proj ? `<th title="Ce que l'élève choisit, pour toute la course ; même saisie que dans la Leçon du jour">📝 Projet élève · ${esc(cShort(course()))}<br><small>% VMA → ${isBal() ? "distance par signal" : isDist() ? "temps" : "plots"}</small></th>` : ""}${SC.forme ? `<th title="Petite forme aujourd'hui : cibles à −10 %">💪 Forme<br><small>du jour</small></th>` : ""}${evAnyOn() ? `<th title="Grille remplie sur la tablette élève">📝 Évaluation<br><select data-evall="1" aria-label="Évaluation pour toute la classe">${EV_SHORT.map(([v, l]) => `<option value="${v}" ${evc.mode === v ? "selected" : ""}>${l}</option>`).join("")}</select><br><button class="btn small ghost" data-action="go" data-view="prep" data-sub="obs" style="margin-top:4px">⚙ Grille</button></th>` : ""}${sa ? `<th>Naissance</th><th class="r">Âge</th><th>FC repos</th><th class="r">FC max</th>` : ""}${rf ? `<th>P0</th><th>P1</th><th>P2</th><th class="r">Ruffier</th><th class="r">Dickson</th>` : ""}<th></th></tr></thead>
+      <thead><tr><th class="stk stk1">Nom</th><th class="stk stk2">Prénom</th><th>Présence<div class="run-all"><button class="btn small" data-action="statClear" title="Tous les élèves sont présents">✓ Tous présents</button></div></th><th>Court<div class="run-all"><button class="btn small" data-action="runsAll" data-v="1" title="Tous les élèves courent">Tous</button><button class="btn small ghost" data-action="runsAll" data-v="0" title="Aucun élève ne court">Aucun</button></div></th>${sx ? "<th>F / G</th>" : ""}${gp ? "<th>Équipe</th>" : ""}<th>VMA (km/h)</th><th class="att-th" title="Ce que vous demandez, en % de VMA, pour chaque course de la leçon du jour">${attHeadHtml()}</th>${RL || SC.proj ? `<th title="Ce que l'élève choisit, pour toute la course ; même saisie que dans la Leçon du jour">📝 Projet élève · ${esc(cShort(course()))}<br><small>% VMA → ${isBal() ? "distance par signal" : isDist() ? "temps" : "plots"}</small></th>` : ""}${RL || SC.forme ? `<th title="Petite forme aujourd'hui : cibles à −10 %">💪 Forme<br><small>du jour</small></th>` : ""}${RL || evAnyOn() ? `<th title="Grille remplie sur la tablette élève">📝 Évaluation<br><select data-evall="1" aria-label="Évaluation pour toute la classe">${EV_SHORT.map(([v, l]) => `<option value="${v}" ${evc.mode === v ? "selected" : ""}>${l}</option>`).join("")}</select><br><button class="btn small ghost" data-action="go" data-view="prep" data-sub="obs" style="margin-top:4px">⚙ Grille</button></th>` : ""}${sa ? `<th>Naissance</th><th class="r">Âge</th><th>FC repos</th><th class="r">FC max</th>` : ""}${rf ? `<th>P0</th><th>P1</th><th>P2</th><th class="r">Ruffier</th><th class="r">Dickson</th>` : ""}<th></th></tr></thead>
       <tbody>${st.map(s => {
         var _a;
         const r = rufOf(s), a = ageOf(s), fm = fcMaxOf(s);
         return `<tr>
+        <td class="stk stk1"><input type="text" id="nom-${s.id}" data-field="nom" data-sid="${s.id}" value="${esc(s.nom)}" aria-label="Nom"></td>
+        <td class="stk stk2"><input type="text" id="pre-${s.id}" data-field="prenom" data-sid="${s.id}" value="${esc(s.prenom)}" aria-label="Prénom"></td>
         <td><select data-stat="${s.id}" aria-label="Présence de ${esc(s.prenom)}" class="stat-${s.stat || "ok"}">${Object.keys(STAT_L).map(v => `<option value="${v}" ${(s.stat || "") === v ? "selected" : ""}>${STAT_L[v]}</option>`).join("")}</select></td>
         <td><input type="checkbox" id="run-${s.id}" data-field="runs" data-sid="${s.id}" ${s.runs !== false ? "checked" : ""} ${s.stat ? "disabled" : ""} aria-label="${esc(s.prenom)} court"></td>
-        <td><input type="text" id="nom-${s.id}" data-field="nom" data-sid="${s.id}" value="${esc(s.nom)}"></td>
-        <td><input type="text" id="pre-${s.id}" data-field="prenom" data-sid="${s.id}" value="${esc(s.prenom)}"></td>
         ${sx ? `<td><select id="sx-${s.id}" data-field="sexe" data-sid="${s.id}" aria-label="Fille ou garçon" style="min-width:64px"><option value=""></option><option value="F" ${s.sexe === "F" ? "selected" : ""}>F</option><option value="G" ${s.sexe === "G" ? "selected" : ""}>G</option></select></td>` : ""}
         ${gp ? `<td><input type="text" id="eq-${s.id}" data-field="equipe" data-sid="${s.id}" value="${esc(s.equipe)}" list="teamList" style="min-width:80px"></td>` : ""}
         <td><input type="number" id="vma-${s.id}" data-field="vma" data-sid="${s.id}" value="${(_a = s.vma) !== null && _a !== void 0 ? _a : ""}" step="0.5" min="5" max="25"></td>
@@ -24330,6 +24400,10 @@ function renderEleves() {
       ${groupFormHtml()}
       <div id="teamPreview">${teamBoardHtml()}</div>
   </section>` : ""}`;
+    const t1 = document.querySelector(".stu-t thead th.stk1"), tb = document.querySelector(".stu-t");
+    if (t1 && tb)
+        tb.style.setProperty("--stk2", t1.getBoundingClientRect().width + "px");
+
 }
 /* 8.7 · Groupes & équipes (écran à part, anciennement en bas de Classes & élèves) */
 function renderGroupes() {
@@ -25044,7 +25118,7 @@ function renderCourse() {
     if (isDist())
         return renderCourseDist();
     const c = race().chrono, list = sortCourse(runners()), ap = activePeriod(), ep = entryPeriod(), sc = S.settings.scoring, view = S.settings.gridView || "tiles";
-    $("#main").innerHTML = sectHeader() + `
+    $("#main").innerHTML = sectHeader() + lecChronoHtml() + `
   <section class="panel tight">
     <div class="row between">
       <div class="row">
@@ -26473,9 +26547,9 @@ function renderCockpit() {
 }
 /* Écrans de référence de chaque univers : [vue, onglet, libellé, description] */
 const UNI_REF = {
-    eleves: [["prep", "eleves", "👥 Classes & élèves", "Élèves, présences, VMA, contrats (attendu, projet, forme du jour), groupes et équipes"], ["prep", "obs", "👀 Observation", "Auto-évaluation, observation d'un camarade, qui observe qui, rôles des élèves inaptes"], ["carnetcfg", "carnet", "📓 Carnet de l'élève", "Projet de course demandé aux élèves, carnet de séance, ressentis, carnet de l'inapte"]],
-    prepare: [["prep", "prog", "🗓️ Séquence", "Nombre de séances, contenus, piliers, validation, ouverture sur les tablettes"], ["prep", "courses", "⏱ Courses & séries", "Durées, distances, balise, séries, récupérations, départs, modèles"], ["prep", "piste", "🏟 Piste & plots", "Longueur de piste, espacement des plots, matériel"], ["projet", "contrats", "🎯 Contrats", "Attendus de l'enseignant, projet choisi par l'élève, validation, suivi individualisé"]],
-    anime: [["course", "", "⏱ Leçon du jour", "Chrono, plots, tours, départs, mode Animer"], ["vma", "cooper", "⚡ Tests VMA", "Demi-Cooper, VAMEVAL, Luc Léger, Gacon 45/15"], ["exos", "jeux", "🎲 Jeux", "Zombie Frac', Gare aux loups, Run Express, Kart'Endurance"], ["prep", "warm", "🔥 Échauffement", "Suggestions, vos échauffements, imposé ou au choix de l'élève"]],
+    eleves: [["prep", "eleves", "👥 Classes & élèves", "Console des options, présences, VMA, attendus, projet, évaluation, groupes et équipes"], ["carnetcfg", "carnet", "📓 Carnet de l'élève", "Avant le cours : ce qui part sur les tablettes ; après : ce qui est récupéré ; aperçu"]],
+    prepare: [["prep", "lecon", "📋 Leçon du jour", "Contenus, piliers, réglages de la leçon, enregistrement dans la séquence"], ["prep", "warm", "🔥 Échauffement", "Suggestions, vos échauffements, imposé ou au choix de l'élève"], ["prep", "courses", "⏱ Courses & séries", "Durées, distances, balise, séries, récupérations, départs, modèles"], ["projet", "contrats", "🎯 Contrats", "Attendus de l'enseignant, projet choisi par l'élève, validation, suivi individualisé"], ["prep", "obs", "📝 Évaluation", "Auto-évaluation, observation d'un camarade, qui observe qui, rôles des élèves inaptes"], ["prep", "piste", "🏟 Piste & plots", "Longueur de piste, espacement des plots, matériel"], ["prep", "prog", "🗓️ Séquence", "Toutes les séances, ouverture sur les tablettes, fiche du cycle"]],
+    anime: [["course", "", "⏱ Leçon du jour", "Chrono, plots, tours, départs, mode Animer"], ["vma", "cooper", "⚡ Tests VMA", "Demi-Cooper, VAMEVAL, Luc Léger, Gacon 45/15"], ["exos", "jeux", "🎲 Jeux", "Zombie Frac', Gare aux loups, Run Express, Kart'Endurance"]],
     evalue: [["piliers", "position", "🧭 Positionner", "Positionner les élèves, auto-évaluation et observation, comparer, suivre le cycle"], ["prep", "cycle", "🧱 Piliers & maîtrise", "Nom du cycle, degrés de maîtrise, piliers, critères, contenus, descripteurs"], ["piliers", "saisie", "🏅 Évaluation de fin de cycle", "Saisie, grille, fiches"], ["cartesProf", "cartes", "🃏 Cartes de compétences", "Choisir, ajouter et valider les cartes ; l'élève les reçoit par QR"]],
     bilan: [["bilans", "synthese", "📊 Synthèse de la course", "Résultats, contrats, enregistrement"], ["bilans", "passages", "⏱ Passages & régularité", "Temps de passage, régularité, stratégies, graphiques d'allure"], ["bilans", "seance", "🏆 Toutes les courses", "Bilan multi-courses de la séance"], ["bilans", "historique", "🗂 Historique", "Séances enregistrées et progression"]],
     partage: [["echange", "qr", "📲 QR de la séance", "Classe ou équipe, vers les tablettes élèves"], ["echange", "recup", "📥 Récupérer les saisies", "Scanner les QR des tablettes élèves"], ["bilans", "export", "📄 Fiches PDF & tableaux", "Fiches A4, CSV pour Pronote ou tableur"]],
@@ -27743,11 +27817,43 @@ function updateDistTiles(E) {
             big.textContent = "récup " + mmss(st.left);
     });
 }
+/* 8.10 · Leçon du jour dans le Chrono */
+function animShow() { const A = S.settings.animShow = S.settings.animShow || {}; if (A.prog === undefined)
+    A.prog = true; if (A.pil === undefined)
+    A.pil = true; return A; }
+function lecChronoHtml() {
+    if (!isProf())
+        return "";
+    const q = qrLesson(), A = animShow();
+    if (!q)
+        return `<details class="panel lec-chr"><summary><b>📋 Leçon du jour</b> <span class="hint">aucune leçon prévue aujourd'hui</span></summary><div class="btn-row"><button class="btn small primary" data-action="go" data-view="prep" data-sub="lecon">Préparer la leçon du jour</button></div></details>`;
+    const C = S.settings.courses, W = W_();
+    const items = q.items.map(id => {
+        const k = id.split(":");
+        if (k[0] === "course") {
+            const c = C.find(x => x.id === k[1]);
+            return c ? `<li class="${c.id === course().id ? "cur" : ""}"><button class="linkbtn" data-action="selCourse" data-id="${c.id}">⏱ <b>${esc(c.name)}</b></button> <span class="hint">${courseSummary(c)}</span></li>` : "";
+        }
+        if (k[0] === "warm") {
+            const w = W.list.find(x => x.id === k[1]);
+            return w ? `<li>🔥 <b>${esc(w.t)}</b> <span class="hint">${mmss(w.it.reduce((a, x) => a + (+x[1] || 0), 0))} · ${W.mode === "choix" ? "au choix de l'élève" : "imposé à tous"} · ${w.it.map(x => esc((wEx(x[0]) || { t: x[0] }).t)).join(", ")}</span></li>` : "";
+        }
+        return `<li>${esc(progLabel(id))}</li>`;
+    }).join("");
+    const pil = q.pil.map(id => CY().piliers.find(x => x.id === id)).filter(Boolean);
+    const pilHtml = pil.length ? pil.map(x => `<span class="chip pil">${esc(x.ico || "")} ${esc(x.name)}</span>`).join(" ") : `<span class="hint">aucun pilier choisi</span>`;
+    const strip = (A.prog || A.pil) ? `<div class="lec-strip">${A.prog ? `<div><b>📋</b> ${q.items.map(id => esc(progLabel(id).split(" · ")[0])).join(" → ")}</div>` : ""}${A.pil && pil.length ? `<div><b>🧭</b> ${pil.map(x => esc((x.ico || "") + " " + x.name)).join(" · ")}</div>` : ""}</div>` : "";
+    return `<details class="panel lec-chr" ${ui.lecChr === false ? "" : "open"}><summary data-action="lecChr"><b>📋 Leçon du jour${q.title ? " · " + esc(q.title) : ""}</b> <span class="hint">${q.date ? dateFr(q.date) : ""} · ${q.items.length} contenu(s) · ${pil.length} pilier(s)</span></summary>
+    <div class="lec-chr-b"><div><h3>Programme</h3><ol class="lec-prog">${items || `<li class="hint">Aucun contenu.</li>`}</ol></div>
+    <div><h3>Piliers évalués</h3><p>${pilHtml}</p><p class="hint">Partagés avec les élèves par le QR de séance, avec le programme, l'échauffement et les réglages.</p>
+      <div class="ck-list"><span class="opt-l">En mode Animer, afficher :</span><label class="ck"><input type="checkbox" data-anims="prog" ${A.prog ? "checked" : ""}> 📋 le programme</label><label class="ck"><input type="checkbox" data-anims="pil" ${A.pil ? "checked" : ""}> 🧭 les piliers</label></div>
+      <div class="btn-row"><button class="btn small" data-action="go" data-view="prep" data-sub="lecon">⚙ Régler la leçon</button></div></div></div></details>${strip}`;
+}
 function renderCourseDist() {
     const c = race().chrono, list = sortCourse(runners()), E = elapsed(), co = course(), n = co.periods.length, sm = startOf(co);
     const offs = offsetsNow(), sc = S.settings.scoring;
     const order = list.slice().sort((a, b) => (offs[a.id] || 0) - (offs[b.id] || 0));
-    $("#main").innerHTML = sectHeader() + manualStartBar() + arrQuickHtml() + `
+    $("#main").innerHTML = sectHeader() + lecChronoHtml() + manualStartBar() + arrQuickHtml() + `
   <section class="panel tight">
     <div class="row between">
       <div class="row">
@@ -29327,7 +29433,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.9.2-alpha", date: "11 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.10.0-alpha", date: "12 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
@@ -31154,6 +31260,13 @@ document.addEventListener("click", e => {
             else if (k !== "att")
                 STC()[k] = !STC()[k];
             persist();
+            render();
+            scrollTo(0, sy);
+            break;
+        }
+        case "stuAll": {
+            const sy = scrollY;
+            ui.stuAll = !ui.stuAll;
             render();
             scrollTo(0, sy);
             break;
@@ -33260,6 +33373,61 @@ document.addEventListener("click", e => {
             ui.pisteOpen = !ui.pisteOpen;
             render();
             break;
+        case "lecNew": {
+            const plan = cyclePlan(), t = todayKey();
+            let j = plan.findIndex(q => !q.hors && !q.date && !q.items.length && !(q.title || "").trim() && !q.pil.length);
+            if (j < 0) {
+                CY().nbSeances = plan.length + 1;
+                j = cyclePlan().length - 1;
+            }
+            const q = cyclePlan()[j];
+            q.date = t;
+            q.hors = true;
+            ui.lecI = null;
+            persist();
+            render();
+            toast("Leçon du jour créée : ajoutez ses contenus.");
+            break;
+        }
+        case "lecSave": {
+            const plan = cyclePlan(), i = leconIdx(), v = ($("#lecPos") || {}).value;
+            if (i < 0)
+                break;
+            const x = plan[i];
+            let pos = i;
+            if (v === "new") {
+                plan.splice(i, 1, emptySeance());
+                plan.push(x);
+                CY().nbSeances = plan.length;
+                pos = plan.length - 1;
+            }
+            else if (v != null && v !== "" && +v !== i) {
+                const t = +v, y = plan[t];
+                plan[t] = x;
+                plan[i] = y;
+                pos = t;
+            }
+            delete x.hors;
+            CY().nbSeances = cyclePlan().length;
+            ui.lecI = cyclePlan()[pos] && cyclePlan()[pos].date === todayKey() ? null : pos;
+            persist();
+            render();
+            toast("✓ Leçon enregistrée dans la séquence (séance " + (pos + 1) + ")");
+            break;
+        }
+        case "lecChr":
+            e.preventDefault();
+            ui.lecChr = ui.lecChr === false;
+            render();
+            break;
+        case "allCourses":
+            ui.allCourses = !ui.allCourses;
+            render();
+            break;
+        case "lecToday":
+            ui.lecI = null;
+            render();
+            break;
         case "pgPast":
             e.preventDefault();
             ui.pgPast = !ui.pgPast;
@@ -34707,6 +34875,11 @@ document.addEventListener("change", e => {
         D.ts = Date.now();
         persist();
         setTimeout(() => { renderCarnet(); scrollTo(0, sy); }, 0);
+        return;
+    }
+    if (d.anims) {
+        animShow()[d.anims] = !!t.checked;
+        persist();
         return;
     }
     if (d.sp) {
