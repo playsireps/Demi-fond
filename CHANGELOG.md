@@ -2,6 +2,17 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.12.1-alpha (13 décembre 2026) : expérimentale · projet de l'élève à activer
+- Le suivi individualisé revient sur la page « 🎯 Attentes de l'enseignant ».
+- Projet de l'élève : la ligne de la leçon du jour porte un interrupteur Activé/Désactivé (contrat choisi par l'élève ou imposé par l'enseignant) ; « Régler » n'apparaît qu'une fois activé. Désactivé, la page Projet de l'élève l'explique et propose « Activer le projet de l'élève ».
+
+Version 8.12.0-alpha (13 décembre 2026) : expérimentale · retour à la page précédente, deux pages pour les contrats
+- Retour : le bouton en haut de chaque page enseignant ramène à la page d'où l'on vient et la nomme (« ← Leçon du jour », « ← Projet de l'élève »…), au lieu de l'Accueil. On peut remonter plusieurs pages ; revenir à l'Accueil remet l'historique à zéro. « ← Retour à la leçon » en double est supprimé.
+- Contrats séparé en deux pages, chacune avec sa ligne dans la leçon du jour :
+  « 🎯 Attentes de l'enseignant » (qui décide quoi, forme du jour, attendus en % de VMA pour la classe, les groupes ou un élève, validation des attendus) ;
+  « 🗒 Projet de l'élève » (projet choisi par l'élève, détail série par série, validation, suivi individualisé).
+- Le titre de « Je prépare la leçon » nomme la page ouverte. Les liens du cockpit vers les projets mènent à la nouvelle page.
+
 Version 8.11.0-alpha (13 décembre 2026) : expérimentale · réglages en lignes, classe en grand
 - Élèves : la console devient « ⚙ Réglages des élèves », une ligne par élément (présences, attendus, informations, groupes et équipes, auto-évaluation et observation, projet de l'élève, mode relecture), avec son état, l'interrupteur Activé/Désactivé et « Régler », qui déplie le réglage détaillé sur place. « Faire l'appel » mène au tableau.
 - Carnet : « ⚙ Réglages du carnet » en tête de page, une ligne par élément clé (entraînement imposé ou libre, avant le cours, à la fin du cours, élève inapte, aperçu) ; « Régler » mène à la partie concernée.

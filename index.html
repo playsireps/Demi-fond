@@ -1734,7 +1734,7 @@ body.hc .rg-ind .it{background:#000;border-color:#fff}body.hc .rg-ind .l,body.hc
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT et Quentin DELISLE">Emilie <b>BIDAULT</b> · Quentin <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.11.0-alpha · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.12.1-alpha · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -15725,7 +15725,7 @@ const UNI = { eleves: { ico: "👥", t: "Mes élèves", sect: "u1" }, prepare: {
     anime: { ico: "🏃", t: "J'anime" }, evalue: { ico: "🎓", t: "J'évalue", sect: "u5" }, bilan: { ico: "📊", t: "Je fais le bilan", sect: "ub" }, partage: { ico: "📲", t: "Je partage", sect: "u6" }, ressources: { ico: "🧮", t: "Ressources", sect: "ur" } };
 function uniOf(view, sub) {
     if (view === "uni")
-        return sub === "contrats" ? "prepare" : sub;
+        return sub === "contrats" || sub === "projEl" ? "prepare" : sub;
     if (view === "prep")
         return sub === "eleves" || sub === "groupes" ? "eleves" : sub === "cycle" ? "evalue" : ["points", "sons", "vmatab"].includes(sub) ? "params" : "prepare";
     if (view === "carnetcfg")
@@ -15811,6 +15811,14 @@ function go(view, sub) {
     }
     if (ui.view !== view)
         ui.prevView = ui.view;
+    if (isProf() && !ui._back && ui.view && (ui.view !== view || (sub && ui.sub !== sub))) {
+        ui.hist = (ui.hist || []).filter(h => !(h.v === ui.view && h.s === ui.sub));
+        ui.hist.push({ v: ui.view, s: ui.sub });
+        if (ui.hist.length > 30)
+            ui.hist.shift();
+    }
+    if (view === "home")
+        ui.hist = [];
     if (view === "evaluation") {
         view = "piliers";
         sub = ["saisie", "grille", "fiches"].includes(sub) ? sub : "saisie";
@@ -15843,12 +15851,12 @@ function renderTop() {
     var _a, _c;
     const c = course();
     const T = { home: ["Demi-fond · CA1", isEleve() ? "Accueil élève" : "Mode enseignant"], menu: ["Plan complet (ancien menu)", `${c.name} · ${courseSummary(c)}`], uni: [(UNI[ui.sub] || {}).t || "Univers", ""], params: ["Paramètres", "Affichage · sécurité · données · application"], prep: ["Préparer le cycle", ""],
-        projet: ["Projet de course", c.name], vma: ["Tests VMA", cls().name], exos: ["Jeux", dateFr(exDay())], evaluation: ["Évaluation de fin de cycle", ((_a = S.settings.cycle) === null || _a === void 0 ? void 0 : _a.name) || ""], piliers: ["Piliers & maîtrise", ((_c = S.settings.cycle) === null || _c === void 0 ? void 0 : _c.name) || ""], course: ui.wuOn && isProf() && wuChrW() ? ["Leçon du jour · Échauffement", wuChrW().t + " · " + mmss(wuChrDur(wuChrW()))] : [`Leçon du jour · ${c.name}`, courseSummary(c)], bilans: ["Résultats et bilans", ""], echange: ["Tablettes élèves", ""],
+        projet: [ui.sub === "projEl" ? "Projet de l'élève" : ui.sub === "contrats" ? "Attentes de l'enseignant" : "Projet de course", c.name], vma: ["Tests VMA", cls().name], exos: ["Jeux", dateFr(exDay())], evaluation: ["Évaluation de fin de cycle", ((_a = S.settings.cycle) === null || _a === void 0 ? void 0 : _a.name) || ""], piliers: ["Piliers & maîtrise", ((_c = S.settings.cycle) === null || _c === void 0 ? void 0 : _c.name) || ""], course: ui.wuOn && isProf() && wuChrW() ? ["Leçon du jour · Échauffement", wuChrW().t + " · " + mmss(wuChrDur(wuChrW()))] : [`Leçon du jour · ${c.name}`, courseSummary(c)], bilans: ["Résultats et bilans", ""], echange: ["Tablettes élèves", ""],
         eps: ["En EPS", "Leçon du jour"], epsAvant: ["En EPS", "Avant · je me prépare"], epsPendant: ["En EPS", "Pendant · je cours et j'observe"], epsCoureur: ["En EPS", "Je cours"], epsObs: ["En EPS", "J'observe"], epsApres: ["En EPS", "Après · je fais mon bilan"], epsParcours: ["En EPS", "Mon parcours"], perso: ["Mon entraînement", ""], pPrep: ["Mon entraînement", "Je prépare ma sortie"], pLib: ["Mon entraînement", "Je choisis une séance"], pSeance: ["Mon entraînement", "Séance"], pEchauf: ["Mon entraînement", "Je m'échauffe"], pRun: ["Mon entraînement", "Je pars courir"], pRecup: ["Mon entraînement", "Je récupère"], pCarnet: ["Mon entraînement", "Mon carnet de bord"], pBuilder: ["Mon entraînement", "Constructeur de séances"], pEx: ["Mon entraînement", "Exercice d'échauffement"], pFiche: ["Mon entraînement", "Je récupère"], pFam: ["Mon entraînement", "Je cours en famille"], pFamA: ["Mon entraînement", "Je cours en famille"], pSecu: ["Mon entraînement", "Avant de partir"], tCalc: ["Ma boîte à outils", "Calculateurs"], tTime: ["Ma boîte à outils", "Outils de temps"], tSw: ["Ma boîte à outils", "Chronomètre simple"], tRpe: ["Ma boîte à outils", "Échelle de ressenti"], tLex: ["Ma boîte à outils", "Lexique du coureur"], tBdList: ["Ma boîte à outils", "Mini-BD"], tBd: ["Ma boîte à outils", "Mini-BD"], tQuiz: ["Ma boîte à outils", "Quiz"], tQuizList: ["Ma boîte à outils", "Quiz"], tCards: ["Ma boîte à outils", "Cartes de compétences"], tKnow: ["Ma boîte à outils", "Mes connaissances"], cardScan: ["Ma boîte à outils", "Validation"], cartesProf: ["Outils pour les élèves", "Cartes de compétences"], pPass: ["Mon entraînement", "Passerelles"], boite: ["Ma boîte à outils", ""],
         projetEl: ["Mon projet de course", course().name], evalgrid: ["Grille d'évaluation", (S.evalPend && S.evalPend.label) || ""], send: ["Envoyer mes saisies", "QR code à scanner par l'enseignant"], receive: ["Scanner la séance", "QR affiché par l'enseignant"] }[ui.view] || ["Demi-fond · CA1", ""];
     { const SK = sectOf(ui.view, ui.sub);
         if (SECT[SK] && (SECT[SK].grp || /^s[1234]$/.test(SK)))
-            T[0] = SECT[SK].t;
+            T[0] = SECT[SK].t + (SK === "u2" && isProf() && !(ui.view === "prep" && ui.sub === "lecon") ? " · " + pgName(ui.view, ui.sub) : "");
         if (isProf() && (ui.view === "vma" || ui.view === "exos") && T[0].indexOf("J'anime") !== 0)
             T[0] = "J'anime · " + T[0]; }
     $("#tb-main").textContent = T[0];
@@ -15906,8 +15914,26 @@ function classPicker() {
     return `<div class="class-chips left">${S.classes.map(k => `<button class="class-chip ${k.id === S.currentClassId ? "on" : ""}" data-action="classOpen" data-id="${k.id}">🏫 ${esc(k.name)}</button>`).join("")}</div>`;
 }
 function backBtn() { return isEleve() ? (ui.view === "outilsEl" ? `<button class="btn small" data-action="go" data-view="${ui.outFrom === "epsAvant" ? "epsAvant" : "boite"}">← ${ui.outFrom === "epsAvant" ? "Avant" : "Ma boîte à outils"}</button>` : `<button class="btn small" data-action="go" data-view="${ui.epsFrom || "eps"}">← ${{ epsAvant: "Avant", epsPendant: "Pendant", epsApres: "Après" }[ui.epsFrom] || "En EPS"}</button>`) : profBackBtn(); }
+/* Nom court d'une page enseignant, pour le bouton « ← Retour » */
+function pgName(v, sb) {
+    const F = { home: "Accueil", course: "Chrono", carnetcfg: "Carnet de l'élève", bilans: "Bilans" }, P2 = { lecon: "Leçon du jour", eleves: "Élèves", prog: "Séquence", warm: "Échauffement", courses: "Courses & séries", obs: "Évaluation" };
+    if (v === "prep" && P2[sb])
+        return P2[sb];
+    if (v === "projet")
+        return sb === "projEl" ? "Projet de l'élève" : "Attentes de l'enseignant";
+    let L = "";
+    Object.keys(UNI_REF).forEach(k => UNI_REF[k].forEach(r => { if (!L && r[0] === v && (r[1] || "") === (sb || ""))
+        L = r[2].replace(/^\S+\s/, ""); }));
+    if (L)
+        return L;
+    if (F[v])
+        return F[v];
+    const P_ = SECT[sectOf(v, sb)] || SECT[v];
+    return P_ ? P_.t : "page précédente";
+}
 function profBackBtn() {
-    return `<button class="btn small" data-action="go" data-view="home">← ⌂ Accueil</button>`;
+    const H = ui.hist || [], h = H[H.length - 1];
+    return h ? `<button class="btn small" data-action="goBack" title="Revenir à la page précédente">← ${esc(pgName(h.v, h.s))}</button>` : `<button class="btn small" data-action="go" data-view="home">← ⌂ Accueil</button>`;
 }
 function lessonShareBtn() { const q = typeof qrLesson === "function" ? qrLesson() : null; return q ? `<button class="btn small orange" data-action="go" data-view="echange" data-sub="qr" title="QR de séance pour les tablettes élèves">📲 Partager la séance${q.ok ? " ✓" : ""}</button>` : ""; }
 function teamChip() {
@@ -15927,9 +15953,9 @@ function sectHeader() {
     if (ui.view === "course")
         return `<div class="card strong compact sect-head inline">
       ${backBtn()}${isEleve() ? teamChip() + evalPendBtn() + pjBtn() : classBadge() + partChip() + lessonShareBtn()}${courseBar(false)}</div>${pgFromBar()}${partPanel()}`;
-    const isLec = ui.view === "prep" && ui.sub === "lecon", tabs = SK === "u2" && isProf() ? [] : (P_.grp || /^s[1234]$/.test(SK)) ? P_.tabs : tabsFor(ui.view), ban = SK === "u2" && isProf() && !isLec ? `<div class="btn-row"><button class="btn small primary" data-action="go" data-view="prep" data-sub="lecon">← Retour à la leçon</button></div>` + leconBanHtml() : "";
+    const isLec = ui.view === "prep" && ui.sub === "lecon", tabs = SK === "u2" && isProf() ? [] : (P_.grp || /^s[1234]$/.test(SK)) ? P_.tabs : tabsFor(ui.view), ban = SK === "u2" && isProf() && !isLec ? leconBanHtml() : "";
     return `<div class="btn-row">${backBtn()}</div>${pgFromBar()}${ban}
-    <div class="card strong compact sect-head"><h2>${P_.ico} ${P_.t}</h2>${isEleve() ? `<div class="class-chips left"><span class="class-chip on">🏫 ${esc(cls().name)}</span>${teamChip()}</div>` : classBadge()}
+    <div class="card strong compact sect-head"><h2>${P_.ico} ${P_.t}${SK === "u2" && isProf() && !isLec ? ` · ${esc(pgName(ui.view, ui.sub))}` : ""}</h2>${isEleve() ? `<div class="class-chips left"><span class="class-chip on">🏫 ${esc(cls().name)}</span>${teamChip()}</div>` : classBadge()}
       ${showCourse ? `<h3>${ui.view === "prep" ? "Courses de la séance" : "Course"}</h3>${courseBar(ui.view === "prep")}` : ""}</div>
     ${tabs.length > 1 ? `<div class="tabs" role="tablist">${tabs.map(([k, l, tv]) => { const vv = tv || ui.view, on = vv === ui.view && (ui.sub === k || (k === "position" && SK === "u5" && ui.view === "piliers" && ["position", "auto", "compare", "suivi"].indexOf(ui.sub) >= 0) || (k === "cooper" && ui.view === "vma") || (k === "jeux" && ui.view === "exos") || (k === "saisie" && ui.view === "piliers" && ["grille", "fiches"].includes(ui.sub)) || (k === "contrats" && ui.view === "projet" && !ui.sub) || (k === "cartes" && ui.view === "cartesProf")); return `<button class="tab ${on ? "on" : ""}" role="tab" aria-selected="${on}" data-action="go" data-view="${vv}" data-sub="${k}">${l}</button>`; }).join("")}</div>` : ""}
     ${ui.view === "piliers" && ["saisie", "grille", "fiches"].includes(ui.sub) ? `<div class="seg wrap ev-sub" role="group" aria-label="Évaluation de fin de cycle">${[["saisie", "✍️ Évaluer les élèves"], ["grille", "📝 Grille d'évaluation"], ["fiches", "📄 Fiches familles"]].map(([k, l]) => `<button data-action="go" data-view="piliers" data-sub="${k}" aria-pressed="${ui.sub === k}">${l}</button>`).join("")}</div>` : ""}`;
@@ -16239,7 +16265,7 @@ function render() {
     else if (v === "evaluation")
         ({ grille: renderEvalGrille, fiches: renderEvalFiches }[ui.sub] || renderEvalSaisie)();
     else if (v === "projet")
-        (ui.sub === "eleve" ? renderPjProf : (ui.sub === "pilotage" || ui.sub === "contrats" || !ui.sub) && isProf() ? renderPilotage : renderVma)();
+        (ui.sub === "eleve" ? renderPjProf : (ui.sub === "pilotage" || ui.sub === "contrats" || ui.sub === "projEl" || !ui.sub) && isProf() ? renderPilotage : renderVma)();
     else if (v === "projetEl")
         renderPjEleve();
     else if (v === "carnet")
@@ -21422,7 +21448,8 @@ function lecRecapHtml(p) {
     return `<section class="panel lec-rec"><h2>⚙ Réglages de la leçon</h2>
     ${row("🔥", "Échauffement", w.length ? w.map(x => esc(x.t)).join(", ") + ` · ${W.mode === "choix" ? "au choix de l'élève" : "imposé à tous"}` : "aucun échauffement dans les contenus", "prep", "warm")}
     ${row("⏱", "Courses & séries", cs.length ? cs.map(c => `${esc(c.name)} : ${courseSummary(c)}`).join(" · ") : "aucune course dans les contenus", "prep", "courses")}
-    ${row("🎯", "Contrats", imposed() ? "contrat imposé par l'enseignant" : "projet choisi par l'élève", "projet", "contrats")}
+    ${row("🎯", "Attentes de l'enseignant", `attendu en % de VMA · ${(cs.length ? cs : [course()]).map(c => withCourse(c.id, () => { const AC = ctRace().att.c; return esc(cShort(c)) + " " + (AC && ctRng(AC) ? ctAttTxt(AC) : ctSerTxt()) + " %"; })).join(" · ")}${formeList().length ? ` · ${formeList().length} élève(s) en petite forme` : ""}`, "projet", "contrats")}
+    <div class="lec-step"><span class="lec-i" aria-hidden="true">🗒</span><div><b>Projet de l'élève</b><div class="hint">${imposed() ? "désactivé · contrat imposé par l'enseignant : l'élève court à l'attendu" : "activé · choisi par l'élève (tablette ou tableau des élèves), validé ou ajusté par l'enseignant"}</div></div><div class="lec-b"><button class="sto-sw" data-action="ckCmode" data-v="${imposed() ? "choisi" : "impose"}" aria-pressed="${!imposed()}" aria-label="Projet de l'élève : ${imposed() ? "activer" : "désactiver"}">${imposed() ? "Désactivé" : "Activé"}</button>${imposed() ? "" : `<button class="btn small" data-action="go" data-view="projet" data-sub="projEl">Régler</button>`}</div></div>
     ${row("📝", "Évaluation", `${evAnyOn() ? (EV_SHORT.find(x => x[0] === ev.mode) || ["", ""])[1] : "aucune grille"}${pil.length ? " · piliers : " + pil.map(q => esc(q.name)).join(", ") : ""}`, "prep", "obs")}
     ${row("🏟", "Piste & plots", `${S.settings.trackMode === "couloir" ? "couloir" : "piste de " + S.settings.trackLen + " m"} · plots tous les ${S.settings.plotDist} m`, "prep", "piste")}
     </section>`;
@@ -24329,7 +24356,7 @@ function stoDetail(k) {
       ${imposed() ? "" : `<div class="ck-list" style="margin-top:6px">${pj("est", "🔮 L'élève estime sa performance sur sa tablette")}${pj("strat", "📈 L'élève renseigne sa stratégie de course")}</div>`}
       <div class="ck-list" style="margin-top:6px">${ck("forme", "💪 Forme du jour (cibles à −10 %)")}</div>
       <p class="hint">Le projet se saisit dans le tableau des élèves ou dans la Leçon du jour (🔮 Projets des élèves, sous le chrono) : c'est la même donnée.</p>
-      <div class="row" style="gap:6px;margin-top:6px">${ckBtn("projet", "contrats", "⚙ Projets série par série")}</div>`;
+      <div class="row" style="gap:6px;margin-top:6px">${ckBtn("projet", "projEl", "⚙ Projets série par série")}</div>`;
     }
     return "";
 }
@@ -26051,10 +26078,46 @@ function ctSnap(s) {
 /* Suivi individualisé des contrats (enseignant) */
 /* 8.5 · Écran unique « Contrats » : les re-rendus existants (renderPilotage, renderVma) affichent tout l'écran */
 function renderPilotage() {
-    if (ui.sub === "pilotage")
+    if (ui.sub === "pilotage") {
         ui.ctPilOn = true;
-    if (ui.sub === "pilotage" || !ui.sub)
         ui.sub = "contrats";
+    }
+    if (!ui.sub)
+        ui.sub = "contrats";
+    const pageEl = ui.sub === "projEl";
+    ui.sub = "contrats";
+    try { renderPilotage0(); } finally { ui.sub = pageEl ? "projEl" : "contrats"; }
+    const M = $("#main"), nv = M.querySelector(".ct-nav"), fo = M.querySelector('[data-action="formeOpen"]'), foR = fo ? fo.closest(".row") : null, obj = M.querySelector("#ctObj"), att = M.querySelector("#ctAtt");
+    if (nv)
+        nv.remove();
+    if (pageEl) {
+        const h2 = M.querySelector(".sect-head h2");
+        if (h2)
+            h2.textContent = h2.textContent.replace("Attentes de l'enseignant", "Projet de l'élève");
+        [M.querySelector(".ct-def"), att, foR].forEach(x => { if (x)
+            x.remove(); });
+        if (imposed() && obj) {
+            let x = obj.nextElementSibling;
+            while (x) {
+                const n = x.nextElementSibling;
+                x.remove();
+                x = n;
+            }
+            obj.insertAdjacentHTML("afterend", `<section class="panel pj-off"><h2>🗒 Projet de l'élève · désactivé</h2><p>Le contrat est imposé par l'enseignant : chaque élève court à l'attendu, sans projet à choisir. Activez le projet de l'élève pour qu'il choisisse son objectif sur sa tablette ou dans le tableau des élèves, puis le régler ici.</p><div class="btn-row"><button class="btn primary" data-action="ckCmode" data-v="choisi">Activer le projet de l'élève</button></div></section>`);
+        }
+    }
+    else if (obj) {
+        if (foR && att)
+            att.parentNode.insertBefore(foR, att);
+        let x = obj;
+        while (x) {
+            const n = x.nextElementSibling;
+            x.remove();
+            x = n;
+        }
+    }
+}
+function renderPilotage0() {
     renderPilotageCore();
     const a = $("#main").innerHTML;
     ui._noHead = true;
@@ -26617,7 +26680,7 @@ function renderCockpit() {
         body = `<div class="ck-big"><button class="btn primary huge" data-action="go" data-view="course">⏱ Ouvrir le chrono · ${esc(D.c.name)}</button><span class="chip ${st === "running" ? "ok" : ""}">Course ${lab}</span></div>
         <ul class="ck-list" style="margin-top:10px">
         ${ckRow("info", `${D.part.length} partant(s) sur ${esc(D.c.name)}`, esc(courseSummary(D.c)), ckBtn("course", "", "👥 Partants"))}
-        ${ckRow(imposed() ? "info" : (D.withC < D.part.length ? "todo" : "ok"), imposed() ? "Contrats imposés" : `${D.withC}/${D.part.length} contrat(s) renseigné(s)`, "", ckBtn("projet", "contrats", "🎯 Contrats"))}
+        ${ckRow(imposed() ? "info" : (D.withC < D.part.length ? "todo" : "ok"), imposed() ? "Contrats imposés" : `${D.withC}/${D.part.length} contrat(s) renseigné(s)`, "", imposed() ? ckBtn("projet", "contrats", "🎯 Attentes") : ckBtn("projet", "projEl", "🗒 Projets"))}
         ${D.cs.map(x => ckRow(hasData(D.k, x.id) ? "ok" : "info", esc(x.name) + (x.id === D.c.id ? " · course active" : ""), hasData(D.k, x.id) ? "Saisies présentes" : "Pas encore de saisie", x.id === D.c.id ? "" : `<button class="btn small" data-action="selCourse" data-id="${x.id}" ${D.chrono.status === "running" ? "disabled" : ""}>Sélectionner</button>`)).join("")}
         ${D.next ? ckRow("info", `Course suivante : ${esc(D.next.name)}`, esc(courseSummary(D.next)), `<button class="btn small" data-action="selCourse" data-id="${D.next.id}" ${D.chrono.status === "running" ? "disabled" : ""}>Passer à cette course</button>`) : ""}
         </ul>`;
@@ -26659,7 +26722,7 @@ function renderCockpit() {
 /* Écrans de référence de chaque univers : [vue, onglet, libellé, description] */
 const UNI_REF = {
     eleves: [["prep", "eleves", "👥 Classes & élèves", "Console des options, présences, VMA, attendus, projet, évaluation, groupes et équipes"], ["carnetcfg", "carnet", "📓 Carnet de l'élève", "Avant le cours : ce qui part sur les tablettes ; après : ce qui est récupéré ; aperçu"]],
-    prepare: [["prep", "lecon", "📋 Leçon du jour", "Contenus, piliers, réglages de la leçon, enregistrement dans la séquence"], ["prep", "warm", "🔥 Échauffement", "Suggestions, vos échauffements, imposé ou au choix de l'élève"], ["prep", "courses", "⏱ Courses & séries", "Durées, distances, balise, séries, récupérations, départs, modèles"], ["projet", "contrats", "🎯 Contrats", "Attendus de l'enseignant, projet choisi par l'élève, validation, suivi individualisé"], ["prep", "obs", "📝 Évaluation", "Auto-évaluation, observation d'un camarade, qui observe qui, rôles des élèves inaptes"], ["prep", "piste", "🏟 Piste & plots", "Longueur de piste, espacement des plots, matériel"], ["prep", "prog", "🗓️ Séquence", "Toutes les séances, ouverture sur les tablettes, fiche du cycle"]],
+    prepare: [["prep", "lecon", "📋 Leçon du jour", "Contenus, piliers, réglages de la leçon, enregistrement dans la séquence"], ["prep", "warm", "🔥 Échauffement", "Suggestions, vos échauffements, imposé ou au choix de l'élève"], ["prep", "courses", "⏱ Courses & séries", "Durées, distances, balise, séries, récupérations, départs, modèles"], ["projet", "contrats", "🎯 Attentes de l'enseignant", "Attendu en % de VMA pour la classe, les groupes ou un élève, forme du jour, contrat imposé ou choisi"], ["projet", "projEl", "🗒 Projet de l'élève", "Projet choisi par l'élève, validation, ajustement, suivi individualisé"], ["prep", "obs", "📝 Évaluation", "Auto-évaluation, observation d'un camarade, qui observe qui, rôles des élèves inaptes"], ["prep", "piste", "🏟 Piste & plots", "Longueur de piste, espacement des plots, matériel"], ["prep", "prog", "🗓️ Séquence", "Toutes les séances, ouverture sur les tablettes, fiche du cycle"]],
     anime: [["course", "", "⏱ Leçon du jour", "Chrono, plots, tours, départs, mode Animer"], ["vma", "cooper", "⚡ Tests VMA", "Demi-Cooper, VAMEVAL, Luc Léger, Gacon 45/15"], ["exos", "jeux", "🎲 Jeux", "Zombie Frac', Gare aux loups, Run Express, Kart'Endurance"]],
     evalue: [["piliers", "position", "🧭 Positionner", "Positionner les élèves, auto-évaluation et observation, comparer, suivre le cycle"], ["prep", "cycle", "🧱 Piliers & maîtrise", "Nom du cycle, degrés de maîtrise, piliers, critères, contenus, descripteurs"], ["piliers", "saisie", "🏅 Évaluation de fin de cycle", "Saisie, grille, fiches"], ["cartesProf", "cartes", "🃏 Cartes de compétences", "Choisir, ajouter et valider les cartes ; l'élève les reçoit par QR"]],
     bilan: [["bilans", "synthese", "📊 Synthèse de la course", "Résultats, contrats, enregistrement"], ["bilans", "passages", "⏱ Passages & régularité", "Temps de passage, régularité, stratégies, graphiques d'allure"], ["bilans", "seance", "🏆 Toutes les courses", "Bilan multi-courses de la séance"], ["bilans", "historique", "🗂 Historique", "Séances enregistrées et progression"]],
@@ -29544,7 +29607,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.11.0-alpha", date: "13 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.12.1-alpha", date: "13 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
@@ -29628,6 +29691,12 @@ document.addEventListener("click", e => {
         return;
     }
     switch (a) {
+        case "goBack": {
+            const h = (ui.hist || []).pop();
+            ui._back = true;
+            try { go(h ? h.v : "home", h ? h.s : ""); } finally { ui._back = false; }
+            break;
+        }
         case "go":
             if (el.dataset.psg)
                 ui.psgSid = el.dataset.psg;
