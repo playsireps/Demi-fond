@@ -1671,6 +1671,16 @@ body.hc .lec-ban{background:#000;border-color:#fff}.stu-t .stk{position:sticky;b
 body.hc .stu-t .stk{background:#000}
 .cn-imp .ck-list label{font-size:16px}.pl-c{border:1px solid #D4E3F5;border-radius:12px;padding:10px;margin:8px 0;background:#FAFCFF}.pl-s{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;border-top:1px dashed #c6d6ea;padding:8px 0}.pl-n{width:100%;font-size:15px}.pl-f{display:flex;flex-direction:column;font-size:13px;font-weight:700;color:#45607F;gap:2px}.pl-s .pl-f .tb-in{display:flex;align-items:center;gap:4px}.pl-s .pl-f input{width:100px!important;min-width:90px;flex:none}.pl-calc{font-weight:800;color:#0062C4;flex:1 1 200px;min-width:180px;padding-bottom:8px}.pl-act{display:flex;gap:4px}.ck.sm{font-size:13px;display:flex;gap:4px;align-items:center;margin-top:2px}.nowrap{white-space:nowrap}
 body.hc .pl-c{background:#000;border-color:#fff}body.hc .pl-calc{color:#fff}
+.wu-chr .wu-prog{height:10px;border-radius:6px;background:var(--line,#dde3ee);overflow:hidden;margin:8px 0 12px}.wu-chr .wu-prog i{display:block;height:100%;background:#ff8a00;transition:width .25s linear}
+.wu-chr .btn-row.center{justify-content:center}.wu-now{text-align:center;padding:6px 0}.wu-step{font-weight:700;opacity:.75}.wu-ex{font-size:1.7rem;font-weight:800;margin:4px 0}.wu-cue{max-width:40em;margin:4px auto}.wu-clock{font-size:4.2rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;margin:6px 0}
+.wu-list{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none;margin:12px 0}.wu-list li{border:1px solid var(--line,#dde3ee);border-radius:10px;padding:4px 10px}.wu-list li.cur{border-color:#ff8a00;background:#fff4e6}.wu-list li.ok{opacity:.55}
+.lp-course.wu-tile{border-color:#ff8a00}.lp-course.wu-tile[aria-pressed="true"]{background:#ff8a00;color:#fff}
+@media (max-width:600px){.wu-ex{font-size:1.3rem}.wu-clock{font-size:3rem}}
+.cls-big{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0}.cls-big .cls-n{font-size:1.5rem;font-weight:800;color:var(--ink,#0b2a5b);background:#fff4e6;border:2px solid #ff8a00;border-radius:12px;padding:4px 14px}
+.sect-head.inline .cls-big .cls-n{font-size:1.15rem;padding:2px 10px}
+.lec-b{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.lec-det{margin:0 0 8px 44px;padding:8px 10px;border-left:3px solid #ff8a00;background:#fffaf3;border-radius:0 8px 8px 0}
+.cls-man summary{cursor:pointer;font-weight:700;margin-top:8px}.cls-man .panel{box-shadow:none;margin:8px 0 0}
+@media (max-width:600px){.lec-step{flex-wrap:wrap}.lec-b{width:100%;justify-content:flex-start}.lec-det{margin-left:0}.cls-big .cls-n{font-size:1.2rem}}
 .sp-time{font-size:64px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0;color:#082657}.sp-time.sm{font-size:28px;margin:0}
 .sp-go{background:#2b8a3e!important}.sp-stop{background:#c92a2a!important}
 .sp-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}.sp-res div{background:#F2F7FD;border:1px solid #D4E3F5;border-radius:12px;padding:8px 10px}.sp-res span{display:block;font-size:13px;color:#45607F;font-weight:700}.sp-res b{font-size:24px;color:#082657}
@@ -1724,7 +1734,7 @@ body.hc .rg-ind .it{background:#000;border-color:#fff}body.hc .rg-ind .l,body.hc
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT et Quentin DELISLE">Emilie <b>BIDAULT</b> · Quentin <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.10.0-alpha · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.11.0-alpha · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -14538,8 +14548,9 @@ function courseSummary(c) {
 function hasData(k, cid) { const r = k.races && k.races[cid]; return !!r && (Object.values(r.counts || {}).some(a => a.some(n => n > 0)) || Object.values(r.times || {}).some(a => a.some(x => x && x.t != null)) || Object.values(r.flags || {}).some(a => Object.values(a || {}).some(f => f && (+f.ba || +f.br || f.a || f.m || f.r)))); }
 function courseBar(editable) {
     const running = race().chrono.status === "running", inLec = isProf() && ui.view !== "course" && sectOf(ui.view, ui.sub) === "u2", LC = inLec ? lessonCourses() : S.settings.courses, filt = inLec && !ui.allCourses && LC.length < S.settings.courses.length;
+    const wuT = isProf() && ui.view === "course" && wuChrW() ? `<button class="lp-course wu-tile" data-action="wuChr" aria-pressed="${!!ui.wuOn}" ${running ? "disabled" : ""}>🔥 Échauffement<small>${mmss(wuChrDur(wuChrW()))}${W_().mode === "choix" ? " · au choix" : ""}</small></button>` : "";
     return `<div class="course-picker" role="group" aria-label="Choisir la course">
-    ${S.settings.courses.filter(c => !filt || LC.indexOf(c) >= 0 || c.id === course().id).map(c => `<button class="lp-course" data-action="selCourse" data-id="${c.id}" aria-pressed="${c.id === course().id}" ${running && c.id !== course().id && !(c.bac && c.bac.set && course().bac && course().bac.set === c.bac.set) ? "disabled" : ""}>${(raceFor(cls(), c.id).chrono || {}).status === "running" && c.id !== course().id ? "⏱ " : ""}${esc(c.name)}<small>${courseSummary(c)}</small>${hasData(cls(), c.id) ? `<i class="dot" title="Plots saisis"></i>` : ""}</button>`).join("")}
+    ${wuT}${S.settings.courses.filter(c => !filt || LC.indexOf(c) >= 0 || c.id === course().id).map(c => `<button class="lp-course" data-action="selCourse" data-id="${c.id}" aria-pressed="${c.id === course().id && !(ui.wuOn && ui.view === "course")}" ${running && c.id !== course().id && !(c.bac && c.bac.set && course().bac && course().bac.set === c.bac.set) ? "disabled" : ""}>${(raceFor(cls(), c.id).chrono || {}).status === "running" && c.id !== course().id ? "⏱ " : ""}${esc(c.name)}<small>${courseSummary(c)}</small>${hasData(cls(), c.id) ? `<i class="dot" title="Plots saisis"></i>` : ""}</button>`).join("")}
     ${inLec && LC.length < S.settings.courses.length ? `<button class="btn small ghost" data-action="allCourses" aria-pressed="${!!ui.allCourses}">${ui.allCourses ? "Seulement les courses de la leçon" : "Toutes les courses (" + S.settings.courses.length + ")"}</button>` : ""}
     ${editable ? `<button class="btn small" data-action="courseAdd" ${running ? "disabled" : ""}>＋ Ajouter une course</button><button class="btn small" data-action="bacNew" ${running ? "disabled" : ""} title="Course type de l'épreuve du baccalauréat">＋ 3 × 500 m (bac)</button><button class="btn small" data-action="courseRename">✏️ Renommer</button><button class="btn small danger" data-action="courseDel" ${S.settings.courses.length < 2 || running ? "disabled" : ""}>🗑 Supprimer</button>` : ""}
   </div>${running ? `<span class="hint">Chrono en cours : changez de course une fois la course arrêtée.</span>` : ""}`;
@@ -15832,7 +15843,7 @@ function renderTop() {
     var _a, _c;
     const c = course();
     const T = { home: ["Demi-fond · CA1", isEleve() ? "Accueil élève" : "Mode enseignant"], menu: ["Plan complet (ancien menu)", `${c.name} · ${courseSummary(c)}`], uni: [(UNI[ui.sub] || {}).t || "Univers", ""], params: ["Paramètres", "Affichage · sécurité · données · application"], prep: ["Préparer le cycle", ""],
-        projet: ["Projet de course", c.name], vma: ["Tests VMA", cls().name], exos: ["Jeux", dateFr(exDay())], evaluation: ["Évaluation de fin de cycle", ((_a = S.settings.cycle) === null || _a === void 0 ? void 0 : _a.name) || ""], piliers: ["Piliers & maîtrise", ((_c = S.settings.cycle) === null || _c === void 0 ? void 0 : _c.name) || ""], course: [`Leçon du jour · ${c.name}`, courseSummary(c)], bilans: ["Résultats et bilans", ""], echange: ["Tablettes élèves", ""],
+        projet: ["Projet de course", c.name], vma: ["Tests VMA", cls().name], exos: ["Jeux", dateFr(exDay())], evaluation: ["Évaluation de fin de cycle", ((_a = S.settings.cycle) === null || _a === void 0 ? void 0 : _a.name) || ""], piliers: ["Piliers & maîtrise", ((_c = S.settings.cycle) === null || _c === void 0 ? void 0 : _c.name) || ""], course: ui.wuOn && isProf() && wuChrW() ? ["Leçon du jour · Échauffement", wuChrW().t + " · " + mmss(wuChrDur(wuChrW()))] : [`Leçon du jour · ${c.name}`, courseSummary(c)], bilans: ["Résultats et bilans", ""], echange: ["Tablettes élèves", ""],
         eps: ["En EPS", "Leçon du jour"], epsAvant: ["En EPS", "Avant · je me prépare"], epsPendant: ["En EPS", "Pendant · je cours et j'observe"], epsCoureur: ["En EPS", "Je cours"], epsObs: ["En EPS", "J'observe"], epsApres: ["En EPS", "Après · je fais mon bilan"], epsParcours: ["En EPS", "Mon parcours"], perso: ["Mon entraînement", ""], pPrep: ["Mon entraînement", "Je prépare ma sortie"], pLib: ["Mon entraînement", "Je choisis une séance"], pSeance: ["Mon entraînement", "Séance"], pEchauf: ["Mon entraînement", "Je m'échauffe"], pRun: ["Mon entraînement", "Je pars courir"], pRecup: ["Mon entraînement", "Je récupère"], pCarnet: ["Mon entraînement", "Mon carnet de bord"], pBuilder: ["Mon entraînement", "Constructeur de séances"], pEx: ["Mon entraînement", "Exercice d'échauffement"], pFiche: ["Mon entraînement", "Je récupère"], pFam: ["Mon entraînement", "Je cours en famille"], pFamA: ["Mon entraînement", "Je cours en famille"], pSecu: ["Mon entraînement", "Avant de partir"], tCalc: ["Ma boîte à outils", "Calculateurs"], tTime: ["Ma boîte à outils", "Outils de temps"], tSw: ["Ma boîte à outils", "Chronomètre simple"], tRpe: ["Ma boîte à outils", "Échelle de ressenti"], tLex: ["Ma boîte à outils", "Lexique du coureur"], tBdList: ["Ma boîte à outils", "Mini-BD"], tBd: ["Ma boîte à outils", "Mini-BD"], tQuiz: ["Ma boîte à outils", "Quiz"], tQuizList: ["Ma boîte à outils", "Quiz"], tCards: ["Ma boîte à outils", "Cartes de compétences"], tKnow: ["Ma boîte à outils", "Mes connaissances"], cardScan: ["Ma boîte à outils", "Validation"], cartesProf: ["Outils pour les élèves", "Cartes de compétences"], pPass: ["Mon entraînement", "Passerelles"], boite: ["Ma boîte à outils", ""],
         projetEl: ["Mon projet de course", course().name], evalgrid: ["Grille d'évaluation", (S.evalPend && S.evalPend.label) || ""], send: ["Envoyer mes saisies", "QR code à scanner par l'enseignant"], receive: ["Scanner la séance", "QR affiché par l'enseignant"] }[ui.view] || ["Demi-fond · CA1", ""];
     { const SK = sectOf(ui.view, ui.sub);
@@ -15888,6 +15899,9 @@ function renderProfNav() {
         + B("chrono", "course", "", "⏱", "Chrono", "chrono", st === "running" ? `<span class="dot" title="Chrono en cours" aria-label="Chrono en cours"></span>` : "")
         + B("carnet", "carnetcfg", "carnet", "📓", "Carnet") + B("bilans", "bilans", "synthese", "📊", "Bilans");
 }
+function classBadge() {
+    return `<div class="cls-big"><span class="cls-n">🏫 ${esc(cls().name)}</span><button class="btn small ghost" data-action="go" data-view="home" title="Le choix et la gestion des classes se font à l'Accueil">⌂ Changer de classe</button></div>`;
+}
 function classPicker() {
     return `<div class="class-chips left">${S.classes.map(k => `<button class="class-chip ${k.id === S.currentClassId ? "on" : ""}" data-action="classOpen" data-id="${k.id}">🏫 ${esc(k.name)}</button>`).join("")}</div>`;
 }
@@ -15912,12 +15926,12 @@ function sectHeader() {
     const showCourse = ui.view === "projet" || (ui.view !== "prep" && ui.view !== "piliers" && P_.course) || (ui.view === "prep" && ui.sub === "courses") || (ui.view === "bilans" && (ui.sub === "synthese" || ui.sub === "passages"));
     if (ui.view === "course")
         return `<div class="card strong compact sect-head inline">
-      ${backBtn()}${isEleve() ? teamChip() + evalPendBtn() + pjBtn() : classPicker() + partChip() + lessonShareBtn()}${courseBar(false)}</div>${pgFromBar()}${partPanel()}`;
-    const tabs = (P_.grp || /^s[1234]$/.test(SK)) ? P_.tabs : tabsFor(ui.view), ban = SK === "u2" && isProf() && !(ui.view === "prep" && ui.sub === "lecon") ? leconBanHtml() : "";
+      ${backBtn()}${isEleve() ? teamChip() + evalPendBtn() + pjBtn() : classBadge() + partChip() + lessonShareBtn()}${courseBar(false)}</div>${pgFromBar()}${partPanel()}`;
+    const isLec = ui.view === "prep" && ui.sub === "lecon", tabs = SK === "u2" && isProf() ? [] : (P_.grp || /^s[1234]$/.test(SK)) ? P_.tabs : tabsFor(ui.view), ban = SK === "u2" && isProf() && !isLec ? `<div class="btn-row"><button class="btn small primary" data-action="go" data-view="prep" data-sub="lecon">← Retour à la leçon</button></div>` + leconBanHtml() : "";
     return `<div class="btn-row">${backBtn()}</div>${pgFromBar()}${ban}
-    <div class="card strong compact sect-head"><h2>${P_.ico} ${P_.t}</h2>${isEleve() ? `<div class="class-chips left"><span class="class-chip on">🏫 ${esc(cls().name)}</span>${teamChip()}</div>` : classPicker()}
+    <div class="card strong compact sect-head"><h2>${P_.ico} ${P_.t}</h2>${isEleve() ? `<div class="class-chips left"><span class="class-chip on">🏫 ${esc(cls().name)}</span>${teamChip()}</div>` : classBadge()}
       ${showCourse ? `<h3>${ui.view === "prep" ? "Courses de la séance" : "Course"}</h3>${courseBar(ui.view === "prep")}` : ""}</div>
-    ${tabs.length ? `<div class="tabs" role="tablist">${tabs.map(([k, l, tv]) => { const vv = tv || ui.view, on = vv === ui.view && (ui.sub === k || (k === "position" && SK === "u5" && ui.view === "piliers" && ["position", "auto", "compare", "suivi"].indexOf(ui.sub) >= 0) || (k === "cooper" && ui.view === "vma") || (k === "jeux" && ui.view === "exos") || (k === "saisie" && ui.view === "piliers" && ["grille", "fiches"].includes(ui.sub)) || (k === "contrats" && ui.view === "projet" && !ui.sub) || (k === "cartes" && ui.view === "cartesProf")); return `<button class="tab ${on ? "on" : ""}" role="tab" aria-selected="${on}" data-action="go" data-view="${vv}" data-sub="${k}">${l}</button>`; }).join("")}</div>` : ""}
+    ${tabs.length > 1 ? `<div class="tabs" role="tablist">${tabs.map(([k, l, tv]) => { const vv = tv || ui.view, on = vv === ui.view && (ui.sub === k || (k === "position" && SK === "u5" && ui.view === "piliers" && ["position", "auto", "compare", "suivi"].indexOf(ui.sub) >= 0) || (k === "cooper" && ui.view === "vma") || (k === "jeux" && ui.view === "exos") || (k === "saisie" && ui.view === "piliers" && ["grille", "fiches"].includes(ui.sub)) || (k === "contrats" && ui.view === "projet" && !ui.sub) || (k === "cartes" && ui.view === "cartesProf")); return `<button class="tab ${on ? "on" : ""}" role="tab" aria-selected="${on}" data-action="go" data-view="${vv}" data-sub="${k}">${l}</button>`; }).join("")}</div>` : ""}
     ${ui.view === "piliers" && ["saisie", "grille", "fiches"].includes(ui.sub) ? `<div class="seg wrap ev-sub" role="group" aria-label="Évaluation de fin de cycle">${[["saisie", "✍️ Évaluer les élèves"], ["grille", "📝 Grille d'évaluation"], ["fiches", "📄 Fiches familles"]].map(([k, l]) => `<button data-action="go" data-view="piliers" data-sub="${k}" aria-pressed="${ui.sub === k}">${l}</button>`).join("")}</div>` : ""}`;
 }
 function homeCard() {
@@ -16373,7 +16387,7 @@ function animerSync() {
     document.documentElement.style.setProperty("--hh", ($("#topbar") ? $("#topbar").offsetHeight : 0) + "px");
     if (on && $("#tiles"))
         fitTiles();
-    if (ui.view === "course" && (isProf() || isEleve()) && !on) {
+    if (ui.view === "course" && (isProf() || isEleve()) && !on && !(ui.wuOn && isProf())) {
         const r = $("#main .panel.tight .row") || $("#main .panel .row");
         if (r && !$("#animerBtn"))
             r.insertAdjacentHTML("afterbegin", `<button id="animerBtn" class="btn orange" data-action="${isProf() ? "animerCheck" : "animerOn"}">🎯 ${isProf() ? "Animer" : "Plein écran"}</button><button id="legendBtn" class="btn small ghost" data-action="legend" title="Légende des icônes">ⓘ Légende</button>`);
@@ -16621,7 +16635,7 @@ function cnImp(k) { const m = CN().imp; return !m || m[k] !== false; }
 function cnImpMode() { const n = CN_PARTS.filter(x => cnImp(x[0])).length; return n === CN_PARTS.length ? "all" : n === 0 ? "none" : "part"; }
 function cnImpLabel() { const m = cnImpMode(); return m === "all" ? "Carnet entièrement pré-rempli par l'enseignant" : m === "none" ? "L'élève prépare lui-même tout son entraînement" : "Carnet en partie pré-rempli : l'élève prépare " + CN_PARTS.filter(x => !cnImp(x[0])).map(x => x[3]).join(", "); }
 function cnImpHtml() {
-    return `<section class="panel cn-imp"><h2>🧭 Qui prépare l'entraînement ?</h2>
+    return `<section class="panel cn-imp" id="cnA-imp"><h2>🧭 Qui prépare l'entraînement ?</h2>
     <p class="ck-sub">Cochez ce que vous imposez : l'élève le trouve déjà rempli dans son carnet. Ce qui n'est pas coché, l'élève le prépare lui-même, avec les mêmes informations que vous (exercices et durées, séries, % de VMA, récupération, distances et plots calculés).</p>
     <div class="ck-list">${CN_PARTS.map(([k, ico, l]) => `<label class="ck"><input type="checkbox" data-cnimp="${k}" ${cnImp(k) ? "checked" : ""}> ${ico} ${l} <small class="hint">· ${cnImp(k) ? "imposé" : "préparé par l'élève"}</small></label>`).join("")}</div>
     <div class="row" style="gap:8px;align-items:center;margin-top:6px"><span class="chip ${cnImpMode() === "all" ? "" : "good"}">${esc(cnImpLabel())}</span><button class="btn small" data-action="cnImpAll" data-v="1">Tout imposer</button><button class="btn small ghost" data-action="cnImpAll" data-v="0">Tout laisser à l'élève</button></div></section>`;
@@ -19371,7 +19385,15 @@ function renderCarnetCfg() {
     const ck = (k, l) => `<label class="ck"><input type="checkbox" data-cncfg="${k}" ${o[k] ? "checked" : ""}> ${l}</label>`;
     const D = cnData(), R = runners().concat(cls().students.filter(isInap));
     const PJH = pjProfHtml(), cut = PJH.indexOf('<section class="panel"><div class="row between"><h2>📥 Projets'), pjCfg = cut > 0 ? PJH.slice(0, cut) : PJH, pjRecv = cut > 0 ? PJH.slice(cut) : "";
-    $("#main").innerHTML = sectHeader() + `<h2 class="cn-part">📤 Avant le cours <span class="hint">ce qui part sur les tablettes avec le QR de séance</span></h2>` + cnImpHtml() + `<p class="ck-sub">Deux documents demandés aux élèves sur leur tablette : <b>1. le projet de course</b>, rempli <b>avant</b> de courir (ce que l'élève prévoit : estimation de sa performance, stratégie) ; <b>2. le carnet de séance</b>, rempli <b>pendant et après</b> (ce qui s'est passé : balise, fréquence cardiaque, ressentis, analyse, ce qu'il a appris). Chacun a ses réponses reçues, en bas de sa partie.</p>${pjCfg}<section class="panel"><h2>📓 Carnet de l'élève</h2>
+    const wl = { serie: "à chaque série", course: "à chaque course", fin: "à la fin du cours" }, nInap = cls().students.filter(isInap).length, crow = (ico, l, txt, to) => `<div class="lec-step"><span class="lec-i" aria-hidden="true">${ico}</span><div><b>${l}</b><div class="hint">${txt}</div></div><button class="btn small" data-action="jumpTo" data-to="${to}">${to === "cnA-pv" ? "Voir" : "Régler"}</button></div>`;
+    const recap = `<section class="panel lec-rec cn-rec"><h2>⚙ Réglages du carnet</h2>
+    ${crow("🧭", "Entraînement imposé ou libre", esc(cnImpLabel()), "cnA-imp")}
+    ${crow("📤", "Avant le cours", `${o.on ? "carnet proposé sur les tablettes" : "carnet non proposé"} · ${pjOn() ? "projet de course demandé" : "pas de projet de course"}${o.les ? " · leçon du jour montrée" : ""} · bilan ${wl[o.when] || ""}`, "cnA-avant")}
+    ${crow("📥", "À la fin du cours", `${Object.keys(D).length} carnet(s) reçu(s) aujourd'hui · récupération avec 📥 Récupérer les saisies`, "cnA-fin")}
+    ${crow("🩹", "Élève inapte", `${nInap} élève(s) inapte(s) aujourd'hui · ${(o.inap || []).length} case(s) visible(s) dans son carnet`, "cnA-inap")}
+    ${crow("👁", "Aperçu sur la tablette", "ce que voit l'élève", "cnA-pv")}
+    </section>`;
+    $("#main").innerHTML = sectHeader() + recap + `<h2 class="cn-part" id="cnA-avant">📤 Avant le cours <span class="hint">ce qui part sur les tablettes avec le QR de séance</span></h2>` + cnImpHtml() + `<p class="ck-sub">Deux documents demandés aux élèves sur leur tablette : <b>1. le projet de course</b>, rempli <b>avant</b> de courir (ce que l'élève prévoit : estimation de sa performance, stratégie) ; <b>2. le carnet de séance</b>, rempli <b>pendant et après</b> (ce qui s'est passé : balise, fréquence cardiaque, ressentis, analyse, ce qu'il a appris). Chacun a ses réponses reçues, en bas de sa partie.</p>${pjCfg}<section class="panel"><h2>📓 Carnet de l'élève</h2>
     <h3>📋 Leçon du jour dans le carnet</h3>
     <div class="ck-list">${ck("les", "📋 Montrer le contenu complet de la leçon du jour (programme de la Séquence)")}${o.les ? ck("lesC", "🏃 Détail des courses et des jeux : séries, % de VMA, récupération et attendu de l'élève") + ck("lesT", "⚡ Tests VMA : but et déroulement du test, s'il est au programme") : ""}${ck("wu", "🔥 Échauffement de la leçon, détaillé exercice par exercice")}</div>
     ${o.wu ? `<div class="row" style="gap:8px;align-items:center;margin:4px 0 8px"><span class="hint">Échauffement</span><div class="seg" role="group"><button data-action="cnWMode" data-v="impose" aria-pressed="${W_().mode === "impose"}">Imposé à tous</button><button data-action="cnWMode" data-v="choix" aria-pressed="${W_().mode === "choix"}">Au choix de l'élève</button></div><button class="btn small ghost" data-action="go" data-view="prep" data-sub="warm">⚙ Préparer les échauffements</button>${W_().list.length ? "" : `<span class="hint">Aucun échauffement préparé pour l'instant.</span>`}</div>` : ""}
@@ -19389,15 +19411,15 @@ function renderCarnetCfg() {
     <div class="cn-lv"><span>Analyse et justification</span>${lv("aideAna")}</div><div class="cn-lv"><span>Thème aimé ou non</span>${lv("aideAime")}</div><div class="cn-lv"><span>Appris et à améliorer</span>${lv("aideApp")}</div>
     <p class="hint">Aide complète : une trame à compléter. Débuts de phrases : des boutons qui ajoutent une amorce. Sans aide : l'élève écrit seul. Réduisez l'aide au fil du cycle.</p>
   </section>
-  <section class="panel"><h2>🩹 Carnet de l'élève inapte</h2>
+  <section class="panel" id="cnA-inap"><h2>🩹 Carnet de l'élève inapte</h2>
     <p class="ck-sub">Cases visibles pour un élève déclaré inapte dans la liste de classe (Élèves). Il est responsable des groupes que vous lui confiez.</p>
     <div class="ck-list">${INAP_CASES.map(([k, l]) => `<label class="ck"><input type="checkbox" data-cninap="${k}" ${(o.inap || []).includes(k) ? "checked" : ""}> ${l}</label>`).join("")}</div>
   </section>
-  <h2 class="cn-part">📥 À la fin du cours <span class="hint">ce qui est récupéré avec 📥 Récupérer les saisies</span></h2>
+  <h2 class="cn-part" id="cnA-fin">📥 À la fin du cours <span class="hint">ce qui est récupéré avec 📥 Récupérer les saisies</span></h2>
   ${pjRecv}
   <section class="panel"><h2>📥 Carnets de séance reçus aujourd'hui <span class="hint">pendant et après la course : balise, FC, ressentis, bilan</span></h2>
     ${Object.keys(D).length ? `<div class="tablewrap"><table><thead><tr><th>Élève</th><th>FC repos</th><th>Balise</th><th>FCE</th><th>Thème</th><th></th></tr></thead><tbody>${R.filter(s_ => D[s_.id]).map(s_ => { const d = D[s_.id], sm = cnSummary(s_.id); return `<tr><td><b>${esc(s_.prenom)}</b> ${esc(s_.nom)}</td><td>${d.fcr || "–"}</td><td>${sm.bal[1] ? sm.bal[0] + " / " + sm.bal[1] : "–"}</td><td>${sm.fce[1] ? sm.fce[0] + " / " + sm.fce[1] : "–"}</td><td>${d.f && d.f.aime != null ? ["😀", "🙂", "😐", "🙁"][d.f.aime] : "–"}</td><td><button class="btn small" data-action="cnView" data-sid="${s_.id}">Lire</button>${(d.vma && +d.vma !== +s_.vma) || (d.naiss && d.naiss !== s_.naiss) || (d.fcr && +d.fcr !== +s_.fcr) ? ` <button class="btn small orange" data-action="cnTake" data-sid="${s_.id}" title="Reprendre dans la fiche de l'élève les valeurs saisies sur sa tablette">↻ VMA ${d.vma || "–"} · FC ${d.fcr || "–"}${d.naiss ? " · né(e) " + esc(dateFr(d.naiss)) : ""}</button>` : ""}</td></tr>`; }).join("")}</tbody></table></div>` : `<p class="hint">Aucun carnet reçu pour l'instant. Les carnets arrivent avec les saisies des tablettes élèves.</p>`}
-  </section>` + cnPlansHtml() + cnPreviewHtml();
+  </section>` + cnPlansHtml() + `<div id="cnA-pv"></div>` + cnPreviewHtml();
     const pv = $("#cnPvPick");
     if (pv)
         pv.onchange = () => { ui.cnPv = pv.value; const sy = scrollY; renderCarnetCfg(); scrollTo(0, sy); };
@@ -24100,7 +24122,7 @@ function demoBoxHtml() {
 function classesPanel() {
     return `<section class="panel">${demoBoxHtml()}
     <div class="row between"><h2>Mes classes</h2>
-      <div class="row"><button class="btn primary small" data-action="classNew">＋ Ajouter une classe vide</button><button class="btn lane small" data-action="classCsv">📄 Ajouter une classe à partir d'un CSV</button></div></div>
+      <div class="row"><button class="btn primary small" data-action="classNew">＋ Ajouter une classe vide</button><button class="btn lane small" data-action="classCsv">📄 Ajouter une classe à partir d'un CSV</button><button class="btn small" data-action="classRename">✏️ Renommer ${esc(cls().name)}</button><button class="btn small danger" data-action="classDelete">🗑 Supprimer ${esc(cls().name)}</button></div></div>
     <div class="classlist">${S.classes.map(k => {
         const done = S.settings.courses.filter(c => hasData(k, c.id)).length;
         return `<div class="classcard ${k.id === S.currentClassId ? "cur" : ""}">
@@ -24318,15 +24340,15 @@ function stoTile(k, full) {
 }
 /* Console de contrôle en haut de Classes & élèves : rappel des réglages, activation des options */
 function stuConsoleHtml() {
-    const K = cls(), pres = K.students.filter(x => !x.stat).length;
-    return `<section class="panel stu-console"><div class="row between"><h2>🎛 Console · ${esc(K.name)}</h2><button class="btn small" data-action="stoCk">⚙ Régler en détail dans le cockpit</button></div>
-    <div class="row stu-cls" style="gap:8px;align-items:flex-end;flex-wrap:wrap"><span class="opt-l">🏫 Classes (choix en haut de la page)</span>
-      <button class="btn small primary" data-action="classNew">＋ Classe vide</button><button class="btn small lane" data-action="classCsv">📄 Classe à partir d'un CSV</button><button class="btn small" data-action="classRename">✏️ Renommer</button><button class="btn small danger" data-action="classDelete">🗑 Supprimer</button>
-      ${S.classes.length > 1 ? `<label class="f" style="max-width:240px">Reprendre les réglages de<select id="setFrom"><option value="">— choisir une classe —</option>${S.classes.filter(k => k.id !== S.currentClassId).map(k => `<option value="${k.id}">${esc(k.name)}</option>`).join("")}</select></label><button class="btn small" data-action="setCopy">⧉ Copier</button>` : ""}</div>
-    ${demoBoxHtml()}
-    <p class="ck-sub">${pres} présent(s) sur ${K.students.length} · ${runners().length} qui courent · course : <b>${esc(course().name)}</b> · ${imposed() ? "contrat imposé" : "contrat choisi par l'élève"} · chaque classe garde ses propres réglages</p>
-    <div class="sto-grid">${STO.map(o => stoTile(o[0], false)).join("")}</div>
-    <div class="row" style="gap:8px;align-items:center"><button class="btn ${ui.stuAll ? "primary" : ""}" data-action="stuAll" aria-pressed="${!!ui.stuAll}">👁 Mode relecture${ui.stuAll ? " : activé" : ""}</button><span class="hint">${ui.stuAll ? "Toutes les colonnes sont affichées et modifiables, même celles des options désactivées. Touchez à nouveau pour revenir aux seules options activées." : "Une option activée ajoute sa colonne au tableau, où elle se règle ; désactivée, sa colonne disparaît (les données sont gardées). Le mode relecture affiche toutes les données pour les vérifier et les corriger."}</span></div></section>`;
+    const K = cls(), pres = K.students.filter(x => !x.stat).length, nInap = K.students.filter(isInap).length;
+    const row = (ico, l, txt, btns, k) => `<div class="lec-step${k && ui.stoOpen === k ? " open" : ""}"><span class="lec-i" aria-hidden="true">${ico}</span><div><b>${l}</b><div class="hint">${txt}</div></div><div class="lec-b">${btns}</div></div>`;
+    const sw = (k, on, l) => `<button class="sto-sw" data-action="stoOpt" data-k="${k}" aria-pressed="${on}" aria-label="${l} : ${on ? "désactiver" : "activer"}">${on ? "Activé" : "Désactivé"}</button>`;
+    return `<section class="panel lec-rec stu-console"><h2>⚙ Réglages des élèves</h2>
+    ${row("👥", "Présences", `${pres} présent(s) sur ${K.students.length} · ${runners().length} qui courent${nInap ? ` · ${nInap} inapte(s)` : ""}`, `<button class="btn small" data-action="jumpTo" data-to="stuTab">Faire l'appel</button>`)}
+    ${row("🎯", "Attendus", `obligatoires · dans le tableau, course par course (${lessonCourses().map(c => esc(cShort(c))).join(", ")}) · ${imposed() ? "contrat imposé" : "contrat choisi par l'élève"}`, `<button class="btn small" data-action="jumpTo" data-to="stuTab">Régler</button>`)}
+    ${STO.map(o => { const on = stoOn(o[0]); return row(o[1], o[2], on ? stoRecall(o[0]) : "désactivé · colonne masquée dans le tableau", sw(o[0], on, o[2]) + (on ? `<button class="btn small" data-action="stoOpen" data-k="${o[0]}" aria-expanded="${ui.stoOpen === o[0]}">${ui.stoOpen === o[0] ? "Fermer" : "Régler"}</button>` : ""), o[0]) + (on && ui.stoOpen === o[0] ? `<div class="sto-d lec-det">${stoDetail(o[0])}</div>` : ""); }).join("")}
+    ${row("👁", "Mode relecture", ui.stuAll ? "activé : toutes les colonnes sont affichées et modifiables, même celles des options désactivées" : "affiche toutes les colonnes du tableau, modifiables, sans changer les options", `<button class="btn small ${ui.stuAll ? "primary" : ""}" data-action="stuAll" aria-pressed="${!!ui.stuAll}">${ui.stuAll ? "Désactiver" : "Activer"}</button>`)}
+    </section>`;
 }
 const cShort = c => c.name.replace(/^Course\s*/i, "C");
 /* 8.8.5 · Attendu par course de la leçon (course active en gras) : une ligne par course, saisie par élève dans « Détailler » */
@@ -24364,7 +24386,7 @@ function renderEleves() {
     const ncol = 30, AC = ctRace().att.c, evc = EVC();
     $("#main").innerHTML = sectHeader() + `
   ${stuConsoleHtml()}
-  <section class="panel">
+  <section class="panel" id="stuTab">
     <div class="row between"><h2>${esc(c.name)} · ${st.length} élève${st.length > 1 ? "s" : ""}${RL ? ` <span class="chip good">👁 relecture</span>` : ""}</h2></div>
     <p class="hint">Faites l'appel dans la colonne « Présence » (✓ Tous présents remet tout le monde présent), puis décochez « Court » pour un élève présent qui ne court pas (observateur…). L'équipe est facultative.</p>
     ${presenceHtml()}
@@ -25108,8 +25130,95 @@ function cellStatus(s, e, i) {
     const passed = c.status === "done" || i < ap || !live && (i === ap && (c.status === "running" || c.status === "paused") || cnt > 0);
     return (sc.contrat && pp.st && passed) ? pp.st : "";
 }
+/* Échauffement guidé dans le Chrono (enseignant) : aucun résultat d'élève enregistré */
+function wuChrW() {
+    const W = W_(), q = qrLesson();
+    let id = "";
+    if (q)
+        q.items.forEach(x => { const k = x.split(":"); if (k[0] === "warm" && !id)
+            id = k[1]; });
+    return W.list.find(w => w.id === id) || (q ? null : W.list[0]) || null;
+}
+function wuChrDur(w) { return w ? w.it.reduce((a, x) => a + (+x[1] || 0), 0) : 0; }
+function wuChrSteps(w) {
+    if (W_().mode === "choix")
+        return [{ t: "Échauffement au choix", cue: "Chaque élève suit son échauffement sur sa tablette.", d: wuChrDur(w) }];
+    return w.it.filter(x => +x[1] > 0).map(x => { const e = wEx(x[0]); return { t: e.t, cue: e.cue, d: +x[1] }; });
+}
+function wuChrSt() { const w = ui.wuT = ui.wuT || { acc: 0, t0: 0, last: -1 }; return w; }
+function wuChrEl() { const T = wuChrSt(); return (T.acc + (T.t0 ? Date.now() - T.t0 : 0)) / 1000; }
+function wuChrPos(steps, e) {
+    let a = 0;
+    for (let i = 0; i < steps.length; i++) {
+        if (e < a + steps[i].d)
+            return { i: i, rest: a + steps[i].d - e, start: a };
+        a += steps[i].d;
+    }
+    return { i: steps.length, rest: 0, start: a };
+}
+function wuChrStop() { const T = wuChrSt(); if (T.iv) {
+    clearInterval(T.iv);
+    T.iv = 0;
+} }
+function wuChrTick() {
+    const T = wuChrSt();
+    if (!ui.wuOn || ui.view !== "course" || !T.t0) {
+        wuChrStop();
+        return;
+    }
+    const w = wuChrW();
+    if (!w) {
+        wuChrStop();
+        return;
+    }
+    const st = wuChrSteps(w), e = wuChrEl(), P = wuChrPos(st, e), sec = Math.ceil(P.rest);
+    if (P.i >= st.length) {
+        T.acc = wuChrDur(w) * 1000;
+        T.t0 = 0;
+        wuChrStop();
+        try { sndEnd(); } catch (er) { }
+        render();
+        return;
+    }
+    if (P.i !== T.cur) {
+        if (T.cur !== undefined && T.cur >= 0 && P.i > T.cur)
+            try { tone({ f: 660, dur: 0.45, vol: 0.4 }); } catch (er) { }
+        T.cur = P.i;
+        render();
+        return;
+    }
+    if (sec <= 3 && sec >= 1 && sec !== T.last) {
+        T.last = sec;
+        try { sndTick(); } catch (er) { }
+    }
+    const c = $("#wuClock"), b = $("#wuBar");
+    if (c)
+        c.textContent = mmss(sec);
+    if (b)
+        b.style.width = Math.min(100, Math.round((e / Math.max(1, wuChrDur(w))) * 100)) + "%";
+}
+function renderWarmChrono() {
+    const w = wuChrW();
+    if (!w) {
+        ui.wuOn = false;
+        return renderCourse();
+    }
+    const T = wuChrSt(), st = wuChrSteps(w), tot = wuChrDur(w), e = wuChrEl(), P = wuChrPos(st, e), done = P.i >= st.length, cur = st[P.i], nx = st[P.i + 1];
+    T.cur = P.i;
+    $("#main").innerHTML = sectHeader() + lecChronoHtml() + `<section class="panel wu-chr">
+    <div class="row between"><h2>🔥 ${esc(w.t)}</h2><span class="hint">${mmss(tot)} · ${W_().mode === "choix" ? "au choix de l'élève" : "imposé à tous"} · aucun résultat enregistré</span></div>
+    <div class="wu-prog"><i id="wuBar" style="width:${Math.min(100, Math.round(e / Math.max(1, tot) * 100))}%"></i></div>
+    ${done ? `<div class="wu-now"><div class="wu-ex">✔ Échauffement terminé</div><p class="hint">Passez à la première course de la leçon.</p></div>` : `<div class="wu-now"><div class="wu-step">Exercice ${P.i + 1} / ${st.length}</div><div class="wu-ex">${esc(cur.t)}</div>${cur.cue ? `<p class="wu-cue">${esc(cur.cue)}</p>` : ""}<div class="wu-clock" id="wuClock" aria-live="off">${mmss(Math.ceil(P.rest))}</div>${nx ? `<p class="hint">Ensuite : <b>${esc(nx.t)}</b> · ${mmss(nx.d)}</p>` : `<p class="hint">Dernier exercice</p>`}</div>`}
+    <div class="btn-row center">${done ? `<button class="btn" data-action="wuCtl" data-v="reset">↺ Recommencer</button>${lessonCourses().length ? `<button class="btn primary" data-action="selCourse" data-id="${lessonCourses()[0].id}">⏱ ${esc(lessonCourses()[0].name)}</button>` : ""}` : `<button class="btn" data-action="wuCtl" data-v="prev" ${P.i === 0 ? "disabled" : ""}>⏮ Précédent</button><button class="btn primary big" data-action="wuCtl" data-v="play">${T.t0 ? "⏸ Pause" : e > 0 ? "▶ Reprendre" : "▶ Démarrer"}</button><button class="btn" data-action="wuCtl" data-v="next">⏭ Exercice suivant</button><button class="btn ghost" data-action="wuCtl" data-v="reset" ${e > 0 ? "" : "disabled"}>↺ Remise à zéro</button>`}</div>
+    <ol class="wu-list">${st.map((x, i) => `<li class="${i === P.i ? "cur" : i < P.i ? "ok" : ""}"><b>${esc(x.t)}</b> <span class="hint">${mmss(x.d)}</span></li>`).join("")}</ol>
+    <p class="hint">Bips sur les 3 dernières secondes de chaque exercice, signal au changement et à la fin. <button class="linkbtn" data-action="go" data-view="prep" data-sub="warm">Régler l'échauffement</button></p></section>`;
+    if (T.t0 && !T.iv)
+        T.iv = setInterval(wuChrTick, 250);
+}
 function renderCourse() {
     document.body.classList.toggle("minus", ui.minus);
+    if (ui.wuOn && isProf())
+        return renderWarmChrono();
     if (needPick()) {
         $("#main").innerHTML = sectHeader() + runPickerHtml();
         return;
@@ -26533,13 +26642,15 @@ function renderCockpit() {
         body = cnCockpitHtml();
     const T = [["avant", "Avant"], ["pendant", "Pendant"], ["apres", "Après"], ["eleves", "👥 Élèves"], ["carnet", "📓 Carnet de l'élève"]];
     $("#main").innerHTML = `<div class="cockpit">
-    <section class="card strong compact"><div class="row between"><h2 style="margin:0">⌂ Ma leçon du jour</h2>${classPicker()}</div>${ctx}</section>
+    <section class="card strong compact ck-cls"><div class="row between"><h2 style="margin:0">🏫 Ma classe</h2><span class="hint">choisissez la classe : elle reste affichée en grand dans tous les menus</span></div>${classPicker()}
+      <details class="cls-man" ${ui.clsMan ? "open" : ""}><summary data-action="clsMan">Gérer les classes : créer, importer, renommer, supprimer, reprendre des réglages</summary>${classesPanel()}</details></section>
+    <section class="card strong compact"><div class="row between"><h2 style="margin:0">⌂ Ma leçon du jour</h2></div>${ctx}</section>
     <div class="tabs" role="tablist">${T.map(([k2, l]) => `<button class="tab ${tab === k2 ? "on" : ""}" role="tab" aria-selected="${tab === k2}" data-action="ckTab" data-t="${k2}">${l}</button>`).join("")}</div>
     <section class="card">${body}</section>
     <h3>Univers pédagogiques</h3>
     <div class="uni-grid">${uniCards()}</div>
     ${appQRCard()}
-    <div class="btn-row" style="justify-content:center"><button class="btn small" data-action="classNew">＋ Nouvelle classe</button><button class="btn small" data-action="go" data-view="params">⚙ Réglages</button></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn small" data-action="go" data-view="params">⚙ Réglages</button></div>
   </div>`;
     const pv = $("#cnPvPick");
     if (pv)
@@ -26576,7 +26687,7 @@ function renderUni() {
         ressources: `<p class="ck-sub">Les mêmes calculateurs que dans la boîte à outils des élèves.</p>`,
         params: `<p class="ck-sub">Tous les réglages au même endroit : ceux de l'application ci-dessous, puis les réglages pédagogiques. Le contraste ◐ reste en haut de l'écran.</p>` };
     $("#main").innerHTML = `<div class="btn-row"><button class="btn small" data-action="go" data-view="home">← Ma leçon du jour</button></div>
-    <section class="card strong compact"><h2>${U.ico} ${U.t}</h2>${classPicker()}${EXTRA[u] || ""}</section>
+    <section class="card strong compact"><h2>${U.ico} ${U.t}</h2>${classBadge()}${EXTRA[u] || ""}</section>
     <div class="uni-ref">${UNI_REF[u].map(([v, sb, l, d]) => v === "tCalc" ? `<button class="pm-btn" data-action="tCalc" data-k="${sb}">${l}<small>${d}</small></button>` : `<button class="pm-btn" data-action="go" data-view="${v}"${sb ? ` data-sub="${sb}"` : ""}>${l}<small>${d}</small></button>`).join("")}</div>${u === "params" ? setPedaHtml() : ""}`;
 }
 /* 8.9 · Réglages pédagogiques réunis sous ⚙ Réglages (chaque réglage reste aussi à sa place dans son univers) */
@@ -27836,7 +27947,7 @@ function lecChronoHtml() {
         }
         if (k[0] === "warm") {
             const w = W.list.find(x => x.id === k[1]);
-            return w ? `<li>🔥 <b>${esc(w.t)}</b> <span class="hint">${mmss(w.it.reduce((a, x) => a + (+x[1] || 0), 0))} · ${W.mode === "choix" ? "au choix de l'élève" : "imposé à tous"} · ${w.it.map(x => esc((wEx(x[0]) || { t: x[0] }).t)).join(", ")}</span></li>` : "";
+            return w ? `<li class="${ui.wuOn ? "cur" : ""}"><button class="linkbtn" data-action="wuChr">🔥 <b>${esc(w.t)}</b></button> <span class="hint">${mmss(w.it.reduce((a, x) => a + (+x[1] || 0), 0))} · ${W.mode === "choix" ? "au choix de l'élève" : "imposé à tous"} · ${w.it.map(x => esc((wEx(x[0]) || { t: x[0] }).t)).join(", ")}</span></li>` : "";
         }
         return `<li>${esc(progLabel(id))}</li>`;
     }).join("");
@@ -29433,7 +29544,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.10.0-alpha", date: "12 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.11.0-alpha", date: "13 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
@@ -31271,6 +31382,26 @@ document.addEventListener("click", e => {
             scrollTo(0, sy);
             break;
         }
+        case "stoOpen": {
+            const sy = scrollY;
+            ui.stoOpen = ui.stoOpen === el.dataset.k ? "" : el.dataset.k;
+            render();
+            scrollTo(0, sy);
+            break;
+        }
+        case "jumpTo": {
+            const t = document.getElementById(el.dataset.to);
+            if (t) {
+                const tb = $("#topbar"), fx = tb && /fixed|sticky/.test(getComputedStyle(tb).position) ? tb.offsetHeight : 0;
+                scrollTo(0, Math.max(0, t.getBoundingClientRect().top + (window.pageYOffset || 0) - fx - 8));
+            }
+            break;
+        }
+        case "clsMan":
+            e.preventDefault();
+            ui.clsMan = !ui.clsMan;
+            { const sy = scrollY; render(); scrollTo(0, sy); }
+            break;
         case "stoCk":
             ui.ckTab = "eleves";
             go("home");
@@ -32672,6 +32803,52 @@ document.addEventListener("click", e => {
         case "pdf":
             exportPdf();
             break;
+        case "wuChr": {
+            if (race().chrono.status === "running") {
+                toast("Arrêtez ou mettez en pause le chrono avant de lancer l'échauffement.");
+                break;
+            }
+            ui.wuOn = !ui.wuOn;
+            ui.animer = false;
+            if (ui.wuOn && !wuChrSt().t0 && wuChrW() && wuChrEl() >= wuChrDur(wuChrW()))
+                ui.wuT = { acc: 0, t0: 0, last: -1 };
+            if (ui.view !== "course") {
+                ui.view = "course";
+                ui.sub = "";
+            }
+            render();
+            break;
+        }
+        case "wuCtl": {
+            const T = wuChrSt(), w = wuChrW(), v = el.dataset.v;
+            if (!w)
+                break;
+            const st = wuChrSteps(w), e = wuChrEl(), P = wuChrPos(st, e);
+            try { audio(true); } catch (er) { }
+            if (v === "play") {
+                if (T.t0) {
+                    T.acc += Date.now() - T.t0;
+                    T.t0 = 0;
+                    wuChrStop();
+                }
+                else
+                    T.t0 = Date.now();
+            }
+            else if (v === "reset") {
+                wuChrStop();
+                ui.wuT = { acc: 0, t0: 0, last: -1 };
+            }
+            else {
+                const tgt = v === "next" ? P.start + (st[P.i] ? st[P.i].d : 0) : (e - P.start > 2 || P.i === 0 ? P.start : P.start - st[P.i - 1].d);
+                T.acc = Math.max(0, tgt) * 1000 + 1;
+                if (T.t0)
+                    T.t0 = Date.now();
+                T.cur = -1;
+                T.last = -1;
+            }
+            render();
+            break;
+        }
         case "selCourse": {
             const sameBac = () => { const a = course(), b = S.settings.courses.find(x => x.id === el.dataset.id); return a.bac && a.bac.set && b && b.bac && b.bac.set === a.bac.set; };
             if (race().chrono.status === "running" && el.dataset.id !== course().id && !sameBac()) {
@@ -32679,6 +32856,7 @@ document.addEventListener("click", e => {
                 break;
             }
             stopTick();
+            ui.wuOn = false;
             S.currentCourseId = el.dataset.id;
             ui.undo = [];
             ui.manualP = null;

@@ -2,6 +2,19 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.11.0-alpha (13 décembre 2026) : expérimentale · réglages en lignes, classe en grand
+- Élèves : la console devient « ⚙ Réglages des élèves », une ligne par élément (présences, attendus, informations, groupes et équipes, auto-évaluation et observation, projet de l'élève, mode relecture), avec son état, l'interrupteur Activé/Désactivé et « Régler », qui déplie le réglage détaillé sur place. « Faire l'appel » mène au tableau.
+- Carnet : « ⚙ Réglages du carnet » en tête de page, une ligne par élément clé (entraînement imposé ou libre, avant le cours, à la fin du cours, élève inapte, aperçu) ; « Régler » mène à la partie concernée.
+- Je prépare la leçon : plus de barre d'onglets. Chaque réglage s'ouvre depuis sa ligne dans la leçon du jour ; un bouton « ← Retour à la leçon » ramène au récapitulatif. Une barre d'onglets réduite à un seul onglet n'est plus affichée.
+- Classe : affichée en grand dans tous les menus, avec « ⌂ Changer de classe » qui ramène à l'Accueil. Le choix de la classe et sa gestion (créer, importer un CSV, renommer, supprimer, reprendre les réglages, classe de démonstration) se font à l'Accueil, dans « 🏫 Ma classe ».
+- Données inchangées.
+
+Version 8.10.1-alpha (12 décembre 2026) : expérimentale · échauffement guidé dans le Chrono
+- Chrono : une tuile « 🔥 Échauffement » précède les courses quand la leçon du jour comporte un échauffement (ou, sans leçon prévue, le premier échauffement enregistré). Elle est aussi accessible depuis le programme de la leçon.
+- Minuteur guidé exercice par exercice : nom, consigne, temps restant, exercice suivant, barre de progression ; Démarrer/Pause, Précédent, Exercice suivant, Remise à zéro. Bips sur les 3 dernières secondes, signal au changement d'exercice et corne à la fin, puis lien vers la première course de la leçon.
+- Échauffement « au choix de l'élève » : minuteur de la durée totale, chaque élève suivant le sien sur sa tablette.
+- Aucun résultat d'élève enregistré ; les données de course et les synthèses ne changent pas. Indisponible pendant qu'une course est chronométrée.
+
 Version 8.10.0-alpha (12 décembre 2026) : expérimentale · réorganisation autour de la leçon du jour
 - Mes élèves : la présentation des classes disparaît. Créer, importer, renommer, supprimer une classe et copier des réglages se font depuis la console. Nom et prénom restent visibles pendant le défilement horizontal. Le bouton « 👁 Mode relecture » affiche toutes les colonnes, modifiables directement. Le carnet de l'élève quitte Mes élèves : il a son propre onglet « 📓 Carnet ».
 - Leçons : l'onglet ouvre la leçon du jour (contenus, piliers, échauffement, courses & séries, contrats, évaluation, piste). Si aucune leçon n'est prévue aujourd'hui, « ＋ Préparer la leçon du jour » en crée une. La séquence devient une option en fin de préparation : « 💾 Enregistrer dans la séquence » à la position choisie ; « Voir toute la séquence » reste accessible. L'onglet Courses n'affiche que les courses de la leçon, avec « Toutes les courses » si besoin.
