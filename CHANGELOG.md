@@ -2,6 +2,12 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.14.2-alpha (14 décembre 2026) : expérimentale · accueil allégé
+- Accueil enseignant : les cartes des univers pédagogiques et le bouton « ⚙ Réglages » du bas sont retirés. Restent « 🏫 Ma classe », « ⌂ Ma leçon du jour » (avec ce qui manque pour animer) et le QR de l'application. Tous les réglages : bouton « ⚙ Réglages » de la barre du haut.
+
+Version 8.14.1-alpha (14 décembre 2026) : expérimentale · réglages des tuiles dans le Chrono
+- Chrono (hors mode Animer), sous l'exemple de tuile : « 🏅 Barème, pénalités et options des tuiles », repliable. Il regroupe les options de la course pendant la course (position sur la piste, soucoupes, FCE visée) et le système de points complet (points de distance, contrat, réussite d'une série, courses sur distance, balise, pénalités, classement par équipe). Toute modification reste sur le Chrono et met l'exemple à jour aussitôt ; ce sont les mêmes réglages que ⚙ Réglages › Barème & pénalités.
+
 Version 8.14.0-alpha (14 décembre 2026) : expérimentale · leçon du jour sans doublon, Chrono et Animer
 - Leçons : les réglages sont intégrés à la carte de la leçon. Chaque contenu (échauffement, course, test, jeu…) a sa ligne avec « Régler » (qui ouvre le bon réglage, sur la bonne course) et « ✕ » ; Attentes de l'enseignant, Projet de l'élève, Évaluation et Piste & plots suivent, en bas de la même carte. Le cadre « Réglages de la leçon » séparé disparaît.
 - Chrono hors mode Animer (chrono arrêté) : barre des courses, bouton Animer et panneau Leçon du jour en tête, réglages de la course, puis « 👁 Exemple pour un élève » (tuile d'un élève au choix) et « 🎯 Animer la course ». Les tuiles de toute la classe s'affichent en mode Animer, ou dès que la course est en cours ou en pause.
