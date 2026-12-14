@@ -1689,6 +1689,31 @@ body.hc .pl-c{background:#000;border-color:#fff}body.hc .pl-calc{color:#fff}
 .so-now{text-align:center}.so-now .btn-row.center{justify-content:center}.so-runs{padding-left:20px}.so-runs li{margin:0 0 8px}.so-runs li.cur{background:#fff4e6;border-radius:8px;padding:4px}
 .ep2-role.r-solo{background:linear-gradient(135deg,#0E7490,#0062C4);color:#fff}
 .ep2-run{min-width:0;width:100%;box-sizing:border-box}.ep2-run>*{min-width:0}.cn-during{min-width:0;max-width:100%;overflow-x:auto}.cn-during .seg{max-width:100%}.cn-during .seg button{white-space:normal;max-width:100%}.cn-during .cn-ser{min-width:0}
+.lec-items{margin:4px 0}.prog-card .lec-rec{border:0;box-shadow:none;padding:0;margin:4px 0}
+.chr-demo .tiles-demo{display:grid;grid-template-columns:minmax(0,260px);grid-auto-rows:230px;justify-content:center;pointer-events:none;margin:8px 0;--th:230px;--tw:260px}
+.animer-head{flex-wrap:wrap}.animer-head .ah-cs{flex-basis:100%;order:3;margin-top:4px}.animer-head .course-picker{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0}.animer-head .course-picker .lp-course{flex:0 0 auto;padding:4px 10px;min-height:0}.animer-head .course-picker .lp-course small{display:none}.animer-head .course-picker>.btn,.animer-head .ah-cs .hint{display:none}
+.dk-tools-t{display:none}
+@media (max-width:600px){
+  body.animer .dk-chrono{padding:6px 8px!important;gap:2px 8px}
+  body.animer .dk-chrono svg,body.animer .dk-chrono .sub,body.animer .dk-chrono .dk-course{display:none}
+  body.animer .dk-chrono .time{font-size:30px!important}
+  body.animer .dk-chrono .phase{font-size:13px}
+  body.animer .dk-chrono .timeline{height:6px}
+  body.animer .dk-chrono .ctrls{margin-top:2px}
+  body.animer .dk-chrono .btn{min-height:38px;padding:4px 10px;font-size:14px}
+  body.animer .dk-tools-t{display:inline-block}
+  body.animer:not(.dk-tools-on) .dk-tools{display:none!important}
+  body.animer .dk-track,body.animer .dk-legend{display:none!important}
+  body.animer .lec-strip{cursor:pointer;padding:4px 8px!important;font-size:13px}
+  body.animer .lec-strip:not(.open){flex-wrap:nowrap}
+  body.animer .lec-strip:not(.open)>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+  body.animer .lec-strip:not(.open)>div+div{display:none}
+  body.animer .lec-strip:not(.open)::after{content:"▾";margin-left:6px}
+  body.animer .animer-head .ah-t{font-size:15px}
+  body.animer .animer-head .ah-t span{display:none}
+  body.animer .animer-head .ah-q{display:none}
+  body.animer .animer-head .btn{min-height:38px!important}
+}
 .sp-time{font-size:64px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0;color:#082657}.sp-time.sm{font-size:28px;margin:0}
 .sp-go{background:#2b8a3e!important}.sp-stop{background:#c92a2a!important}
 .sp-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}.sp-res div{background:#F2F7FD;border:1px solid #D4E3F5;border-radius:12px;padding:8px 10px}.sp-res span{display:block;font-size:13px;color:#45607F;font-weight:700}.sp-res b{font-size:24px;color:#082657}
@@ -1742,7 +1767,7 @@ body.hc .rg-ind .it{background:#000;border-color:#fff}body.hc .rg-ind .l,body.hc
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT et Quentin DELISLE">Emilie <b>BIDAULT</b> · Quentin <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.13.0-alpha · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.14.0-alpha · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -15688,7 +15713,7 @@ function renderDock_() {
       </div>
       <button class="dk-toggle" data-action="dockMin" aria-label="${dMin ? "Afficher la piste" : "Réduire le panneau"}" title="${dMin ? "Afficher la piste" : "Réduire le panneau"}">${dMin ? "▴" : "▾"}</button>
       <div class="timeline" id="chTl">${segs.map(sg => `<span class="${sg.type}" style="flex:${sg.dur}"><b style="width:0"></b></span>`).join("")}</div>
-      <div class="ctrls">${ctrl}</div>
+      <div class="ctrls">${ctrl}${ui.animer && ui.view === "course" && isProf() ? `<button class="btn dk-tools-t" data-action="dkToolsT" aria-pressed="${!!ui.dkTools}">🛠 Saisie</button>` : ""}</div>
     </div>
     <div class="dk-track" id="dkTrack">${dockTrackHtml()}</div>${ui.animer && ui.view === "course" && isProf() ? `<div class="dk-tools" id="dkTools"></div>` : ""}`;
     if (ui.animer)
@@ -16407,6 +16432,7 @@ function foldHints() {
 function animerSync() {
     const on = !!ui.animer && ui.view === "course" && (isProf() || isEleve());
     document.body.classList.toggle("animer", on);
+    document.body.classList.toggle("dk-tools-on", !!ui.dkTools);
     document.body.classList.toggle("show-track", on || (ui.view === "vma" && (ui.tProto || "cooper") === "cooper"));
     document.body.classList.toggle("v-course", ui.view === "course");
     document.body.classList.toggle("v-home", ui.view === "home");
@@ -16418,7 +16444,7 @@ function animerSync() {
         if (u && u.closest(".panel"))
             u.closest(".panel").classList.add("animer-hide");
         if (!$("#animerHead"))
-            $("#main").insertAdjacentHTML("afterbegin", `<div id="animerHead" class="animer-head"><div class="ah-t"><b>${esc(course().name)}</b> <span>· ${esc(courseSummary(course()))}</span></div><div class="ah-b"><button class="btn" data-action="legend" title="Légende des icônes">ⓘ</button><button class="btn hc-btn" data-action="hcToggle" aria-pressed="${!!S.hc}" title="Fort contraste">◐</button><button class="btn" data-action="animerOff">✕ Quitter le mode Animer</button></div></div>`);
+            $("#main").insertAdjacentHTML("afterbegin", `<div id="animerHead" class="animer-head"><div class="ah-t"><b>${esc(course().name)}</b> <span>· ${esc(courseSummary(course()))}</span></div>${isProf() ? `<div class="ah-cs">${courseBar()}</div>` : ""}<div class="ah-b"><button class="btn" data-action="legend" title="Légende des icônes">ⓘ</button><button class="btn hc-btn" data-action="hcToggle" aria-pressed="${!!S.hc}" title="Fort contraste">◐</button><button class="btn" data-action="animerOff">✕ Quitter<span class="ah-q"> le mode Animer</span></button></div></div>`);
         animerTools();
     }
     document.documentElement.style.setProperty("--hh", ($("#topbar") ? $("#topbar").offsetHeight : 0) + "px");
@@ -21582,17 +21608,59 @@ function pgStateHtml(p, i, today) {
       ${p.ok ? `<button class="btn primary" data-action="pgOpen" data-i="${i}">▶ Ouvrir dans la Leçon du jour</button><button class="btn orange" data-action="pgShare" data-i="${i}">📲 Partager (QR de séance)</button>` : ""}</div>
       <p class="hint">${p.ok ? (p.date === today ? "Séance du jour : les tablettes élèves la reçoivent avec le QR de séance (contenus, piliers, échauffement, réglages)." : "« Ouvrir dans la Leçon du jour » la date d'aujourd'hui, choisit sa première course et ouvre la Leçon du jour ; partagez-la ensuite avec le QR de séance.") : "Choisissez les contenus et les piliers, puis validez la séance pour l'ouvrir dans la Leçon du jour et la partager."}</p></div>`;
 }
-function progCardHtml(p, i, today) {
+/* Contenus de la leçon du jour : une ligne par contenu, avec son réglage */
+function lecRegOf(id) {
+    const k = id.split(":");
+    if (k[0] === "warm")
+        return ["prep", "warm", ""];
+    if (k[0] === "course" || k[0] === "model")
+        return ["prep", "courses", k[0] === "course" ? k[1] : ""];
+    if (k[0] === "test")
+        return ["vma", k[1] || "cooper", ""];
+    if (k[0] === "frac")
+        return ["exos", "frac", ""];
+    if (["loups", "kart", "aventuriers"].indexOf(k[0]) >= 0)
+        return ["exos", k[0], ""];
+    if (k[0] === "auto")
+        return ["prep", "obs", ""];
+    if (k[0] === "eval")
+        return ["piliers", "saisie", ""];
+    return null;
+}
+function lecContentsHtml(p, i) {
+    const C = S.settings.courses, W = W_(), op = ui.pgAdd && ui.pgAdd.i === i ? ui.pgAdd.cat : null, PC = PG_CATS.find(c => c[0] === op);
+    const rows = p.items.map(id => {
+        const k = id.split(":"), r = lecRegOf(id), L = progLabel(id).split(" · ");
+        let hint = L.slice(1).join(" · ");
+        if (k[0] === "course") {
+            const c = C.find(x => x.id === k[1]);
+            if (c)
+                hint = courseSummary(c) + (c.balT ? ` · balise toutes les ${c.balT} s` : "");
+        }
+        if (k[0] === "warm") {
+            const w = W.list.find(x => x.id === k[1]);
+            if (w)
+                hint = `${mmss(w.it.reduce((a, x) => a + (+x[1] || 0), 0))} · ${W.mode === "choix" ? "au choix de l'élève" : "imposé à tous"}`;
+        }
+        return `<div class="lec-step"><span class="lec-i" aria-hidden="true">${esc((L[0].match(/^\S+/) || [""])[0])}</span><div><b>${esc(L[0].replace(/^\S+\s/, ""))}</b>${hint ? `<div class="hint">${esc(hint)}</div>` : ""}</div><div class="lec-b">${r ? `<button class="btn small" data-action="lecReg" data-v="${r[0]}" data-s="${r[1]}" data-c="${r[2]}">Régler</button>` : ""}<button class="btn small ghost" data-action="pgItem" data-i="${i}" data-v="${esc(id)}" aria-label="Retirer ${esc(L[0])}">✕</button></div></div>`;
+    }).join("");
+    const pick = PC ? `<div class="pg-pick"><div class="row between"><b>${PC[1]}</b><div class="row" style="gap:6px"><button class="btn small" data-action="pgCfg" data-i="${i}" data-c="${PC[0]}">⚙ Créer ou régler</button><button class="btn small ghost" data-action="pgAdd" data-i="${i}" data-c="">Fermer</button></div></div>
+      <div class="prog-chips">${pgItemsOf(PC[0]).map(([id, l]) => `<button class="pg-chip ${p.items.includes(id) ? "on" : ""}" data-action="pgItem" data-i="${i}" data-v="${esc(id)}">${esc(l)}</button>`).join("") || `<span class="hint">Aucun élément : créez-le avec « ⚙ Créer ou régler ».</span>`}</div></div>` : "";
+    return `<div class="lec-rec lec-items">${rows || `<p class="hint">Aucun contenu : ajoutez un échauffement, une course, un test ou un jeu.</p>`}</div>
+    <div class="prog-chips" style="margin-top:6px">${PG_CATS.map(([c, l]) => `<button class="btn small ${op === c ? "primary" : ""}" data-action="pgAdd" data-i="${i}" data-c="${c}">＋ ${l}</button>`).join("")}</div>${pick}`;
+}
+function progCardHtml(p, i, today, lec) {
     return `<section class="panel prog-card ${p.date === today ? "today" : ""}">
     <div class="row between" style="align-items:flex-end">
       <div class="row" style="align-items:flex-end"><span class="prog-n">S${i + 1}</span>
         <label class="f">Date<input type="date" data-pg="date" data-i="${i}" value="${p.date || ""}" style="max-width:170px"></label>
         <label class="f" style="min-width:300px;flex:1">Titre<input data-pg="title" data-i="${i}" value="${esc(p.title || "")}" placeholder="Titre de la séance ${i + 1}"></label></div>
       <span class="row" style="gap:6px">${p.ok ? `<span class="chip good">✓ Validée</span>` : ""}${p.date === today ? `<span class="chip good">Aujourd'hui</span>` : ""}</span></div>
-    <div class="prog-sub">Contenus</div>
-    ${progContentsHtml(p, i)}
+    <div class="prog-sub">Contenus${lec ? " et réglages" : ""}</div>
+    ${lec ? lecContentsHtml(p, i) : progContentsHtml(p, i)}
     <div class="prog-sub">Piliers travaillés</div>
     ${progPilHtml(p, i)}
+    ${lec ? `<div class="prog-sub">Réglages de la leçon</div>${lecRecapHtml(p)}` : ""}
     <label class="f" style="margin-top:6px">Remarques (organisation, matériel, rôles…)<textarea rows="2" data-pg="note" data-i="${i}">${esc(p.note || "")}</textarea></label>
     ${pgStateHtml(p, i, today)}
     <div class="row" style="margin-top:6px"><button class="btn small orange" data-action="pgPoster" data-i="${i}" ${p.items.length ? "" : "disabled"}>🖼 Affiches A4 à plastifier (PDF)</button><button class="btn small" data-action="pgCahier" data-i="${i}">📋 Texte pour le cahier de texte</button></div>
@@ -21617,14 +21685,12 @@ function lecRecapHtml(p) {
     const C = S.settings.courses, ids = p.items, cs = ids.filter(x => /^course:/.test(x)).map(x => C.find(c => "course:" + c.id === x)).filter(Boolean);
     const W = W_(), w = ids.filter(x => /^warm:/.test(x)).map(x => W.list.find(y => "warm:" + y.id === x)).filter(Boolean), ev = EVC(), pil = p.pil.map(id => CY().piliers.find(q => q.id === id)).filter(Boolean);
     const row = (ico, l, txt, view, sb) => `<div class="lec-step"><span class="lec-i" aria-hidden="true">${ico}</span><div><b>${l}</b><div class="hint">${txt}</div></div><button class="btn small" data-action="go" data-view="${view}" data-sub="${sb}">Régler</button></div>`;
-    return `<section class="panel lec-rec"><h2>⚙ Réglages de la leçon</h2>
-    ${row("🔥", "Échauffement", w.length ? w.map(x => esc(x.t)).join(", ") + ` · ${W.mode === "choix" ? "au choix de l'élève" : "imposé à tous"}` : "aucun échauffement dans les contenus", "prep", "warm")}
-    ${row("⏱", "Courses & séries", cs.length ? cs.map(c => `${esc(c.name)} : ${courseSummary(c)}`).join(" · ") : "aucune course dans les contenus", "prep", "courses")}
+    return `<div class="lec-rec">
     ${row("🎯", "Attentes de l'enseignant", `attendu en % de VMA · ${(cs.length ? cs : [course()]).map(c => withCourse(c.id, () => { const AC = ctRace().att.c; return esc(cShort(c)) + " " + (AC && ctRng(AC) ? ctAttTxt(AC) : ctSerTxt()) + " %"; })).join(" · ")}${formeList().length ? ` · ${formeList().length} élève(s) en petite forme` : ""}`, "projet", "contrats")}
     <div class="lec-step"><span class="lec-i" aria-hidden="true">🗒</span><div><b>Projet de l'élève</b><div class="hint">${imposed() ? "désactivé · contrat imposé par l'enseignant : l'élève court à l'attendu" : "activé · choisi par l'élève (tablette ou tableau des élèves), validé ou ajusté par l'enseignant"}</div></div><div class="lec-b"><button class="sto-sw" data-action="ckCmode" data-v="${imposed() ? "choisi" : "impose"}" aria-pressed="${!imposed()}" aria-label="Projet de l'élève : ${imposed() ? "activer" : "désactiver"}">${imposed() ? "Désactivé" : "Activé"}</button>${imposed() ? "" : `<button class="btn small" data-action="go" data-view="projet" data-sub="projEl">Régler</button>`}</div></div>
     ${row("📝", "Évaluation", `${evAnyOn() ? (EV_SHORT.find(x => x[0] === ev.mode) || ["", ""])[1] : "aucune grille"}${pil.length ? " · piliers : " + pil.map(q => esc(q.name)).join(", ") : ""}`, "prep", "obs")}
     ${row("🏟", "Piste & plots", `${S.settings.trackMode === "couloir" ? "couloir" : "piste de " + S.settings.trackLen + " m"} · plots tous les ${S.settings.plotDist} m`, "prep", "piste")}
-    </section>`;
+    </div>`;
 }
 function renderLecon() {
     pgAbsorb();
@@ -21638,8 +21704,7 @@ function renderLecon() {
     else {
         const free = plan.map((q, j) => [q, j]).filter(([q, j]) => j === i || (!q.hors && !q.date && !q.items.length && !(q.title || "").trim() && !q.pil.length));
         body = `<div class="lec-head row between"><h2>📋 ${p.date === today ? "Leçon du jour" : "Leçon"}${p.date ? " · " + dateFr(p.date) : ""}</h2>${ui.lecI != null && p.date !== today ? `<button class="btn small ghost" data-action="lecToday">↩ Revenir à la leçon du jour</button>` : ""}</div>
-      ${progCardHtml(p, i, today)}
-      ${lecRecapHtml(p)}
+      ${progCardHtml(p, i, today, true)}
       <section class="panel lec-seq"><h2>🗓️ Séquence</h2>
         ${p.hors ? `<p>Cette leçon n'est pas encore enregistrée dans la séquence.</p>
           <div class="row" style="gap:8px;align-items:flex-end"><label class="f" style="max-width:260px">Place dans la séquence<select id="lecPos">${free.map(([q, j]) => `<option value="${j}" ${j === i ? "selected" : ""}>Séance ${j + 1}${j === i ? "" : " (vide)"}</option>`).join("")}<option value="new">Nouvelle séance (S${plan.length + 1})</option></select></label><button class="btn primary" data-action="lecSave">💾 Enregistrer dans la séquence</button></div>`
@@ -25449,6 +25514,7 @@ function renderCourse() {
       <tbody>${list.map(s => rowHtml(s, ap)).join("")}</tbody></table></div>`}${projPanel()}`;
     if (view === "tiles")
         fitTiles();
+    chronoDemo();
     if (c.status === "running" && !tickTimer)
         startTick();
 }
@@ -28198,12 +28264,35 @@ function lecChronoHtml() {
     }).join("");
     const pil = q.pil.map(id => CY().piliers.find(x => x.id === id)).filter(Boolean);
     const pilHtml = pil.length ? pil.map(x => `<span class="chip pil">${esc(x.ico || "")} ${esc(x.name)}</span>`).join(" ") : `<span class="hint">aucun pilier choisi</span>`;
-    const strip = (A.prog || A.pil) ? `<div class="lec-strip">${A.prog ? `<div><b>📋</b> ${q.items.map(id => esc(progLabel(id).split(" · ")[0])).join(" → ")}</div>` : ""}${A.pil && pil.length ? `<div><b>🧭</b> ${pil.map(x => esc((x.ico || "") + " " + x.name)).join(" · ")}</div>` : ""}</div>` : "";
+    const strip = (A.prog || A.pil) ? `<div class="lec-strip${ui.lecStripOpen ? " open" : ""}" data-action="lecStripT" role="button" aria-expanded="${!!ui.lecStripOpen}">${A.prog ? `<div><b>📋</b> ${q.items.map(id => esc(progLabel(id).split(" · ")[0])).join(" → ")}</div>` : ""}${A.pil && pil.length ? `<div><b>🧭</b> ${pil.map(x => esc((x.ico || "") + " " + x.name)).join(" · ")}</div>` : ""}</div>` : "";
     return `<details class="panel lec-chr" ${ui.lecChr === false ? "" : "open"}><summary data-action="lecChr"><b>📋 Leçon du jour${q.title ? " · " + esc(q.title) : ""}</b> <span class="hint">${q.date ? dateFr(q.date) : ""} · ${q.items.length} contenu(s) · ${pil.length} pilier(s)</span></summary>
     <div class="lec-chr-b"><div><h3>Programme</h3><ol class="lec-prog">${items || `<li class="hint">Aucun contenu.</li>`}</ol></div>
     <div><h3>Piliers évalués</h3><p>${pilHtml}</p><p class="hint">Partagés avec les élèves par le QR de séance, avec le programme, l'échauffement et les réglages.</p>
       <div class="ck-list"><span class="opt-l">En mode Animer, afficher :</span><label class="ck"><input type="checkbox" data-anims="prog" ${A.prog ? "checked" : ""}> 📋 le programme</label><label class="ck"><input type="checkbox" data-anims="pil" ${A.pil ? "checked" : ""}> 🧭 les piliers</label></div>
       <div class="btn-row"><button class="btn small" data-action="go" data-view="prep" data-sub="lecon">⚙ Régler la leçon</button></div></div></div></details>${strip}`;
+}
+/* Hors mode Animer (chrono arrêté) : un exemple de tuile au lieu des tuiles de toute la classe */
+function chronoDemo() {
+    if (!isProf() || ui.animer || ui.view !== "course" || ui.wuOn)
+        return;
+    const st = race().chrono.status;
+    if (st === "running" || st === "paused")
+        return;
+    const g = $("#tiles") || $("#gridwrap"), L = sortCourse(runners());
+    if (!g || !L.length)
+        return;
+    const sid = L.some(x => x.id === ui.demoSid) ? ui.demoSid : L[0].id, t0 = document.getElementById("tile-" + sid);
+    const tile = t0 ? t0.outerHTML : (!isDist() ? tileHtml(L.find(x => x.id === sid), entryPeriod()) : "");
+    const sec = document.createElement("section");
+    sec.className = "panel chr-demo";
+    sec.innerHTML = `<div class="row between"><h2>👁 Exemple pour un élève</h2><label class="row" style="gap:6px">Élève<select id="demoSid">${L.map(x => `<option value="${x.id}" ${x.id === sid ? "selected" : ""}>${esc(x.prenom)} ${esc(x.nom)}</option>`).join("")}</select></label></div>
+    <p class="hint">Voici la tuile de cet élève avec les réglages de la course. Les tuiles de toute la classe (${L.length}) s'affichent en mode Animer ; « Démarrer » l'ouvre directement.</p>
+    <div id="tilesDemo" class="tiles-grid tiles-demo" data-size="m" aria-hidden="true">${tile.replace(/id="tile-/g, 'data-demo="')}</div>
+    <div class="btn-row" style="justify-content:center"><button class="btn orange big" data-action="animerCheck">🎯 Animer la course · ${L.length} élève(s)</button></div>`;
+    g.parentNode.replaceChild(sec, g);
+    const ds = $("#demoSid");
+    if (ds)
+        ds.onchange = () => { ui.demoSid = ds.value; render(); };
 }
 function renderCourseDist() {
     const c = race().chrono, list = sortCourse(runners()), E = elapsed(), co = course(), n = co.periods.length, sm = startOf(co);
@@ -28229,6 +28318,7 @@ function renderCourseDist() {
   ${!list.length ? `<section class="panel"><p class="empty">Aucun coureur.</p></section>` : `<div id="tiles" class="tiles-grid ${(S.settings.gridView || "tiles") !== "tiles" ? "as-list" : ""}">${list.map(s => tileDist(s, E)).join("")}</div>`}
   ${bacPanel()}${projPanel()}`;
     fitTiles();
+    chronoDemo();
     if (c.status === "running" && !tickTimer)
         startTick();
 }
@@ -29789,7 +29879,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.13.0-alpha", date: "14 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.14.0-alpha", date: "14 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
@@ -30176,6 +30266,10 @@ document.addEventListener("click", e => {
             renderSeance();
             break;
         case "chrono":
+            if (isProf() && ui.view === "course" && !ui.animer && (el.dataset.a === "start" || el.dataset.a === "resume")) {
+                ui.animer = true;
+                render();
+            }
             chronoAction(el.dataset.a);
             break;
         case "soOpen":
@@ -33817,6 +33911,13 @@ document.addEventListener("click", e => {
             toast("Leçon du jour créée : ajoutez ses contenus.");
             break;
         }
+        case "lecReg": {
+            if (el.dataset.c && S.settings.courses.some(c => c.id === el.dataset.c))
+                S.currentCourseId = el.dataset.c;
+            persist();
+            go(el.dataset.v, el.dataset.s);
+            break;
+        }
         case "lecSave": {
             const plan = cyclePlan(), i = leconIdx(), v = ($("#lecPos") || {}).value;
             if (i < 0)
@@ -34610,6 +34711,24 @@ document.addEventListener("click", e => {
             closeModal();
             ui.animer = true;
             render();
+            break;
+        case "lecStripT":
+            ui.lecStripOpen = !ui.lecStripOpen;
+            { const x = $(".lec-strip"); if (x) {
+                x.classList.toggle("open", ui.lecStripOpen);
+                x.setAttribute("aria-expanded", String(ui.lecStripOpen));
+            } }
+            if ($("#tiles"))
+                fitTiles();
+            break;
+        case "dkToolsT":
+            ui.dkTools = !ui.dkTools;
+            document.body.classList.toggle("dk-tools-on", ui.dkTools);
+            el.setAttribute("aria-pressed", String(ui.dkTools));
+            { const d = $("#dock"); if (d)
+                document.documentElement.style.setProperty("--dh", d.offsetHeight + "px"); }
+            if ($("#tiles"))
+                fitTiles();
             break;
         case "animerOff":
             ui.animer = false;

@@ -2,6 +2,13 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.14.0-alpha (14 décembre 2026) : expérimentale · leçon du jour sans doublon, Chrono et Animer
+- Leçons : les réglages sont intégrés à la carte de la leçon. Chaque contenu (échauffement, course, test, jeu…) a sa ligne avec « Régler » (qui ouvre le bon réglage, sur la bonne course) et « ✕ » ; Attentes de l'enseignant, Projet de l'élève, Évaluation et Piste & plots suivent, en bas de la même carte. Le cadre « Réglages de la leçon » séparé disparaît.
+- Chrono hors mode Animer (chrono arrêté) : barre des courses, bouton Animer et panneau Leçon du jour en tête, réglages de la course, puis « 👁 Exemple pour un élève » (tuile d'un élève au choix) et « 🎯 Animer la course ». Les tuiles de toute la classe s'affichent en mode Animer, ou dès que la course est en cours ou en pause.
+- « Démarrer » (ou « Reprendre ») ouvre directement le mode Animer.
+- Mode Animer : la barre des courses reste visible dans le bandeau (une ligne qui défile).
+- Mode Animer sur téléphone : chronomètre compact (temps, phase, boutons), piste et légende masquées, outils de saisie (+1/−1, niveau, séries) derrière « 🛠 Saisie », bandeau de la leçon replié sur une ligne (toucher pour déplier), « ✕ Quitter » raccourci : les tuiles gagnent la place.
+
 Version 8.13.0-alpha (14 décembre 2026) : expérimentale · accueil simplifié, carnet dans « Je me prépare », entraînement seul
 - Barre du haut : onglets espacés par des marges (l'espacement « gap » des boîtes flexibles n'existe pas sur iOS 12).
 - Version et auteurs affichés seulement sur les pages d'accueil (enseignant et élève), fixés dans le coin.
