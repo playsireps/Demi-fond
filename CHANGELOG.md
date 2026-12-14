@@ -2,6 +2,20 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.13.0-alpha (14 décembre 2026) : expérimentale · accueil simplifié, carnet dans « Je me prépare », entraînement seul
+- Barre du haut : onglets espacés par des marges (l'espacement « gap » des boîtes flexibles n'existe pas sur iOS 12).
+- Version et auteurs affichés seulement sur les pages d'accueil (enseignant et élève), fixés dans le coin.
+- Zoom et dézoom bloqués sur tous les écrans (pincement, double appui). La taille du texte reste réglable dans ⚙ Réglages.
+- Pavé du code enseignant : centré à l'écran (vérifié sur 4 formats, défilement compris).
+- Accueil enseignant : « 🏫 Ma classe » et « ⌂ Ma leçon du jour ». La leçon du jour liste ce qui manque pour animer (pas de leçon datée, leçon vide, aucun présent ou partant, VMA manquantes), avec un bouton vers le réglage, puis « ⏱ Animer la leçon ». Onglets Avant/Pendant/Après/Élèves/Carnet et lignes de validation retirés ; univers pédagogiques conservés (à retravailler).
+- Mode élève : bouton « 📓 Mon carnet » et partie « Ma tablette » retirés.
+- Leçon du jour (élève) : « Ce que j'apprends » n'apparaît que si l'enseignant a choisi les piliers de la leçon.
+- Je me prépare : le carnet s'affiche sous le titre. Entraînement entièrement imposé : écran complété, en lecture. En partie : l'élève voit ce qu'il doit remplir (« À remplir par toi »), valide sa préparation, puis la relit (mode relecture, « Modifier » pour changer). La présentation générale de la leçon n'apparaît qu'après validation, avec « 📤 Envoyer ma préparation à mon enseignant ». Élève inapte : accès à son carnet depuis cette page.
+- Pendant : « Je cours » reçoit les fréquences cardiaques et les ressentis par série ; « Je m'entraîne seul » (seulement si l'élève prépare ses courses) suit son plan (échauffement, séries, récupérations) avec signaux sonores et note ses temps (série en distance, « Je suis arrivé ») ou ses distances (série en durée), envoyés avec le carnet.
+- Après : le bilan du carnet est dans « Mes apprentissages ».
+- Réglages pédagogiques : liens vers Élèves, Attentes de l'enseignant et Projet de l'élève.
+- Traduction anglaise des nouveaux écrans élèves.
+
 Version 8.12.1-alpha (13 décembre 2026) : expérimentale · projet de l'élève à activer
 - Le suivi individualisé revient sur la page « 🎯 Attentes de l'enseignant ».
 - Projet de l'élève : la ligne de la leçon du jour porte un interrupteur Activé/Désactivé (contrat choisi par l'élève ou imposé par l'enseignant) ; « Régler » n'apparaît qu'une fois activé. Désactivé, la page Projet de l'élève l'explique et propose « Activer le projet de l'élève ».

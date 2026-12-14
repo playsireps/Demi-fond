@@ -1,0 +1,60 @@
+import asyncio,json,sys
+from playwright.async_api import async_playwright
+PORT=sys.argv[1] if len(sys.argv)>1 else "8797"
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(executable_path="/usr/bin/google-chrome"); errs=[]; R={}
+        for vw,vh,tag in [(1024,768,"tab"),(390,844,"tel")]:
+            pg=await b.new_page(viewport={"width":vw,"height":vh}); pg.on("pageerror",lambda e:errs.append(str(e)))
+            await pg.goto(f"http://localhost:{PORT}/index.html"); await pg.wait_for_timeout(1300)
+            await pg.evaluate("""closeModal(); S.role='prof'; ui.unlocked=true; CN().on=true; CN().imp={crs:false,bil:false}; CN().les=true;
+              cyclePlan().forEach(q=>{if(q.date===todayKey())q.date='';}); const p=cyclePlan()[0]; p.date=todayKey(); p.items=['course:'+S.settings.courses[0].id]; p.pil=[];
+              const pk=JSON.stringify(seancePacket('')); S.role='eleve'; applySeance(JSON.parse(pk)); S.tabletSel=runners().slice(0,1).map(s=>s.id); persist(); go('home')""")
+            await pg.wait_for_timeout(400)
+            R[tag+' en-tête élève']=await pg.evaluate("[...document.querySelectorAll('#tbNav .btn')].map(x=>x.innerText)")
+            R[tag+' version accueil élève']=await pg.evaluate("getComputedStyle(document.getElementById('app-version')).display")
+            await pg.evaluate("go('reglEl')"); await pg.wait_for_timeout(300)
+            R[tag+' réglages élève']=await pg.evaluate("[...document.querySelectorAll('#main h2')].map(x=>x.innerText)")
+            await pg.evaluate("go('eps')"); await pg.wait_for_timeout(300)
+            R[tag+' leçon : cadres']=await pg.evaluate("[...document.querySelectorAll('.ep2-box h3')].map(x=>x.innerText)")
+            await pg.evaluate("go('epsAvant')"); await pg.wait_for_timeout(400)
+            R[tag+' prépare : avant validation']=await pg.evaluate("[(document.querySelector('.prep-c')||{}).innerText, [...document.querySelectorAll('.prep-body h2')].map(x=>x.innerText), !!document.querySelector('.ep2-cards'), (document.querySelector('.prep-wait')||{}).innerText]")
+            await pg.click("[data-action=cnPl][data-op=cAdd]"); await pg.wait_for_timeout(300)
+            await pg.click("[data-action=cnPl][data-op=sAdd][data-ci='0']"); await pg.wait_for_timeout(300)
+            await pg.fill("[data-cn='pl|c|0|p|0|dur']", "0:04"); await pg.press("[data-cn='pl|c|0|p|0|dur']","Tab"); await pg.wait_for_timeout(300)
+            await pg.fill("[data-cn='pl|c|0|p|0|pct']", "85"); await pg.press("[data-cn='pl|c|0|p|0|pct']","Tab"); await pg.wait_for_timeout(300)
+            await pg.fill("[data-cn='pl|c|0|p|0|rest']", "0:02"); await pg.press("[data-cn='pl|c|0|p|0|rest']","Tab"); await pg.wait_for_timeout(300)
+            R[tag+' plan']=await pg.evaluate("JSON.stringify(cnStu(epsMe().id).pl.c)")
+            await pg.click("[data-action=prepOk]"); await pg.wait_for_timeout(400)
+            R[tag+' après validation']=await pg.evaluate("[(document.querySelector('.prep-ok')||{}).innerText, document.querySelectorAll('.prep-ro input:not([disabled])').length, document.querySelectorAll('.prep-ro input').length, !!document.querySelector('.ep2-cards'), (document.querySelector('.prep-send h2')||{}).innerText, [...document.querySelectorAll('.ep2-card h3')].map(x=>x.innerText).slice(0,3)]")
+            if tag=="tab": await pg.screenshot(path="/tmp/t162_prep.png", full_page=False)
+            await pg.click("[data-action=prepEdit]"); await pg.wait_for_timeout(300)
+            R[tag+' modifier']=await pg.evaluate("[document.querySelectorAll('.prep-ro').length, !!document.querySelector('[data-action=prepOk]')]")
+            await pg.click("[data-action=prepOk]"); await pg.wait_for_timeout(300)
+            await pg.evaluate("go('epsPendant')"); await pg.wait_for_timeout(300)
+            R[tag+' pendant']=await pg.evaluate("[...document.querySelectorAll('.ep2-role .ep2-rh')].map(x=>x.innerText)")
+            await pg.click(".r-solo"); await pg.wait_for_timeout(300)
+            R[tag+' seul : écran']=await pg.evaluate("[(document.querySelector('.wu-step')||{}).innerText,(document.querySelector('.wu-ex')||{}).innerText,(document.querySelector('#soClock')||{}).innerText]")
+            await pg.click("[data-action=soCtl][data-v=play]"); await pg.wait_for_timeout(4800)
+            R[tag+' seul : après la série']=await pg.evaluate("[(document.querySelector('.wu-ex')||{}).innerText,(document.querySelector('#soClock')||{}).innerText]")
+            await pg.wait_for_timeout(2600)
+            R[tag+' seul : fin']=await pg.evaluate("(document.querySelector('.so-now .wu-ex')||{}).innerText")
+            await pg.fill("[data-cn='pl|c|0|p|0|re']","18"); await pg.press("[data-cn='pl|c|0|p|0|re']","Tab"); await pg.wait_for_timeout(300)
+            R[tag+' seul : distance notée']=await pg.evaluate("cnStu(epsMe().id).pl.c[0].p[0].re")
+            if tag=="tel": await pg.screenshot(path="/tmp/t162_solo_tel.png")
+            await pg.evaluate("go('epsCoureur')"); await pg.wait_for_timeout(300)
+            R[tag+' je cours : carnet']=await pg.evaluate("(document.querySelector('.cn-during')||{}).innerText")
+            await pg.evaluate("go('epsApres')"); await pg.wait_for_timeout(300)
+            R[tag+' après : bilan']=await pg.evaluate("[...document.querySelectorAll('.ep2-card')].filter(x=>/apprentissages/i.test(x.innerText)).map(x=>x.innerText.slice(0,120))")
+            # imposé partout
+            await pg.evaluate("CN().imp={}; S.settings.courses[0]; ui.so=null; persist(); go('epsAvant')"); await pg.wait_for_timeout(300)
+            R[tag+' tout imposé']=await pg.evaluate("[(document.querySelector('.prep-c')||{}).innerText, !!document.querySelector('.ep2-cards'), !!document.querySelector('[data-action=prepOk]')]")
+            await pg.evaluate("go('epsPendant')"); await pg.wait_for_timeout(300)
+            R[tag+' pas de seul si imposé']=await pg.evaluate("!!document.querySelector('.r-solo')")
+            R[tag+' débordement']=await pg.evaluate("document.documentElement.scrollWidth>innerWidth+1")
+            # piliers choisis -> Ce que j'apprends
+            await pg.evaluate("S.seance.pil=[CY().piliers[0].id]; go('eps')"); await pg.wait_for_timeout(300)
+            R[tag+' piliers choisis : cadres']=await pg.evaluate("[...document.querySelectorAll('.ep2-box h3')].map(x=>x.innerText)")
+            await pg.close()
+        print(json.dumps(R,ensure_ascii=False,indent=1)); print("erreurs →",errs); await b.close()
+asyncio.run(main())
