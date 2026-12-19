@@ -1773,7 +1773,7 @@ body.hc .rg-ind .it{background:#000;border-color:#fff}body.hc .rg-ind .l,body.hc
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT et Quentin DELISLE">Emilie <b>BIDAULT</b> · Quentin <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.15.1-alpha · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.15.3-alpha · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -14934,8 +14934,8 @@ function evaluate(s, counts, settings, targetsFn, per, flagsFn) {
 /* Passage de balise : une série validée = passage à l'heure à chaque signal, sans arrêt.
    Points = séries validées × points par balise (+ bonus manuel) ; points perdus = séries non validées (+ pénalités si l'option est cochée). */
 function evaluateBal(s) {
-    const sc = S.settings.scoring, b = balStats(s), pB = balP(), perP = [];
-    let ok = 0, near = 0, withT = 0, fm = 0, fa = 0, fr = 0, penS = 0;
+    const sc = S.settings.scoring, b = balStats(s), pB = balP(), perP = [], PS = P();
+    let ok = 0, near = 0, withT = 0, fm = 0, fa = 0, fr = 0, penS = 0, met = 0, sec = 0;
     for (let i = 0; i < b.n; i++) {
         const f = flagsOf(s.id, i), na = (+f.ba || 0) + (+f.br || 0), st = !na && !f.a ? "ok" : !f.a && na === 1 ? "near" : "far";
         if (st === "ok")
@@ -14950,10 +14950,17 @@ function evaluateBal(s) {
         if (f.r)
             fr++;
         penS += penOf(f);
-        perP.push({ n: 0, t: null, st: st, fl: f, pct: null });
+        /* distance à réaliser à l'allure visée (projet, attendu ou série) ; rien en cas d'arrêt */
+        const q = PS[i], pc = q ? (targetPct(s.id, i) || q.pct || null) : null, mps = s.vma && pc ? s.vma * pc / 100 / 3.6 : 0, dm = !f.a && q && mps ? mps * q.dur : 0;
+        if (dm) {
+            met += dm;
+            sec += q.dur;
+        }
+        perP.push({ n: 0, t: null, st: st, fl: f, pct: f.a ? null : pc, m: Math.round(dm), mmin: mps ? Math.round(mps * 60) : null, stop: !!f.a });
     }
     const pen = sc.balPen ? penS : 0, manual = parseNum(race().manual[s.id]) || 0, gain = b.ok * pB;
-    return { total: 0, meters: 0, kmh: 0, pctReal: null, distPts: gain, contratPts: 0, bonus: 0, pen: pen, fm: fm, fa: fa, fr: fr, ok: ok, near: near, withT: withT, perP: perP, manual: manual, bal: b, lost: (b.n - b.ok) * pB + pen, points: gain - pen + manual, isBal: true };
+    const meters = Math.round(met), kmh = sec ? met / sec * 3.6 : 0;
+    return { total: 0, meters: meters, sec: sec, kmh: kmh, pctReal: s.vma && kmh ? kmh / s.vma * 100 : null, mmin: sec ? Math.round(met / sec * 60) : null, distPts: gain, contratPts: 0, bonus: 0, pen: pen, fm: fm, fa: fa, fr: fr, ok: ok, near: near, withT: withT, perP: perP, manual: manual, bal: b, lost: (b.n - b.ok) * pB + pen, points: gain - pen + manual, isBal: true };
 }
 function evalCurrent(s) {
     if (isBal())
@@ -15251,6 +15258,7 @@ function launch(ts) {
     const c = race().chrono;
     c.acc = 0;
     c.startedAt = ts;
+    race().day = todayKey(new Date(ts || Date.now()));
     race().evRun = ts;
     c.status = "running";
     ui.manualP = null;
@@ -25002,7 +25010,7 @@ function renderSeance() {
     <h3>Passage de balise (courses au temps)</h3>
     <label class="row" for="balP" style="gap:6px">Chaque série validée (passage à l'heure à chaque signal, sans arrêt) rapporte <input type="number" id="balP" value="${balP()}" min="0" step="0.5" style="width:80px"> point(s)</label>
     <label class="row" style="gap:6px"><input type="checkbox" id="balPen" ${sc.balPen ? "checked" : ""}> Retirer aussi <input type="number" id="balV" value="${balV()}" min="0" step="0.25" style="width:80px"> point(s) par avance ⏩ ou retard ⏪, en plus de la balise perdue</label>
-    <p class="hint">Les points sont calculés sur les validations ; les points perdus (séries non validées, et pénalités si la case est cochée) s'affichent sous le total. Contrat : vert = validée, orange = une seule avance ou un seul retard, rouge = plusieurs écarts ou un arrêt. Ni distance totale ni vitesse moyenne pour ces courses.</p>
+    <p class="hint">Les points sont calculés sur les validations ; les points perdus (séries non validées, et pénalités si la case est cochée) s'affichent sous le total. Contrat : vert = validée, orange = une seule avance ou un seul retard, rouge = plusieurs écarts ou un arrêt. Distance : celle prévue par minute à l'allure visée, comptée pour chaque série sauf en cas d'arrêt.</p>
     <p class="hint">Observation toujours proposée sous les tuiles et dans la liste des courses au temps. Le signal de balise se règle dans chaque course (Courses & séries).</p>
     <h3>Pénalités (par série concernée)</h3>
     <label class="row" style="gap:6px"><input type="checkbox" id="pen" ${sc.pen ? "checked" : ""}> Retirer des points quand l'élève n'a pas respecté une consigne (marcher, changer de rythme)</label>
@@ -25675,13 +25683,14 @@ function renderSyntheseBal() {
     <div class="tablewrap"><table>
       <thead><tr><th class="sortable" data-action="sSort" data-v="points">Rang</th><th class="sortable" data-action="sSort" data-v="nom">Élève</th><th>Équipe</th>
         ${P().map((p, i) => `<th class="c">S${i + 1}</th>`).join("")}
-        <th class="r sortable" data-action="sSort" data-v="ok">✅ Balises réussies</th><th class="r">⏩ Avances</th><th class="r">⏪ Retards</th><th class="r">🛑 Arrêts</th><th class="r">Pénalités</th><th class="r">Bonus manuel</th><th class="r sortable" data-action="sSort" data-v="points">Total</th></tr></thead>
+        <th class="r sortable" data-action="sSort" data-v="ok">✅ Balises réussies</th><th class="r">⏩ Avances</th><th class="r">⏪ Retards</th><th class="r">🛑 Arrêts</th><th class="r" title="Distance prévue à l'allure visée, sans les séries arrêtées">Distance</th><th class="r" title="Mètres par minute à l'allure visée">m/min</th><th class="r">Pénalités</th><th class="r">Bonus manuel</th><th class="r sortable" data-action="sSort" data-v="points">Total</th></tr></thead>
       <tbody>${sorted.map(s => {
         const e = ev[s.id], b = bs[s.id], man = race().manual[s.id];
         return `<tr>
         <td><span class="rank r${ranks[s.id]}">${ranks[s.id]}</span></td><td><b>${esc(s.prenom)} ${esc(s.nom)}</b><br><span class="hint">${s.vma ? "VMA " + fmt(s.vma) : "VMA ?"}</span></td><td>${s.equipe ? `<span class="chip">${esc(s.equipe)}</span>` : ""}</td>
         ${P().map((p, i) => `<td class="c">${balCell(s, i, b.n)}</td>`).join("")}
         <td class="r"><b>${b.ok}</b> / ${b.n}</td><td class="r">${b.ba}</td><td class="r">${b.br}</td><td class="r">${b.a}</td>
+        <td class="r">${e.meters ? `<b>${e.meters} m</b>${e.kmh ? `<br><span class="hint">${fmt(e.kmh)} km/h</span>` : ""}` : s.vma ? "–" : `<span class="hint">VMA ?</span>`}</td><td class="r">${e.mmin ? `<b>${e.mmin}</b>` : "–"}</td>
         <td class="r">${e.pen ? `<b class="neg">−${fmt(e.pen, e.pen % 1 ? 1 : 0)}</b>` : "–"}</td>
         <td class="r"><input type="number" id="man-${s.id}" data-man="${s.id}" value="${man != null ? man : ""}" step="0.5" style="width:64px" aria-label="Bonus manuel ${esc(s.prenom)}"></td>
         <td class="r"><span class="total">${fmt(e.points, e.points % 1 ? 1 : 0)}</span>${e.lost ? `<br><span class="hint neg nowrap">−${fmt(e.lost, e.lost % 1 ? 1 : 0)} perdu(s)</span>` : ""}</td></tr>`;
@@ -25983,7 +25992,7 @@ function evalAll(s) {
         fm += e.fm;
         fa += e.fa;
         fr += e.fr;
-        sec += e.dist ? e.sec : e.total > 0 ? c.periods.reduce((a, p) => a + p.dur, 0) : 0;
+        sec += e.bal ? (e.sec || 0) : e.dist ? e.sec : e.total > 0 ? c.periods.reduce((a, p) => a + p.dur, 0) : 0;
     });
     const kmh = sec ? meters / sec * 3.6 : 0;
     return { per, points, meters, kmh, pctReal: s.vma ? kmh / s.vma * 100 : null, ok, near, withT, pen, fm, fa, fr, lost, balN, balOk, balBa, balBr, balA, nonBal };
@@ -26019,13 +26028,13 @@ function renderSyntheseAll() {
         const e = ev[s.id];
         return `<tr><td><span class="rank r${ranks[s.id]}">${ranks[s.id]}</span></td><td><b>${esc(s.prenom)} ${esc(s.nom)}</b></td><td>${s.equipe ? `<span class="chip">${esc(s.equipe)}</span>` : ""}</td>
         ${cs.map(c => { const x = e.per[c.id]; return x.ran ? `<td class="r">${x.bal ? `<span class="nowrap">✅ <b>${x.bal.ok}</b>/${x.bal.n}</span><br><span class="hint nowrap">⏩ ${x.bal.ba} · ⏪ ${x.bal.br} · 🛑 ${x.bal.a}</span>` : x.dist ? (x.total === c.periods.length ? fmtT(x.sec) : x.meters + " m") : x.meters + " m"}<br><span class="hint">${fmt(x.points, x.points % 1 ? 1 : 0)} pts</span></td>` : `<td class="r hint">non courue</td>`; }).join("")}
-        ${!e.nonBal && e.balN ? `<td class="r hint" colspan="2">passage de balise : ni distance ni vitesse</td>` : `<td class="r"><b>${e.meters} m</b>${lapText(e.meters, true) ? `<br><span class="hint">${lapText(e.meters, true)}</span>` : ""}</td><td class="r">${fmt(e.kmh)} km/h${e.pctReal != null ? `<br><span class="hint">${Math.round(e.pctReal)} % VMA</span>` : ""}</td>`}
+        ${`<td class="r"><b>${e.meters} m</b>${lapText(e.meters, true) ? `<br><span class="hint">${lapText(e.meters, true)}</span>` : ""}</td><td class="r">${fmt(e.kmh)} km/h${e.pctReal != null ? `<br><span class="hint">${Math.round(e.pctReal)} % VMA</span>` : ""}</td>`}
         ${sc.contrat ? `<td class="r">${e.withT ? `<span class="chip good">${e.ok}</span> <span class="chip warn">${e.near}</span> <span class="chip bad">${e.withT - e.ok - e.near}</span>` : "–"}</td>` : ""}
         <td class="r">${e.pen ? `<b class="neg">−${fmt(e.pen, e.pen % 1 ? 1 : 0)}</b>` : "–"}${e.fm + e.fa + e.fr ? `<br><span class="hint">${flagCounts(e)}</span>` : ""}</td>
         <td class="r"><span class="total">${fmt(e.points, e.points % 1 ? 1 : 0)}</span>${e.lost ? `<br><span class="hint neg nowrap">−${fmt(e.lost, e.lost % 1 ? 1 : 0)} perdu(s)</span>` : ""}</td></tr>`;
     }).join("") || `<tr><td colspan="20" class="empty">Pas encore de résultats.</td></tr>`}</tbody>
     </table></div>
-    <p class="hint">Le bonus manuel se saisit dans la synthèse de chaque course. La vitesse moyenne et les contrats ne prennent en compte que les courses où l'élève a des plots saisis. Les passages de balise ne comptent ni dans la distance ni dans la vitesse : leurs contrats viennent des balises validées (vert), d'une seule avance ou d'un seul retard (orange), ou de plusieurs écarts ou d'un arrêt (rouge).</p>
+    <p class="hint">Le bonus manuel se saisit dans la synthèse de chaque course. La vitesse moyenne et les contrats ne prennent en compte que les courses où l'élève a des plots saisis. Passage de balise : la distance comptée est celle prévue à l'allure visée (projet ou attendu) pour chaque série, sauf en cas d'arrêt ; les contrats viennent des balises validées (vert), d'une seule avance ou d'un seul retard (orange), ou de plusieurs écarts ou d'un arrêt (rouge).</p>
   </section>
   ${isEleve() ? "" : elDataHtml(list)}`;
 }
@@ -27493,6 +27502,22 @@ function pdfTrack(doc, x, y, w, h, markers) {
         });
     });
 }
+/* Jour du cours d'une course : enregistré au lancement du chrono ; sinon jour du dernier départ ; sinon aujourd'hui */
+function raceDay(k, cid) {
+    const r = ((k || cls()).races || {})[cid];
+    if (r && r.day)
+        return r.day;
+    if (r && r.chrono && r.chrono.startedAt)
+        return todayKey(new Date(r.chrono.startedAt));
+    return todayKey();
+}
+function sessionDay(k, cs) {
+    k = k || cls();
+    cs = cs || S.settings.courses.filter(c => hasData(k, c.id));
+    const ds = cs.map(c => raceDay(k, c.id)).sort();
+    return ds.length ? ds[ds.length - 1] : todayKey();
+}
+const dayLong = key => { const [y, m, d] = key.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); };
 function buildResultsPdf() {
     const k = cls(), list = sortStudents(runners(), "nom"), sc = S.settings.scoring, st = S.settings;
     const cs = st.courses.filter(c => hasData(k, c.id));
@@ -27504,7 +27529,7 @@ function buildResultsPdf() {
     const rank = {};
     ranked.forEach((s, i) => { rank[s.id] = i > 0 && ev[ranked[i - 1].id].points === ev[s.id].points ? rank[ranked[i - 1].id] : i + 1; });
     const teams = teamsOf(list, ev);
-    const date = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    const sDay = sessionDay(k, cs), date = dayLong(sDay);
     const doc = new PDFDoc();
     const M = 14, CW = 182, BOTTOM = 280;
     const courseCol = ["#1d3f73", "#7048e8", "#2f9e44", "#1098ad", "#e64980", "#495057"];
@@ -27635,8 +27660,8 @@ function buildResultsPdf() {
         let y = 32;
         const bw = (CW - 12) / 5;
         if (e.balN && !e.nonBal) {
-            box(M, y, bw, 22, "Balises validées", e.balOk + " / " + e.balN, "séries à l'heure, sans arrêt", PC.good);
-            box(M + (bw + 3), y, bw, 22, "Écarts", `${e.balBa} / ${e.balBr} / ${e.balA}`, "avances / retards / arrêts");
+            box(M, y, bw, 22, "Distance réalisée", e.meters + " m", `${e.balOk} / ${e.balN} balises · arrêts non comptés`);
+            box(M + (bw + 3), y, bw, 22, "Vitesse moyenne", fmt(e.kmh) + " km/h", e.kmh ? Math.round(e.kmh / 3.6 * 60) + " m/min" + (e.pctReal != null ? " · " + Math.round(e.pctReal) + " % VMA" : "") : "VMA non renseignée");
         }
         else {
             box(M, y, bw, 22, "Distance totale", e.meters + " m", (lapText(e.meters) || (fp(e.meters / st.plotDist) + " plots")) + (e.balN ? " · hors balises" : ""));
@@ -27652,7 +27677,7 @@ function buildResultsPdf() {
             const x = e.per[c.id];
             if (y + 14 > BOTTOM)
                 y = cont();
-            y = sectionTitle(`${c.name} · ${courseSummary(c)}`, y, x.ran ? (x.bal ? `${x.bal.ok} / ${x.bal.n} balises · ${n1(x.points)} pts` : x.dist ? `${x.total === c.periods.length ? fmtT(x.sec) : x.meters + " m"} · ${n1(x.points)} pts` : `${x.meters} m · ${n1(x.points)} pts`) : "non courue");
+            y = sectionTitle(`${c.name} · ${courseSummary(c)}${raceDay(k, c.id) !== sDay ? " · " + dateFr(raceDay(k, c.id)) : ""}`, y, x.ran ? (x.bal ? `${x.bal.ok} / ${x.bal.n} balises · ${x.meters} m · ${n1(x.points)} pts` : x.dist ? `${x.total === c.periods.length ? fmtT(x.sec) : x.meters + " m"} · ${n1(x.points)} pts` : `${x.meters} m · ${n1(x.points)} pts`) : "non courue");
             if (!x.ran) {
                 doc.text("L'élève n'a pas de résultat saisi pour cette course.", M, y, { size: 8, color: PC.muted });
                 y += 7;
@@ -27672,9 +27697,9 @@ function buildResultsPdf() {
                     if (f.a)
                         L.push("arrêt");
                     const [fg, bg] = stCol(pp.st);
-                    return [{ v: "S" + (i + 1), bold: true }, durLabel(p.dur), { v: L.length ? L.join(", ") : "validée", bold: true, color: L.length ? PC.bad : PC.good }, { v: pp.st === "ok" ? "tenu" : pp.st === "near" ? "proche" : "écart", bg, color: fg, bold: true }, pp.st === "ok" ? n1(pB) : "0", { v: flagShort(pp.fl) || "–", color: flagText(pp.fl) ? PC.bad : PC.muted }];
+                    return [{ v: "S" + (i + 1), bold: true }, durLabel(p.dur), { v: L.length ? L.join(", ") : "validée", bold: true, color: L.length ? PC.bad : PC.good }, { v: pp.st === "ok" ? "tenu" : pp.st === "near" ? "proche" : "écart", bg, color: fg, bold: true }, pp.stop ? { v: "0 m", color: PC.bad } : pp.m ? pp.m + " m" : "–", pp.mmin ? pp.mmin + " m/min" : "–", pp.st === "ok" ? n1(pB) : "0", { v: flagShort(pp.fl) || "–", color: flagText(pp.fl) ? PC.bad : PC.muted }];
                 });
-                y = table([{ t: "Série", w: 18 }, { t: "Durée", w: 18 }, { t: "Passage aux balises (signal toutes les " + bt + " s)", w: 70 }, { t: "Contrat", w: 22, align: "center" }, { t: "Points", w: 18, align: "right" }, { t: "Observations", w: 34 }], rowsB, y, { newPage: cont }) + 6;
+                y = table([{ t: "Série", w: 14 }, { t: "Durée", w: 14 }, { t: "Balises (signal / " + bt + " s)", w: 44 }, { t: "Contrat", w: 20, align: "center" }, { t: "Distance", w: 20, align: "right" }, { t: "Allure", w: 22, align: "right" }, { t: "Points", w: 16, align: "right" }, { t: "Observations", w: 32 }], rowsB, y, { newPage: cont }) + 6;
                 return;
             }
             if (x.dist) {
@@ -27819,7 +27844,7 @@ async function exportPdf() {
         toast("Aucun résultat à mettre en page : saisissez des plots d'abord.");
         return;
     }
-    const name = `demi-fond_fiches_${cls().name.replace(/\W+/g, "-")}_${new Date().toISOString().slice(0, 10)}.pdf`;
+    const name = `demi-fond_fiches_${cls().name.replace(/\W+/g, "-")}_${sessionDay()}.pdf`;
     await download(name, blob);
 }
 /* =====================================================================
@@ -29992,7 +30017,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.15.1-alpha", date: "19 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.15.3-alpha", date: "19 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
@@ -33275,7 +33300,7 @@ document.addEventListener("click", e => {
         case "exportCsvAll":
         case "exportCsv": {
             const all = a === "exportCsvAll" || (a === "exportCsv" && ui.sub === "seance");
-            download(`demi-fond_${cls().name.replace(/\W+/g, "-")}_${all ? "seance" : course().name.replace(/\W+/g, "-")}_${new Date().toISOString().slice(0, 10)}.csv`, toCsv(all ? synthRowsAll() : synthRows()));
+            download(`demi-fond_${cls().name.replace(/\W+/g, "-")}_${all ? "seance" : course().name.replace(/\W+/g, "-")}_${all ? sessionDay() : raceDay(cls(), course().id)}.csv`, toCsv(all ? synthRowsAll() : synthRows()));
             break;
         }
         case "copySynth":

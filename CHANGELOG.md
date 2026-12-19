@@ -2,6 +2,12 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.15.3-alpha (19 décembre 2026) : expérimentale · distance du passage de balise
+- Passage de balise : distance réalisée = distance prévue par minute à l'allure visée de l'élève (projet, sinon attendu, sinon % de la série, forme du jour comprise) × durée de chaque série ; une série avec un arrêt ne compte pas. Distance, km/h et m/min dans la synthèse de la course ; distance totale et vitesse moyenne de la séance de nouveau calculées dans « Toutes les courses » ; fiche PDF : « Distance réalisée » et « Vitesse moyenne » (m/min, % VMA), colonnes Distance et Allure dans le tableau série par série.
+
+Version 8.15.2-alpha (19 décembre 2026) : expérimentale · fiches datées du jour du cours
+- Fiches bilans (PDF) et tableaux CSV : la date est celle du cours (jour où le chrono de la course a été lancé), et non la date du jour. Le nom du fichier porte cette date. Si les courses ont été courues des jours différents, la fiche prend le plus récent et indique la date à côté du nom des autres courses. Pour les courses déjà enregistrées : jour du dernier départ du chrono.
+
 Version 8.15.1-alpha (19 décembre 2026) : expérimentale · bilan du passage de balise
 - Points : une série validée (passage à l'heure à chaque signal, sans arrêt) rapporte les points réglés dans ⚙ Barème (« Chaque série validée rapporte… », 1 point par défaut). Les points perdus (séries non validées) s'affichent sous le total, dans la synthèse de la course, dans « Toutes les courses » et sur la fiche PDF. Option : retirer aussi des points par avance ou retard (désactivée par défaut).
 - Contrats : vert = série validée, orange = une seule avance ou un seul retard, rouge = plusieurs écarts ou un arrêt. Ils comptent dans la colonne Contrats et sur la fiche.
