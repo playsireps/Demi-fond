@@ -1715,6 +1715,11 @@ body.hc .pl-c{background:#000;border-color:#fff}body.hc .pl-calc{color:#fff}
   body.animer .animer-head .btn{min-height:38px!important}
 }
 .chr-set{margin-top:10px;border-top:1px solid var(--line,#dde3ee);padding-top:8px}.chr-set>summary{cursor:pointer;font-weight:800;font-size:1.05rem;padding:6px 0}.chr-set .panel{box-shadow:none;border:0;padding:0;margin:8px 0 0}
+.stu-t .stu-n{white-space:nowrap;padding:4px 10px;font-size:15px}.stu-t.one-stk .stk1{box-shadow:3px 0 4px -2px rgba(8,38,87,.25)}
+.stu-t .pres-c{white-space:nowrap;text-align:center;padding:2px 6px;width:1%}.stu-t thead .pres-c{font-size:13px}
+.pres-i{display:inline-block;min-width:24px;padding:1px 6px;border-radius:8px;font-weight:800;font-size:13px;background:#E7F6EA;color:#1b7a3a}.pres-i.pi-abs{background:#FDE7E7;color:#B42318}.pres-i.pi-inap{background:#FFF4E5;color:#B54708}
+.run-i{display:inline-block;margin-left:4px;font-size:13px;opacity:.5}.run-i.on{opacity:1}
+.stu-focus{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#EEF5FF;border:1px solid #C9DDF7;border-radius:10px;padding:6px 10px;margin:6px 0}.stu-focus>span{margin-right:8px}
 .sp-time{font-size:64px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0;color:#082657}.sp-time.sm{font-size:28px;margin:0}
 .sp-go{background:#2b8a3e!important}.sp-stop{background:#c92a2a!important}
 .sp-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}.sp-res div{background:#F2F7FD;border:1px solid #D4E3F5;border-radius:12px;padding:8px 10px}.sp-res span{display:block;font-size:13px;color:#45607F;font-weight:700}.sp-res b{font-size:24px;color:#082657}
@@ -1768,7 +1773,7 @@ body.hc .rg-ind .it{background:#000;border-color:#fff}body.hc .rg-ind .l,body.hc
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT et Quentin DELISLE">Emilie <b>BIDAULT</b> · Quentin <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.14.2-alpha · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.15.1-alpha · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -14789,6 +14794,8 @@ function penOf(fl) { if (!fl)
     return 0; return PENS().reduce((a, x) => a + (x.on !== false && fl[x.k] ? (+x.v || 0) : 0), 0) + ((+fl.ba || 0) + (+fl.br || 0)) * balV(); }
 /* Passage de balise (courses au temps) : en avance ou en retard au signal. Pénalité obligatoire, points réglables. */
 const balV = () => { const v = S.settings.scoring.balV; return v == null ? 0.5 : +v || 0; };
+/* Points d'une balise validée (passage à l'heure, sans arrêt) */
+const balP = () => { const v = S.settings.scoring.balP; return v == null ? 1 : +v || 0; };
 const isBal = c => { c = c || course(); return c.type !== "dist" && !c.bac && (c.bal === true || (c.bal !== false && (+c.balT > 0 || !!c.ar))); };
 const balOn = c => isBal(c);
 /* 8.8 · Passage de balise : une série par signal, enchaînées sans récupération (ex. 6 min, signal toutes les 60 s → 6 séries de 1 min) */
@@ -14924,7 +14931,33 @@ function evaluate(s, counts, settings, targetsFn, per, flagsFn) {
     const manual = 0;
     return { total, meters, kmh, pctReal, distPts, contratPts, bonus, pen, fm, fa, fr, ok, near, withT, perP, points: distPts + contratPts + bonus - pen + manual };
 }
+/* Passage de balise : une série validée = passage à l'heure à chaque signal, sans arrêt.
+   Points = séries validées × points par balise (+ bonus manuel) ; points perdus = séries non validées (+ pénalités si l'option est cochée). */
+function evaluateBal(s) {
+    const sc = S.settings.scoring, b = balStats(s), pB = balP(), perP = [];
+    let ok = 0, near = 0, withT = 0, fm = 0, fa = 0, fr = 0, penS = 0;
+    for (let i = 0; i < b.n; i++) {
+        const f = flagsOf(s.id, i), na = (+f.ba || 0) + (+f.br || 0), st = !na && !f.a ? "ok" : !f.a && na === 1 ? "near" : "far";
+        if (st === "ok")
+            ok++;
+        else if (st === "near")
+            near++;
+        withT++;
+        if (f.m)
+            fm++;
+        if (f.a)
+            fa++;
+        if (f.r)
+            fr++;
+        penS += penOf(f);
+        perP.push({ n: 0, t: null, st: st, fl: f, pct: null });
+    }
+    const pen = sc.balPen ? penS : 0, manual = parseNum(race().manual[s.id]) || 0, gain = b.ok * pB;
+    return { total: 0, meters: 0, kmh: 0, pctReal: null, distPts: gain, contratPts: 0, bonus: 0, pen: pen, fm: fm, fa: fa, fr: fr, ok: ok, near: near, withT: withT, perP: perP, manual: manual, bal: b, lost: (b.n - b.ok) * pB + pen, points: gain - pen + manual, isBal: true };
+}
 function evalCurrent(s) {
+    if (isBal())
+        return evaluateBal(s);
     if (isDist())
         return evaluateDist(s);
     const e = evaluate(s, countsOf(s.id), S.settings, i => targetPlots(s, i), P(), i => flagsOf(s.id, i));
@@ -15535,7 +15568,7 @@ function courseLegendHtml() {
         return `<span>Touchez la tuile d'un élève à l'arrivée · <b>⏱</b> temps de passage · <b>✎</b> corriger un temps</span>
     ${sc.contrat ? `<span><i style="border-color:var(--good);background:var(--good-soft)"></i>±${(_a = sc.tolOk) !== null && _a !== void 0 ? _a : 3} %</span><span><i style="border-color:var(--warn);background:var(--warn-soft)"></i>±${(_c = sc.tolNear) !== null && _c !== void 0 ? _c : 6} %</span><span><i style="border-color:var(--bad);background:var(--bad-soft)"></i>au-delà</span>` : ""}
     ${penOn() ? `<span>⚠️ ${PENS().filter(x => x.on !== false).map(x => `<b class="flk">${esc(x.l)}</b>${esc(x.t)}`).join(" ")}</span>` : ""}`;
-    return `${isBal() ? `<span>Passage de balise · <b>S${ep + 1}</b> : ⏩ en avance, ⏪ en retard au signal (−${fmt(balV(), 1)} pt chacun)</span>` : view === "tiles" ? `<span>Touchez une tuile : +1 plot sur <b>S${ep + 1}</b>${ep !== ap && c.status === "running" ? " (choisie à la main)" : ""}</span>` : `<span>Touchez une case : +1 plot</span>`}
+    return `${isBal() ? `<span>Passage de balise · <b>S${ep + 1}</b> : ⏩ en avance, ⏪ en retard au signal : série non validée</span>` : view === "tiles" ? `<span>Touchez une tuile : +1 plot sur <b>S${ep + 1}</b>${ep !== ap && c.status === "running" ? " (choisie à la main)" : ""}</span>` : `<span>Touchez une case : +1 plot</span>`}
     ${souOn() ? `<span><b class="souc-k">🥏 +½</b> soucoupe</span>` : ""}
     ${sc.contrat ? `<span><i style="border-color:var(--good);background:var(--good-soft)"></i>Contrat atteint</span><span><i style="border-color:var(--warn);background:var(--warn-soft)"></i>${succTxt().near}</span><span><i style="border-color:var(--bad);background:var(--bad-soft)"></i>${succTxt().far}</span>` : ""}
     ${penOn() ? `<span>⚠️ ${PENS().filter(x => x.on !== false).map(x => `<b class="flk">${esc(x.l)}</b>${esc(x.t)}${sc.pen ? ` (−${x.v})` : ""}`).join(" ")}</span>` : ""}`;
@@ -24609,8 +24642,9 @@ function stuConsoleHtml() {
     const row = (ico, l, txt, btns, k) => `<div class="lec-step${k && ui.stoOpen === k ? " open" : ""}"><span class="lec-i" aria-hidden="true">${ico}</span><div><b>${l}</b><div class="hint">${txt}</div></div><div class="lec-b">${btns}</div></div>`;
     const sw = (k, on, l) => `<button class="sto-sw" data-action="stoOpt" data-k="${k}" aria-pressed="${on}" aria-label="${l} : ${on ? "désactiver" : "activer"}">${on ? "Activé" : "Désactivé"}</button>`;
     return `<section class="panel lec-rec stu-console"><h2>⚙ Réglages des élèves</h2>
-    ${row("👥", "Présences", `${pres} présent(s) sur ${K.students.length} · ${runners().length} qui courent${nInap ? ` · ${nInap} inapte(s)` : ""}`, `<button class="btn small" data-action="jumpTo" data-to="stuTab">Faire l'appel</button>`)}
-    ${row("🎯", "Attendus", `obligatoires · dans le tableau, course par course (${lessonCourses().map(c => esc(cShort(c))).join(", ")}) · ${imposed() ? "contrat imposé" : "contrat choisi par l'élève"}`, `<button class="btn small" data-action="jumpTo" data-to="stuTab">Régler</button>`)}
+    ${row("👥", "Présences", `${pres} présent(s) sur ${K.students.length} · ${runners().length} qui courent${nInap ? ` · ${nInap} inapte(s)` : ""}${K.appelOk === dayKey() ? " · ✔ appel fait" : ""}`, `<button class="btn small" data-action="stuFocus" data-k="pres">Faire l'appel</button>`)}
+    ${row("📈", "VMA", (() => { const m = K.students.filter(x => !x.vma).length; return m ? `${m} VMA manquante(s) sur ${K.students.length}` : "toutes les VMA sont renseignées"; })(), `<button class="btn small" data-action="stuFocus" data-k="vma">Régler</button>`)}
+    ${row("🎯", "Attendus", `obligatoires · dans le tableau, course par course (${lessonCourses().map(c => esc(cShort(c))).join(", ")}) · ${imposed() ? "contrat imposé" : "contrat choisi par l'élève"}`, `<button class="btn small" data-action="stuFocus" data-k="att">Régler</button>`)}
     ${STO.map(o => { const on = stoOn(o[0]); return row(o[1], o[2], on ? stoRecall(o[0]) : "désactivé · colonne masquée dans le tableau", sw(o[0], on, o[2]) + (on ? `<button class="btn small" data-action="stoOpen" data-k="${o[0]}" aria-expanded="${ui.stoOpen === o[0]}">${ui.stoOpen === o[0] ? "Fermer" : "Régler"}</button>` : ""), o[0]) + (on && ui.stoOpen === o[0] ? `<div class="sto-d lec-det">${stoDetail(o[0])}</div>` : ""); }).join("")}
     ${row("👁", "Mode relecture", ui.stuAll ? "activé : toutes les colonnes sont affichées et modifiables, même celles des options désactivées" : "affiche toutes les colonnes du tableau, modifiables, sans changer les options", `<button class="btn small ${ui.stuAll ? "primary" : ""}" data-action="stuAll" aria-pressed="${!!ui.stuAll}">${ui.stuAll ? "Désactiver" : "Activer"}</button>`)}
     </section>`;
@@ -24640,14 +24674,24 @@ function projInner(s) {
     const w = ctWhole(s.id), own = ctOwnAny(s.id), per = own && w == null, q0 = ctProj(s, 0), auto = targetPct(s.id, 0), shown = w != null ? w : (q0 && !per ? q0.v : null), est = pjAnnTxt(s);
     return (per ? `<button class="btn small ghost" data-action="go" data-view="projet" data-sub="contrats" title="Projet saisi série par série">${ctFmtL(P().map((_, i) => { const q = ctProj(s, i); return q ? q.v : null; }))}</button>` : `<input type="number" inputmode="decimal" data-cproj="${s.id}" value="${shown != null ? Math.round(shown) : ""}" placeholder="${auto != null ? "auto " + Math.round(auto) : ""}" min="30" max="140" style="width:80px" aria-label="Projet de ${esc(s.prenom)} en % de VMA, toute la course">${(shown != null || auto != null) && s.vma ? `<small class="hint" style="display:block">${ctEquiv(s, shown != null ? shown : auto)}</small>` : ""}`) + (est ? `<small class="hint" style="display:block">🔮 ${esc(est)}</small>` : "");
 }
-function ctCellsHtml(s) {
-    return `<td class="att-td">${attCellHtml(s)}</td>
-      ${ui.stuAll || STC().proj ? `<td>${projInner(s)}</td>` : ""}
-      ${ui.stuAll || STC().forme ? `<td class="c"><input type="checkbox" data-forme="${s.id}" ${isForme(s.id) ? "checked" : ""} aria-label="Forme du jour (−10 %) pour ${esc(s.prenom)}"></td>` : ""}${ui.stuAll || evAnyOn() ? evCellHtml(s) : ""}`;
+function ctCellsHtml(s, shA, shP, shF, shE) {
+    if (shA === undefined) {
+        shA = true;
+        shP = ui.stuAll || STC().proj;
+        shF = ui.stuAll || STC().forme;
+        shE = ui.stuAll || evAnyOn();
+    }
+    return `${shA ? `<td class="att-td">${attCellHtml(s)}</td>` : ""}
+      ${shP ? `<td>${projInner(s)}</td>` : ""}
+      ${shF ? `<td class="c"><input type="checkbox" data-forme="${s.id}" ${isForme(s.id) ? "checked" : ""} aria-label="Forme du jour (−10 %) pour ${esc(s.prenom)}"></td>` : ""}${shE ? evCellHtml(s) : ""}`;
 }
 function renderEleves() {
     const c = cls();
-    const st0 = c.students, st = stuSorted(st0), SC = STC(), RL = !!ui.stuAll, sa = RL || (SC.info && SC.sante), rf = RL || (SC.info && SC.ruf), sx = RL || (SC.info && SC.sexe), gp = RL || SC.grp;
+    const st0 = c.students, st = stuSorted(st0), SC = STC(), RL = !!ui.stuAll, FO = RL ? "" : (ui.stuFocus || ""), fk = k => !FO || FO === k;
+    const sa = (RL || (SC.info && SC.sante)) && fk("info"), rf = (RL || (SC.info && SC.ruf)) && fk("info"), sx = (RL || (SC.info && SC.sexe)) && fk("info"), gp = (RL || SC.grp) && fk("grp");
+    const shV = fk("vma"), shA = fk("att"), shP = (RL || SC.proj) && fk("proj"), shF = (RL || SC.forme) && fk("att"), shE = (RL || evAnyOn()) && fk("ev");
+    const AP = !RL && c.appelOk === dayKey(), FULL = RL || st0.some(x => !(x.nom || "").trim() || !(x.prenom || "").trim());
+    const FOL = { pres: "Présences", vma: "VMA", att: "Attendus", info: "Informations élèves", grp: "Groupes & équipes", ev: "Évaluation", proj: "Projet de l'élève" };
     const ncol = 30, AC = ctRace().att.c, evc = EVC();
     $("#main").innerHTML = sectHeader() + `
   ${stuConsoleHtml()}
@@ -24659,24 +24703,25 @@ function renderEleves() {
     ${rf ? `<p class="hint">Ruffier-Dickson : P0 = pouls au repos (allongé ou assis), P1 = juste après 30 flexions complètes en 45 s, P2 = 1 min après la fin. Indice de Ruffier = (P0 + P1 + P2 − 200) ÷ 10 : ≤ 0 très bonne adaptation à l'effort · 0 à 5 bonne · 5 à 10 moyenne · 10 à 15 insuffisante · > 15 faible. Indice de Dickson = [(P1 − 70) + 2 × (P2 − P0)] ÷ 10 : plus il est bas, meilleure est la récupération.</p>` : ""}
     ${sa ? `<p class="hint">FC max estimée à partir de l'âge (formule de Tanaka : 208 − 0,7 × âge). C'est une estimation : un test d'effort maximal donne la valeur réelle.</p>` : ""}
     ${ctBarHtml()}
-    <div class="tablewrap"><table class="stu-t">
-      <thead><tr><th class="stk stk1">Nom</th><th class="stk stk2">Prénom</th><th>Présence<div class="run-all"><button class="btn small" data-action="statClear" title="Tous les élèves sont présents">✓ Tous présents</button></div></th><th>Court<div class="run-all"><button class="btn small" data-action="runsAll" data-v="1" title="Tous les élèves courent">Tous</button><button class="btn small ghost" data-action="runsAll" data-v="0" title="Aucun élève ne court">Aucun</button></div></th>${sx ? "<th>F / G</th>" : ""}${gp ? "<th>Équipe</th>" : ""}<th>VMA (km/h)</th><th class="att-th" title="Ce que vous demandez, en % de VMA, pour chaque course de la leçon du jour">${attHeadHtml()}</th>${RL || SC.proj ? `<th title="Ce que l'élève choisit, pour toute la course ; même saisie que dans la Leçon du jour">📝 Projet élève · ${esc(cShort(course()))}<br><small>% VMA → ${isBal() ? "distance par signal" : isDist() ? "temps" : "plots"}</small></th>` : ""}${RL || SC.forme ? `<th title="Petite forme aujourd'hui : cibles à −10 %">💪 Forme<br><small>du jour</small></th>` : ""}${RL || evAnyOn() ? `<th title="Grille remplie sur la tablette élève">📝 Évaluation<br><select data-evall="1" aria-label="Évaluation pour toute la classe">${EV_SHORT.map(([v, l]) => `<option value="${v}" ${evc.mode === v ? "selected" : ""}>${l}</option>`).join("")}</select><br><button class="btn small ghost" data-action="go" data-view="prep" data-sub="obs" style="margin-top:4px">⚙ Grille</button></th>` : ""}${sa ? `<th>Naissance</th><th class="r">Âge</th><th>FC repos</th><th class="r">FC max</th>` : ""}${rf ? `<th>P0</th><th>P1</th><th>P2</th><th class="r">Ruffier</th><th class="r">Dickson</th>` : ""}<th></th></tr></thead>
+    ${FO ? `<div class="stu-focus"><span>Affichage : <b>${FOL[FO] || ""}</b> seulement</span><button class="btn small" data-action="stuFocus" data-k="">▦ Tout afficher</button></div>` : ""}
+    <div class="tablewrap"><table class="stu-t${AP ? " appel-ok" : ""}${FULL ? "" : " one-stk"}">
+      <thead><tr>${FULL ? `<th class="stk stk1">Nom</th><th class="stk stk2">Prénom</th>` : `<th class="stk stk1">Élève</th>`}${AP ? `<th class="pres-c" colspan="2">Appel ✔<div class="run-all"><button class="btn small ghost" data-action="appelOk" data-v="0" title="Rouvrir les colonnes Présence et Court">✏️ Modifier</button></div></th>` : `<th>Présence<div class="run-all"><button class="btn small" data-action="statClear" title="Tous les élèves sont présents">✓ Tous présents</button><button class="btn small primary" data-action="appelOk" data-v="1" title="Réduire les colonnes Présence et Court">✔ Appel fait</button></div></th><th>Court<div class="run-all"><button class="btn small" data-action="runsAll" data-v="1" title="Tous les élèves courent">Tous</button><button class="btn small ghost" data-action="runsAll" data-v="0" title="Aucun élève ne court">Aucun</button></div></th>`}${sx ? "<th>F / G</th>" : ""}${gp ? "<th>Équipe</th>" : ""}${shV ? "<th>VMA (km/h)</th>" : ""}${shA ? `<th class="att-th" title="Ce que vous demandez, en % de VMA, pour chaque course de la leçon du jour">${attHeadHtml()}</th>` : ""}${shP ? `<th title="Ce que l'élève choisit, pour toute la course ; même saisie que dans la Leçon du jour">📝 Projet élève · ${esc(cShort(course()))}<br><small>% VMA → ${isBal() ? "distance par signal" : isDist() ? "temps" : "plots"}</small></th>` : ""}${shF ? `<th title="Petite forme aujourd'hui : cibles à −10 %">💪 Forme<br><small>du jour</small></th>` : ""}${shE ? `<th title="Grille remplie sur la tablette élève">📝 Évaluation<br><select data-evall="1" aria-label="Évaluation pour toute la classe">${EV_SHORT.map(([v, l]) => `<option value="${v}" ${evc.mode === v ? "selected" : ""}>${l}</option>`).join("")}</select><br><button class="btn small ghost" data-action="go" data-view="prep" data-sub="obs" style="margin-top:4px">⚙ Grille</button></th>` : ""}${sa ? `<th>Naissance</th><th class="r">Âge</th><th>FC repos</th><th class="r">FC max</th>` : ""}${rf ? `<th>P0</th><th>P1</th><th>P2</th><th class="r">Ruffier</th><th class="r">Dickson</th>` : ""}${FO ? "" : "<th></th>"}</tr></thead>
       <tbody>${st.map(s => {
         var _a;
         const r = rufOf(s), a = ageOf(s), fm = fcMaxOf(s);
         return `<tr>
-        <td class="stk stk1"><input type="text" id="nom-${s.id}" data-field="nom" data-sid="${s.id}" value="${esc(s.nom)}" aria-label="Nom"></td>
-        <td class="stk stk2"><input type="text" id="pre-${s.id}" data-field="prenom" data-sid="${s.id}" value="${esc(s.prenom)}" aria-label="Prénom"></td>
-        <td><select data-stat="${s.id}" aria-label="Présence de ${esc(s.prenom)}" class="stat-${s.stat || "ok"}">${Object.keys(STAT_L).map(v => `<option value="${v}" ${(s.stat || "") === v ? "selected" : ""}>${STAT_L[v]}</option>`).join("")}</select></td>
-        <td><input type="checkbox" id="run-${s.id}" data-field="runs" data-sid="${s.id}" ${s.runs !== false ? "checked" : ""} ${s.stat ? "disabled" : ""} aria-label="${esc(s.prenom)} court"></td>
+        ${FULL ? `<td class="stk stk1"><input type="text" id="nom-${s.id}" data-field="nom" data-sid="${s.id}" value="${esc(s.nom)}" aria-label="Nom"></td>
+        <td class="stk stk2"><input type="text" id="pre-${s.id}" data-field="prenom" data-sid="${s.id}" value="${esc(s.prenom)}" aria-label="Prénom"></td>` : `<td class="stk stk1 stu-n" title="${esc(s.prenom)} ${esc(s.nom)}"><b>${esc(s.prenom)}</b> ${esc((s.nom || "").trim().charAt(0))}.</td>`}
+        ${AP ? `<td class="pres-c" colspan="2"><span class="pres-i pi-${s.stat || "ok"}" title="${STAT_L[s.stat || ""]}${!s.stat ? (s.runs !== false ? " · court" : " · ne court pas") : ""}">${s.stat === "abs" ? "A" : s.stat === "inap" ? "I" : "✓"}</span>${!s.stat ? `<span class="run-i ${s.runs !== false ? "on" : ""}" aria-label="${s.runs !== false ? "court" : "ne court pas"}">${s.runs !== false ? "🏃" : "–"}</span>` : ""}</td>` : `<td><select data-stat="${s.id}" aria-label="Présence de ${esc(s.prenom)}" class="stat-${s.stat || "ok"}">${Object.keys(STAT_L).map(v => `<option value="${v}" ${(s.stat || "") === v ? "selected" : ""}>${STAT_L[v]}</option>`).join("")}</select></td>
+        <td><input type="checkbox" id="run-${s.id}" data-field="runs" data-sid="${s.id}" ${s.runs !== false ? "checked" : ""} ${s.stat ? "disabled" : ""} aria-label="${esc(s.prenom)} court"></td>`}
         ${sx ? `<td><select id="sx-${s.id}" data-field="sexe" data-sid="${s.id}" aria-label="Fille ou garçon" style="min-width:64px"><option value=""></option><option value="F" ${s.sexe === "F" ? "selected" : ""}>F</option><option value="G" ${s.sexe === "G" ? "selected" : ""}>G</option></select></td>` : ""}
         ${gp ? `<td><input type="text" id="eq-${s.id}" data-field="equipe" data-sid="${s.id}" value="${esc(s.equipe)}" list="teamList" style="min-width:80px"></td>` : ""}
-        <td><input type="number" id="vma-${s.id}" data-field="vma" data-sid="${s.id}" value="${(_a = s.vma) !== null && _a !== void 0 ? _a : ""}" step="0.5" min="5" max="25"></td>
-        ${ctCellsHtml(s)}
+        ${shV ? `<td><input type="number" id="vma-${s.id}" data-field="vma" data-sid="${s.id}" value="${(_a = s.vma) !== null && _a !== void 0 ? _a : ""}" step="0.5" min="5" max="25"></td>` : ""}
+        ${ctCellsHtml(s, shA, shP, shF, shE)}
         ${sa ? `<td><input type="date" data-field="naiss" data-sid="${s.id}" value="${esc(s.naiss || "")}" aria-label="Date de naissance de ${esc(s.prenom)}" style="min-width:130px"></td><td class="r">${a != null ? a + " ans" : "–"}</td>
         <td><input type="number" data-field="fcr" data-sid="${s.id}" value="${esc(s.fcr || "")}" min="30" max="120" step="1" style="width:70px" aria-label="FC de repos de ${esc(s.prenom)}"></td><td class="r"><b>${fm != null ? fm : "–"}</b>${fm != null ? ` <small class="hint">bpm</small>` : ""}</td>` : ""}
         ${rf ? ["rp0", "rp1", "rp2"].map(f => `<td><input type="number" data-field="${f}" data-sid="${s.id}" value="${esc(s[f] || "")}" min="30" max="220" step="1" style="width:64px" aria-label="${f.toUpperCase().replace("RP", "P")} de ${esc(s.prenom)}"></td>`).join("") + `<td class="r">${r ? `<b>${fmt(r.i)}</b><br><small class="hint">${rufLbl(r.i)}</small>` : "–"}</td><td class="r">${r ? fmt(r.d) : "–"}</td>` : ""}
-        <td><button class="btn small ghost danger" data-action="delStudent" data-sid="${s.id}" aria-label="Retirer ${esc(s.prenom)} ${esc(s.nom)}">Retirer</button></td>
+        ${FO ? "" : `<td><button class="btn small ghost danger" data-action="delStudent" data-sid="${s.id}" aria-label="Retirer ${esc(s.prenom)} ${esc(s.nom)}">Retirer</button></td>`}
       </tr>`;
     }).join("") || `<tr><td colspan="${ncol}" class="empty">Aucun élève. Ajoutez-en un avec le bouton ci-dessous.</td></tr>`}</tbody>
     </table></div>
@@ -24955,7 +25000,9 @@ function renderSeance() {
       <label class="f" for="ptsPerKmh">Points de vitesse par km/h<input type="number" id="ptsPerKmh" value="${sc.ptsPerKmh}" min="0" step="0.5"></label></div>
     <p class="hint">Les seuils vert et orange se règlent dans « Réussite d'une série », onglet « Courses sur distance ». Exemple : temps visé 4:00 (240 s), vert à ±3 % = ±7 s, orange à ±6 % = ±14 s. Les points de contrat, le bonus « tout vert » et les pénalités s'appliquent comme pour les courses sur durée.</p>
     <h3>Passage de balise (courses au temps)</h3>
-    <label class="row" for="balV" style="gap:6px">Chaque passage en avance ⏩ ou en retard ⏪ retire <input type="number" id="balV" value="${balV()}" min="0" step="0.25" style="width:80px"> point(s)</label>
+    <label class="row" for="balP" style="gap:6px">Chaque série validée (passage à l'heure à chaque signal, sans arrêt) rapporte <input type="number" id="balP" value="${balP()}" min="0" step="0.5" style="width:80px"> point(s)</label>
+    <label class="row" style="gap:6px"><input type="checkbox" id="balPen" ${sc.balPen ? "checked" : ""}> Retirer aussi <input type="number" id="balV" value="${balV()}" min="0" step="0.25" style="width:80px"> point(s) par avance ⏩ ou retard ⏪, en plus de la balise perdue</label>
+    <p class="hint">Les points sont calculés sur les validations ; les points perdus (séries non validées, et pénalités si la case est cochée) s'affichent sous le total. Contrat : vert = validée, orange = une seule avance ou un seul retard, rouge = plusieurs écarts ou un arrêt. Ni distance totale ni vitesse moyenne pour ces courses.</p>
     <p class="hint">Observation toujours proposée sous les tuiles et dans la liste des courses au temps. Le signal de balise se règle dans chaque course (Courses & séries).</p>
     <h3>Pénalités (par série concernée)</h3>
     <label class="row" style="gap:6px"><input type="checkbox" id="pen" ${sc.pen ? "checked" : ""}> Retirer des points quand l'élève n'a pas respecté une consigne (marcher, changer de rythme)</label>
@@ -25616,6 +25663,7 @@ function renderSyntheseBal() {
     <div class="tile"><div class="k">⏩ Avances</div><div class="v">${T.ba}</div><div class="s">arrivé(e)s trop tôt à la balise</div></div>
     <div class="tile"><div class="k">⏪ Retards</div><div class="v">${T.br}</div><div class="s">arrivé(e)s trop tard à la balise</div></div>
     <div class="tile"><div class="k">🛑 Arrêts</div><div class="v">${T.a}</div><div class="s">série(s) avec un arrêt</div></div>
+    <div class="tile"><div class="k">🏅 Points</div><div class="v">${fmt(balP(), balP() % 1 ? 1 : 0)}</div><div class="s">par balise validée${sc.balPen ? ` · −${fmt(balV(), 1)} par avance ou retard` : ""}</div></div>
   </section>
   ${teams.length ? `<section class="panel"><h2>Classement des équipes</h2>
     <div class="tablewrap"><table><thead><tr><th>Rang</th><th>Équipe</th><th class="r">Élèves</th><th class="r">${sc.team === "sum" ? "Total des points" : "Points (moyenne)"}</th></tr></thead><tbody>
@@ -25634,9 +25682,9 @@ function renderSyntheseBal() {
         <td><span class="rank r${ranks[s.id]}">${ranks[s.id]}</span></td><td><b>${esc(s.prenom)} ${esc(s.nom)}</b><br><span class="hint">${s.vma ? "VMA " + fmt(s.vma) : "VMA ?"}</span></td><td>${s.equipe ? `<span class="chip">${esc(s.equipe)}</span>` : ""}</td>
         ${P().map((p, i) => `<td class="c">${balCell(s, i, b.n)}</td>`).join("")}
         <td class="r"><b>${b.ok}</b> / ${b.n}</td><td class="r">${b.ba}</td><td class="r">${b.br}</td><td class="r">${b.a}</td>
-        <td class="r">${e.pen ? `<b class="neg">−${fmt(e.pen, e.pen % 1 ? 1 : 0)}</b>` : "–"}${e.fm + e.fa + e.fr ? `<br><span class="hint">${flagCounts(e)}</span>` : ""}</td>
+        <td class="r">${e.pen ? `<b class="neg">−${fmt(e.pen, e.pen % 1 ? 1 : 0)}</b>` : "–"}</td>
         <td class="r"><input type="number" id="man-${s.id}" data-man="${s.id}" value="${man != null ? man : ""}" step="0.5" style="width:64px" aria-label="Bonus manuel ${esc(s.prenom)}"></td>
-        <td class="r"><span class="total">${fmt(e.points, e.points % 1 ? 1 : 0)}</span></td></tr>`;
+        <td class="r"><span class="total">${fmt(e.points, e.points % 1 ? 1 : 0)}</span>${e.lost ? `<br><span class="hint neg nowrap">−${fmt(e.lost, e.lost % 1 ? 1 : 0)} perdu(s)</span>` : ""}</td></tr>`;
     }).join("") || `<tr><td colspan="30" class="empty">Pas encore de résultats.</td></tr>`}</tbody>
     </table></div>
     <p class="hint">Une balise est réussie quand l'élève passe à l'heure au signal : ni en avance, ni en retard, sans arrêt. ✓ réussie · ⏩ en avance · ⏪ en retard · 🛑 arrêt · – signal pas encore passé. Pénalités : chaque avance ou retard (${fmt(balV(), balV() % 1 ? 1 : 0)} pt) et les pénalités cochées.</p>
@@ -25893,7 +25941,7 @@ function renderSynthese() {
         <td class="r">${fmt(e.distPts, e.distPts % 1 ? 1 : 0)}</td>${sc.contrat ? `<td class="r">${fmt(e.contratPts + e.bonus, (e.contratPts + e.bonus) % 1 ? 1 : 0)}</td>` : ""}
         <td class="r">${e.pen ? `<b class="neg">−${fmt(e.pen, e.pen % 1 ? 1 : 0)}</b>` : (e.fm + e.fa + e.fr ? "0" : "–")}${e.fm + e.fa + e.fr ? `<br><span class="hint">${flagCounts(e)}</span>` : ""}</td>
         <td class="r"><input type="number" id="man-${s.id}" data-man="${s.id}" value="${(_a = race().manual[s.id]) !== null && _a !== void 0 ? _a : ""}" step="0.5" style="width:64px" aria-label="Bonus manuel ${esc(s.prenom)}"></td>
-        <td class="r"><span class="total">${fmt(e.points, e.points % 1 ? 1 : 0)}</span></td></tr>`;
+        <td class="r"><span class="total">${fmt(e.points, e.points % 1 ? 1 : 0)}</span>${e.lost ? `<br><span class="hint neg nowrap">−${fmt(e.lost, e.lost % 1 ? 1 : 0)} perdu(s)</span>` : ""}</td></tr>`;
     }).join("") || `<tr><td colspan="20" class="empty">Pas encore de résultats.</td></tr>`}</tbody>
     </table></div>
     <p class="hint">Sous chaque série : ✓ vert = contrat atteint (${succTxt().okD}), orange = ${succTxt().near.toLowerCase()}, rouge = ${succTxt().far.toLowerCase()} (en plots, + au-dessus, − en dessous). Le % VMA compare la vitesse moyenne réalisée à la VMA. M = marche, A = arrêt, R = changement de rythme important.</p>
@@ -25905,7 +25953,7 @@ function flagShort(fl) { return fl ? PENS().filter(x => fl[x.k]).map(x => x.t).j
 function flagCounts(e) { return [[e.fm, "M"], [e.fa, "A"], [e.fr, "R"]].filter(x => x[0]).map(([n, l]) => n + " " + l).join(" · "); }
 function evalAll(s) {
     const per = {};
-    let points = 0, meters = 0, sec = 0, ok = 0, near = 0, withT = 0, pen = 0, fm = 0, fa = 0, fr = 0;
+    let points = 0, meters = 0, sec = 0, ok = 0, near = 0, withT = 0, pen = 0, fm = 0, fa = 0, fr = 0, lost = 0, balN = 0, balOk = 0, balBa = 0, balBr = 0, balA = 0, nonBal = 0;
     S.settings.courses.forEach(c => {
         const e = withCourse(c.id, () => evalCurrent(s));
         per[c.id] = e;
@@ -25918,6 +25966,16 @@ function evalAll(s) {
         } // course non courue : ne compte ni dans la vitesse ni dans les contrats
         points += e.points;
         meters += e.meters;
+        if (e.bal) {
+            lost += e.lost || 0;
+            balN += e.bal.n;
+            balOk += e.bal.ok;
+            balBa += e.bal.ba;
+            balBr += e.bal.br;
+            balA += e.bal.a;
+        }
+        else
+            nonBal++;
         ok += e.ok;
         near += e.near;
         withT += e.withT;
@@ -25928,7 +25986,7 @@ function evalAll(s) {
         sec += e.dist ? e.sec : e.total > 0 ? c.periods.reduce((a, p) => a + p.dur, 0) : 0;
     });
     const kmh = sec ? meters / sec * 3.6 : 0;
-    return { per, points, meters, kmh, pctReal: s.vma ? kmh / s.vma * 100 : null, ok, near, withT, pen, fm, fa, fr };
+    return { per, points, meters, kmh, pctReal: s.vma ? kmh / s.vma * 100 : null, ok, near, withT, pen, fm, fa, fr, lost, balN, balOk, balBa, balBr, balA, nonBal };
 }
 function renderSyntheseAll() {
     const list = runners(), ev = {};
@@ -25961,13 +26019,13 @@ function renderSyntheseAll() {
         const e = ev[s.id];
         return `<tr><td><span class="rank r${ranks[s.id]}">${ranks[s.id]}</span></td><td><b>${esc(s.prenom)} ${esc(s.nom)}</b></td><td>${s.equipe ? `<span class="chip">${esc(s.equipe)}</span>` : ""}</td>
         ${cs.map(c => { const x = e.per[c.id]; return x.ran ? `<td class="r">${x.bal ? `<span class="nowrap">✅ <b>${x.bal.ok}</b>/${x.bal.n}</span><br><span class="hint nowrap">⏩ ${x.bal.ba} · ⏪ ${x.bal.br} · 🛑 ${x.bal.a}</span>` : x.dist ? (x.total === c.periods.length ? fmtT(x.sec) : x.meters + " m") : x.meters + " m"}<br><span class="hint">${fmt(x.points, x.points % 1 ? 1 : 0)} pts</span></td>` : `<td class="r hint">non courue</td>`; }).join("")}
-        <td class="r"><b>${e.meters} m</b>${lapText(e.meters, true) ? `<br><span class="hint">${lapText(e.meters, true)}</span>` : ""}</td><td class="r">${fmt(e.kmh)} km/h${e.pctReal != null ? `<br><span class="hint">${Math.round(e.pctReal)} % VMA</span>` : ""}</td>
+        ${!e.nonBal && e.balN ? `<td class="r hint" colspan="2">passage de balise : ni distance ni vitesse</td>` : `<td class="r"><b>${e.meters} m</b>${lapText(e.meters, true) ? `<br><span class="hint">${lapText(e.meters, true)}</span>` : ""}</td><td class="r">${fmt(e.kmh)} km/h${e.pctReal != null ? `<br><span class="hint">${Math.round(e.pctReal)} % VMA</span>` : ""}</td>`}
         ${sc.contrat ? `<td class="r">${e.withT ? `<span class="chip good">${e.ok}</span> <span class="chip warn">${e.near}</span> <span class="chip bad">${e.withT - e.ok - e.near}</span>` : "–"}</td>` : ""}
         <td class="r">${e.pen ? `<b class="neg">−${fmt(e.pen, e.pen % 1 ? 1 : 0)}</b>` : "–"}${e.fm + e.fa + e.fr ? `<br><span class="hint">${flagCounts(e)}</span>` : ""}</td>
-        <td class="r"><span class="total">${fmt(e.points, e.points % 1 ? 1 : 0)}</span></td></tr>`;
+        <td class="r"><span class="total">${fmt(e.points, e.points % 1 ? 1 : 0)}</span>${e.lost ? `<br><span class="hint neg nowrap">−${fmt(e.lost, e.lost % 1 ? 1 : 0)} perdu(s)</span>` : ""}</td></tr>`;
     }).join("") || `<tr><td colspan="20" class="empty">Pas encore de résultats.</td></tr>`}</tbody>
     </table></div>
-    <p class="hint">Le bonus manuel se saisit dans la synthèse de chaque course. La vitesse moyenne et les contrats ne prennent en compte que les courses où l'élève a des plots saisis.</p>
+    <p class="hint">Le bonus manuel se saisit dans la synthèse de chaque course. La vitesse moyenne et les contrats ne prennent en compte que les courses où l'élève a des plots saisis. Les passages de balise ne comptent ni dans la distance ni dans la vitesse : leurs contrats viennent des balises validées (vert), d'une seule avance ou d'un seul retard (orange), ou de plusieurs écarts ou d'un arrêt (rouge).</p>
   </section>
   ${isEleve() ? "" : elDataHtml(list)}`;
 }
@@ -27576,9 +27634,15 @@ function buildResultsPdf() {
         band(`${s.prenom} ${s.nom}`, `${k.name}${s.equipe ? " · équipe " + s.equipe : ""}${s.vma ? " · VMA " + fmt(s.vma) + " km/h" : ""}`, date, tc);
         let y = 32;
         const bw = (CW - 12) / 5;
-        box(M, y, bw, 22, "Distance totale", e.meters + " m", lapText(e.meters) || (fp(e.meters / st.plotDist) + " plots"));
-        box(M + (bw + 3), y, bw, 22, "Vitesse moyenne", fmt(e.kmh) + " km/h", e.pctReal != null ? Math.round(e.pctReal) + " % de la VMA" : "VMA non renseignée");
-        box(M + 2 * (bw + 3), y, bw, 22, "Points", n1(e.points), `rang ${rank[s.id]} sur ${list.length}`, PC.lane);
+        if (e.balN && !e.nonBal) {
+            box(M, y, bw, 22, "Balises validées", e.balOk + " / " + e.balN, "séries à l'heure, sans arrêt", PC.good);
+            box(M + (bw + 3), y, bw, 22, "Écarts", `${e.balBa} / ${e.balBr} / ${e.balA}`, "avances / retards / arrêts");
+        }
+        else {
+            box(M, y, bw, 22, "Distance totale", e.meters + " m", (lapText(e.meters) || (fp(e.meters / st.plotDist) + " plots")) + (e.balN ? " · hors balises" : ""));
+            box(M + (bw + 3), y, bw, 22, "Vitesse moyenne", fmt(e.kmh) + " km/h", e.pctReal != null ? Math.round(e.pctReal) + " % de la VMA" : "VMA non renseignée");
+        }
+        box(M + 2 * (bw + 3), y, bw, 22, "Points", n1(e.points), `rang ${rank[s.id]} sur ${list.length}` + (e.lost ? ` · -${n1(e.lost)} perdu(s)` : ""), PC.lane);
         box(M + 3 * (bw + 3), y, bw, 22, "Contrats", e.withT ? `${e.ok} / ${e.near} / ${e.withT - e.ok - e.near}` : "–", "vert / orange / rouge", PC.good);
         box(M + 4 * (bw + 3), y, bw, 22, "Pénalités", e.pen ? "-" + n1(e.pen) : "0", flagCounts(e) || "aucune observation", e.pen ? PC.bad : PC.ink);
         y += 29;
@@ -27588,10 +27652,29 @@ function buildResultsPdf() {
             const x = e.per[c.id];
             if (y + 14 > BOTTOM)
                 y = cont();
-            y = sectionTitle(`${c.name} · ${courseSummary(c)}`, y, x.ran ? (x.dist ? `${x.total === c.periods.length ? fmtT(x.sec) : x.meters + " m"} · ${n1(x.points)} pts` : `${x.meters} m · ${n1(x.points)} pts`) : "non courue");
+            y = sectionTitle(`${c.name} · ${courseSummary(c)}`, y, x.ran ? (x.bal ? `${x.bal.ok} / ${x.bal.n} balises · ${n1(x.points)} pts` : x.dist ? `${x.total === c.periods.length ? fmtT(x.sec) : x.meters + " m"} · ${n1(x.points)} pts` : `${x.meters} m · ${n1(x.points)} pts`) : "non courue");
             if (!x.ran) {
                 doc.text("L'élève n'a pas de résultat saisi pour cette course.", M, y, { size: 8, color: PC.muted });
                 y += 7;
+                return;
+            }
+            if (x.bal) {
+                const pB = balP(), bt = +c.balT || 60;
+                const rowsB = c.periods.map((p, i) => {
+                    const pp = x.perP[i];
+                    if (!pp)
+                        return [{ v: "S" + (i + 1), bold: true }, durLabel(p.dur), "–", "–", "–", "–"];
+                    const f = pp.fl || {}, L = [];
+                    if (+f.ba)
+                        L.push(f.ba + (+f.ba > 1 ? " avances" : " avance"));
+                    if (+f.br)
+                        L.push(f.br + (+f.br > 1 ? " retards" : " retard"));
+                    if (f.a)
+                        L.push("arrêt");
+                    const [fg, bg] = stCol(pp.st);
+                    return [{ v: "S" + (i + 1), bold: true }, durLabel(p.dur), { v: L.length ? L.join(", ") : "validée", bold: true, color: L.length ? PC.bad : PC.good }, { v: pp.st === "ok" ? "tenu" : pp.st === "near" ? "proche" : "écart", bg, color: fg, bold: true }, pp.st === "ok" ? n1(pB) : "0", { v: flagShort(pp.fl) || "–", color: flagText(pp.fl) ? PC.bad : PC.muted }];
+                });
+                y = table([{ t: "Série", w: 18 }, { t: "Durée", w: 18 }, { t: "Passage aux balises (signal toutes les " + bt + " s)", w: 70 }, { t: "Contrat", w: 22, align: "center" }, { t: "Points", w: 18, align: "right" }, { t: "Observations", w: 34 }], rowsB, y, { newPage: cont }) + 6;
                 return;
             }
             if (x.dist) {
@@ -27599,7 +27682,7 @@ function buildResultsPdf() {
                     const pp = x.perP[i];
                     const [fg, bg] = stCol(pp.st);
                     const tgPct = s.vma && pp.t ? p.dist / pp.t * 3.6 / s.vma * 100 : null;
-                    bars.push({ label: (cs.length > 1 ? "C" + (st.courses.indexOf(c) + 1) + " " : "") + "F" + (i + 1), n: pp.pct || 0, t: tgPct, st: pp.st });
+                    bars.push({ label: "F" + (i + 1), n: pp.pct || 0, t: tgPct, st: pp.st, ci: ci, cn: c.name });
                     const diff = pp.t != null && pp.n != null ? pp.n - pp.t : null;
                     return [{ v: "F" + (i + 1), bold: true }, p.dist + " m", pp.t != null ? fmtT(pp.t, false) : "–", { v: pp.n != null ? fmtT(pp.n) : "–", bold: true },
                         diff != null ? { v: pp.st === "ok" ? "tenu" : (diff > 0 ? "+" : "-") + fmt(Math.abs(diff), 1) + " s", bg, color: fg, bold: true } : "–",
@@ -27612,8 +27695,8 @@ function buildResultsPdf() {
             const rows = c.periods.map((p, i) => {
                 const pp = x.perP[i];
                 const [fg, bg] = stCol(pp.st);
-                bars.push(pctMode ? { label: (cs.length > 1 ? "C" + (st.courses.indexOf(c) + 1) + " " : "") + "S" + (i + 1), n: pp.pct || 0, t: s.vma && pp.t != null ? pp.t * st.plotDist / p.dur * 3.6 / s.vma * 100 : null, st: pp.st }
-                    : { label: (cs.length > 1 ? "C" + (st.courses.indexOf(c) + 1) + " " : "") + "S" + (i + 1), n: pp.n, t: pp.t, st: pp.st });
+                bars.push(pctMode ? { label: "S" + (i + 1), n: pp.pct || 0, t: s.vma && pp.t != null ? pp.t * st.plotDist / p.dur * 3.6 / s.vma * 100 : null, st: pp.st, ci: ci, cn: c.name }
+                    : { label: "S" + (i + 1), n: pp.n, t: pp.t, st: pp.st, ci: ci, cn: c.name });
                 if (pp.n > 0)
                     marks.push({ m: pp.n * st.plotDist, label: (cs.length > 1 ? (st.courses.indexOf(c) + 1) + "." : "") + (i + 1), color: courseCol[ci % courseCol.length] });
                 const diff = pp.t != null ? pp.n - pp.t : null;
@@ -27624,27 +27707,45 @@ function buildResultsPdf() {
             });
             y = table([{ t: "Série", w: 16 }, { t: "Durée", w: 16 }, { t: "Contrat", w: 18, align: "right" }, { t: "Réalisé", w: 18, align: "right" }, { t: "Écart", w: 20, align: "center" }, { t: "Distance", w: 38, align: "right" }, { t: "% VMA", w: 16, align: "right" }, { t: "Observations", w: 40 }], rows, y, { newPage: cont }) + 6;
         });
-        /* Graphique + piste */
+        /* Graphique + piste (pas pour le passage de balise seul) */
         const pOn = pilOn(), pDs = pilDates(k).slice(-6), hasPil = pOn.length && pDs.length && pOn.some(pp => pDs.some(d => degOf(k, d, s.id, pp.id)));
         const VH = hasPil ? 50 : 62;
+        if (bars.length) {
         if (y + VH > BOTTOM)
             y = cont();
         y = sectionTitle(pctMode ? "% de VMA par fraction (trait = objectif) et position en fin de série" : "Plots par série et position en fin de série", y);
-        const gx = M, gy = y, gw = 108, gh = hasPil ? 40 : 50;
+        const multi = bars.some(b => b.ci !== bars[0].ci), gx = M, gy = y, gw = 108, gh = (hasPil ? 40 : 50) + (multi ? 5 : 0);
         const cap = v => pctMode ? Math.min(150, v || 0) : (v || 0);
         const maxV = Math.max(2, ...bars.map(b => Math.max(cap(b.n), cap(b.t))));
         const step = [1, 2, 5, 10, 20, 25, 50, 100].find(c => maxV / c <= 6) || 100;
         const top = Math.ceil(maxV / step) * step;
-        const ax = gx + 8, aw = gw - 10, ah = gh - 9;
+        const ax = gx + 8, aw = gw - 10, ah = gh - 9 - (multi ? 5 : 0);
         doc.stroke(PC.line).lw(0.2);
         for (let v = 0; v <= top; v += step) {
             const yy = gy + ah - ah * v / top;
             doc.line(ax, yy, ax + aw, yy);
             doc.text(String(v), ax - 1.5, yy + 1, { size: 6, color: PC.muted, align: "right" });
         }
-        const slot = aw / Math.max(1, bars.length), bwid = Math.min(12, slot * 0.62);
+        /* un groupe par course : écart entre deux courses = 1,2 emplacement de série */
+        const GAP = 1.2, grp = [];
+        bars.forEach((b, i) => { if (!i || b.ci !== bars[i - 1].ci)
+            grp.push({ ci: b.ci, cn: b.cn, a: i, b: i });
+        else
+            grp[grp.length - 1].b = i; });
+        const slot = aw / Math.max(1, bars.length + (grp.length - 1) * GAP), bwid = Math.min(12, slot * 0.62);
+        const bx = i => { let g = 0; grp.forEach((G, j) => { if (i >= G.a)
+            g = j; }); return ax + slot * (i + g * GAP) + slot / 2; };
+        if (multi)
+            grp.forEach((G, j) => {
+                const x0 = bx(G.a) - slot / 2, x1 = bx(G.b) + slot / 2, col = courseCol[G.ci % courseCol.length];
+                doc.fill(col).rect(x0 + 0.6, gy + ah + 6.2, x1 - x0 - 1.2, 0.7, "F");
+                const nm = G.cn.length > 22 && x1 - x0 < 40 ? G.cn.slice(0, 20) + "…" : G.cn;
+                doc.text(nm, (x0 + x1) / 2, gy + ah + 10, { size: 6.5, bold: true, color: col, align: "center" });
+                if (j)
+                    doc.stroke(PC.muted).lw(0.3).line(x0 - slot * GAP / 2, gy - 1, x0 - slot * GAP / 2, gy + ah + 7);
+            });
         bars.forEach((b, i) => {
-            const cx = ax + slot * i + slot / 2;
+            const cx = bx(i);
             const [fg] = stCol(b.st);
             const hh = ah * cap(b.n) / top;
             doc.fill(fg).rect(cx - bwid / 2, gy + ah - hh, bwid, Math.max(0.2, hh), "F");
@@ -27660,11 +27761,13 @@ function buildResultsPdf() {
             doc.text(b.label, cx, gy + ah + 4, { size: 6.5, color: PC.muted, align: "center" });
         });
         doc.stroke(PC.ink).lw(0.6).line(gx + 8, gy + gh + 0.5, gx + 14, gy + gh + 0.5);
+        void 0;
         doc.text("contrat", gx + 15.5, gy + gh + 1.4, { size: 6.5, color: PC.muted });
         (pctMode ? [["ok", "tenu"], ["near", "proche"], ["far", "écart"]] : [["ok", "atteint"], ["near", succTxt().nearS], ["far", succTxt().farS]]).forEach(([k2, l], i) => { const lx = gx + 34 + i * 24; doc.fill(stCol(k2)[0]).rect(lx, gy + gh - 1.3, 3.2, 2.6, "F"); doc.text(l, lx + 4.4, gy + gh + 1.2, { size: 6.5, color: PC.muted }); });
         pdfTrack(doc, M + gw + 6, gy - 2, CW - gw - 6, gh - 6, marks);
         doc.text(!marks.length ? "Course sur distance : pas de position sur la piste" : cs.length > 1 ? "Repère « 2.3 » = course 2, série 3" : "Numéro = série", M + gw + 6 + (CW - gw - 6) / 2, gy + gh + 1.2, { size: 6.5, color: PC.muted, align: "center" });
         y = gy + gh + 7;
+        }
         /* Piliers : degrés de maîtrise au fil du cycle */
         if (hasPil) {
             if (y + 12 + pOn.length * 5.4 > BOTTOM)
@@ -27691,7 +27794,7 @@ function buildResultsPdf() {
             bon += x.bonus;
             pen += x.pen;
         } man += x.manual || 0; });
-        [[cs.some(c => c.type === "dist") ? "Points de distance / vitesse" : "Points de distance", dist], ["Points de contrat", ctr], ["Bonus « tout vert »", bon], ["Pénalités", -pen], ["Bonus de l'enseignant", man]].forEach(([l, v], i) => { const yy = y + (hasPil ? 10 : 11) + i * (hasPil ? 4 : 4.9); doc.text(l, M + 3, yy, { size: 8 }); doc.text(Math.abs(v) < 1e-9 ? "0" : (v > 0 && !l.startsWith("Points de distance") ? "+" : v < 0 ? "-" : "") + n1(Math.abs(v)), M + pw - 3, yy, { size: 8, bold: true, align: "right", color: v < 0 ? PC.bad : PC.ink }); });
+        [[cs.every(c => !e.per[c.id].ran || e.per[c.id].bal) && cs.some(c => e.per[c.id].bal) ? "Points des balises validées" : cs.some(c => c.type === "dist") ? "Points de distance / vitesse" : "Points de distance", dist], ["Points de contrat", ctr], ["Bonus « tout vert »", bon], ["Pénalités", -pen], ["Bonus de l'enseignant", man]].forEach(([l, v], i) => { const yy = y + (hasPil ? 10 : 11) + i * (hasPil ? 4 : 4.9); doc.text(l, M + 3, yy, { size: 8 }); doc.text(Math.abs(v) < 1e-9 ? "0" : (v > 0 && !l.startsWith("Points de distance") ? "+" : v < 0 ? "-" : "") + n1(Math.abs(v)), M + pw - 3, yy, { size: 8, bold: true, align: "right", color: v < 0 ? PC.bad : PC.ink }); });
         doc.stroke(PC.line).lw(0.3).line(M + 3, y + (hasPil ? 28.6 : 33.6), M + pw - 3, y + (hasPil ? 28.6 : 33.6));
         doc.text("Total", M + 3, y + (hasPil ? 33 : 38.4), { size: 9.5, bold: true });
         doc.text(n1(e.points) + " pts", M + pw - 3, y + (hasPil ? 33 : 38.4), { size: 9.5, bold: true, align: "right", color: PC.lane });
@@ -29889,7 +29992,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.14.2-alpha", date: "14 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.15.1-alpha", date: "19 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
@@ -31740,8 +31843,32 @@ document.addEventListener("click", e => {
         case "stoOpen": {
             const sy = scrollY;
             ui.stoOpen = ui.stoOpen === el.dataset.k ? "" : el.dataset.k;
+            ui.stuFocus = ui.stoOpen || "";
             render();
             scrollTo(0, sy);
+            break;
+        }
+        case "stuFocus": {
+            ui.stuFocus = el.dataset.k || "";
+            ui.stoOpen = ["info", "grp", "ev", "proj"].indexOf(ui.stuFocus) >= 0 ? ui.stuFocus : "";
+            render();
+            if (ui.stuFocus) {
+                const t = document.querySelector(".stu-focus") || document.querySelector("#stuTab .tablewrap"), tb = $("#topbar"), fx = tb && /fixed|sticky/.test(getComputedStyle(tb).position) ? tb.offsetHeight : 0;
+                if (t)
+                    scrollTo(0, Math.max(0, t.getBoundingClientRect().top + (window.pageYOffset || 0) - fx - 8));
+            }
+            break;
+        }
+        case "appelOk": {
+            const c = cls();
+            c.appelOk = el.dataset.v === "1" ? dayKey() : null;
+            if (c.appelOk && ui.stuFocus === "pres")
+                ui.stuFocus = "";
+            persist();
+            const sy = scrollY;
+            render();
+            scrollTo(0, sy);
+            toast(c.appelOk ? "✔ Appel fait : colonnes réduites" : "Appel rouvert");
             break;
         }
         case "jumpTo": {
@@ -36651,6 +36778,12 @@ document.addEventListener("change", e => {
             break;
         case "balV":
             sc.balV = Math.max(0, parseNum(t.value) || 0);
+            break;
+        case "balP":
+            sc.balP = Math.max(0, parseNum(t.value) || 0);
+            break;
+        case "balPen":
+            sc.balPen = t.checked;
             break;
         case "tolNear":
             sc.tolNear = Math.max(0, parseNum(t.value) || 0);

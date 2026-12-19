@@ -2,6 +2,20 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.15.1-alpha (19 décembre 2026) : expérimentale · bilan du passage de balise
+- Points : une série validée (passage à l'heure à chaque signal, sans arrêt) rapporte les points réglés dans ⚙ Barème (« Chaque série validée rapporte… », 1 point par défaut). Les points perdus (séries non validées) s'affichent sous le total, dans la synthèse de la course, dans « Toutes les courses » et sur la fiche PDF. Option : retirer aussi des points par avance ou retard (désactivée par défaut).
+- Contrats : vert = série validée, orange = une seule avance ou un seul retard, rouge = plusieurs écarts ou un arrêt. Ils comptent dans la colonne Contrats et sur la fiche.
+- Ni distance totale ni vitesse moyenne pour ces courses : « Toutes les courses » indique « passage de balise : ni distance ni vitesse » quand l'élève n'a couru que des balises, et la distance des autres courses ne mélange plus les balises.
+- Fiche PDF : cadres « Balises validées » et « Écarts » (avances / retards / arrêts) à la place de la distance et de la vitesse ; tableau série par série (passage aux balises, contrat, points, observations) ; pas de graphique de plots ni de piste pour une course de balise ; « Points des balises validées » dans le détail des points.
+
+Version 8.15.0-alpha (15 décembre 2026) : expérimentale · tableau des élèves allégé
+- Une seule colonne figée « Élève » : prénom et initiale du nom (« Léo A. »), le nom complet en info-bulle. Les colonnes Nom et Prénom modifiables reviennent en mode relecture, ou tant qu'un élève n'a pas de nom ou de prénom (élève ajouté).
+- « ✔ Appel fait » (en tête de la colonne Présence) réduit Présence et Court à une petite colonne « Appel ✔ » (✓ présent, A absent, I inapte ; 🏃 court) ; « ✏️ Modifier » la rouvre. L'appel fait est mémorisé pour la classe et le jour.
+- Saisie colonne par colonne : « Régler » (Réglages des élèves) n'affiche que Élève, l'appel et la colonne réglée : Présences (« Faire l'appel »), VMA (nouvelle ligne avec le nombre de VMA manquantes), Attendus (avec la forme du jour), Informations élèves, Groupes & équipes, Évaluation, Projet de l'élève. Un bandeau « Affichage : … seulement · ▦ Tout afficher » permet de revenir à toutes les colonnes.
+
+Version 8.14.3-alpha (15 décembre 2026) : expérimentale · courses bien séparées dans la fiche de résultats
+- Fiche de résultats élève (PDF), graphique en bâtons : les séries de chaque course forment un groupe ; l'écart entre deux courses est plus grand qu'entre deux séries, un trait vertical les sépare, et le nom de la course est écrit sous son groupe, souligné de sa couleur (la même que sur la piste). Les étiquettes redeviennent courtes (S1, S2, F1…).
+
 Version 8.14.2-alpha (14 décembre 2026) : expérimentale · accueil allégé
 - Accueil enseignant : les cartes des univers pédagogiques et le bouton « ⚙ Réglages » du bas sont retirés. Restent « 🏫 Ma classe », « ⌂ Ma leçon du jour » (avec ce qui manque pour animer) et le QR de l'application. Tous les réglages : bouton « ⚙ Réglages » de la barre du haut.
 
