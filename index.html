@@ -1773,7 +1773,7 @@ body.hc .rg-ind .it{background:#000;border-color:#fff}body.hc .rg-ind .l,body.hc
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT et Quentin DELISLE">Emilie <b>BIDAULT</b> · Quentin <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.15.3-alpha · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.15.4-alpha · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -16032,7 +16032,7 @@ function sectHeader() {
     return `<div class="btn-row">${backBtn()}</div>${pgFromBar()}${ban}
     <div class="card strong compact sect-head"><h2>${P_.ico} ${P_.t}${SK === "u2" && isProf() && !isLec ? ` · ${esc(pgName(ui.view, ui.sub))}` : ""}</h2>${isEleve() ? `<div class="class-chips left"><span class="class-chip on">🏫 ${esc(cls().name)}</span>${teamChip()}</div>` : classBadge()}
       ${showCourse ? `<h3>${ui.view === "prep" ? "Courses de la séance" : "Course"}</h3>${courseBar(ui.view === "prep")}` : ""}</div>
-    ${tabs.length > 1 ? `<div class="tabs" role="tablist">${tabs.map(([k, l, tv]) => { const vv = tv || ui.view, on = vv === ui.view && (ui.sub === k || (k === "position" && SK === "u5" && ui.view === "piliers" && ["position", "auto", "compare", "suivi"].indexOf(ui.sub) >= 0) || (k === "cooper" && ui.view === "vma") || (k === "jeux" && ui.view === "exos") || (k === "saisie" && ui.view === "piliers" && ["grille", "fiches"].includes(ui.sub)) || (k === "contrats" && ui.view === "projet" && !ui.sub) || (k === "cartes" && ui.view === "cartesProf")); return `<button class="tab ${on ? "on" : ""}" role="tab" aria-selected="${on}" data-action="go" data-view="${vv}" data-sub="${k}">${l}</button>`; }).join("")}</div>` : ""}
+    ${tabs.length > 1 ? `<div class="tabs" role="tablist">${tabs.map(([k, l, tv]) => { const vv = tv || ui.view, on = vv === ui.view && (ui.sub === k || (k === "position" && SK === "u5" && ui.view === "piliers" && ["position", "auto", "compare", "suivi"].indexOf(ui.sub) >= 0) || (k === "cooper" && ui.view === "vma" && !tabs.some(x => x[0] === "vameval")) || (k === "jeux" && ui.view === "exos") || (k === "saisie" && ui.view === "piliers" && ["grille", "fiches"].includes(ui.sub)) || (k === "contrats" && ui.view === "projet" && !ui.sub) || (k === "cartes" && ui.view === "cartesProf")); return `<button class="tab ${on ? "on" : ""}" role="tab" aria-selected="${on}" data-action="go" data-view="${vv}" data-sub="${k}">${l}</button>`; }).join("")}</div>` : ""}
     ${ui.view === "piliers" && ["saisie", "grille", "fiches"].includes(ui.sub) ? `<div class="seg wrap ev-sub" role="group" aria-label="Évaluation de fin de cycle">${[["saisie", "✍️ Évaluer les élèves"], ["grille", "📝 Grille d'évaluation"], ["fiches", "📄 Fiches familles"]].map(([k, l]) => `<button data-action="go" data-view="piliers" data-sub="${k}" aria-pressed="${ui.sub === k}">${l}</button>`).join("")}</div>` : ""}`;
 }
 function homeCard() {
@@ -30017,7 +30017,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.15.3-alpha", date: "19 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.15.4-alpha", date: "30 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));

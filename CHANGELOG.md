@@ -2,6 +2,9 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.15.4-alpha (30 décembre 2026) : expérimentale · tests VMA
+- L'onglet « Demi-Cooper » ne reste plus sélectionné quand un autre test (VAMEVAL, Luc Léger, Gacon 45/15) est ouvert.
+
 Version 8.15.3-alpha (19 décembre 2026) : expérimentale · distance du passage de balise
 - Passage de balise : distance réalisée = distance prévue par minute à l'allure visée de l'élève (projet, sinon attendu, sinon % de la série, forme du jour comprise) × durée de chaque série ; une série avec un arrêt ne compte pas. Distance, km/h et m/min dans la synthèse de la course ; distance totale et vitesse moyenne de la séance de nouveau calculées dans « Toutes les courses » ; fiche PDF : « Distance réalisée » et « Vitesse moyenne » (m/min, % VMA), colonnes Distance et Allure dans le tableau série par série.
 
