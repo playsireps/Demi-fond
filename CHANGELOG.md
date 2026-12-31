@@ -2,6 +2,9 @@
 
 Du plus récent au plus ancien. Les versions 5.x à 6.x concernent surtout le mode enseignant ; les versions 7.x à 8.0 créent l'espace élève en trois entrées.
 
+Version 8.15.5-alpha (31 décembre 2026) : expérimentale · date de la leçon
+- La date écrite sur les impressions, les fichiers et l'historique est toujours celle de la leçon concernée, et l'enseignant peut la corriger.
+
 Version 8.15.4-alpha (30 décembre 2026) : expérimentale · tests VMA
 - L'onglet « Demi-Cooper » ne reste plus sélectionné quand un autre test (VAMEVAL, Luc Léger, Gacon 45/15) est ouvert.
 

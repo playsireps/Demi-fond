@@ -1773,7 +1773,7 @@ body.hc .rg-ind .it{background:#000;border-color:#fff}body.hc .rg-ind .l,body.hc
 <div id="cdOverlay" class="cd-overlay" hidden></div>
 <div id="soBoard" class="so-board" hidden></div>
 <div id="signature" title="Emilie BIDAULT et Quentin DELISLE">Emilie <b>BIDAULT</b> · Quentin <b>DELISLE</b></div>
-<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.15.4-alpha · ⓘ</div>
+<div id="app-version" data-action="about" role="button" tabindex="0" title="À propos de l'application">Version 8.15.5-alpha · ⓘ</div>
 <div id="modalRoot"></div>
 
 <script src="lib/zxing-reader.js"></script>
@@ -1797,6 +1797,13 @@ body.hc .rg-ind .it{background:#000;border-color:#fff}body.hc .rg-ind .l,body.hc
 <style>
 .no-flexgap .row>*,.no-flexgap .seg>*,.no-flexgap .chips>*,.no-flexgap .presets>*,.no-flexgap .ck-list>*{margin:3px}
 .no-flexgap .tabs>*,.no-flexgap .topbar>*,.no-flexgap .dnd-chip,.no-flexgap .chip{margin:2px}
+</style>
+<style>
+#main .dl-c input{width:168px;min-width:168px;min-height:44px;padding:0 10px;border:1px solid #C9D6E6;border-radius:10px;background:#fff;color:#052862;font:inherit}
+.dl-l{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:4px 0 12px}
+.dl-l>*{margin:0 16px 8px 0}
+.dl-c{display:-webkit-inline-box;display:-webkit-inline-flex;display:inline-flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;font-weight:700}
+.dl-c>span{margin-right:8px}
 </style>
 <script data-app="1">
 /* QR Code Generator for JavaScript – Copyright (c) 2009 Kazuhiko Arase – licence MIT */
@@ -15670,7 +15677,7 @@ function depPrint() {
         document.body.insertAdjacentHTML("beforeend", `<div id="printArea"></div>`);
         pa = $("#printArea");
     }
-    pa.innerHTML = `<h1>Départs et balises · ${esc(k.name)}</h1><p>${esc(c.name)} · ${esc(courseSummary(c))} · piste ${S.settings.trackLen} m, un plot tous les ${S.settings.plotDist} m · ${new Date().toLocaleDateString("fr-FR")}</p>
+    pa.innerHTML = `<h1>Départs et balises · ${esc(k.name)}</h1><p>${esc(c.name)} · ${esc(courseSummary(c))} · piste ${S.settings.trackLen} m, un plot tous les ${S.settings.plotDist} m · ${dateFr(dlLecon(c.id))}</p>
     <div class="pa-trk">${trackSvg({ markers: depMarkers() })}</div>${depTableHtml()}`;
     document.body.classList.add("printing");
     setTimeout(() => { try {
@@ -17743,7 +17750,7 @@ function renderEpsParcours() {
             add(d, "ae", o); });
         const today = todayKey(), liveRes = S.settings.courses.some(c => epsReal(me, c).some(Boolean));
         if (liveRes && epsHas() && seanceApres())
-            add(today, "live", 1);
+            add(dayKey(), "live", 1);
         const keys = Object.keys(dates).sort().reverse();
         body = keys.length ? `<div class="ep2-tl">${keys.map(d => { const x = dates[d], q = x.cn && x.cn.q || {}, lines = [];
             if (x.res) {
@@ -19932,7 +19939,7 @@ function degValues(max, d) { const lo = (d - 1) * max / 4, hi = d * max / 4, out
 } if (!out.length)
     out.push(round05(hi)); return out; }
 const defPts = (max, d) => { const v = degValues(max, d); return v[Math.floor((v.length - 1) / 2 + 0.5)]; };
-function evalData(k) { k = k || cls(); k.evaluation = k.evaluation || { date: todayKey(), data: {} }; return k.evaluation; }
+function evalData(k) { k = k || cls(); k.evaluation = k.evaluation || { date: dlEval && k === cls() ? dlEval() : todayKey(), data: {} }; return k.evaluation; }
 function evalOf(sid, k) { const E = evalData(k); return E.data[sid] = E.data[sid] || { c: {}, comment: "" }; }
 function evalScore(sid, k) {
     const e = evalData(k).data[sid];
@@ -19952,7 +19959,7 @@ function cycleStats(s) {
     const k = cls(), rows = [];
     S.history.filter(h => h.classId === k.id).forEach(h => { const r = h.results.find(x => x.sid === s.id); if (r && r.meters > 0)
         rows.push({ date: h.date, course: h.courseName, type: h.settings.type, per: h.settings.periods, rest: h.settings.rest, meters: r.meters, sec: r.sec, kmh: r.kmh, pct: r.pctReal, ok: r.ok, near: r.near, withT: r.withT, points: r.points }); });
-    const today = todayKey(), histToday = rows.some(r => todayKey(new Date(r.date)) === today);
+    const today = sessionDay(k), histToday = rows.some(r => todayKey(new Date(r.date)) === today);
     if (!histToday) {
         S.settings.courses.forEach(c => {
             if (!hasData(k, c.id))
@@ -19960,7 +19967,7 @@ function cycleStats(s) {
             const e = withCourse(c.id, () => evalCurrent(s));
             if (!(e.total > 0 || e.meters > 0))
                 return;
-            rows.push({ date: Date.now(), course: c.name, type: c.type || "time", per: c.periods, rest: c.rest, meters: e.meters, sec: e.sec, kmh: e.kmh, pct: e.pctReal, ok: e.ok, near: e.near, withT: e.withT, points: e.points, current: true });
+            rows.push({ date: raceTs(k, c.id), course: c.name, type: c.type || "time", per: c.periods, rest: c.rest, meters: e.meters, sec: e.sec, kmh: e.kmh, pct: e.pctReal, ok: e.ok, near: e.near, withT: e.withT, points: e.points, current: true });
         });
     }
     rows.sort((a, b) => a.date - b.date);
@@ -20164,7 +20171,7 @@ function renderEvalSaisie() {
     const nDone = L.filter(x => evalScore(x.id).done).length;
     $("#main").innerHTML = sectHeader() + `
   <section class="panel tight">
-    <div class="row between"><div class="row"><b>${nDone}/${L.length} élève(s) évalué(s)</b><span class="chip">Évaluation du ${dateFr(evalData().date)}</span></div>
+    <div class="row between"><div class="row"><b>${nDone}/${L.length} élève(s) évalué(s)</b>${dlChamp("ev", "Évaluation du", evalData().date)}</div>
       <div class="row"><button class="btn small" data-action="evAutoAll">💡 Appliquer les suggestions aux élèves non évalués</button><button class="btn small" data-action="go" data-view="evaluation" data-sub="fiches">📄 Fiches familles</button></div></div>
     <div class="ev-chips">${L.map(x => { const q = evalScore(x.id); return `<button class="ev-chip ${q.done ? "done" : q.n ? "part" : ""}" data-action="evSel" data-sid="${x.id}" aria-pressed="${x.id === sid}" style="--tc:${teamColor(x.equipe)}">${esc(x.prenom)} ${esc((x.nom || "")[0] || "")}.${q.n ? ` <b>${fmt(q.note, q.note % 1 ? 1 : 0)}</b>` : ""}</button>`; }).join("")}</div>
   </section>
@@ -20242,7 +20249,7 @@ function buildFamilyPdf() {
         return null;
     const doc = new PDFDoc(), M = 14, CW = 182, BOTTOM = 280;
     doc.addJpeg("Logo", Uint8Array.from(atob(LOGO_B64), ch => ch.charCodeAt(0)), 440, 440);
-    const dateL = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    const dateL = new Date(evalData().date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
     const band = (title, sub, right, stripe) => {
         doc.fill(PC.lane).rect(0, 0, 210, 26, "F");
         doc.fill(PC.orange).rect(0, 26, 210, 1.6, "F");
@@ -22729,7 +22736,7 @@ function bacSetCourses(c) { c = c || course(); if (c.bac && c.bac.set)
 const bacC1 = c => bacSetCourses(c)[0] || c;
 function bacProj(k, c, sid) {
     c = bacC1(c);
-    const pr = ((raceFor(k, c.id).bac) || {})[sid] || {}, sp = ((S.settings.bacP || {})[c.id] || {})[sid] || {}, r = (((k.pj || {})[todayKey()] || {})[sid] || {}), el = (r.bac || {})[c.id] || {};
+    const pr = ((raceFor(k, c.id).bac) || {})[sid] || {}, sp = ((S.settings.bacP || {})[c.id] || {})[sid] || {}, r = (((k.pj || {})[raceDay(k, c.id)] || {})[sid] || {}), el = (r.bac || {})[c.id] || {};
     const out = { el };
     let any = false;
     ["t1", "t2", "s2", "s3", "r2", "r3"].forEach(f => { const v = pr[f] || sp[f]; if (v) {
@@ -22874,7 +22881,7 @@ function bacPanel() {
 function bacPdf() {
     const c = course(), k = cls(), doc = lgDoc(), R = sortStudents(runners(), "nom"), M = bacMax(), N = BACN();
     const sch = (a, b) => { const n = bacNum(a, b); return a && b ? (n ? "n°" + n : "–") + " " + (a + b) : ""; };
-    let y = lgHead(doc, "Épreuve 3 x 500 m · évaluation bac", `${k.name} · ${dateFr(todayKey())} · ${N.name || ""} · total /${fmt(bacTot(M))}`);
+    let y = lgHead(doc, "Épreuve 3 x 500 m · évaluation bac", `${k.name} · ${dateFr(raceDay(k, c.id))} · ${N.name || ""} · total /${fmt(bacTot(M))}`);
     y = lgTable(doc, y, [["Élève", 36], ["Est. C1", 12], ["Est. C2", 12], ["Strat.", 14], ["Rég.", 12], ["C1", 11], ["C2", 11], ["C3", 11], ["Cumulé", 14], ["Perf.", 11], ["Écart", 11], ["AFL2", 12], ["AFL3", 12], ["Total", 12]], R.map(s_ => {
         const E = bacEval(k, c, s_.id), pr = E.pr || {};
         return [s_.prenom + " " + s_.nom + (s_.sexe ? " (" + s_.sexe + ")" : ""), pr.t1 ? mmss(pr.t1) : "", pr.t2 ? mmss(pr.t2) : "", sch(pr.s2, pr.s3), sch(pr.r2, pr.r3), ...E.T.map(t => t != null ? mmss(t) : ""), E.tot != null ? mmss(E.tot) : "", E.perf != null ? fmt(E.perf) : "", E.ecart != null ? fmt(E.ecart) : "", E.a2 != null ? fmt(E.a2) + "/" + E.rep[0] : "", E.a3 != null ? fmt(E.a3) + "/" + E.rep[1] : "", fmt(Math.round(E.total * 100) / 100)];
@@ -22941,14 +22948,14 @@ function pjProfHtml() {
     ${date ? `<div class="tablewrap"><table><thead><tr><th>Élève</th>${S.settings.courses.map(c => `<th class="c">${esc(c.name)}<br><span class="hint">estimé / réalisé</span></th>`).join("")}${cf.strat || Object.values(D[date]).some(r => Object.keys(r.st || {}).length) ? `<th>Stratégie <span class="hint">(gris : prévue · bleu : ajustée · orange : réalisée)</span></th>` : ""}</tr></thead><tbody>
     ${list.filter(s => (D[date] || {})[s.id]).map(s => {
         const r = D[date][s.id];
-        const cells = S.settings.courses.map(c => { const e = (r.est || {})[c.id], re = date === todayKey() ? pjRealised(k, s.id, c) : null; return `<td class="c"><b>${e ? pjEstTxt(c, e.v) : "–"}</b> / ${re ? (c.type === "dist" ? mmss(re.t) : PJ().estU === "dist" ? re.d + " m" : re.plots + " plots") : "–"}</td>`; }).join("");
+        const cells = S.settings.courses.map(c => { const e = (r.est || {})[c.id], re = date === raceDay(k, c.id) ? pjRealised(k, s.id, c) : null; return `<td class="c"><b>${e ? pjEstTxt(c, e.v) : "–"}</b> / ${re ? (c.type === "dist" ? mmss(re.t) : PJ().estU === "dist" ? re.d + " m" : re.plots + " plots") : "–"}</td>`; }).join("");
         const keys = Object.keys(r.st || {});
         const kk = keys.includes("seance") ? "seance" : keys.find(x => x === course().id) || keys[0];
         let sv = "";
         if (kk) {
             const c = kk === "seance" ? null : S.settings.courses.find(x => x.id === kk);
             const n = (r.st[kk] || []).length, labs = c ? c.periods.map((_, i) => (c.type === "dist" ? "F" : "P") + (i + 1)) : S.settings.courses.map((_, i) => "C" + (i + 1));
-            const act = date === todayKey() ? (c ? pjActualCourse(k, s.id, c) : pjActual(k, s.id)) : null;
+            const act = date === (c ? raceDay(k, c.id) : sessionDay(k)) ? (c ? pjActualCourse(k, s.id, c) : pjActual(k, s.id)) : null;
             sv = `<td class="pj-td">${pjSvg([{ v: r.st[kk], col: "#9aa7bd", dash: true, w: 2.5, r: 4 }, { v: (r.st2 || {})[kk] || Object.values(r.st2 || {})[0], col: "#0062C4", w: 3, r: 5 }, { v: act, col: "#F39200", w: 3, r: 5 }], n, labs)}</td>`;
         }
         return `<tr><td><b>${esc(s.prenom)}</b> ${esc(s.nom)}</td>${cells}${sv}</tr>`;
@@ -23672,7 +23679,7 @@ function kPdfTables(kind) {
         doc.fill(opt.bg).rect(M, y - 4.2, 182, 6, "F"); cols.forEach((w, i) => { var _a; doc.text(String((_a = vals[i]) !== null && _a !== void 0 ? _a : ""), x + 1.5, y, { size: opt.size || 8.4, bold: opt.bold || i === 0, color: opt.color || PC.ink, max: w - 2 }); x += w; }); return y + 6; };
     if (kind === "rank") {
         const St = kStandings();
-        let y = head("Kart'Endurance · classements", `${k.name} · ${ses.length} partie(s) · ${new Date().toLocaleDateString("fr-FR")}`);
+        let y = head("Kart'Endurance · classements", `${k.name} · ${ses.length} partie(s) · ${dateFr(ses.length ? ses[ses.length - 1][0] : todayKey())}`);
         [["Coupe Pilote (pièces)", St.pil.map(x => [x.s.prenom + " " + x.s.nom, x.n])], ["Coupe Écurie (pièces)", St.ec.map(x => [x.e.name, x.n])], ["Trophée Fair-Play (points)", St.fair.map(x => [x.e.name, x.n])]].forEach(([t, L]) => {
             doc.text(t.toUpperCase(), M, y, { size: 10, bold: true, color: PC.muted });
             y += 6;
@@ -25880,7 +25887,7 @@ function estOf(sid, c) {
             if (b && b.t1)
                 return b.t1;
         }
-        const p = (((k.pj || {})[todayKey()] || {})[sid] || {});
+        const p = (((k.pj || {})[raceDay(k, c.id)] || {})[sid] || {});
         const e = (p.est || {})[c.id];
         return e ? e.v : null;
     }
@@ -26040,7 +26047,7 @@ function renderSyntheseAll() {
 }
 /* 8.8.5 · Données des élèves de la séance : attendu, projet et réalisé par course, estimation, carnet, grilles (colonnes selon le cockpit) */
 function elDataHtml(list) {
-    const k = cls(), d = dayKey(), cs = S.settings.courses.filter(c => !c.game), CNd = (k.carnet || {})[d] || {}, Ad = (k.autoEl || {})[d] || {}, Od = (k.obsEl || {})[d] || {}, Q = PJ();
+    const k = cls(), d = isEleve() ? dayKey() : sessionDay(k), cs = S.settings.courses.filter(c => !c.game), CNd = (k.carnet || {})[d] || {}, Ad = (k.autoEl || {})[d] || {}, Od = (k.obsEl || {})[d] || {}, Q = PJ();
     const showP = STC().proj && !imposed(), showC = CN().on || Object.keys(CNd).length > 0, showE = evAnyOn() || Object.keys(Ad).length > 0 || Object.keys(Od).length > 0, showEst = !!Q.est;
     const pil = pilOn().concat(evExtraCols()), deg = o => pil.map(q => o && o[q.id] ? degCell(o[q.id], true) : "").join("");
     const nm = id => { const x = k.students.find(y => y.id === id); return x ? x.prenom : "?"; };
@@ -26102,7 +26109,7 @@ function archive() {
         snap.rest = c.rest;
         snap.type = c.type || "time";
         snap.start = c.start || null;
-        S.history.unshift({ id: uid(), sessionId, date, className: cls().name, classId: cls().id, courseName: c.name, courseId: c.id, settings: snap,
+        S.history.unshift({ id: uid(), sessionId, date: raceTs(cls(), c.id), className: cls().name, classId: cls().id, courseName: c.name, courseId: c.id, settings: snap,
             results: list.map(s => { const e = evalCurrent(s); return { ct: ctSnap(s), psg: psgSnap(s), rg: regSnap(s), sid: s.id, nom: s.nom, prenom: s.prenom, equipe: s.equipe || "", vma: s.vma, counts: isDist() ? [] : countsOf(s.id).slice(), times: isDist() ? e.perP.map(p => p.n) : null, sec: e.sec || null, targets: e.perP.map(p => p.t), meters: e.meters, kmh: e.kmh, pctReal: e.pctReal, ok: e.ok, near: e.near, withT: e.withT, flags: e.perP.map(pp => pp.fl || {}), pen: e.pen, points: e.points }; }) });
     }));
     persist();
@@ -26223,7 +26230,7 @@ function renderHistorique() {
         const d = x.results.map(r => r.meters);
         const m = d.length ? d.reduce((a, b) => a + b, 0) / d.length : 0;
         const per = x.settings.periods;
-        return `<tr><td>${new Date(x.date).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", year: "numeric" })}<br><span class="hint">${new Date(x.date).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</span></td><td>${esc(x.className)}</td><td>${esc(x.courseName || "")}</td>
+        return `<tr><td>${new Date(x.date).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", year: "numeric" })}${/T12:00:00$/.test(todayKey(new Date(x.date)) + "T" + new Date(x.date).toTimeString().slice(0, 8)) ? "" : `<br><span class="hint">${new Date(x.date).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</span>`}</td><td>${esc(x.className)}</td><td>${esc(x.courseName || "")}</td>
         <td>${x.settings.type === "dist" ? (per.length > 1 ? per.length + " × " : "") + per[0].dist + " m" : per.length + " × " + (per.every(p => p.dur === per[0].dur) ? durLabel(per[0].dur) : "durées variables")}${x.settings.rest && per.length > 1 ? ` · r ${durLabel(x.settings.rest)}` : ""}</td><td class="r">${x.results.length}</td><td class="r">${Math.round(m)} m</td><td class="r">${d.length ? Math.max(...d) : 0} m</td>
         <td><div class="row" style="justify-content:flex-end"><button class="btn small" data-action="histView" data-id="${x.id}">${ui.histOpen === x.id ? "Masquer" : "Détail"}</button><button class="btn small" data-action="histCsv" data-id="${x.id}">CSV</button><button class="btn small ghost danger" data-action="histDel" data-id="${x.id}">Supprimer</button></div></td></tr>
         ${ui.histOpen === x.id ? `<tr><td colspan="8"><div class="tablewrap"><table><thead><tr><th>Élève</th><th>Équipe</th>${per.map((p, i) => `<th class="r">S${i + 1}</th>`).join("")}<th class="r">Distance</th><th class="r">% VMA</th><th class="r">Contrat</th><th class="r">Points</th><th class="r">Passages chronométrés</th></tr></thead><tbody>
@@ -26293,7 +26300,7 @@ function ctProj(s, p) {
         if (tt && tt[p] > 0 && s.vma && P()[p] && P()[p].dist)
             return { v: ct1(P()[p].dist / tt[p] * 3.6 / s.vma * 100), src: "contrat en temps" };
     }
-    const rec = ((cls().pj || {})[dayKey()] || {})[s.id];
+    const rec = ((cls().pj || {})[isEleve() ? dayKey() : raceDay(cls(), course().id)] || {})[s.id];
     if (rec) {
         const key = pjKey(course()), a = (rec.st2 || {})[key] || (rec.st || {})[key];
         if (a && a.length) {
@@ -26935,7 +26942,7 @@ function ckData() {
     if (!imposed())
         part.forEach(s => { const t = (r.targets || {})[s.id], pt = (r.plotTargets || {})[s.id], tt = (r.timeTargets || {})[s.id];
             if ((t && Object.keys(t).length) || (pt && Object.keys(pt).length) || (tt && Object.keys(tt).length)) withC++; });
-    const archived = S.history.some(h => h.classId === k.id && sameDay(h.date));
+    const archived = S.history.some(h => h.classId === k.id && todayKey(new Date(h.date)) === sessionDay(k));
     let pilToday = false;
     try { const pd = pilData(k)[todayKey()]; pilToday = !!pd && Object.values(pd).some(o => Object.keys(o || {}).length); }
     catch (e) { }
@@ -27511,6 +27518,8 @@ function raceDay(k, cid) {
         return todayKey(new Date(r.chrono.startedAt));
     return todayKey();
 }
+let dlEval, dlLecon, dlChamp;
+function raceTs(k, cid) { const d = raceDay(k, cid), r = ((k || cls()).races || {})[cid], a = r && r.chrono && r.chrono.startedAt; return a && todayKey(new Date(a)) === d ? a : d === todayKey() ? Date.now() : new Date(d + "T12:00:00").getTime(); }
 function sessionDay(k, cs) {
     k = k || cls();
     cs = cs || S.settings.courses.filter(c => hasData(k, c.id));
@@ -30017,7 +30026,7 @@ function askNewPin(next) {
     draw();
 }
 /* À propos : auteurs, version, référentiels */
-const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.15.4-alpha", date: "30 décembre 2026" };
+const APP_INFO = { name: "CA1 Demi-fond – N'EPS numérique", version: "8.15.5-alpha", date: "31 décembre 2026" };
 /* Tutoriel d'installation : proposé à la première ouverture si l'application n'est pas déjà installée */
 const isInstalled = () => { try {
     return !!(navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
@@ -30219,11 +30228,11 @@ document.addEventListener("click", e => {
             renderEchange();
             break;
         case "seanceFile":
-            shareOrDownload(`demi-fond_seance_${cls().name.replace(/\W+/g, "-")}${ui.qrTeam ? "_" + teamLabel(ui.qrTeam).replace(/\W+/g, "-") : ""}.json`, JSON.stringify(seancePacket(ui.qrTeam)));
+            shareOrDownload(`demi-fond_seance_${cls().name.replace(/\W+/g, "-")}${ui.qrTeam ? "_" + teamLabel(ui.qrTeam).replace(/\W+/g, "-") : ""}_${seancePacket(ui.qrTeam).ld}.json`, JSON.stringify(seancePacket(ui.qrTeam)));
             break;
         case "resultsFile": {
             const { pkt } = resultsPacket();
-            shareOrDownload(`demi-fond_saisies_${cls().name.replace(/\W+/g, "-")}${S.tabletTeam && S.tabletTeam !== "*" ? "_" + teamLabel(S.tabletTeam).replace(/\W+/g, "-") : ""}_${new Date().toISOString().slice(11, 16).replace(":", "h")}.json`, JSON.stringify(pkt));
+            shareOrDownload(`demi-fond_saisies_${cls().name.replace(/\W+/g, "-")}${S.tabletTeam && S.tabletTeam !== "*" ? "_" + teamLabel(S.tabletTeam).replace(/\W+/g, "-") : ""}_${pkt.ld}_${new Date().toTimeString().slice(0, 5).replace(":", "h")}.json`, JSON.stringify(pkt));
             break;
         }
         case "publish":
@@ -30522,7 +30531,7 @@ document.addEventListener("click", e => {
                 G.cards.push(d); }); persist(); render(); toast("✓ Cartes d'origine restaurées"); });
             break;
         case "lgExport":
-            download("loups-garous_" + todayKey() + ".json", JSON.stringify({ app: "Gare aux loups", v: 1, config: LG(), classe: { nom: cls().name, eleves: cls().students.map(s => ({ prenom: s.prenom, nom: s.nom, vma: s.vma })), lg: lgClass() } }, null, 1));
+            download("loups-garous_" + exDay() + ".json", JSON.stringify({ app: "Gare aux loups", v: 1, config: LG(), classe: { nom: cls().name, eleves: cls().students.map(s => ({ prenom: s.prenom, nom: s.nom, vma: s.vma })), lg: lgClass() } }, null, 1));
             break;
         case "lgReset":
             confirmBox("Réinitialiser le jeu", "Cartes, leçons et paramètres du jeu reviennent à l'origine, et les parties et grilles de cette classe sont effacées.", "Réinitialiser", () => { delete S.settings.lg; cls().lg = { p: {}, g: {} }; persist(); render(); });
@@ -32157,7 +32166,7 @@ document.addEventListener("click", e => {
             break;
         case "evDeg": {
             const e = evalOf(curEvalSid()), c = EG().criteria.find(x => x.id === el.dataset.c), d = +el.dataset.v;
-            evalData().date = todayKey();
+            evalData().date = dlEval();
             if (e.c[c.id] && e.c[c.id].d === d)
                 delete e.c[c.id];
             else
@@ -32214,15 +32223,15 @@ document.addEventListener("click", e => {
                 toast("Aucun élève à mettre en page.");
                 break;
             }
-            download(`demi-fond_fin-de-cycle_${cls().name.replace(/\W+/g, "-")}_${todayKey()}.pdf`, b);
+            download(`demi-fond_fin-de-cycle_${cls().name.replace(/\W+/g, "-")}_${evalData().date}.pdf`, b);
             break;
         }
         case "evCsv":
-            download(`evaluation_${cls().name.replace(/\W+/g, "-")}_${todayKey()}.csv`, toCsv(evalCsvRows()));
+            download(`evaluation_${cls().name.replace(/\W+/g, "-")}_${evalData().date}.csv`, toCsv(evalCsvRows()));
             break;
         case "pilFromCourse":
             ui.pilCtx = CY().when === "seance" ? "seance" : course().id;
-            ui.pilDate = todayKey();
+            ui.pilDate = raceDay(cls(), course().id);
             go("piliers", "position");
             break;
         case "posPil":
@@ -32319,7 +32328,7 @@ document.addEventListener("click", e => {
             break;
         }
         case "pilCsv":
-            download(`piliers_${cls().name.replace(/\W+/g, "-")}_${todayKey()}.csv`, toCsv(pilCsvRows()));
+            download(`piliers_${cls().name.replace(/\W+/g, "-")}_${pilDates(cls()).slice().sort().pop() || pilDate()}.csv`, toCsv(pilCsvRows()));
             break;
         case "soClose":
             closeStartOrder();
@@ -35062,7 +35071,7 @@ document.addEventListener("click", e => {
             const x = S.history.find(h => h.id === el.dataset.id);
             const per = x.settings.periods;
             const rows = [["Nom", "Prénom", "Équipe", "VMA", ...per.map((p, i) => "S" + (i + 1)), "Distance (m)", "Vitesse (km/h)", "% VMA", "Contrats", "Points"], ...x.results.map(r => { var _a; return [r.nom, r.prenom, r.equipe, (_a = r.vma) !== null && _a !== void 0 ? _a : "", ...(x.settings.type === "dist" ? (r.times || []) : r.counts), r.meters, r1(r.kmh), r.pctReal != null ? Math.round(r.pctReal) : "", r.withT ? r.ok + "/" + r.withT : "", r.points]; })];
-            download(`demi-fond_${x.className.replace(/\W+/g, "-")}_${new Date(x.date).toISOString().slice(0, 10)}.csv`, toCsv(rows));
+            download(`demi-fond_${x.className.replace(/\W+/g, "-")}_${todayKey(new Date(x.date))}.csv`, toCsv(rows));
             break;
         }
         case "shareOut": {
@@ -37115,6 +37124,80 @@ document.addEventListener("click", function once() { try {
     navigator.storage && navigator.storage.persist && navigator.storage.persist();
 }
 catch (e) { } document.removeEventListener("click", once); });
+(function () {
+    /* =====================================================================
+       DATE DE LA LEÇON : posée une fois sur la course, reprise par les fichiers, les envois et l'impression
+       ===================================================================== */
+    const dlOk = j => typeof j === "string" && /^20\d\d-\d\d-\d\d$/.test(j);
+    /* Leçon prévue la plus récente (aujourd'hui compris), dans la fenêtre « après » choisie par l'enseignant */
+    function dlPrevue(cid) {
+        const t = todayKey(), L = cyclePlan().filter(q => dlOk(q.date) && q.date <= t && dDiff(t, q.date) <= Math.max(1, CYW().b)).sort((a, b) => a.date < b.date ? 1 : -1);
+        if (!L.length || L[0].date === t) return t;
+        const q = cid ? L.find(x => x.items.indexOf("course:" + cid) >= 0) : L[0];
+        return q ? q.date : t;
+    }
+    /* Une course reçoit sa date dès le premier résultat, et la perd quand tout est effacé */
+    function dlSync() {
+        const k = cls();
+        Object.keys((k && k.races) || {}).forEach(cid => {
+            const r = k.races[cid], ch = (r || {}).chrono;
+            if (!r || !ch) return;
+            if (hasData(k, cid)) { if (!r.day) r.day = ch.startedAt ? todayKey(new Date(ch.startedAt)) : dlPrevue(cid); }
+            else if (r.day && ch.status === "idle") delete r.day;
+        });
+    }
+    const persistDl = persist;
+    persist = function () { if (S.role === "prof") try { dlSync(); } catch (e) { } persistDl.apply(this, arguments); };
+
+    /* L'élève renvoie ses résultats plus tard : ils gardent la date de sa leçon */
+    const resultsPacketDl = resultsPacket;
+    resultsPacket = function () { const R = resultsPacketDl.apply(this, arguments); if (R && R.pkt) R.pkt.ld = S.role === "prof" ? sessionDay() : dayKey(); return R; };
+    const applyResultsDl = applyResults;
+    applyResults = function (p) {
+        const k = p && S.classes.find(x => x.id === p.cid), av = {}, L = Object.keys((p && p.r) || {});
+        if (k) L.forEach(cid => { const r = (k.races || {})[cid]; av[cid] = r && (hasData(k, cid) || r.chrono && r.chrono.status !== "idle") ? raceDay(k, cid) : null; });
+        const R = applyResultsDl.apply(this, arguments);
+        if (k) {
+            const e = todayKey(new Date(p.at || Date.now())), j = dlOk(p.ld) ? (p.ld < e ? p.ld : e) : null;
+            L.forEach(cid => { const r = (k.races || {})[cid]; if (r && hasData(k, cid)) r.day = !av[cid] ? j || e : j && j > av[cid] ? j : av[cid]; });
+            persist();
+        }
+        return R;
+    };
+
+    /* Évaluation : jour de la leçon en cours, ou de la dernière leçon prévue */
+    dlEval = function () { return S.settings.courses.some(c => hasData(cls(), c.id)) ? sessionDay() : dlPrevue(); };
+    /* Départs, équipes et binômes : la leçon préparée ; les départs d'une course déjà courue gardent sa date */
+    dlLecon = function (cid) {
+        if (isEleve() && S.seance) return seanceDay();
+        const p = cyclePlan()[leconIdx()];
+        return p && dlOk(p.date) ? p.date : cid && hasData(cls(), cid) ? raceDay(cls(), cid) : todayKey();
+    };
+
+    /* ---------- Voir et corriger la date ---------- */
+    dlChamp = function (id, l, v) { return `<label class="dl-c"><span>${esc(l)}</span><input type="date" data-jl="${esc(id)}" value="${v}" max="${todayKey()}"></label>`; };
+    document.addEventListener("change", e => {
+        const t = e.target, id = t.dataset && t.dataset.jl;
+        if (!id || !isProf() || !ui.unlocked) return;
+        const v = t.value, k = cls(), y = window.scrollY;
+        if (!dlOk(v)) return;
+        if (v > todayKey()) { toast("La date d'une leçon passée ne peut pas être après aujourd'hui."); render(); return; }
+        if (id === "ev") evalData().date = v;
+        else if (id[0] === "c") raceFor(k, id.slice(2)).day = v;
+        else {
+            const h = S.history.find(x => x.id === id.slice(2));
+            if (h) S.history.forEach(x => { if (x === h || h.sessionId && x.sessionId === h.sessionId && x.classId === h.classId) x.date = new Date(v + "T12:00:00").getTime(); });
+        }
+        persist(); render(); window.scrollTo(0, y);
+        toast("Date de la leçon enregistrée.");
+    });
+    const renderExportDl = renderExport;
+    renderExport = function () {
+        const r = renderExportDl.apply(this, arguments), k = cls(), C = S.settings.courses.filter(c => hasData(k, c.id)), b = $('#main [data-action="pdf"]');
+        if (C.length && b && isProf()) b.parentNode.insertAdjacentHTML("beforebegin", `<div class="dl-l">${C.map(c => dlChamp("c:" + c.id, C.length > 1 ? `Date de la leçon, ${c.name}` : "Date de la leçon", raceDay(k, c.id))).join("")}</div>`);
+        return r;
+    };
+})();
 load();
 $("#tbLogo").src = LOGO_SRC;
 render();
